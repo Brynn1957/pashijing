@@ -166,15 +166,36 @@ button:focus-visible{outline:3px solid var(--mustard);outline-offset:3px}
 .toggles{display:flex;gap:1cqw}
 .tg{font:inherit;font-size:max(13px,1.8cqw);padding:.3em 1em;border-radius:999px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
 .tg[aria-pressed="true"]{background:var(--mint);color:#fff}
-.sndset{display:flex;flex-direction:column;gap:1.2cqw;width:max(240px,40cqw)}
-.sndrow{display:flex;align-items:center;gap:1.2cqw}
-.sndrow .tg{flex:none;min-width:6.5em}
-.sndrow .tg::after{content:' 开';font-size:.85em}.sndrow .tg[aria-pressed="false"]::after{content:' 关'}
-.sndrow input[type=range]{flex:1;min-width:0;height:max(28px,3.6cqw);margin:0;accent-color:var(--ketchup);cursor:pointer;touch-action:none}
-.sndrow input[type=range]:disabled{opacity:.4}
-.sndrow .volv{flex:none;width:2.4em;text-align:right;font-family:var(--font-num);font-weight:800;font-size:max(14px,1.9cqw)}
+.sndset{display:flex;flex-direction:column;gap:1.4cqw;width:max(250px,38cqw)}
+.sndrow{display:flex;align-items:center;gap:1.4cqw}
+.sndrow .nm{flex:none;width:2.6em;font-size:max(15px,2.1cqw);color:var(--ink);text-align:left}
+/* 小开关：奶油色轨道 + 圆圆的按钮，打开时变薄荷绿 */
+.sw{flex:none;position:relative;width:max(44px,5.6cqw);height:max(26px,3.2cqw);padding:0;border-radius:999px;border:max(2px,.3cqw) solid var(--ink);background:#e9dcc2;cursor:pointer;transition:background .18s}
+.sw::before{content:'';position:absolute;top:50%;left:.25em;width:calc(max(26px,3.2cqw) - max(9px,1.1cqw));aspect-ratio:1;border-radius:50%;background:#fff;border:max(2px,.25cqw) solid var(--ink);box-sizing:border-box;transform:translateY(-50%);transition:left .18s cubic-bezier(.3,1.4,.5,1)}
+.sw[aria-pressed="true"]{background:var(--mint)}
+.sw[aria-pressed="true"]::before{left:calc(100% - .25em - (max(26px,3.2cqw) - max(9px,1.1cqw)))}
+.sw::after{content:'';position:absolute;inset:-10px}
+/* 音量条：番茄酱色的填充，圆圆的奶油色拖柄 */
+.sndrow input[type=range]{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:max(30px,3.8cqw);margin:0;background:transparent;cursor:pointer;touch-action:none;--p:80%}
+.sndrow input[type=range]::-webkit-slider-runnable-track{height:max(12px,1.5cqw);border-radius:999px;border:max(2px,.28cqw) solid var(--ink);background:linear-gradient(90deg,var(--ketchup) var(--p),#f3e6cc var(--p))}
+.sndrow input[type=range]::-moz-range-track{height:max(12px,1.5cqw);border-radius:999px;border:max(2px,.28cqw) solid var(--ink);background:linear-gradient(90deg,var(--ketchup) var(--p),#f3e6cc var(--p))}
+.sndrow input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:max(24px,3cqw);height:max(24px,3cqw);margin-top:calc((max(12px,1.5cqw) - max(4px,.56cqw) - max(24px,3cqw)) / 2);border-radius:50%;background:var(--cream);border:max(2.5px,.35cqw) solid var(--ink);box-shadow:0 max(2px,.3cqw) 0 var(--ink)}
+.sndrow input[type=range]::-moz-range-thumb{width:max(20px,2.6cqw);height:max(20px,2.6cqw);border-radius:50%;background:var(--cream);border:max(2.5px,.35cqw) solid var(--ink);box-shadow:0 max(2px,.3cqw) 0 var(--ink)}
+.sndrow.off input[type=range]{--fill:#c9b9a0}
+.sndrow.off input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,#c9b9a0 var(--p),#f3e6cc var(--p))}
+.sndrow.off .nm,.sndrow.off .volv{opacity:.45}
+.sndrow .volv{flex:none;width:2em;text-align:right;font-family:var(--font-num);font-weight:800;font-size:max(15px,2cqw);color:var(--ink)}
 .sndpop{position:absolute;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:rgba(36,22,14,.55)}
 .sndpop .panel{padding:2.4cqw 3.6cqw;display:flex;flex-direction:column;align-items:center;gap:1.6cqw}
+/* 游戏中：点右上角小喇叭，弹出一个小气泡 */
+#sndBubWrap{position:absolute;inset:0;z-index:35}
+.sndbub{position:absolute;top:6.2cqw;right:1.6cqw;padding:1.6cqw 2cqw 2cqw;display:flex;flex-direction:column;gap:1.4cqw;animation:bubIn .22s cubic-bezier(.3,1.5,.5,1) both;transform-origin:83% 0}
+.sndbub::before{content:'';position:absolute;top:calc(-1 * max(10px,1.3cqw));right:7.2cqw;border:max(10px,1.3cqw) solid transparent;border-top:0;border-bottom-color:var(--ink)}
+.sndbub::after{content:'';position:absolute;top:calc(-1 * max(10px,1.3cqw) + max(3px,.45cqw));right:calc(7.2cqw + max(2px,.25cqw));border:calc(max(10px,1.3cqw) - max(2px,.25cqw)) solid transparent;border-top:0;border-bottom-color:var(--cream)}
+.sndbub .bubh{display:flex;align-items:center;justify-content:space-between;gap:2cqw}
+.sndbub .bubh b{font-weight:400;font-size:max(16px,2.3cqw);color:var(--ketchup)}
+.sndbub .bubh .btn{font-size:max(13px,1.8cqw);padding:.3em 1em}
+@keyframes bubIn{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:none}}
 
 #scrAlm .pdef{margin-top:auto;font-size:max(11px,1.25cqw);color:#8a6a50;border-top:1px dashed rgba(90,60,40,.3);padding-top:.8cqw}
 #scrAlm .panel{width:min(100%,92cqw);height:100%;max-height:100%;display:flex;flex-direction:column;gap:1cqw;padding:1.6cqw 2cqw;box-sizing:border-box}
@@ -334,7 +355,7 @@ body.app #stage{width:min(100%,calc(100dvh * 1.5625));border-radius:0;box-shadow
       <div class="row">
         <button class="btn small plain" id="btnLvBack">返回</button>
         <button class="tg" id="tgEasy" aria-pressed="false">轻松模式</button>
-        <button class="tg sndbtn" id="btnSndSet">🔊 声音</button>
+        <button class="tg" id="btnSndSet">声音</button>
         <button class="btn small alt" id="btnEndless">无尽派对</button>
       </div>
     </section>
@@ -388,6 +409,13 @@ body.app #stage{width:min(100%,calc(100dvh * 1.5625));border-radius:0;box-shadow
         </div>
       </div>
     </section>
+
+    <div id="sndBubWrap" hidden>
+      <div class="panel sndbub" id="sndBub">
+        <div class="bubh"><b>声音</b><button class="btn small" id="btnMuteAll">全部关掉</button></div>
+        <div class="sndslot"></div>
+      </div>
+    </div>
 
     <div class="sndpop" id="sndPop" hidden>
       <div class="panel">
@@ -4511,7 +4539,7 @@ function renderBoosts(){const box=$('boosts');box.innerHTML='';syncCandy();const
     b.onclick=()=>{pickBoost[B.k]=!pickBoost[B.k];Snd.play('select');renderBoosts();};box.appendChild(b);}
   for(const e of $('boostBox').querySelectorAll('.cnum')) e.textContent=save.candy-spent;}
 
-function startLevel(li,cards,boost){
+function startLevel(li,cards,boost){sndBub(false);
   const endless=li<0, fun=li>=FUN0, L=endless?Object.assign({},ENDLESS,{pool:endlessPool()}):LV(li), rows=L.rows||[0,1,2,3,4];
   const feast=li>=FEAST0;if(L.mode==='box'||feast) cards=[];
   lastLi=li;
@@ -5979,7 +6007,7 @@ function onTap(x,y){
   if(G.reward&&Math.hypot(x-G.reward.x,y-G.reward.y)<95){claimReward();return;}
   if(inR(x,y,BTN_HIT.pause)){pauseGame();return;}
   if(inR(x,y,BTN_HIT.speed)){G.speed=G.speed===1?2:1;Snd.play('select');return;}
-  if(inR(x,y,BTN_HIT.mute)){const on=!(Snd.sfx||Snd.music);Snd.setSfx(on);Snd.setMusic(on);syncToggles();return;}
+  if(inR(x,y,BTN_HIT.mute)){Snd.play('select');sndBub(true);return;}
   for(let i=G.pickups.length-1;i>=0;i--){const p=G.pickups[i];if(p.state!=='fly'&&Math.hypot(x-p.x,y-p.y)<30){collect(p);return;}}
   if(G.pop&&G.pop.phase==='box'){
     if(popHit(x,y)){if(G.pop.cd.open<=0){G.pop.cd.open=.45;Snd.play('select');}return;}
@@ -6034,14 +6062,16 @@ document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.clos
 const $=id=>document.getElementById(id);
 function show(id){for(const s of document.querySelectorAll('.screen')) s.hidden=s.id!==id;}
 function hideScreens(){for(const s of document.querySelectorAll('.screen')) s.hidden=true;}
-function pauseGame(){if(state!=='play') return;state='pause';show('scrPause');syncToggles();Snd.duck(.35);$('btnResume').focus();}
+function pauseGame(){if(state!=='play') return;sndBub(false);state='pause';show('scrPause');syncToggles();Snd.duck(.35);$('btnResume').focus();}
 function resumeGame(){state='play';hideScreens();Snd.resume();Snd.duck(1);}
 // 声音面板：音乐、音效各有开关 + 音量滑块（暂停页和选关页的「声音」里都有）
 for(const slot of document.querySelectorAll('.sndslot')){slot.className='sndset';
-  slot.innerHTML=[['music','音乐'],['sfx','音效']].map(([k,nm])=>'<div class="sndrow"><button class="tg" data-snd="'+k+'" aria-pressed="true">'+nm+'</button><input type="range" min="0" max="100" step="5" data-vol="'+k+'" aria-label="'+nm+'音量"><b class="volv" data-volv="'+k+'"></b></div>').join('');}
+  slot.innerHTML=[['music','音乐'],['sfx','音效']].map(([k,nm])=>'<div class="sndrow" data-row="'+k+'"><span class="nm">'+nm+'</span><button class="sw" data-snd="'+k+'" aria-pressed="true" aria-label="'+nm+'开关"></button><input type="range" min="0" max="100" step="5" data-vol="'+k+'" aria-label="'+nm+'音量"><b class="volv" data-volv="'+k+'"></b></div>').join('');}
 function syncToggles(){
   for(const b of document.querySelectorAll('[data-snd]')) b.setAttribute('aria-pressed',String(b.dataset.snd==='music'?Snd.music:Snd.sfx));
-  for(const r of document.querySelectorAll('[data-vol]')){const m=r.dataset.vol==='music';r.value=m?Snd.musVol:Snd.sfxVol;r.disabled=false;r.style.opacity=(m?Snd.music:Snd.sfx)?'':'.45';}
+  for(const r of document.querySelectorAll('[data-vol]')){const m=r.dataset.vol==='music';r.value=m?Snd.musVol:Snd.sfxVol;r.style.setProperty('--p',r.value+'%');}
+  for(const row of document.querySelectorAll('[data-row]')) row.classList.toggle('off',!(row.dataset.row==='music'?Snd.music:Snd.sfx));
+  const ma=$('btnMuteAll');if(ma) ma.textContent=(Snd.music||Snd.sfx)?'全部关掉':'全部打开';
   for(const v of document.querySelectorAll('[data-volv]')) v.textContent=v.dataset.volv==='music'?Snd.musVol:Snd.sfxVol;}
 for(const b of document.querySelectorAll('[data-snd]')) b.onclick=()=>{Snd.unlock();if(b.dataset.snd==='music') Snd.setMusic(!Snd.music);else Snd.setSfx(!Snd.sfx);syncToggles();};
 for(const r of document.querySelectorAll('[data-vol]')) r.oninput=()=>{Snd.unlock();const v=+r.value;
@@ -6050,6 +6080,10 @@ for(const r of document.querySelectorAll('[data-vol]')) r.oninput=()=>{Snd.unloc
 $('btnSndSet').onclick=()=>{Snd.unlock();syncToggles();$('sndPop').hidden=false;};
 $('btnSndOk').onclick=()=>{$('sndPop').hidden=true;};
 $('sndPop').onclick=ev=>{if(ev.target===$('sndPop')) $('sndPop').hidden=true;};
+// 游戏中的小气泡：打开时游戏先停一下，点气泡外面就关上
+function sndBub(open){const w=$('sndBubWrap');if(open){syncToggles();w.hidden=false;}else w.hidden=true;}
+$('sndBubWrap').addEventListener('pointerdown',ev=>{if(!$('sndBub').contains(ev.target)){ev.preventDefault();sndBub(false);}});
+$('btnMuteAll').onclick=()=>{Snd.unlock();const on=!(Snd.music||Snd.sfx);Snd.setSfx(on);Snd.setMusic(on);syncToggles();if(!on) setTimeout(()=>sndBub(false),180);};
 syncToggles();
 $('btnResume').onclick=resumeGame;
 $('btnRestart').onclick=()=>{const cards=G.cards.map(c=>c.k);startLevel(G.li,cards);};
@@ -6247,7 +6281,7 @@ $('btnGo').onclick=()=>{if(kfBusy) return;firstTouch();const L=LV(pickLi);
 
 function rewardFood(){if(!G||G.endless) return null;if(G.fun) return G.L.id==='tea'&&!(save.fun||[]).includes('tea')?'tiramisu':null;return newFoodAt(G.li+1);}
 function showEnd(win){
-  if(state==='end') return;state='end';Snd.duck(.45);show('scrEnd');
+  if(state==='end') return;sndBub(false);state='end';Snd.duck(.45);show('scrEnd');
   const li=G.li,un=$('endUnlock'),btns=$('endBtns');un.hidden=true;btns.innerHTML='';
   if(G.endless) G.endWaves=Math.max(0,G.waveIdx);
   renderCandy(awardQuest(win),win);
@@ -6339,7 +6373,7 @@ new ResizeObserver(resize).observe(stage);resize();
 let last=performance.now();
 function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;
-  if(state==='play'&&G){for(let i=0;i<G.speed;i++) update(dt);}
+  if(state==='play'&&G&&$('sndBubWrap').hidden){for(let i=0;i<G.speed;i++) update(dt);}
   if(state==='intro') drawChefCv(now/1000);
   try{render(now/1000);}catch(err){console.error(err);}
   requestAnimationFrame(frame);
@@ -6350,6 +6384,8 @@ if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load('20px "
 requestAnimationFrame(frame);
 // Android 返回键：游戏中先取消选择/暂停，菜单里退回上一层，标题页返回 false 交给系统退出
 window.__androidBack=()=>{try{
+  if(!$('sndBubWrap').hidden){sndBub(false);return true;}
+  if(!$('sndPop').hidden){$('sndPop').hidden=true;return true;}
   if(state==='intro'){startQuest();return true;}
   if(state==='play'&&G){if(G.sel||G.fork){G.sel=null;G.fork=false;}else pauseGame();return true;}
   if(state==='pause'){resumeGame();return true;}

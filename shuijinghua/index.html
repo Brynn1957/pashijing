@@ -351,7 +351,14 @@ const AU={ctx:null,on:store.get('snd',true),m:null,
  fail(){[659.3,523.3,440].forEach((f,i)=>this.bell(f,{at:i*.3,vol:.055,dec:1.6}))},
  win(){[523.3,659.3,784,880,1046.5,1318.5,1568,2093].forEach((f,i)=>this.bell(f,{at:i*.09,vol:.045,dec:1.5}));
   [523.3,784,1318.5].forEach(f=>this.bell(f,{at:.9,vol:.04,dec:2.6}));this.air(.85,1.2,.014)},
- ambient(){const c=this.ctx,sr=c.sampleRate;
+ // the spring recording the player chose, cut to a 17.44 s loop whose seam sits in a quiet gap, with 0.5 s of the
+ // loop's own audio padded on both sides so the loop points stay seamless whatever delay the decoder adds
+ ambient(){const c=this.ctx,M=.5,L=17.44;
+  fetch('water.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(ab=>new Promise((ok,no)=>c.decodeAudioData(ab,ok,no))).then(buf=>{
+   const s=c.createBufferSource();s.buffer=buf;s.loop=true;s.loopStart=M;s.loopEnd=M+L;
+   const g=c.createGain();g.gain.setValueAtTime(0,c.currentTime);g.gain.linearRampToValueAtTime(.6,c.currentTime+2.5);
+   s.connect(g);g.connect(this.m);s.start(0,M)}).catch(()=>this.synthSpring())},
+ synthSpring(){const c=this.ctx,sr=c.sampleRate;
   const play=d=>{const buf=c.createBuffer(2,d[0].length,sr);buf.copyToChannel(d[0],0);buf.copyToChannel(d[1],1);
    const s=c.createBufferSource();s.buffer=buf;s.loop=true;
    // keep the lows out and soften the very top, so it stays light and quiet

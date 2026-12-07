@@ -3717,7 +3717,9 @@ const Snd={ctx:null,sfx:save.sfx!==false,music:save.music!==false,musVol:save.mu
         if(t-this.comboT<1.4) this.comboN=Math.min(this.comboN+1,10);else this.comboN=0;this.comboT=t;
         const sc=[76,79,81,84,86,88,91,93,96,98,100],m=sc[this.comboN];
         this.pluck(mf(m),t,.14,.8,0,pn());this.bell(mf(m+12),t+.06,.05,.6,0,pn());this.bell(mf(m+19),t+.13,.025,.5,0,pn());break;}
-      case 'place':{ // 放下：嗖——咚！叮咚~（落地那一下正好对上动画）
+      case 'place':{ // 把美食放到格子上：只留落地那一下「嘭」（时间还是对上落地动画）
+        this.tone(175,t+.09,.17,.28,'sine',52);this.nz(t+.09,.06,.11,'lowpass',420);break;}
+      case 'pickadd':{ // 选关页把美食加进出战队伍：保持原来的「嗖——咚！叮咚~」
         this.nz(t,.09,.05,'bandpass',2600,1.4,700,.01);
         this.tone(175,t+.09,.17,.28,'sine',52);this.nz(t+.09,.06,.11,'lowpass',420);
         this.pluck(mf(76),t+.12,.1,.5,0,pn());this.pluck(mf(83),t+.2,.1,.75,0,pn());this.bell(mf(95),t+.22,.035,.6,0,pn());break;}
@@ -6203,7 +6205,7 @@ function pickTap(k){
   if(pickPeek!==k){Snd.play('select');const [a,no]=pickAct(k);peekFood(k,a,no);return;}
   const slots=slotsFor(pickLi);
   if(pickSel.includes(k)){pickSel=pickSel.filter(x=>x!==k);Snd.play('pop');}
-  else if(pickSel.length<slots){pickSel.push(k);Snd.play('place');}
+  else if(pickSel.length<slots){pickSel.push(k);Snd.play('pickadd');}
   else{Snd.play('nope');}
   goWarned=false;renderPick();
   const lk=pickLack();if(lk.length&&!pickSel.includes(k)&&lk.some(x=>FOODS[x].onto===k)){Snd.play('nope');peekFood(lk[0],'⚠ 你把'+FOODS[k].name+'移出了，'+FOODS[lk[0]].name+'就没地方叠啦！',true);return;}

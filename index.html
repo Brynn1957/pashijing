@@ -3605,6 +3605,12 @@ const Snd={ctx:null,sfx:save.sfx!==false,music:save.music!==false,musVol:save.mu
     const g=c.createGain();a=a||.004;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,vol),t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+dur);
     s.connect(f);f.connect(g);g.connect(dest||this.cur||this.sfxBus);s.start(t,Math.random()*Math.max(0,2.9-dur-a));s.stop(t+a+dur+.05);},
   pan(dest,p){if(!this.ctx.createStereoPanner) return dest;const n=this.ctx.createStereoPanner();n.pan.value=p;n.connect(dest);return n;},
+  // 实木「笃」：几个不成倍数的木头共振 + 一点点木纹质感的噪声，起音时音高微微往下掉，像指节敲在厚木板上
+  wood(t,f0,vol,dec,out){const c=this.ctx;out=out||this.cur||this.sfxBus;
+    for(const [m,a,d] of [[1,1,1],[1.53,.45,.65],[2.31,.24,.42],[3.12,.1,.28]]){const o=c.createOscillator(),g=c.createGain();o.type='sine';
+      o.frequency.setValueAtTime(f0*m*1.04,t);o.frequency.exponentialRampToValueAtTime(f0*m,t+.018);
+      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol*a,t+.0015);g.gain.exponentialRampToValueAtTime(.0001,t+dec*d);o.connect(g);g.connect(out);o.start(t);o.stop(t+dec*d+.03);}
+    this.nz(t,dec*.35,vol*.9,'bandpass',f0*1.02,9,0,.001,out);this.nz(t,.005,vol*.5,'bandpass',f0*4.5,1.3,0,.0006,out);},
   // kalimba / music box: sine + a quickly fading bright partial
   pluck(f,t,vol,dec,dest,p,gl){const c=this.ctx;let out=dest||this.cur||this.sfxBus;if(p) out=this.pan(out,p);const sf=this.soft!==false,at=sf?.009:.005;
     for(const [m,amp,dm] of (sf?[[1,1,1],[2,.1,.45],[4.07,.06,.15]]:[[1,1,1],[2,.12,.45],[4.07,.22,.18]])){const o=c.createOscillator(),g=c.createGain();o.type='sine';if(gl){o.frequency.setValueAtTime(f*m*.94,t);o.frequency.exponentialRampToValueAtTime(f*m,t+.09);}else o.frequency.value=f*m;
@@ -3707,8 +3713,8 @@ const Snd={ctx:null,sfx:save.sfx!==false,music:save.music!==false,musVol:save.mu
   },
   // ---------- sound effects ----------
   gap:{salt:200,snow:300,yuck:500,honk:300,bloom:300,para:300,clink:300,flame:300,slurp:550,freeze:200,slip:120,whoosh:110,shield:300,unbox:80,juice:200,sizzle:400,heal:900,rattle:40,saltout:120,crackle:200,wink:200,charm:150,hup:150,wasabi:200,hiss:120,squish:200,saltpop:50,phase:200,spore:200,bubble:60,steal:150,shoot:80,hit:60,metal:70,chomp:180,tick:70,spray:150,splat:70,die:45,ice:80,ring:90,lob:90,pop:60,place:60,ui:40},
-  play(n){
-    if(!this.ctx||!this.sfx||this.ctx.state!=='running') return;
+  play(n,o){
+    if(!this.ctx||!this.sfx||this.ctx.state!=='running') return;const O=o||{};
     const now=performance.now();if(now-(this.last[n]||0)<(this.gap[n]||35)) return;this.last[n]=now;
     const t=this.ctx.currentTime+.005,P=[72,74,76,79,81],rp=()=>P[Math.floor(Math.random()*5)],pn=()=>(Math.random()-.5)*.6;
     const keep=!!this.KEEP[n];this.soft=!keep;this.cur=keep?this.brightBus:this.sfxBus;
@@ -3717,8 +3723,23 @@ const Snd={ctx:null,sfx:save.sfx!==false,music:save.music!==false,musVol:save.mu
         if(t-this.comboT<1.4) this.comboN=Math.min(this.comboN+1,10);else this.comboN=0;this.comboT=t;
         const sc=[76,79,81,84,86,88,91,93,96,98,100],m=sc[this.comboN];
         this.pluck(mf(m),t,.14,.8,0,pn());this.bell(mf(m+12),t+.06,.05,.6,0,pn());this.bell(mf(m+19),t+.13,.025,.5,0,pn());break;}
-      case 'place':{ // 把美食放到格子上：只留落地那一下「嘭」（时间还是对上落地动画）
-        this.tone(175,t+.09,.17,.28,'sine',52);this.nz(t+.09,.06,.11,'lowpass',420);break;}
+      case 'place':{ // 把美食放到格子上：落地那一下（时间对上落地动画），放在什么上面就是什么声音
+        const R=Math.random,w=O.w||0,t0=t+.09,out=O.p?this.pan(this.sfxBus,O.p):this.sfxBus;
+        if(O.surf==='tray'){ // 漂在池塘上的红木托盘：「笃」一声实木闷响 → 托盘被压得往下一沉「咕噗」→ 水轻轻拍两下托盘边
+          const j=.94+R()*.12,f0=(330-70*w)*j;
+          this.tone(120-25*w,t0,.08+.05*w,.14+.1*w,'sine',62,out,.002);          // 压下去的那点重量
+          this.wood(t0,f0,.115+.035*w,.16+.06*w,out);                               // 红木的「笃」
+          if(R()<.55) this.wood(t0+.012+R()*.01,f0*(1.18+R()*.1),.022,.08,out);    // 碗底没完全放平，又轻轻磕一下
+          this.nz(t0+.015,.09+.05*w,.05+.04*w,'lowpass',420,.7,170,.012,out);      // 托盘往水里一沉「噗」
+          const nb=1+(R()<.5?1:0)+(w>.5?1:0);
+          for(let k=0;k<nb;k++){const bf=300+R()*260-80*w;this.tone(bf,t0+.05+k*(.05+R()*.06),.04+R()*.03,.022+R()*.012,'sine',bf*(1.7+R()*.7),out,.003);} // 冒出来的小气泡「啵」
+          const lap=.038+.03*w,lt=t0+.06+R()*.03,per=.24+.08*w+R()*.06;
+          for(let k=0;k<3;k++){const v=[1,.55,.28][k];this.nz(lt+k*per,.2+.06*w,lap*v,'bandpass',(820+R()*240)*(1-.1*k),1.1,380+R()*80,.05,out); // 托盘一上一下晃，水拍着边「哗…哗…」
+            if(R()<.5){const bf=380+R()*300;this.tone(bf,lt+k*per+.04+R()*.1,.03,.014*v,'sine',bf*1.8,out,.003);}}           // 水里偶尔「咕」一个小泡
+          if(R()<.35) this.wood(lt+per*1.1,f0*1.6,.008,.05,out);                    // 晃的时候碗和托盘又碰了一下，很轻
+        } else { // 其它地面：还是那一下软软的「嘭」，每次略有一点点不一样
+          const j=.95+R()*.1;this.tone(175*j*(1-.12*w),t0,.17+.05*w,.28,'sine',52*j,out);this.nz(t0,.06,.11,'lowpass',420*j,0,0,0,out);}
+        break;}
       case 'pickadd':{ // 选关页把美食加进出战队伍：保持原来的「嗖——咚！叮咚~」
         this.nz(t,.09,.05,'bandpass',2600,1.4,700,.01);
         this.tone(175,t+.09,.17,.28,'sine',52);this.nz(t+.09,.06,.11,'lowpass',420);
@@ -5008,6 +5029,9 @@ function update(dt){
   updateHint();
 }
 // 放下美食时的落地反馈：地面涟漪 + 小星星 + 扣掉的盐晶数（和落地动画同一刻出现）
+// 放置音效的参数：放在什么上面（池塘里的红木托盘 / 普通地面）、这道菜有多「沉」、在左边还是右边
+function placeSnd(k,r,col){const f=FOODS[k]||{},hp=Math.min(f.hp||300,4000);
+  return{surf:G.stream&&G.plates&&G.plates[r]&&G.plates[r][col]?'tray':'ground',w:clamp(Math.log(hp/300)/Math.log(4000/300),0,1),p:(col/(COLS-1)-.5)*.6};}
 function placeFx(r,col,cost){const x=cellX(col),y=rowY(r);
   addP({x,y:y+2,t:-.1,life:.5,shape:'shock',size:78,color:'rgba(255,255,255,.95)'});
   addP({x,y:y+2,t:-.1,life:.65,shape:'shock',size:50,color:'rgba(255,210,60,.9)'});
@@ -6026,8 +6050,8 @@ function onTap(x,y){
   if(cell&&G.stream&&G.plateSel){if(canPlate(cell.row,cell.col)){G.plates[cell.row][cell.col]=1;G.plateN--;Snd.play('clink');burst(cellX(cell.col),rowY(cell.row)-4,6,['#e3efe6','#ffffff'],90,3);if(G.plateN<=0) G.plateSel=false;}else Snd.play('nope');return;}
   if(cell&&G.sel!=null){
     if(canPut(G.cards[G.sel].k,cell.row,cell.col)){const cd=G.cards[G.sel],f=FOODS[cd.k];if(f.onto&&(G.box||G.popcorn>=costOf(cd.k))) upgradeFx(G.grid[cell.row][cell.col]);
-      if(G.box){placeDef(cd.k,cell.row,cell.col,cd.gold);G.cards.splice(G.sel,1);G.sel=null;if(G.pop&&G.pop.cd===cd) G.pop=null;Snd.play('place');placeFx(cell.row,cell.col,0);if(G.feast) G.opened++;}
-      else if(G.popcorn>=costOf(cd.k)){const cst=costOf(cd.k);G.popcorn-=cst;cd.cd=f.cd*(G.L.cdm||1);placeDef(cd.k,cell.row,cell.col);G.sel=null;cd.sent=.45;Snd.play('place');placeFx(cell.row,cell.col,cst);}}
+      if(G.box){placeDef(cd.k,cell.row,cell.col,cd.gold);G.cards.splice(G.sel,1);G.sel=null;if(G.pop&&G.pop.cd===cd) G.pop=null;Snd.play('place',placeSnd(cd.k,cell.row,cell.col));placeFx(cell.row,cell.col,0);if(G.feast) G.opened++;}
+      else if(G.popcorn>=costOf(cd.k)){const cst=costOf(cd.k);G.popcorn-=cst;cd.cd=f.cd*(G.L.cdm||1);placeDef(cd.k,cell.row,cell.col);G.sel=null;cd.sent=.45;Snd.play('place',placeSnd(cd.k,cell.row,cell.col));placeFx(cell.row,cell.col,cst);}}
     else{Snd.play('nope');G.badCell={row:cell.row,col:cell.col,t:.45};if(G.stream&&!G.grid[cell.row][cell.col]&&!G.plates[cell.row][cell.col]) addP({x:cellX(cell.col),y:rowY(cell.row)-40,vy:-26,g:0,life:1,shape:'text',text:'先摆托盘！',size:16,color:'#fff6e4'});
       else{const on=FOODS[G.cards[G.sel].k].onto;if(on) addP({x:cellX(cell.col),y:rowY(cell.row)-40,vy:-26,g:0,life:1.1,shape:'text',text:'叠在'+FOODS[on].name+'上升级！',size:15,color:'#fff6e4'});}}
     return;

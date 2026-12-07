@@ -108,6 +108,10 @@ button:focus-visible{outline:2px solid var(--rose2);outline-offset:3px}
 .lv button{height:52px;background:rgba(255,255,255,.75);font-size:18px;clip-path:polygon(16% 0,84% 0,100% 16%,100% 84%,84% 100%,16% 100%,0 84%,0 16%)}
 .lv button.cur{background:linear-gradient(180deg,var(--rose1),var(--rose2));color:#fff}
 .lv button:disabled{opacity:.38}
+.lv button.bs{background:linear-gradient(180deg,#fff,#d6f6fa);box-shadow:inset 0 0 0 2px rgba(255,143,180,.55)}
+.lv button.bs::after{content:"★";position:absolute;top:3px;right:9px;font-size:10px;color:var(--rose2)}
+.lv button{position:relative}
+.lvp{font-size:14px;opacity:.75;margin-top:-4px}
 .stars{display:flex;justify-content:center;gap:8px;margin:6px 0 10px}
 .stars svg{width:46px;height:46px;filter:drop-shadow(0 4px 6px rgba(255,90,140,.3))}
 .stars svg.off{filter:none}
@@ -154,7 +158,8 @@ button:focus-visible{outline:2px solid var(--rose2);outline-offset:3px}
  </section>
  <section class="pn" id="pLv">
   <h2 class="tt">选择关卡</h2>
-  <p>一共 177 种水晶花。每过一关，花的种类就多一些，最后是一整副 144 块。</p>
+  <p>一共 197 关、177 种水晶花。花的种类和层数会越来越多；带星的是挑战关。</p>
+  <div class="lvp" id="lvProg"></div>
   <div class="lv" id="lvGrid"></div>
   <button class="btn" id="bLvBack">返回</button>
  </section>
@@ -348,7 +353,18 @@ const AU={ctx:null,on:store.get('snd',true),m:null,
 
 /* ---------- level design ---------- */
 const SEQ=[6,8,10,12,15,18,21,24,27,30,33,36];
-function cfg(lv){const kinds=SEQ[Math.min(lv,SEQ.length)-1];return{kinds,n:kinds*4,layers:Math.min(7,2+Math.ceil(lv/2)),maxOpen:lv<=2?2:3,pOpen:Math.min(.8,.42+lv*.035)}}
+const MAXLV=197;
+// 197 levels: a gentle 12-level start, then chapters of 8 that breathe (smaller, then larger boards) while
+// stacks grow taller and more pairs stay open at once; every 10th level and the last are challenge levels
+const CH=[18,21,24,27,21,27,30,36];
+function boss(lv){return lv>12&&(lv%10===0||lv===MAXLV)}
+function cfg(lv){
+ lv=Math.max(1,Math.min(MAXLV,lv));
+ if(lv<=12)return{kinds:SEQ[lv-1],n:SEQ[lv-1]*4,layers:Math.min(7,2+Math.ceil(lv/2)),maxOpen:lv<=2?2:3,pOpen:Math.min(.8,.42+lv*.035)};
+ const c=Math.floor((lv-13)/8);let kinds=Math.min(36,CH[(lv-13)%8]+3*Math.min(4,Math.floor(c/3)));
+ let layers=Math.min(9,4+Math.ceil(lv/30)+(kinds<=24?1:0));
+ if(boss(lv)){kinds=36;layers=Math.min(9,layers+1)}
+ return{kinds,n:kinds*4,layers,maxOpen:3,pOpen:Math.min(.9,.55+lv*.0018+(boss(lv)?.04:0))}}
 function tryGen(cf,C,R,rng){
  const GW=C*2,GH=R*2,L=cf.layers,N=cf.n;const w=[];for(let l=0;l<L;l++)w.push(1-.45*l/Math.max(1,L-1));
  const sw=w.reduce((a,b)=>a+b,0);const counts=w.map(x=>Math.floor(N*x/sw));for(let d=N-counts.reduce((a,b)=>a+b,0),i=0;d>0;d--,i++)counts[i%L]++;
@@ -399,7 +415,7 @@ function genLevel(lv,aspect){
 
 /* ---------- game ---------- */
 const stage=$('#stage'),board=$('#board'),trayEl=$('#tray'),trayT=$('#trayTiles'),flyL=$('#fly');
-let G=null,busy=false,queued=null,unlocked=store.get('max',1),geo={u:20,tw:40,th:48,dl:2,dt:3,sw:72,gap:10};
+let G=null,busy=false,queued=null,unlocked=Math.min(197,store.get('max',1)),geo={u:20,tw:40,th:48,dl:2,dt:3,sw:72,gap:10};
 const slots=[];
 for(let i=0;i<4;i++){const s=mk('div','slot empty');trayEl.insertBefore(s,trayT);slots.push(s)}
 
@@ -440,7 +456,7 @@ function start(lv,quiet){
  const dts=[];for(const t of G.tiles){const e=newTile(t);e.classList.add('in');const dd=t.l*.12+Math.random()*.18;dts.push(dd+.24);e.style.setProperty('--d',dd.toFixed(2)+'s');e.addEventListener('animationend',ev=>{if(ev.animationName==='drop')e.classList.remove('in')});stage.appendChild(e)}
  layout();refreshCover();hud();
  if(!quiet)AU.deal(dts);
- if(!quiet){closeOv();enterPlay();toast(`第 ${lv} 关 · ${G.cf.kinds} 种水晶花 · ${G.N} 块`)}
+ if(!quiet){closeOv();enterPlay();toast(`第 ${lv} 关${boss(lv)?' · 挑战关':''} · ${G.cf.kinds} 种水晶花 · ${G.N} 块`)}
  const r=board.getBoundingClientRect();setTimeout(()=>Water.ripple(r.left+r.width/2,r.top+r.height/2,1.4),250);
 }
 
@@ -542,11 +558,11 @@ function hint(){
  const r=el.getBoundingClientRect();Water.ripple(r.left+r.width/2,r.top+r.height/2,.8);
 }
 function win(){
- unlocked=Math.max(unlocked,G.lv+1);store.set('max',unlocked);store.set('cur',G.lv+1);
+ unlocked=Math.min(MAXLV,Math.max(unlocked,G.lv+1));store.set('max',unlocked);store.set('cur',Math.min(MAXLV,G.lv+1));
  const stars=G.used===0?3:G.used<=2?2:1;const sec=Math.round((Date.now()-G.t0)/1000);
  const S='<svg viewBox="0 0 48 48"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#ffd0e0"/><stop offset="1" stop-color="#ff8fb4"/></linearGradient></defs><path d="M24 4l5.9 12.6 13.6 1.6-10 9.4 2.6 13.5L24 34.4 11.9 41.1l2.6-13.5-10-9.4 13.6-1.6z" fill="url(#sg)" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>';
  $('#stars').innerHTML=[0,1,2].map(i=>i<stars?S:S.replace('<svg','<svg class="off"')).join('');
- $('#wT').textContent=`第 ${G.lv} 关 · 花开满池`;
+ $('#wT').textContent=G.lv>=MAXLV?`197 关全部通关！`:`第 ${G.lv} 关 · 花开满池`;$('#bNext').textContent=G.lv>=MAXLV?'从第 1 关重新开始':'下一关';
  $('#wS').textContent=`用时 ${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')} · ${G.cf.kinds} 种花 ${G.N} 块${G.used?` · 用了 ${G.used} 次撤回/提示`:''}`;
  AU.win();buzz([20,40,20,40,60]);const cx=innerWidth/2,cy=innerHeight/2;Water.ripple(cx,cy,1.6);
  const cols=[...new Set(G.tiles.map(t=>KINDS[t.k].c))];
@@ -559,7 +575,7 @@ const inGame=()=>G&&G.state==='play'&&G.hist.length>0&&G.cleared<G.N;
 function showOv(id){document.querySelectorAll('.pn').forEach(p=>p.classList.toggle('on',p.id===id));$('#ov').classList.add('on');
  if(id==='pHome'){$('#bGo').textContent=inGame()?`继续第 ${G.lv} 关`:`开始第 ${Math.min(store.get('cur',1),unlocked)} 关`}
  if(id==='pFail'){const b=$('#bRevive');b.style.display=G.undo?'block':'none';b.textContent=`撤回一步继续（还剩 ${G.undo} 次）`}
- if(id==='pLv'){const n=Math.max(24,Math.ceil((unlocked+1)/5)*5),cur=G?G.lv:store.get('cur',1);$('#lvGrid').innerHTML=Array.from({length:n},(_,i)=>`<button data-l="${i+1}" class="${i+1===cur?'cur':''}" ${i+1>unlocked?'disabled aria-label="未解锁"':''}>${i+1}</button>`).join('')}}
+ if(id==='pLv'){const n=MAXLV,cur=G?G.lv:store.get('cur',1);$('#lvProg').textContent=`已解锁 ${unlocked} / ${MAXLV} 关`;$('#lvGrid').innerHTML=Array.from({length:n},(_,i)=>`<button data-l="${i+1}" class="${i+1===cur?'cur':''}${boss(i+1)?' bs':''}" ${i+1>unlocked?'disabled aria-label="未解锁"':''}>${i+1}</button>`).join('');const cb=$('#lvGrid .cur');if(cb)requestAnimationFrame(()=>cb.scrollIntoView({block:'center'}))}}
 function closeOv(){$('#ov').classList.remove('on')}
 /* Android: back gesture pauses instead of leaving, screen stays on while playing, full screen on start */
 let wake=null;
@@ -578,7 +594,7 @@ $('#bGo').onclick=()=>{AU.init();const lv=Math.min(store.get('cur',1),unlocked);
  else start(lv)};
 $('#bLv').onclick=()=>showOv('pLv');$('#bLvBack').onclick=()=>showOv('pHome');
 $('#lvGrid').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){AU.init();start(+b.dataset.l)}};
-$('#bNext').onclick=()=>start(G.lv+1);$('#bWinHome').onclick=()=>showOv('pHome');
+$('#bNext').onclick=()=>start(G.lv>=MAXLV?1:G.lv+1);$('#bWinHome').onclick=()=>showOv('pHome');
 $('#bRevive').onclick=undo;$('#bRetry').onclick=()=>start(G.lv);$('#bFailHome').onclick=()=>showOv('pHome');
 $('#bHome').onclick=()=>showOv('pHome');
 $('#bUndo').onclick=undo;$('#bHint').onclick=hint;$('#bRe').onclick=()=>{if(G)start(G.lv)};

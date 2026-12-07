@@ -163,7 +163,7 @@ button:focus-visible{outline:2px solid var(--rose2);outline-offset:3px}
  </section>
  <section class="pn" id="pLv">
   <h2 class="tt">选择关卡</h2>
-  <p>一共 917 关、177 种水晶花。越往后花越多、叠得越高，还会混进长得像的花，撤回和提示也会变少；带星的是挑战关。</p>
+  <p>一共 917 关、177 种水晶花。越往后叠得越高（最多 20 层）、块越多、花越多，还会混进长得像的花，撤回和提示也会变少；带星的是挑战关。</p>
   <div class="lvpg" id="lvPages"></div>
   <div class="lvp" id="lvProg"></div>
   <div class="lv" id="lvGrid"></div>
@@ -380,18 +380,18 @@ const AU={ctx:null,on:store.get('snd',true),m:null,
 
 /* ---------- level design ---------- */
 const MAXLV=917;
-// 917 levels that get harder step by step: more flower kinds (6 to 36), taller stacks (2 to 9 layers),
-// more pairs left open at once, then look-alike flowers in the same level and fewer undos/hints.
-// Every 10th level and the last are challenge levels, a little above the curve around them.
+// 917 levels that get harder step by step, like working through a long course: deeper stacks (3 to 18 layers),
+// more blocks (24 to 240) and more flower kinds (6 to 60), more pairs left open at once, look-alike flowers
+// mixed in later, and fewer undos/hints. Every 10th level and the last are challenge levels above the curve.
 function boss(lv){return lv>=20&&(lv%10===0||lv===MAXLV)}
 function cfg(lv){
  lv=Math.max(1,Math.min(MAXLV,lv));
- const t=Math.min(1,(lv-1)/260),u=Math.min(1,(lv-1)/520),x=(lv-1)/(MAXLV-1);
- let kinds=Math.round(6+30*(1-(1-t)*(1-t)));
- let layers=2+Math.round(7*(1-Math.pow(1-u,1.5)));
+ const t=Math.min(1,(lv-1)/300),u=Math.min(1,(lv-1)/600),x=(lv-1)/(MAXLV-1);
+ let kinds=Math.round(6+34*(1-(1-t)*(1-t))+(lv>300?20*(lv-300)/(MAXLV-300):0));
+ let layers=3+Math.round(15*(1-Math.pow(1-u,1.6)));
  let pOpen=.42+.5*Math.pow(x,.8);
- let sim=lv<250?0:.55*(lv-250)/(MAXLV-250);
- if(boss(lv)){kinds=Math.min(36,kinds+4);layers=Math.min(9,layers+1);pOpen=Math.min(.95,pOpen+.04);sim=Math.min(.7,sim+.1)}
+ let sim=lv<200?0:.6*(lv-200)/(MAXLV-200);
+ if(boss(lv)){kinds+=4;layers=Math.min(20,layers+2);pOpen=Math.min(.95,pOpen+.04);sim=Math.min(.7,sim+.1)}
  const aids=lv<=300?3:lv<=600?2:1;
  return{kinds,n:kinds*4,layers,maxOpen:lv<=3?2:3,pOpen,sim,aids}}
 function tryGen(cf,C,R,rng){
@@ -484,7 +484,7 @@ function start(lv,quiet){
  sizeTray();const a=Math.max(.4,board.clientWidth/Math.max(1,board.clientHeight));
  const g=genLevel(lv,a);G={...g,lv,rm:new Array(g.N).fill(false),tray:[],hist:[],undo:g.cf.aids,hint:g.cf.aids,used:0,cleared:0,state:'play',t0:Date.now()};
  store.set('cur',lv);
- const dts=[];for(const t of G.tiles){const e=newTile(t);e.classList.add('in');const dd=t.l*.12+Math.random()*.18;dts.push(dd+.24);e.style.setProperty('--d',dd.toFixed(2)+'s');e.addEventListener('animationend',ev=>{if(ev.animationName==='drop')e.classList.remove('in')});stage.appendChild(e)}
+ const dts=[];for(const t of G.tiles){const e=newTile(t);e.classList.add('in');const dd=t.l*Math.min(.12,1.9/G.L)+Math.random()*.18;dts.push(dd+.24);e.style.setProperty('--d',dd.toFixed(2)+'s');e.addEventListener('animationend',ev=>{if(ev.animationName==='drop')e.classList.remove('in')});stage.appendChild(e)}
  layout();refreshCover();hud();
  if(!quiet)AU.deal(dts);
  if(!quiet){closeOv();enterPlay();toast(`第 ${lv} 关${boss(lv)?' · 挑战关':''} · ${G.cf.kinds} 种水晶花 · ${G.N} 块`)}

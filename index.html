@@ -255,6 +255,14 @@ button:focus-visible{outline:3px solid var(--mustard);outline-offset:3px}
 #kaifan{position:absolute;inset:0;z-index:60;overflow:hidden;cursor:pointer}
 #kaifan.out{animation:kfOut .45s cubic-bezier(.5,0,.75,0) forwards}
 @keyframes kfOut{to{opacity:0;transform:scale(1.15)}}
+/* 「开饭啦」画面从中间裂开，像纸拉门一样向两边拉开，露出战场 */
+.kfpane{position:absolute;inset:0;z-index:60;overflow:hidden;pointer-events:none}
+.kfpane.kfL{clip-path:inset(0 50% 0 0)}.kfpane.kfR{clip-path:inset(0 0 0 50%)}
+.kfpane .seam{position:absolute;top:0;bottom:0;width:1.4cqw;z-index:9}
+.kfpane.kfL .seam{left:calc(50% - 1.4cqw);background:linear-gradient(90deg,rgba(58,36,24,0),rgba(58,36,24,.55) 70%,#3a2418)}
+.kfpane.kfR .seam{left:50%;background:linear-gradient(270deg,rgba(58,36,24,0),rgba(58,36,24,.55) 70%,#3a2418)}
+.kfpane.kfL.go{transform:translateX(-51%);transition:transform .8s cubic-bezier(.75,0,.2,1)}
+.kfpane.kfR.go{transform:translateX(51%);transition:transform .8s cubic-bezier(.75,0,.2,1)}
 .kf-sun{position:absolute;left:50%;top:50%;width:170cqw;height:170cqw;margin:-85cqw 0 0 -85cqw;border-radius:50%;
   background:radial-gradient(circle,rgba(255,250,230,.95) 0 9%,transparent 30%),repeating-conic-gradient(#ffcf3a 0 9deg,#ff9a3a 9deg 18deg);animation:kfSun 2.2s cubic-bezier(.2,.9,.3,1) forwards}
 @keyframes kfSun{0%{opacity:0;transform:scale(.1) rotate(-30deg)}14%{opacity:1}100%{opacity:1;transform:scale(1) rotate(50deg)}}
@@ -3739,8 +3747,19 @@ const Snd={ctx:null,sfx:save.sfx!==false,music:save.music!==false,last:{},buf:nu
       case 'slurp':this.nz(t,.25,.04,'bandpass',600,3,1200,.02);break;
       case 'milk':this.nz(t,.9,.05,'lowpass',1200,.7,300,.2);[72,76,79,84].forEach((m,i)=>this.bell(mf(m),t+.1+i*.08,.03,.8));break;
       case 'carry':this.tone(400,t,.4,.06,'sine',900);[84,88].forEach((m,i)=>this.bell(mf(m),t+.15+i*.08,.03,.5));break;
+      case 'gopress':{ // 按下「开饭！」：按下去「咕」的软垫声 + 松手「啵！」+ 一小串亮晶晶
+        this.tone(150,t,.12,.22,'sine',62,0,.002);this.nz(t,.05,.1,'lowpass',500,.8,0,.002);          // 咕（按下去，有点闷）
+        this.nz(t,.018,.07,'highpass',3500,.7,0,.001);                                                 // 指尖「嗒」
+        this.tone(380,t+.12,.1,.16,'sine',1050,0,.003);this.tone(760,t+.12,.07,.05,'triangle',2000,0,.003); // 啵！（弹回来）
+        this.nz(t+.12,.04,.06,'bandpass',2400,1.5,0,.002);
+        [84,88,91,96].forEach((m,i)=>this.bell(mf(m),t+.2+i*.04,.03,.4,0,(i-1.5)*.25));break;}
+      case 'shojiopen':{ // 拉开「唰————」+ 到边「咚」+ 新年亮晶晶
+        this.nz(t,.62,.08,'bandpass',1500,1,520,.06);this.nz(t,.6,.025,'highpass',3600,.6,0,.1);
+        this.tone(170,t+.66,.12,.14,'sine',80,0,.003);this.nz(t+.66,.04,.08,'bandpass',900,1.5,0,.002);
+        for(let i=0;i<8;i++) this.bell(mf(84+[0,2,4,7,9,12,16,19][i]),t+.12+i*.06,.035,.7,0,(i-3.5)*.15);
+        this.bell(mf(72),t+.1,.05,1.4,0,0);this.bell(mf(79),t+.1,.03,1.4,0,0);break;}
       case 'kfdrop': // 大碗从天上掉下来：「咻——」
-        this.tone(1500,t,.4,.045,'sine',420,0,.04);this.tone(1510,t,.4,.02,'triangle',430,0,.04);this.nz(t,.42,.05,'bandpass',900,1.2,2600,.15);break;
+        this.tone(1500,t,.4,.06,'sine',420,0,.04);this.tone(1510,t,.4,.025,'triangle',430,0,.04);this.nz(t,.42,.07,'bandpass',900,1.2,2600,.15);break;
       case 'whoosh':this.nz(t,.2,.03,'bandpass',1500,1.5,500,.03);break;
       case 'shield':this.bell(mf(88),t,.03,.6);this.bell(mf(95),t+.04,.025,.6);break;
       case 'juice':this.nz(t,.3,.08,'lowpass',900);this.tone(300,t,.2,.08,'sine',120);break;
@@ -5961,7 +5980,7 @@ window.addEventListener('keydown',ev=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(state==='play'&&G&&!G.over) pauseGame();Snd.suspend();}else if(Snd.ctx&&Snd.warmed){try{Snd.ctx.resume();}catch(e){}}});
 // every gesture (re)unlocks audio: needed on iPhone/iPad and in in-app browsers
 for(const evn of ['pointerdown','touchend','click','keydown']) window.addEventListener(evn,()=>Snd.unlock(),{capture:true,passive:true});
-document.addEventListener('click',ev=>{if(ev.target.closest&&ev.target.closest('button')) Snd.play('ui');});
+document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('button');if(b&&b.id!=='btnGo') Snd.play('ui');});
 
 // ================= screens =================
 const $=id=>document.getElementById(id);
@@ -6146,13 +6165,23 @@ function kaifan(foods,done){
   Snd.play('kfdrop');const LAND=red?0:420;
   setTimeout(()=>{Snd.play('kaifan');if(!red){stage.classList.remove('kf-shake');void stage.offsetWidth;stage.classList.add('kf-shake');setTimeout(()=>stage.classList.remove('kf-shake'),500);}},LAND);
   let fired=false;
-  const go=()=>{if(fired) return;fired=true;o.onclick=null;$('btnGo').classList.remove('press');try{done();}finally{o.classList.add('out');setTimeout(()=>{o.hidden=true;o.innerHTML='';o.className='';kfBusy=false;},450);}};
+  const go=()=>{if(fired) return;fired=true;o.onclick=null;$('btnGo').classList.remove('press');
+    const fin=()=>{o.hidden=true;o.innerHTML='';o.className='';o.removeAttribute('style');kfBusy=false;};
+    if(red){try{done();}finally{o.classList.add('out');setTimeout(fin,450);}return;}
+    // 战场先在后面准备好，「开饭啦」画面从中间裂成两半，像纸拉门一样「唰」地拉开
+    try{done();}catch(e){console.error(e);}
+    const L=o,Rp=o.cloneNode(true);Rp.removeAttribute('id');Rp.hidden=false;stage.appendChild(Rp);
+    try{const A=[L,...L.querySelectorAll('*')],B=[Rp,...Rp.querySelectorAll('*')];  // 复制出来的那半边，动画进度对齐原来的
+      A.forEach((el,i)=>{const ga=el.getAnimations?el.getAnimations():[],gb=B[i]&&B[i].getAnimations?B[i].getAnimations():[];ga.forEach((an,j)=>{if(gb[j]&&an.currentTime!=null) gb[j].currentTime=an.currentTime;});});}catch(e){}
+    for(const [el,c] of [[L,'kfL'],[Rp,'kfR']]){el.classList.add('kfpane',c);const sm=document.createElement('i');sm.className='seam';el.appendChild(sm);}
+    void L.offsetWidth;Snd.play('shojiopen');L.classList.add('go');Rp.classList.add('go');
+    setTimeout(()=>{Rp.remove();fin();},860);};
   setTimeout(go,red?450:2450);setTimeout(()=>{o.onclick=go;},600);   // 想快点开吃，点一下就跳过
 }
 $('btnGo').onclick=()=>{if(kfBusy) return;firstTouch();const L=LV(pickLi);
   if(L.mode!=='menu'&&L.mode!=='box'&&pickLi<FEAST0&&!goWarned){const lk=pickLack();if(lk.length){goWarned=true;Snd.play('nope');peekFood(lk[0],'⚠ '+lackMsg(lk[0])+' 想直接出发就再点一次「开饭」。',true);
     for(const b of document.querySelectorAll('#scrPick .cardbtn')) if(b.dataset.k===FOODS[lk[0]].onto&&!b.classList.contains('used')) b.classList.add('lackBase');
-    const g=$('btnGo');g.classList.remove('nopeShake');void g.offsetWidth;g.classList.add('nopeShake');return;}}const order=L.mode==='menu'?L.menu.slice():L.mode==='box'||pickLi>=FEAST0?[]:ALL_FOODS().filter(k=>pickSel.includes(k));const bo=Object.assign({},pickBoost),cost=boostCost(bo);if(cost&&cost<=save.candy){save.candy-=cost;persist();}else{for(const k in bo) bo[k]=false;}pickBoost={};const li0=pickLi;const g=$('btnGo');kfBusy=true;g.classList.remove('nopeShake','press');void g.offsetWidth;g.classList.add('press');
+    const g=$('btnGo');g.classList.remove('nopeShake');void g.offsetWidth;g.classList.add('nopeShake');return;}}const order=L.mode==='menu'?L.menu.slice():L.mode==='box'||pickLi>=FEAST0?[]:ALL_FOODS().filter(k=>pickSel.includes(k));const bo=Object.assign({},pickBoost),cost=boostCost(bo);if(cost&&cost<=save.candy){save.candy-=cost;persist();}else{for(const k in bo) bo[k]=false;}pickBoost={};const li0=pickLi;const g=$('btnGo');kfBusy=true;Snd.play('gopress');g.classList.remove('nopeShake','press');void g.offsetWidth;g.classList.add('press');
   setTimeout(()=>{kfBusy=false;kaifan(order.length?order:(L.menu||[]).slice(),()=>startLevel(li0,order,bo));},190);};
 
 function rewardFood(){if(!G||G.endless) return null;if(G.fun) return G.L.id==='tea'&&!(save.fun||[]).includes('tea')?'tiramisu':null;return newFoodAt(G.li+1);}

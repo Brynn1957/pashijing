@@ -6232,7 +6232,12 @@ window.__fg={hurtEnemy,drawMeiqiPilot,Snd,FOODS,FUN,FEAST,FEAST_ORDER,ICON,FD,dr
 <script>
 // 从主屏幕打开时（独立 App 模式）铺满屏幕；并注册离线缓存
 (function(){var sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;if(sa)document.body.classList.add('app');
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});})();
+if('serviceWorker' in navigator&&location.protocol==='https:'){
+  // 新版本下载好后：如果正停在主界面就自动刷新成新版；在玩的话不打扰，下次打开再换
+  var hadSW=!!navigator.serviceWorker.controller,swDone=false;
+  navigator.serviceWorker.addEventListener('controllerchange',function(){if(!hadSW||swDone)return;swDone=true;
+    var go=function(){var t=document.getElementById('scrTitle');if(t&&!t.hidden)location.reload();else setTimeout(go,3000);};go();});
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});}})();
 </script>
 </body>
 </html>

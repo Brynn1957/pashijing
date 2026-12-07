@@ -1,5 +1,5 @@
 // 离线缓存：第一次打开后，水晶花消消乐断网也能玩
-const CACHE='shuijinghua-v16';
+const CACHE='shuijinghua-v17';
 const FILES=["./","index.html","tiles.webp","water.mp3","manifest.webmanifest","apple-touch-icon.png","icon-192.png","icon-512.png","icon-maskable-512.png"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('shuijinghua-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});

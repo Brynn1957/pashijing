@@ -3737,6 +3737,16 @@ const Snd={ctx:null,sfx:save.sfx!==false,music:save.music!==false,musVol:save.mu
           for(let k=0;k<3;k++){const v=[1,.55,.28][k];this.nz(lt+k*per,.2+.06*w,lap*v,'bandpass',(820+R()*240)*(1-.1*k),1.1,380+R()*80,.05,out); // 托盘一上一下晃，水拍着边「哗…哗…」
             if(R()<.5){const bf=380+R()*300;this.tone(bf,lt+k*per+.04+R()*.1,.03,.014*v,'sine',bf*1.8,out,.003);}}           // 水里偶尔「咕」一个小泡
           if(R()<.35) this.wood(lt+per*1.1,f0*1.6,.008,.05,out);                    // 晃的时候碗和托盘又碰了一下，很轻
+        } else if(O.surf==='cloth'){ // 野餐布 / 花布 / 桌布 / 地毯：像拍在软垫上「嘭！」——干脆利落、回弹一下「噗叽」，很解压
+          const j=.95+R()*.1,lw=1-.15*w;
+          this.nz(t0,.004,.03,'bandpass',2600*j,1.2,0,.0006,out);                   // 碰到布面那一下很轻的「嗒」，让声音有个干脆的头
+          this.tone(260*j*lw,t0,.11+.04*w,.27,'sine',85*j,out,.002);                 // 「嘭」：音高很快往下掉，短而有弹性，不拖尾巴
+          this.tone(500*j*lw,t0,.05,.085,'sine',280*j,out,.002);                     // 中频的「嘭」字，手机小喇叭也听得清
+          this.nz(t0+.002,.07,.1,'bandpass',1300*j,.9,480,.003,out);                  // 布被压下去，空气「噗」地挤出来
+          this.nz(t0,.05,.075,'lowpass',700*j,.7,0,.002,out);
+          const bt=t0+.095+R()*.015,bf=(360-60*w)*j;
+          this.tone(bf,bt,.055,.05-.015*w,'sine',bf*(1.7+R()*.2),out,.006);         // 美食回弹起来「噗叽~」（对上弹回去的动画）
+          this.tone(210*j*lw,t0+.21,.06,.04,'sine',120,out,.004);                     // 最后轻轻落稳
         } else { // 其它地面：还是那一下软软的「嘭」，每次略有一点点不一样
           const j=.95+R()*.1;this.tone(175*j*(1-.12*w),t0,.17+.05*w,.28,'sine',52*j,out);this.nz(t0,.06,.11,'lowpass',420*j,0,0,0,out);}
         break;}
@@ -5030,8 +5040,9 @@ function update(dt){
 }
 // 放下美食时的落地反馈：地面涟漪 + 小星星 + 扣掉的盐晶数（和落地动画同一刻出现）
 // 放置音效的参数：放在什么上面（池塘里的红木托盘 / 普通地面）、这道菜有多「沉」、在左边还是右边
+const CLOTH_THEMES={0:1,20:1,22:1,24:1};  // 铺着布的关卡：野餐布、东北花布炕、云贵蜡染桌布、新疆花毯
 function placeSnd(k,r,col){const f=FOODS[k]||{},hp=Math.min(f.hp||300,4000);
-  return{surf:G.stream&&G.plates&&G.plates[r]&&G.plates[r][col]?'tray':'ground',w:clamp(Math.log(hp/300)/Math.log(4000/300),0,1),p:(col/(COLS-1)-.5)*.6};}
+  return{surf:G.stream&&G.plates&&G.plates[r]&&G.plates[r][col]?'tray':CLOTH_THEMES[G.theme]?'cloth':'ground',w:clamp(Math.log(hp/300)/Math.log(4000/300),0,1),p:(col/(COLS-1)-.5)*.6};}
 function placeFx(r,col,cost){const x=cellX(col),y=rowY(r);
   addP({x,y:y+2,t:-.1,life:.5,shape:'shock',size:78,color:'rgba(255,255,255,.95)'});
   addP({x,y:y+2,t:-.1,life:.65,shape:'shock',size:50,color:'rgba(255,210,60,.9)'});

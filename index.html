@@ -3764,6 +3764,18 @@ const Snd={ctx:null,sfx:save.sfx!==false,music:save.music!==false,musVol:save.mu
           this.rub(t0+.075+R()*.02,.15,.085,3500*j,1,brt,1.1+R()*.15,.055);          // 回弹的时候布又蹭回去「沙~」
           const nc=3+(R()*4|0)+(w>.5?2:0);let ct=t0+.17+R()*.03;                     // 落稳时几下细细的「咔哧咔哧」
           for(let k=0;k<nc;k++){const v=(.03+R()*.03)*(1-k/nc*.6);this.nz(ct,.0015+R()*.003,v,'bandpass',2400+R()*2200,1.4,0,.0004,brt);ct+=.014+R()*.035;}
+        } else if(sf==='leaf'){ // 荷叶：叶子被压得一弯「沙——」，弹回来又「沙沙」，叶脉轻轻「咔」，底下的水荡一下，偶尔一颗小水珠在叶面上滚「啵」
+          const lw=1-.15*w;this.soft=false;
+          this.tone(190*j*lw,t0,.07+.03*w,.12+.06*w,'sine',80*j,out,.002);           // 很轻的落下
+          this.nz(t0+.003,.06,.05,'bandpass',900*j,.9,450,.004,out);                 // 叶片被压下去「噗」
+          this.rub(t0,.2+.05*w,.13+.04*w,3300*j,.9,brt,1+R()*.2,.015);              // 「沙——」
+          this.rub(t0+.01,.16,.06,1900*j,1,out,1,.02);
+          const n2=1+(R()<.6?1:0);let rt=t0+.12+R()*.03;
+          for(let k=0;k<n2;k++){this.rub(rt,.11+R()*.05,.09-.03*k,(3800+R()*900)*j,1.1,brt,1.1+R()*.2,.03);rt+=.09+R()*.05;} // 叶子弹回来「沙沙」
+          const nc=2+(R()*3|0);let ct=t0+.03+R()*.03;
+          for(let k=0;k<nc;k++){this.nz(ct,.002+R()*.003,.025+R()*.025,'bandpass',3500+R()*2000,1.5,0,.0004,brt);ct+=.02+R()*.05;} // 叶脉轻轻「咔」
+          this.nz(t0+.05,.18+.05*w,.022+.015*w,'bandpass',700+R()*200,1.1,380,.05,out); // 叶子下面的水轻轻一荡
+          if(R()<.45){const df=900+R()*500;this.tone(df,t0+.28+R()*.15,.05,.022,'sine',df*1.6,brt,.004);} // 小水珠在叶面上滚了一下「啵」
         } else if(sf==='stone'||sf==='tile'){ // 石板 / 青砖 / 瓷砖 / 大理石：硬地面，清脆的「嗑」，碗还会弹一两下「嗒嗒」
           const st=sf==='stone';this.soft=false;
           const f0=(st?780-120*w:1350-160*w)*j,M=st?[[1,1,1],[1.62,.5,.6],[2.45,.3,.4],[3.7,.15,.25]]:[[1,1,1],[2.32,.35,.55],[3.86,.15,.3]];
@@ -3773,7 +3785,7 @@ const Snd={ctx:null,sfx:save.sfx!==false,music:save.music!==false,musVol:save.mu
           if(st) this.rub(t0+.004,.06,.016,4200*j,1,brt,1,.004);                    // 石面粗粗的，蹭出一点点沙粒声
           const n=w>.6?1:(R()<.6?2:1);let bt=t0+.032+R()*.014,gap=.022+R()*.008,v=.32;  // 弹起来又落下「嗒…嗒」，一次比一次快、一次比一次轻
           for(let k=0;k<n;k++){hit(bt,v);bt+=gap;gap*=.6;v*=.4;}
-        } else { // 其它地面（榻榻米、芭蕉叶、荷叶、黄土…）：还是那一下软软的「嘭」，每次略有一点点不一样
+        } else { // 其它地面（榻榻米、芭蕉叶、黄土…）：还是那一下软软的「嘭」，每次略有一点点不一样
           this.tone(175*j*(1-.12*w),t0,.17+.05*w,.28,'sine',52*j,out);this.nz(t0,.06,.11,'lowpass',420*j,0,0,0,out);}
         break;}
       case 'pickadd':{ // 选关页把美食加进出战队伍：保持原来的「嗖——咚！叮咚~」
@@ -5066,8 +5078,8 @@ function update(dt){
 }
 // 放下美食时的落地反馈：地面涟漪 + 小星星 + 扣掉的盐晶数（和落地动画同一刻出现）
 // 放置音效的参数：放在什么上面（池塘里的红木托盘 / 普通地面）、这道菜有多「沉」、在左边还是右边
-// 每个场景的地面是什么材质：布（野餐布、东北花布炕、云贵蜡染桌布、新疆花毯）、木头桌面、石板青砖、瓷砖大理石
-const SURF={0:'cloth',20:'cloth',22:'cloth',24:'cloth',2:'wood',3:'wood',5:'wood',10:'wood',12:'wood',11:'stone',14:'stone',15:'stone',16:'stone',17:'stone',23:'stone',1:'tile',7:'tile',8:'tile',9:'tile',25:'tile'};
+// 每个场景的地面是什么材质：布（野餐布、东北花布炕、云贵蜡染桌布、新疆花毯）、木头桌面、石板青砖、瓷砖大理石、荷塘里的荷叶
+const SURF={0:'cloth',20:'cloth',22:'cloth',24:'cloth',2:'wood',3:'wood',5:'wood',10:'wood',12:'wood',11:'stone',14:'stone',15:'stone',16:'stone',17:'stone',23:'stone',1:'tile',7:'tile',8:'tile',9:'tile',25:'tile',19:'leaf'};
 function placeSnd(k,r,col){const f=FOODS[k]||{},hp=Math.min(f.hp||300,4000);
   return{surf:G.stream&&G.plates&&G.plates[r]&&G.plates[r][col]?'tray':SURF[G.theme]||'ground',w:clamp(Math.log(hp/300)/Math.log(4000/300),0,1),p:(col/(COLS-1)-.5)*.6};}
 function placeFx(r,col,cost){const x=cellX(col),y=rowY(r);

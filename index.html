@@ -246,36 +246,38 @@ button:focus-visible{outline:3px solid var(--mustard);outline-offset:3px}
 #btnGo{position:relative;animation:goHungry 1.8s ease-in-out infinite;transform-origin:50% 70%}
 #btnGo:hover:not(:disabled){animation-duration:.55s}
 #btnGo:disabled{animation:none}
+#btnGo.press{animation:goPress .2s cubic-bezier(.3,0,.4,1) forwards}
+@keyframes goPress{0%{transform:none}55%{transform:scale(1.14,.78)}100%{transform:scale(.94,1.1)}}
 #btnGo::before,#btnGo::after{content:'';position:absolute;top:-.55em;width:.22em;height:.5em;border-radius:50%;border-left:.09em solid rgba(255,255,255,.85);opacity:0;animation:goSteam 1.8s ease-out infinite;pointer-events:none}
 #btnGo::before{left:38%}#btnGo::after{left:58%;animation-delay:.6s}
 @keyframes goHungry{0%,58%,100%{transform:none}64%{transform:rotate(-5deg) scale(1.07)}70%{transform:rotate(5deg) scale(1.09)}76%{transform:rotate(-4deg) scale(1.07)}82%{transform:rotate(3deg) scale(1.04)}88%{transform:none}}
 @keyframes goSteam{0%{opacity:0;transform:translateY(.2em) scaleY(.6)}30%{opacity:.9}100%{opacity:0;transform:translateY(-.5em) scaleY(1.2)}}
 #kaifan{position:absolute;inset:0;z-index:60;overflow:hidden;cursor:pointer}
-#kaifan.out{animation:kfOut .38s ease-in forwards}
-@keyframes kfOut{to{opacity:0;transform:scale(1.08)}}
+#kaifan.out{animation:kfOut .45s cubic-bezier(.5,0,.75,0) forwards}
+@keyframes kfOut{to{opacity:0;transform:scale(1.15)}}
 .kf-sun{position:absolute;left:50%;top:50%;width:170cqw;height:170cqw;margin:-85cqw 0 0 -85cqw;border-radius:50%;
-  background:radial-gradient(circle,rgba(255,250,230,.95) 0 9%,transparent 30%),repeating-conic-gradient(#ffcf3a 0 9deg,#ff9a3a 9deg 18deg);animation:kfSun 1.6s cubic-bezier(.2,.9,.3,1) forwards}
+  background:radial-gradient(circle,rgba(255,250,230,.95) 0 9%,transparent 30%),repeating-conic-gradient(#ffcf3a 0 9deg,#ff9a3a 9deg 18deg);animation:kfSun 2.2s cubic-bezier(.2,.9,.3,1) forwards}
 @keyframes kfSun{0%{opacity:0;transform:scale(.1) rotate(-30deg)}14%{opacity:1}100%{opacity:1;transform:scale(1) rotate(50deg)}}
 .kf-word{position:absolute;left:0;right:0;top:6%;text-align:center;white-space:nowrap;line-height:1}
 .kf-word b{display:inline-block;font-weight:400;font-size:max(40px,12.5cqw);color:var(--ketchup);-webkit-text-stroke:max(3px,.8cqw) var(--ink);paint-order:stroke fill;text-shadow:0 1.1cqw 0 var(--ink);
-  animation:kfPop .5s cubic-bezier(.3,1.8,.5,1) both,kfJump .42s ease-in-out .55s 3 alternate;animation-delay:calc(var(--i)*70ms),calc(var(--i)*70ms + 500ms)}
+  transform-origin:50% 90%;animation:kfPop .55s linear both,kfJump .34s ease-in-out 4 alternate;animation-delay:calc(var(--i)*130ms + 500ms),calc(var(--i)*70ms + 1600ms)}
 .kf-word b:nth-child(2n){color:var(--mustard)}.kf-word b:last-child{color:#fff}
-@keyframes kfPop{0%{transform:scale(0) rotate(-35deg) translateY(4cqw)}100%{transform:none}}
+@keyframes kfPop{0%{transform:scale(0) rotate(-35deg) translateY(6cqw);animation-timing-function:cubic-bezier(.2,.8,.4,1)}45%{transform:scale(1.32,.74) rotate(4deg);animation-timing-function:ease-out}65%{transform:scale(.88,1.16) translateY(-1.5cqw)}82%{transform:scale(1.06,.95)}100%{transform:none}}
 @keyframes kfJump{to{transform:translateY(-2.2cqw) rotate(calc((var(--i) - 1.5) * 4deg)) scale(1.06)}}
-.kf-bowl{position:absolute;left:50%;top:46%;width:30cqw;margin-left:-15cqw;animation:kfBowl .55s cubic-bezier(.3,1.7,.5,1) .05s both}
+.kf-bowl{position:absolute;left:50%;top:46%;width:30cqw;margin-left:-15cqw;transform-origin:50% 100%;animation:kfBowl .78s linear both}
 .kf-bowl svg{width:100%;overflow:visible;filter:drop-shadow(0 1cqw 0 rgba(58,36,24,.55))}
-@keyframes kfBowl{0%{transform:translateY(30cqw) scale(.4)}100%{transform:none}}
-.kf-bowl .stk{transform-box:fill-box;transform-origin:85% 15%;animation:kfTap .14s ease-in .18s 5 alternate}
-.kf-bowl .stk2{animation-delay:.25s}
+@keyframes kfBowl{0%{transform:translateY(-75cqw) scale(.85,1.15);animation-timing-function:cubic-bezier(.55,0,1,.6)}54%{transform:translateY(0) scale(.92,1.1);animation-timing-function:ease-out}64%{transform:scale(1.28,.72)}78%{transform:translateY(-3cqw) scale(.9,1.12);animation-timing-function:ease-in}90%{transform:scale(1.06,.95)}100%{transform:none}}
+.kf-bowl .stk{transform-box:fill-box;transform-origin:85% 15%;animation:kfTap .13s ease-in .6s 7 alternate}
+.kf-bowl .stk2{animation-delay:.67s}
 @keyframes kfTap{to{transform:rotate(-16deg)}}
 .kf-bowl .stm{animation:kfSteam .9s ease-out infinite;opacity:0}.kf-bowl .stm:nth-of-type(2){animation-delay:.3s}.kf-bowl .stm:nth-of-type(3){animation-delay:.6s}
 @keyframes kfSteam{0%{opacity:0;transform:translateY(6px)}35%{opacity:.9}100%{opacity:0;transform:translateY(-16px)}}
-.kf-chef{position:absolute;left:3%;bottom:-2%;width:20cqw;animation:kfChef .5s cubic-bezier(.3,1.6,.5,1) .15s both,kfHop .3s ease-in-out .7s 3 alternate}
+.kf-chef{position:absolute;left:3%;bottom:-2%;width:20cqw;animation:kfChef .6s cubic-bezier(.3,1.6,.5,1) .75s both,kfHop .32s ease-in-out 1.4s 4 alternate}
 @keyframes kfChef{0%{transform:translateY(40cqw) rotate(-20deg)}100%{transform:none}}
 @keyframes kfHop{to{transform:translateY(-2.5cqw) rotate(4deg)}}
-.kf-burst img{position:absolute;left:50%;top:60%;width:8cqw;height:8cqw;margin:-4cqw 0 0 -4cqw;object-fit:contain;opacity:0;animation:kfFly 1.05s cubic-bezier(.15,.8,.35,1) both;animation-delay:var(--d)}
+.kf-burst img{position:absolute;left:50%;top:60%;width:8cqw;height:8cqw;margin:-4cqw 0 0 -4cqw;object-fit:contain;opacity:0;animation:kfFly 1.35s cubic-bezier(.15,.8,.35,1) both;animation-delay:var(--d)}
 @keyframes kfFly{0%{opacity:0;transform:translate(0,0) scale(.2) rotate(0)}12%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.15) rotate(var(--r))}}
-.kf-conf i{position:absolute;top:-4%;width:1.1cqw;height:1.8cqw;border-radius:.3cqw;animation:kfFall 1.4s linear both;animation-delay:var(--d)}
+.kf-conf i{position:absolute;top:-4%;width:1.1cqw;height:1.8cqw;border-radius:.3cqw;animation:kfFall 1.9s linear both;animation-delay:var(--d)}
 @keyframes kfFall{to{transform:translate(var(--x),112cqh) rotate(var(--r))}}
 .kf-shake{animation:kfShake .45s linear}
 @keyframes kfShake{0%,100%{transform:none}15%{transform:translate(-1.2%,.8%) rotate(-.6deg)}30%{transform:translate(1.1%,-.6%) rotate(.6deg)}45%{transform:translate(-.8%,.5%)}60%{transform:translate(.6%,-.4%)}80%{transform:translate(-.3%,.2%)}}
@@ -3737,6 +3739,8 @@ const Snd={ctx:null,sfx:save.sfx!==false,music:save.music!==false,last:{},buf:nu
       case 'slurp':this.nz(t,.25,.04,'bandpass',600,3,1200,.02);break;
       case 'milk':this.nz(t,.9,.05,'lowpass',1200,.7,300,.2);[72,76,79,84].forEach((m,i)=>this.bell(mf(m),t+.1+i*.08,.03,.8));break;
       case 'carry':this.tone(400,t,.4,.06,'sine',900);[84,88].forEach((m,i)=>this.bell(mf(m),t+.15+i*.08,.03,.5));break;
+      case 'kfdrop': // 大碗从天上掉下来：「咻——」
+        this.tone(1500,t,.4,.045,'sine',420,0,.04);this.tone(1510,t,.4,.02,'triangle',430,0,.04);this.nz(t,.42,.05,'bandpass',900,1.2,2600,.15);break;
       case 'whoosh':this.nz(t,.2,.03,'bandpass',1500,1.5,500,.03);break;
       case 'shield':this.bell(mf(88),t,.03,.6);this.bell(mf(95),t+.04,.025,.6);break;
       case 'juice':this.nz(t,.3,.08,'lowpass',900);this.tone(300,t,.2,.08,'sine',120);break;
@@ -6132,22 +6136,24 @@ function kaifan(foods,done){
   const list=(foods&&foods.length?foods:['popcorn','ketchup','bao','donut','sushi','tanghulu','hotpot','icecream']).filter(k=>FOODS[k]);
   let h='<div class="kf-sun"></div><div class="kf-conf">';
   const cols=['#e8432f','#ffd23a','#7fd6e0','#8fe07a','#ff8fb8','#b890ee','#fff'];
-  for(let i=0;i<34;i++) h+='<i style="left:'+(R()*100).toFixed(1)+'%;background:'+cols[i%cols.length]+';--x:'+((R()-.5)*30).toFixed(1)+'cqw;--r:'+((R()-.5)*1440|0)+'deg;--d:'+(R()*.5).toFixed(2)+'s"></i>';
+  for(let i=0;i<34;i++) h+='<i style="left:'+(R()*100).toFixed(1)+'%;background:'+cols[i%cols.length]+';--x:'+((R()-.5)*30).toFixed(1)+'cqw;--r:'+((R()-.5)*1440|0)+'deg;--d:'+(.45+R()*.6).toFixed(2)+'s"></i>';
   h+='</div><div class="kf-burst">';
   for(let i=0;i<16;i++){const a=-Math.PI/2+(i/16-.5)*Math.PI*1.9+(R()-.5)*.25,d=30+R()*20;
-    h+='<img alt="" src="'+iconURL('food',list[i%list.length])+'" style="--x:'+(Math.cos(a)*d).toFixed(1)+'cqw;--y:'+(Math.sin(a)*d*.8).toFixed(1)+'cqw;--r:'+((R()-.5)*720|0)+'deg;--d:'+(.22+i*.025).toFixed(2)+'s">';}
+    h+='<img alt="" src="'+iconURL('food',list[i%list.length])+'" style="--x:'+(Math.cos(a)*d).toFixed(1)+'cqw;--y:'+(Math.sin(a)*d*.8).toFixed(1)+'cqw;--r:'+((R()-.5)*720|0)+'deg;--d:'+(.46+i*.035).toFixed(2)+'s">';}
   h+='</div><img class="kf-chef" alt="" src="'+chefURL('happy')+'"><div class="kf-bowl">'+KF_BOWL+'</div><div class="kf-word">'+[...'开饭啦！'].map((c,i)=>'<b style="--i:'+i+'">'+c+'</b>').join('')+'</div>';
   o.innerHTML=h;o.className='';o.hidden=false;
-  Snd.play('kaifan');
-  if(!red){stage.classList.remove('kf-shake');void stage.offsetWidth;stage.classList.add('kf-shake');setTimeout(()=>stage.classList.remove('kf-shake'),500);}
+  // 先「呼」地一下碗从天上掉下来，落地那一刻「咚锵」+ 画面一震
+  Snd.play('kfdrop');const LAND=red?0:420;
+  setTimeout(()=>{Snd.play('kaifan');if(!red){stage.classList.remove('kf-shake');void stage.offsetWidth;stage.classList.add('kf-shake');setTimeout(()=>stage.classList.remove('kf-shake'),500);}},LAND);
   let fired=false;
-  const go=()=>{if(fired) return;fired=true;o.onclick=null;try{done();}finally{o.classList.add('out');setTimeout(()=>{o.hidden=true;o.innerHTML='';o.className='';kfBusy=false;},380);}};
-  setTimeout(go,red?450:1250);setTimeout(()=>{o.onclick=go;},250);   // 想快点开吃，点一下就跳过
+  const go=()=>{if(fired) return;fired=true;o.onclick=null;$('btnGo').classList.remove('press');try{done();}finally{o.classList.add('out');setTimeout(()=>{o.hidden=true;o.innerHTML='';o.className='';kfBusy=false;},450);}};
+  setTimeout(go,red?450:2450);setTimeout(()=>{o.onclick=go;},600);   // 想快点开吃，点一下就跳过
 }
 $('btnGo').onclick=()=>{if(kfBusy) return;firstTouch();const L=LV(pickLi);
   if(L.mode!=='menu'&&L.mode!=='box'&&pickLi<FEAST0&&!goWarned){const lk=pickLack();if(lk.length){goWarned=true;Snd.play('nope');peekFood(lk[0],'⚠ '+lackMsg(lk[0])+' 想直接出发就再点一次「开饭」。',true);
     for(const b of document.querySelectorAll('#scrPick .cardbtn')) if(b.dataset.k===FOODS[lk[0]].onto&&!b.classList.contains('used')) b.classList.add('lackBase');
-    const g=$('btnGo');g.classList.remove('nopeShake');void g.offsetWidth;g.classList.add('nopeShake');return;}}const order=L.mode==='menu'?L.menu.slice():L.mode==='box'||pickLi>=FEAST0?[]:ALL_FOODS().filter(k=>pickSel.includes(k));const bo=Object.assign({},pickBoost),cost=boostCost(bo);if(cost&&cost<=save.candy){save.candy-=cost;persist();}else{for(const k in bo) bo[k]=false;}pickBoost={};const li0=pickLi;kaifan(order.length?order:(L.menu||[]).slice(),()=>startLevel(li0,order,bo));};
+    const g=$('btnGo');g.classList.remove('nopeShake');void g.offsetWidth;g.classList.add('nopeShake');return;}}const order=L.mode==='menu'?L.menu.slice():L.mode==='box'||pickLi>=FEAST0?[]:ALL_FOODS().filter(k=>pickSel.includes(k));const bo=Object.assign({},pickBoost),cost=boostCost(bo);if(cost&&cost<=save.candy){save.candy-=cost;persist();}else{for(const k in bo) bo[k]=false;}pickBoost={};const li0=pickLi;const g=$('btnGo');kfBusy=true;g.classList.remove('nopeShake','press');void g.offsetWidth;g.classList.add('press');
+  setTimeout(()=>{kfBusy=false;kaifan(order.length?order:(L.menu||[]).slice(),()=>startLevel(li0,order,bo));},190);};
 
 function rewardFood(){if(!G||G.endless) return null;if(G.fun) return G.L.id==='tea'&&!(save.fun||[]).includes('tea')?'tiramisu':null;return newFoodAt(G.li+1);}
 function showEnd(win){

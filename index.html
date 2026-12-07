@@ -49,6 +49,13 @@ body{
   -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;
 }
 @supports (height:100dvh){#stage{width:min(100%,max(320px,calc((100dvh - 52px) * 1.5625)))}}
+@media (max-height:520px){#stage{width:min(100%,max(320px,calc((100vh - 20px) * 1.5625)))}}
+@supports (height:100dvh){@media (max-height:520px){#stage{width:min(100%,max(320px,calc((100dvh - 20px) * 1.5625)))}}}
+/* 竖着拿手机时：整个游戏自动转成横屏 */
+html.rot body{padding:0}
+html.rot #app{position:fixed;top:0;left:0;width:var(--ph);height:var(--pw);transform-origin:0 0;transform:translateX(var(--pw)) rotate(90deg);padding:8px max(10px,env(safe-area-inset-bottom,0px)) 8px max(10px,env(safe-area-inset-top,0px));box-sizing:border-box}
+html.rot #stage,html.rot body.app #stage{width:min(100%,calc((var(--pw) - 16px) * 1.5625))}
+html.rot .foot{display:none}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation;cursor:pointer}
 .foot{margin:0;font-size:13px;color:#c9b49a;letter-spacing:.04em;text-align:center}
 @media (max-height:520px){.foot{display:none}}
@@ -183,6 +190,16 @@ button:focus-visible{outline:3px solid var(--mustard);outline-offset:3px}
 .tester{margin:0 0 1.2cqw;padding:.35em 1em;border-radius:999px;background:#2f6b4f;color:#fff;font-size:max(12px,1.5cqw);border:max(2px,.3cqw) solid var(--ink)}
 .cbar{position:absolute;top:1.6cqw;right:2cqw;display:flex;align-items:center;gap:.5em;background:var(--cream);color:var(--ink);border:max(2px,.3cqw) solid var(--ink);border-radius:999px;padding:.25em .9em;font-size:max(14px,2cqw);box-shadow:0 .4cqw 0 var(--ink);z-index:2}
 .cbar b{font-family:var(--font-num);font-weight:800}
+.exitbtn{position:absolute;top:1.6cqw;left:2cqw;z-index:2;display:grid;place-items:center;width:max(40px,5.4cqw);height:max(40px,5.4cqw);padding:0;background:var(--cream);color:var(--ink);border:max(2px,.3cqw) solid var(--ink);border-radius:50%;box-shadow:0 .4cqw 0 var(--ink);cursor:pointer;transition:transform .08s,box-shadow .08s}
+.exitbtn svg{width:56%;height:56%;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.exitbtn::after{content:'';position:absolute;inset:-12px}
+.exitbtn:active{transform:translateY(.3cqw);box-shadow:0 .1cqw 0 var(--ink)}
+#scrBye .panel{display:flex;gap:2.4cqw;align-items:center;padding:2.4cqw 3.6cqw;max-width:70cqw;text-align:left}
+#scrBye img{width:max(80px,13cqw);flex:none}
+#scrBye .row{justify-content:flex-start}
+.byehint{margin:.6cqw 0 1.6cqw;font-size:max(12px,1.6cqw);color:#7a5a44;line-height:1.5}
+#scrEnd .btn,#scrPause .btn{position:relative}
+#scrEnd .btn::after,#scrPause .btn::after{content:'';position:absolute;inset:-10px -8px}
 .lv .cs{position:absolute;top:.25cqw;left:.45cqw;display:flex;align-items:center;gap:.15cqw;font-family:var(--font-num);font-weight:800;font-size:max(9px,1.2cqw);line-height:1;color:#ffd84d;-webkit-text-stroke:max(1.5px,.2cqw) var(--ink);paint-order:stroke fill}
 .levels.seven .lv .cs,.levels.six .lv .cs{left:.25cqw}
 .levels.seven .lv .cs i{width:max(12px,1.5cqw);height:max(8px,.95cqw)}
@@ -278,6 +295,7 @@ body.app #stage{width:min(100%,calc(100dvh * 1.5625));border-radius:0;box-shadow
     <div id="kaifan" hidden aria-hidden="true"></div>
 
     <section class="screen title" id="scrTitle">
+      <button class="exitbtn" id="btnExit" aria-label="退出游戏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 4 9.5l5 5"/><path d="M4 9.5h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
       <div class="logo" aria-label="食物大战趴食精"><span class="l1">食物大战</span><span>趴食精</span><svg class="l3" aria-hidden="true" viewBox="0 0 140 120"><g class="mg" stroke-linecap="round" stroke-linejoin="round"><g stroke="#3a2418" stroke-width="4" fill="none"><path d="M46 36 Q40 20 30 15"/><path d="M70 36 Q78 19 90 15"/></g><circle cx="29" cy="14" r="7.5" fill="#ff9eb5" stroke="#3a2418" stroke-width="3.5"/><circle cx="91" cy="14" r="7.5" fill="#ffc93c" stroke="#3a2418" stroke-width="3.5"/><path d="M92 80 q14-4 18-16" fill="none" stroke="#3a2418" stroke-width="11"/><path d="M92 80 q14-4 18-16" fill="none" stroke="#8fd14f" stroke-width="5"/><g fill="#8fd14f" stroke="#3a2418" stroke-width="8"><circle cx="58" cy="66" r="36"/><circle cx="92.2" cy="77.1" r="11"/><circle cx="79.2" cy="95.1" r="11"/><circle cx="58.0" cy="102.0" r="11"/><circle cx="36.8" cy="95.1" r="11"/><circle cx="23.8" cy="77.1" r="11"/><circle cx="23.8" cy="54.9" r="11"/><circle cx="36.8" cy="36.9" r="11"/><circle cx="58.0" cy="30.0" r="11"/><circle cx="79.2" cy="36.9" r="11"/><circle cx="92.2" cy="54.9" r="11"/></g><g fill="#8fd14f"><circle cx="58" cy="66" r="36"/><circle cx="92.2" cy="77.1" r="11"/><circle cx="79.2" cy="95.1" r="11"/><circle cx="58.0" cy="102.0" r="11"/><circle cx="36.8" cy="95.1" r="11"/><circle cx="23.8" cy="77.1" r="11"/><circle cx="23.8" cy="54.9" r="11"/><circle cx="36.8" cy="36.9" r="11"/><circle cx="58.0" cy="30.0" r="11"/><circle cx="79.2" cy="36.9" r="11"/><circle cx="92.2" cy="54.9" r="11"/></g><g fill="#b9e98e"><circle cx="30" cy="92" r="4"/><circle cx="86" cy="96" r="3.2"/><circle cx="92" cy="44" r="3.5"/></g><ellipse cx="40" cy="44" rx="10" ry="5.5" fill="#fff" opacity=".5" transform="rotate(-30 40 44)"/><ellipse cx="45" cy="64" rx="11" ry="13" fill="#fff" stroke="#3a2418" stroke-width="3.5"/><ellipse cx="73" cy="64" rx="11" ry="13" fill="#fff" stroke="#3a2418" stroke-width="3.5"/><g fill="#3a2418"><ellipse class="pp" cx="47" cy="66" rx="7" ry="8.5"/><ellipse class="pp" cx="75" cy="66" rx="7" ry="8.5"/></g><g fill="#fff"><circle cx="50" cy="62" r="3.2"/><circle cx="78" cy="62" r="3.2"/><circle cx="44.5" cy="70" r="1.5"/><circle cx="72.5" cy="70" r="1.5"/></g><g fill="#ff7f9e" opacity=".75"><ellipse cx="30" cy="80" rx="7.5" ry="4.5"/><ellipse cx="88" cy="80" rx="7.5" ry="4.5"/></g><path d="M49 82 Q59 96 69 82 Z" fill="#c0384f" stroke="#3a2418" stroke-width="3.5"/><path d="M53.5 88 Q59 93 64.5 88 Q59 85.5 53.5 88z" fill="#ff8aa5"/><path d="M53 82.5 l3 4.5 3-4.5" fill="#fff" stroke="#3a2418" stroke-width="2"/><g stroke="#3a2418" stroke-width="3" fill="#f3efe6"><rect x="108" y="44" width="7" height="34" rx="3.5" transform="rotate(14 111 61)"/><path d="M104 30 l0 12 q0 8 9 9 q9 0 10-8 l1-12 q-2-2-3.5 0 l-.5 10 h-2.5 l.5-11 q-2-2-3.5 0 l-.5 11 h-2.5 l.5-11 q-2-2-3.5 0 l-.5 11 h-2.5 l0-11 q-2-2-3 0z" transform="rotate(14 113 40)"/></g><circle cx="110" cy="65" r="7" fill="#8fd14f" stroke="#3a2418" stroke-width="3.5"/></g></svg></div>
       <p class="tag">趴食精大军要来偷吃便当啦！派出美食小伙伴守住餐桌</p>
       <p class="tester" id="testerTag" hidden>🧪 测试员模式 · 全部关卡已解锁 · 糖果用不完 · 独立存档</p>
@@ -352,6 +370,18 @@ body.app #stage{width:min(100%,calc(100dvh * 1.5625));border-radius:0;box-shadow
           <button class="btn" id="btnResume">继续</button>
           <button class="btn small alt" id="btnRestart">重新开始</button>
           <button class="btn small plain" id="btnQuit">返回选关</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="scrBye" hidden>
+      <div class="panel">
+        <img id="byeChef" alt="胡大厨">
+        <div>
+          <h2>要走啦？</h2>
+          <p class="endmsg">胡大厨会帮你看好便当的，下次再来玩哦！</p>
+          <p class="byehint" id="byeHint"></p>
+          <div class="row"><button class="btn" id="btnStay">再玩一会</button></div>
         </div>
       </div>
     </section>
@@ -4138,6 +4168,12 @@ function buildBG(theme,rows,pond){
 function costOf(k,L){L=L||(G&&G.L);const v=L&&L.costs&&L.costs[k];return v!=null?v:FOODS[k].cost;}
 let G=null,state='title',K=1,lastLi=0,mouse={x:-1,y:-1};
 const cv=document.getElementById('cv'),cx=cv.getContext('2d'),stage=document.getElementById('stage');
+// 手机竖着拿（包括锁定了竖屏）时，把整个游戏转 90° 横过来显示
+let ROT=false;
+function applyRot(){const w=window.innerWidth,h=window.innerHeight,de=document.documentElement;
+  ROT=h>w*1.05&&matchMedia('(pointer:coarse)').matches;de.classList.toggle('rot',ROT);
+  de.style.setProperty('--pw',w+'px');de.style.setProperty('--ph',h+'px');}
+window.addEventListener('resize',applyRot);window.addEventListener('orientationchange',()=>setTimeout(applyRot,150));applyRot();
 
 
 // ================= 胡大厨 =================
@@ -4858,7 +4894,7 @@ function update(dt){
   G.pickups=G.pickups.filter(p=>!p.dead);G.corpses=G.corpses.filter(c=>c.t<.6);
   // reward
   if(!G.endless&&!G.reward&&G.waveIdx===G.totalWaves-1&&G.spawnQ.length===0&&G.enemies.length===0&&!(G.tbox&&(G.tbox.length||G.pop||!G.bossSent))){
-    G.reward={x:G.lastKill.x,y:G.lastKill.y,t:0};Snd.play('reward');
+    G.reward={x:clamp(G.lastKill.x,GX+80,W-90),y:clamp(G.lastKill.y,GY+70,H-60),t:0};Snd.play('reward');
   }
   if(G.reward){G.reward.t+=dt;if(G.reward.t>7) claimReward();}
   updateHint();
@@ -5608,7 +5644,9 @@ function drawFork(c,x,y,s,rot){
 }
 // HUD geometry
 const CARD_X=110,CARD_Y=10,CARD_W=66,CARD_H=90,CARD_STEP=72,BELT_V=34;
-const BTN={speed:{x:836,y:10,w:46,h:40},mute:{x:888,y:10,w:46,h:40},pause:{x:940,y:10,w:46,h:40}};
+const BTN={speed:{x:830,y:8,w:48,h:42},mute:{x:884,y:8,w:48,h:42},pause:{x:938,y:8,w:48,h:42}};
+// 手指点的范围比画出来的按钮大一圈（一直延伸到画面顶边和右边），手机上好按
+const BTN_HIT={speed:{x:826,y:0,w:55,h:62},mute:{x:881,y:0,w:54,h:62},pause:{x:935,y:0,w:65,h:62}};
 const forkRect=()=>({x:CARD_X+(G.box?9:G.cards.length)*CARD_STEP+4,y:CARD_Y+6,w:62,h:78});
 function drawHUD(c,t){
   // counter
@@ -5777,7 +5815,7 @@ function renderMenu(rt){
 }
 
 // ================= input =================
-function toLogical(ev){const r=cv.getBoundingClientRect();return{x:(ev.clientX-r.left)*W/r.width,y:(ev.clientY-r.top)*H/r.height};}
+function toLogical(ev){const r=cv.getBoundingClientRect();if(ROT) return{x:(ev.clientY-r.top)*W/r.height,y:(r.right-ev.clientX)*H/r.width};return{x:(ev.clientX-r.left)*W/r.width,y:(ev.clientY-r.top)*H/r.height};}
 function cellAt(x,y){if(x<GX||x>=GRID_R||y<GY||y>=GY+ROWS*CH) return null;return{col:Math.floor((x-GX)/CW),row:Math.floor((y-GY)/CH)};}
 function hoverCell(){const h=cellAt(mouse.x,mouse.y);if(!h||!G.rows.includes(h.row)) return null;return h;}
 function canPut(k,r,c){const on=k&&FOODS[k].onto;if(!on) return canPlace(r,c);const d=G.grid[r][c];return G.rows.includes(r)&&!!d&&!d.dead&&d.type===on;}
@@ -5826,10 +5864,10 @@ function onTap(x,y){
   if(state==='play'&&G&&G.over==='lose'&&G.overT>1.6){Snd.cutLose();showEnd(false);return;}
   if(state!=='play'||!G||G.over) return;
   Snd.resume();
-  if(G.reward&&Math.hypot(x-G.reward.x,y-G.reward.y)<60){claimReward();return;}
-  if(inR(x,y,BTN.pause)){pauseGame();return;}
-  if(inR(x,y,BTN.speed)){G.speed=G.speed===1?2:1;Snd.play('select');return;}
-  if(inR(x,y,BTN.mute)){const on=!(Snd.sfx||Snd.music);Snd.setSfx(on);Snd.setMusic(on);syncToggles();return;}
+  if(G.reward&&Math.hypot(x-G.reward.x,y-G.reward.y)<95){claimReward();return;}
+  if(inR(x,y,BTN_HIT.pause)){pauseGame();return;}
+  if(inR(x,y,BTN_HIT.speed)){G.speed=G.speed===1?2:1;Snd.play('select');return;}
+  if(inR(x,y,BTN_HIT.mute)){const on=!(Snd.sfx||Snd.music);Snd.setSfx(on);Snd.setMusic(on);syncToggles();return;}
   for(let i=G.pickups.length-1;i>=0;i--){const p=G.pickups[i];if(p.state!=='fly'&&Math.hypot(x-p.x,y-p.y)<30){collect(p);return;}}
   if(G.pop&&G.pop.phase==='box'){
     if(popHit(x,y)){if(G.pop.cd.open<=0){G.pop.cd.open=.45;Snd.play('select');}return;}
@@ -6149,9 +6187,17 @@ $('tabFood').onclick=()=>{almTab='food';renderAlm();};
 $('tabGerm').onclick=()=>{almTab='germ';renderAlm();};
 $('tabFeast').onclick=()=>{almTab='feast';renderAlm();};
 $('btnAlmBack').onclick=()=>{state='title';show('scrTitle');};
+// 左上角退出：安卓 / 电脑版直接关掉；苹果不允许 App 自己关闭，就显示告别页
+$('btnExit').onclick=()=>{
+  try{if(window.PSJ&&window.PSJ.exit){window.PSJ.exit();return;}}catch(e){}
+  try{if(window.__TAURI_INTERNALS__){window.__TAURI_INTERNALS__.invoke('quit_app');return;}}catch(e){}
+  const app=document.body.classList.contains('app')||navigator.standalone||matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches;
+  $('byeHint').textContent=app?'进度已经自动存好啦。从屏幕底部往上轻轻一滑，就能回到桌面。':'进度已经自动存好啦，直接关掉这个网页就行。';
+  $('byeChef').src=chefURL('happy');state='bye';show('scrBye');};
+$('btnStay').onclick=()=>{state='title';show('scrTitle');};
 
 // ================= loop =================
-function resize(){const r=stage.getBoundingClientRect();const dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.max(1,Math.round(r.width*dpr));cv.height=Math.max(1,Math.round(r.height*dpr));K=cv.width/W;}
+function resize(){const r={width:stage.offsetWidth,height:stage.offsetHeight};const dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.max(1,Math.round(r.width*dpr));cv.height=Math.max(1,Math.round(r.height*dpr));K=cv.width/W;}
 new ResizeObserver(resize).observe(stage);resize();
 let last=performance.now();
 function frame(now){

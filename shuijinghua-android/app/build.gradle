@@ -1,0 +1,36 @@
+plugins { id 'com.android.application' }
+
+// the game itself lives in ../shuijinghua; it is copied into the app's assets at build time
+def web = rootProject.file('../shuijinghua')
+def www = layout.buildDirectory.dir('generated/www')
+tasks.register('copyWeb', Copy) {
+    from(web) { include 'index.html', 'tiles.webp', 'water.mp3', 'zcool.woff2', 'manifest.webmanifest', 'icon-192.png' }
+    into(www.map { it.dir('www') })
+}
+
+android {
+    namespace 'com.shuijinghua.game'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.shuijinghua.game'
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+    signingConfigs {
+        release {
+            storeFile rootProject.file('keystore/shuijinghua.jks')
+            storePassword System.getenv('SJH_KS_PASS') ?: 'shuijinghua'
+            keyAlias 'shuijinghua'
+            keyPassword System.getenv('SJH_KS_PASS') ?: 'shuijinghua'
+        }
+    }
+    buildTypes {
+        release { minifyEnabled false; signingConfig signingConfigs.release }
+    }
+    sourceSets { main { assets.srcDirs += www } }
+    androidResources { noCompress 'webp', 'mp3', 'woff2' }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+preBuild.dependsOn copyWeb

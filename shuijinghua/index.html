@@ -12,10 +12,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"ZCOOL XiaoWei";src:url(zcool.woff2) format("woff2");font-display:swap}
 /* VOICE  crystal clear and luminous: sunlight through shallow water, cut glass, petals
    IDEA   the player's own crystal flower blocks, floating on clear, sunlit pool water
    PICTURE the board itself: the blocks exactly as drawn, over a close-up net of pool light, sun glow and twinkles; sound is soft water and a slow pentatonic melody
@@ -55,6 +53,9 @@ button:focus-visible{outline:2px solid var(--rose2);outline-offset:3px}
 #tray.warn .slot.empty{animation:warn 1.1s ease-in-out infinite}
 #trayTiles{position:absolute;inset:0;pointer-events:none;z-index:2}
 #board{grid-area:board;position:relative;touch-action:none}
+/* a lamp on the pool floor under the stack: warm white light spilling out between and around the blocks */
+#lamp{position:absolute;left:-12%;right:-12%;top:-8%;bottom:-8%;pointer-events:none;background:radial-gradient(ellipse 50% 48% at 50% 52%,rgba(255,253,240,.95) 0,rgba(255,246,214,.7) 30%,rgba(210,252,255,.35) 58%,rgba(210,252,255,0) 78%);animation:lamp 7s ease-in-out infinite alternate}
+@keyframes lamp{from{opacity:.82}to{opacity:1}}
 #stage{position:absolute;left:0;top:0}
 /* bottom action bar */
 #tools{grid-area:tools;display:flex;gap:8px;margin:4px 16px 0;padding:8px 8px calc(var(--safe-b) + 6px);border-radius:24px 24px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.3));border:1px solid var(--line);border-bottom:0;box-shadow:0 -8px 24px rgba(0,90,110,.12),inset 0 1px 0 #fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
@@ -70,9 +71,11 @@ button:focus-visible{outline:2px solid var(--rose2);outline-offset:3px}
 }
 /* crystal blocks: body (shadow, thickness, clear fill) / flower / cover tint / faceted frame */
 .tile{position:absolute;width:var(--tw);height:var(--th);touch-action:none}
-.tile::before{content:"";position:absolute;left:8%;right:8%;top:6%;bottom:4%;border-radius:16%;box-shadow:calc(var(--tw)*.07) calc(var(--tw)*.16) calc(var(--tw)*.16) rgba(0,70,100,.42);pointer-events:none}
+.tile::before{content:"";position:absolute;left:8%;right:8%;top:6%;bottom:4%;border-radius:16%;box-shadow:calc(var(--tw)*.07) calc(var(--tw)*.16) calc(var(--tw)*.16) rgba(0,70,100,.26);pointer-events:none}
+/* light from the lamp below glowing up through the crystal */
+#stage .tile::after{content:"";position:absolute;left:5%;right:5%;top:4%;bottom:3%;border-radius:14%;pointer-events:none;background:radial-gradient(ellipse 75% 55% at 50% 100%,rgba(255,247,222,.42),rgba(255,247,222,.12) 55%,rgba(255,247,222,0) 80%),radial-gradient(ellipse 60% 40% at 50% 0,rgba(255,255,255,.14),rgba(255,255,255,0))}
 .tile .f{position:absolute;inset:0;background-image:var(--atlas,none);background-size:1600% 1200%;background-repeat:no-repeat;transition:filter .3s}
-.tile.cv .f{filter:brightness(.58) saturate(.75)}
+.tile.cv .f{filter:brightness(.8) saturate(.88)}
 .tile.in{animation:drop .55s cubic-bezier(.2,1.25,.4,1) both;animation-delay:var(--d)}
 .tile.drag{z-index:100000!important}
 .tile.drag::before{box-shadow:calc(var(--tw)*.12) calc(var(--tw)*.3) calc(var(--tw)*.22) rgba(0,70,100,.38)}
@@ -127,7 +130,7 @@ button:focus-visible{outline:2px solid var(--rose2);outline-offset:3px}
 #ld.on{display:block}#ld i{display:block;height:6px;margin-top:10px;border-radius:3px;background:linear-gradient(90deg,#5fd3e0,#ff8fb4) 0 0/var(--p,0%) 100% no-repeat,rgba(0,120,140,.12)}
 #toast{position:fixed;left:50%;top:40%;z-index:45;transform:translate(-50%,-50%) scale(.9);padding:10px 18px;border-radius:22px;background:rgba(255,255,255,.85);border:1px solid #fff;box-shadow:0 10px 26px rgba(0,80,100,.2);font-size:15px;opacity:0;pointer-events:none;transition:.3s;width:max-content;max-width:86vw;text-align:center;line-height:1.5}
 #toast.on{opacity:1;transform:translate(-50%,-50%)}
-@media (prefers-reduced-motion:reduce){.tile.in{animation-duration:.01s}.deco .tile{animation:none}}
+@media (prefers-reduced-motion:reduce){.tile.in{animation-duration:.01s}.deco .tile,#lamp{animation:none}}
 
 /* points, items, scoring */
 .gem{width:18px;height:18px;flex:none}
@@ -172,7 +175,7 @@ button:focus-visible{outline:2px solid var(--rose2);outline-offset:3px}
   <button class="ib" id="bSnd" aria-label="声音"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z"/><path id="sw1" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/><path id="sw0" d="M17 9.5l5 5m0-5l-5 5" style="display:none"/></svg></button>
  </div>
  <div id="tray"><div id="trayTiles"></div></div>
- <div id="board"><div id="stage"></div></div>
+ <div id="board"><div id="lamp"></div><div id="stage"></div></div>
  <div id="tools">
   <button class="tb" id="bUndo"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>撤回<b>3</b></button>
   <button class="tb" id="bHint"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>提示<b>3</b></button>
@@ -857,7 +860,10 @@ sizeTray();
 start(Math.min(store.get('cur',1),unlocked),true);showOv('pHome');$('#ptsN').textContent=PTS;
 if(NEWBIE)setTimeout(()=>toast('新手礼包到账：500 积分，撤回 ×2、提示 ×2、洗牌 ×1、加槽 ×1',3200),900);
 window.__sjh={AU,get PTS(){return PTS},get INV(){return INV},shuffleBoard,addSlot,get G(){return G},get busy(){return busy},send,solveNext,start};
-if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+// Android app shell: the back key opens the menu, then returns to the home panel, then leaves the app
+window.SJH_back=()=>{if(!$('#ov').classList.contains('on')){$('#bHome').click();return true}if(curPanel()!=='pHome'){showOv('pHome');return true}return false};
+window.SJH_pause=p=>{try{if(AU.ctx)p?AU.ctx.suspend():AU.ctx.resume()}catch(e){}};
+if('serviceWorker' in navigator&&location.protocol==='https:'&&location.hostname!=='appassets.androidplatform.net'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 }
 </script>
 </body>

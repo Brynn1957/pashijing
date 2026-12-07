@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>水晶花图鉴</title>
+<meta name="claude:search" content="水晶花消消乐的花牌图鉴：177 块水晶花牌按 70 种花分组，每种写有花名、学名、科属、花期、花语和介绍，认不准的牌标为推测。浅水蓝的页面上，水晶块里封着真花，可以搜索花名或编号，点开牌看大图。类似植物图谱、花卉百科、收藏图册。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, gentle: a collector's field guide for a game's flowers
+   IDEA a pressed-flower specimen book, each specimen sealed in crystal and resting in clear pool water
+   PICTURE a spread of real crystal tiles floating on rippling aqua water across the top band
+   COLOUR pool aqua ground, deep teal ink, rose accent for names and the "推测" marks; one water world, fixed palette
+   TYPE ZCOOL XiaoWei for names and titles (the game's lettering) + Noto Sans SC text
+   LAYOUT laptop: title + figures over the floating tiles, then species cards (text left, tiles right); phone: everything stacks */
+:root{color-scheme:light;--bg:#dff6f8;--water:#9fe3ea;--deep:#0b4652;--ink:#123a43;--soft:#4b6e76;--rose:#d8406f;--card:#ffffffd9;--line:#b9e2e7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+.tt{font-family:"ZCOOL XiaoWei","Noto Serif SC",serif;font-weight:400}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header{position:relative;overflow:hidden;background:linear-gradient(180deg,#7fd6e0,#b9eef2 60%,var(--bg));padding-bottom:0}
+header svg.rip{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+.hd{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end}
+h1{font-size:clamp(36px,6vw,52px);line-height:1.05;margin:0;color:var(--deep);letter-spacing:.02em}
+.lead{margin:10px 0 0;max-width:36em;color:#1d4c56}
+.figs{display:flex;gap:10px;flex-wrap:wrap}
+.fg{background:#ffffffb3;border:1px solid #fff;border-radius:16px;padding:8px 14px;text-align:center}
+.fg b{display:block;font-size:26px;line-height:1.1;color:var(--deep);font-variant-numeric:tabular-nums}
+.fg span{font-size:13px;color:var(--soft)}
+.fg.u b{color:var(--rose)}
+.pool{position:relative;height:clamp(170px,26vw,290px);margin-top:18px}
+.pool .tl{position:absolute;bottom:14%;width:clamp(64px,10vw,128px);filter:drop-shadow(8px 18px 12px rgba(0,70,90,.3));animation:bob 5s ease-in-out infinite alternate}
+@keyframes bob{to{translate:0 -8px}}
+.tl{aspect-ratio:184/230;background-image:url(tiles.webp);background-repeat:no-repeat;border-radius:9%}
+.bar{position:relative;z-index:5;background:#dff6f8f0;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.bar .in{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bar input{flex:1 1 220px;font-size:16px;font-family:inherit;padding:10px 14px;border-radius:22px;border:1px solid #8fcdd6;background:#fff;color:var(--ink);min-height:44px}
+.bar input:focus,.chip:focus-visible,.tile:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.chip{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #8fcdd6;background:#fff;color:var(--ink);cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#fff}
+.idx{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:thin}
+.idx a{flex:none;font-size:14px;color:var(--deep);text-decoration:none;padding:4px 10px;border-radius:14px;background:#ffffffa6;border:1px solid var(--line)}
+.idx a:hover{background:#fff}
+.note{font-size:14px;color:var(--soft);margin:0 0 18px}
+.note b{color:var(--rose);font-weight:500}
+.sp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px 32px;background:var(--card);border:1px solid #fff;border-radius:22px;padding:clamp(18px,2.5vw,30px);margin-bottom:18px;box-shadow:0 10px 30px rgba(0,90,110,.08)}
+.sp h2{font-size:34px;line-height:1.05;margin:0;color:var(--deep)}
+.sp h2 small{font-family:"Noto Sans SC",sans-serif;font-size:15px;color:var(--soft);font-style:italic;margin-left:10px;letter-spacing:0}
+.sp h2 em{font-style:normal;font-family:"Noto Sans SC",sans-serif;font-size:14px;color:#fff;background:var(--deep);border-radius:10px;padding:1px 9px;margin-left:8px;vertical-align:middle}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;margin:14px 0 10px;font-size:15px}
+dt{color:var(--soft)}dd{margin:0}
+dd.y{color:var(--rose)}
+.sp p{margin:0;font-size:16px}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px 12px;align-content:start}
+.tc{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.tile{width:100%;max-width:120px;border:0;padding:0;cursor:zoom-in;box-shadow:4px 10px 14px rgba(0,70,90,.22);transition:transform .2s}
+.tile:hover{transform:translateY(-3px)}
+.tc .nm{font-size:14px;line-height:1.35;color:var(--ink)}
+.tc .no{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+.gs{display:inline-block;font-size:12px;line-height:1.5;color:var(--rose);border:1px solid var(--rose);border-radius:8px;padding:0 6px;margin-left:4px}
+.empty{padding:40px 0;text-align:center;color:var(--soft)}
+footer{color:var(--soft);font-size:14px}
+dialog{border:0;border-radius:24px;padding:22px;max-width:min(92vw,520px);background:#f4fcfd;color:var(--ink);box-shadow:0 30px 80px rgba(0,50,70,.35)}
+dialog::backdrop{background:rgba(10,60,72,.45)}
+.dv{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:18px;align-items:start}
+.dv .tl{width:100%}
+.dv h3{font-size:30px;line-height:1.1;margin:0 0 4px;color:var(--deep)}
+.dv p{margin:8px 0 0;font-size:15px}
+.x{float:right;margin:-8px -6px 0 0}
+@media(min-width:900px){.bar{position:sticky;top:0}}
+@media(max-width:760px){.sp{grid-template-columns:minmax(0,1fr)}.hd{grid-template-columns:minmax(0,1fr)}.tg{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}}
+@media(max-width:460px){.dv{grid-template-columns:minmax(0,1fr)}.dv .tl{max-width:170px;margin:0 auto}.sp h2 small{display:block;margin:6px 0 0}}
+@media(prefers-reduced-motion:reduce){.pool .tl{animation:none}.tile{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+ <svg class="rip" viewBox="0 0 800 300" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M0 60 C80 40 120 90 200 70 S330 30 400 66 520 100 600 60 730 40 800 70"/><path d="M0 150 C90 120 150 180 240 150 S380 110 470 148 600 190 690 150 780 130 800 140" opacity=".7"/><path d="M0 240 C100 210 170 260 260 236 S420 200 510 236 640 270 720 240 790 225 800 230" opacity=".5"/></g></svg>
+ <div class="in">
+  <div class="hd">
+   <div>
+    <h1 class="tt">水晶花图鉴</h1>
+    <p class="lead">水晶花消消乐里的每一块花牌都在这里：按花的种类归在一起，写着花名、学名、花期、花语和一段小介绍。点开任何一块牌，可以看大图。</p>
+   </div>
+   <div class="figs"><div class="fg"><b>177</b><span>块花牌</span></div><div class="fg"><b id="nS">70</b><span>种花</span></div><div class="fg u"><b>38</b><span>块是推测</span></div></div>
+  </div>
+  <div class="pool" id="pool" aria-hidden="true"></div>
+ </div>
+</header>
+<div class="bar"><div class="in">
+ <input id="q" type="search" placeholder="搜花名、花语，或输入编号如 42" aria-label="搜索花名或编号" autocomplete="off">
+ <button class="chip" id="onlyG" aria-pressed="false">只看推测的</button>
+ <nav class="idx scroll" id="idx" aria-label="花的种类"></nav>
+</div></div>
+<main class="band"><div class="in">
+ <p class="note">编号就是游戏里花牌的顺序（0–176）。这些花是 AI 画成的水晶标本，大多数能认准；有些画得比较写意，花型介于几种花之间，标了<b>推测</b>的是按形态最接近的花来写的，可能不准。同一种花常有好几块牌，用颜色和形态区分。</p>
+ <div id="list"></div>
+ <div class="empty" id="empty" hidden>没有找到这种花，换个词试试。</div>
+</div></main>
+<footer class="band"><div class="in">花名、花期和花语按常见说法整理，各地会有差别；花语只是好玩的寓意，没有统一标准。</div></footer>
+<dialog id="dlg"><button class="chip x" id="dx" aria-label="关闭">关闭</button><div class="dv" id="dv"></div></dialog>
+<script>
+{
+const BB=[[13,0,170,230],[8,1,176,230],[3,1,181,230],[3,1,180,229],[1,9,183,221],[1,9,183,220],[1,18,183,212],[1,2,183,228],[2,6,183,225],[15,2,170,229]],BBI='011111111122222233333333333333333334444444445555444444555555555555544444445555555556666666666666666677777777788888888888888888888888888888888899999999999999999999999999999999999',AC=16,AR=12;
+const S=[{"n": "牡丹", "l": "Paeonia suffruticosa", "f": "芍药科 芍药属", "t": "4–5 月", "y": "富贵、圆满", "d": "中国传统名花，被称为“花中之王”。木本灌木，花朵硕大、花瓣层层叠叠，洛阳、菏泽的牡丹最有名，“姚黄”“魏紫”都是古代名品。", "k": [[0, "粉色牡丹", 0], [16, "淡粉牡丹", 0], [83, "樱粉牡丹", 0], [111, "粉紫牡丹", 0], [100, "玫红牡丹", 0], [22, "深红牡丹", 0], [147, "金黄牡丹", 0]]}, {"n": "芍药", "l": "Paeonia lactiflora", "f": "芍药科 芍药属", "t": "5–6 月", "y": "依依惜别、情有所钟", "d": "和牡丹是近亲，但芍药是草本，冬天地上部分会枯掉，春天再发。花期比牡丹晚半个月，古人称“牡丹为花王，芍药为花相”。", "k": [[20, "粉色芍药", 0], [110, "桃粉芍药", 0], [160, "珊瑚芍药", 0], [109, "奶白芍药", 0], [148, "象牙白芍药", 0]]}, {"n": "玫瑰", "l": "Rosa", "f": "蔷薇科 蔷薇属", "t": "5–10 月", "y": "爱情（红）、纯洁（白）、友谊（黄）", "d": "花店里的“玫瑰”大多是现代月季品种，重瓣、花型高挺。不同颜色有不同的花语，红玫瑰象征热烈的爱，白玫瑰代表纯洁。", "k": [[1, "红玫瑰", 0], [85, "深红玫瑰", 0], [84, "粉玫瑰", 0], [17, "白玫瑰", 0], [146, "奶白玫瑰", 0], [18, "黄玫瑰", 0], [19, "紫玫瑰", 0]]}, {"n": "月季", "l": "Rosa chinensis", "f": "蔷薇科 蔷薇属", "t": "几乎全年", "y": "幸福、希望", "d": "原产中国，被称为“月月红”，几乎月月开花。欧洲玫瑰品种很多都带有中国月季的血统，是北京等多个城市的市花。", "k": [[112, "玫红月季", 0], [163, "紫红月季", 0]]}, {"n": "蔷薇", "l": "Rosa multiflora 等", "f": "蔷薇科 蔷薇属", "t": "4–6 月", "y": "美好的爱、思念", "d": "蔷薇常爬满篱笆和墙头，花比玫瑰小，多是单瓣或半重瓣，一开就是一大片。野蔷薇只有五片花瓣，香气清淡。", "k": [[2, "玫红蔷薇", 1], [21, "白色野蔷薇", 0], [50, "粉色野蔷薇", 1]]}, {"n": "百合", "l": "Lilium", "f": "百合科 百合属", "t": "5–8 月", "y": "百年好合、纯洁", "d": "六片花被向外翻卷，雄蕊长长地伸出来，香气浓郁。白色的麝香百合象征纯洁；花瓣上有深色斑点的东方百合，最有名的品种叫“香水百合”。", "k": [[3, "白色东方百合", 0], [36, "白百合", 0], [103, "雪白百合", 0], [115, "纯白百合", 0], [153, "白色斑点百合", 0], [122, "奶白喇叭百合", 0], [143, "奶油色百合", 0], [29, "粉白百合", 0], [81, "粉色星形百合", 0], [117, "粉色百合", 0], [118, "浅橙粉百合", 0], [10, "玫红香水百合", 0], [37, "粉色香水百合", 0], [56, "橙色百合", 0], [150, "橙白百合", 0], [120, "蓝紫百合", 1], [125, "紫色百合", 1]]}, {"n": "郁金香", "l": "Tulipa", "f": "百合科 郁金香属", "t": "3–5 月", "y": "博爱、体贴（红）、高贵（紫）", "d": "荷兰的国花，花朵像一只倒扣的酒杯。17 世纪的荷兰曾为它疯狂，一个球根能换一栋房子，史称“郁金香狂热”。", "k": [[6, "粉红郁金香", 0], [55, "粉色郁金香", 0], [104, "红粉郁金香", 0], [116, "酒红郁金香", 0], [31, "紫色郁金香", 0], [105, "深紫郁金香", 0], [54, "暗紫郁金香", 0], [87, "白色郁金香", 0], [113, "百合型郁金香", 0], [127, "盛开的粉郁金香", 0], [158, "盛开的白郁金香", 1]]}, {"n": "鸢尾", "l": "Iris", "f": "鸢尾科 鸢尾属", "t": "4–6 月", "y": "好消息、信念", "d": "花瓣像展翅的鸢鸟而得名，英文名 Iris 来自希腊神话中的彩虹女神。外层三片花瓣下垂，内层三片直立，梵高画过著名的《鸢尾花》。", "k": [[4, "蓝紫鸢尾", 0], [38, "紫色德国鸢尾", 0], [30, "紫色荷兰鸢尾", 0], [66, "蓝紫鸢尾·二", 0], [139, "紫色鸢尾", 0], [136, "单朵紫鸢尾", 1], [61, "黄色鸢尾", 0]]}, {"n": "三色堇", "l": "Viola × wittrockiana", "f": "堇菜科 堇菜属", "t": "2–5 月", "y": "思念、请想念我", "d": "花瓣上的深色斑纹像一张小猫脸，所以又叫“猫脸花”“蝴蝶花”。耐寒，早春花坛里最常见，颜色几乎什么都有。", "k": [[9, "紫黄三色堇", 0], [32, "淡紫黄三色堇", 0], [129, "深紫黄三色堇", 0], [49, "金黄三色堇", 0], [80, "蓝紫三色堇", 0], [107, "紫白三色堇", 0], [157, "深紫三色堇", 0], [155, "镶边三色堇", 0]]}, {"n": "绣球", "l": "Hydrangea macrophylla", "f": "绣球科 绣球属", "t": "6–8 月", "y": "希望、团聚", "d": "一个大花球由很多小花组成。神奇的是土壤酸碱会改变它的颜色：酸性土偏蓝，碱性土偏粉。白绿色的品种叫“安娜贝拉”。", "k": [[7, "蓝紫绣球", 0], [11, "蓝紫绣球·二", 0], [27, "天蓝绣球", 0], [123, "浅蓝绣球", 0], [90, "淡紫绣球", 0], [91, "白绿绣球", 0]]}, {"n": "勿忘我", "l": "Myosotis", "f": "紫草科 勿忘草属", "t": "4–6 月", "y": "不要忘记我、永恒的友谊", "d": "小小的蓝色五瓣花，花心一点黄色或白色。传说一位骑士为恋人采花落水，临别喊出“不要忘了我”，花因此得名。", "k": [[33, "天蓝勿忘我", 0], [51, "蓝色勿忘我", 0], [67, "深蓝勿忘我", 0], [89, "蓝色勿忘我·二", 0], [131, "浅蓝勿忘我", 0], [138, "蓝色勿忘我·三", 0], [145, "蓝紫勿忘我", 0]]}, {"n": "铃兰", "l": "Convallaria majalis", "f": "天门冬科 铃兰属", "t": "4–5 月", "y": "幸福归来", "d": "一串洁白的小铃铛垂在弯弯的花茎上，香气清甜。法国人在 5 月 1 日互赠铃兰，祝福幸运。注意：铃兰全株有毒，只能看不能吃。", "k": [[15, "铃兰", 0], [28, "铃兰·二", 0], [73, "铃兰·三", 0], [88, "铃兰·四", 0]]}, {"n": "樱花", "l": "Prunus serrulata 等", "f": "蔷薇科 李属", "t": "3–4 月", "y": "生命、热烈的青春", "d": "春天成片开放，花期只有一两周，风一吹便落英缤纷。花瓣尖端常有一个小缺口，这是和桃花、梅花区别的小窍门。", "k": [[8, "粉樱", 0], [92, "粉色樱花枝", 0], [93, "白色樱花枝", 0]]}, {"n": "桃花", "l": "Prunus persica", "f": "蔷薇科 李属", "t": "3–4 月", "y": "爱情的俘虏、好运", "d": "“桃之夭夭，灼灼其华”。桃花花瓣圆润没有缺口，花柄很短，几乎贴着枝条开。", "k": [[94, "粉色桃花", 1]]}, {"n": "苹果花", "l": "Malus domestica", "f": "蔷薇科 苹果属", "t": "4–5 月", "y": "名声、珍视", "d": "花苞是粉红色的，开了以后变成白里透粉，所以一枝上常常粉白相间。花谢后就会结出小苹果。", "k": [[12, "白粉苹果花", 1], [165, "苹果花枝", 1]]}, {"n": "海棠", "l": "Malus spectabilis 等", "f": "蔷薇科 苹果属", "t": "4 月", "y": "温和、美丽", "d": "被誉为“花中神仙”，五瓣花艳丽娇柔。苏轼写过“只恐夜深花睡去，故烧高烛照红妆”。", "k": [[164, "玫红海棠", 1]]}, {"n": "四照花", "l": "Cornus", "f": "山茱萸科 山茱萸属", "t": "5–6 月", "y": "坚韧、持久的爱", "d": "看起来的四片“花瓣”其实是苞片，真正的小花挤在中间。北美叫它 Dogwood，白色和粉色品种都很常见。", "k": [[168, "白色四照花", 1], [171, "粉色四照花", 1]]}, {"n": "菊花", "l": "Chrysanthemum × morifolium", "f": "菊科 菊属", "t": "9–11 月", "y": "高洁、长寿", "d": "中国十大名花之一，秋天开放，陶渊明“采菊东篱下”说的就是它。花瓣细长弯曲的叫“管瓣菊”或“蜘蛛菊”。", "k": [[23, "金黄管瓣菊", 0], [101, "红色管瓣菊", 0], [151, "淡紫管瓣菊", 0], [25, "紫色球菊", 0]]}, {"n": "大丽花", "l": "Dahlia", "f": "菊科 大丽花属", "t": "6–10 月", "y": "大吉大利、感谢", "d": "原产墨西哥，花瓣排得像精致的几何图案，有的品种像一个绒球。和菊花是亲戚，墨西哥把它定为国花。", "k": [[40, "红色大丽花", 0], [24, "橙红大丽花", 1], [119, "橙色球形大丽花", 0], [102, "紫色大丽花", 0]]}, {"n": "波斯菊", "l": "Cosmos bipinnatus", "f": "菊科 秋英属", "t": "6–10 月", "y": "纯真、少女的心", "d": "又叫秋英、格桑花，细长的茎在风里摇摆。很好养，撒下种子就能开成一片花海。", "k": [[14, "白粉波斯菊", 0], [39, "粉色波斯菊", 0], [95, "白色波斯菊", 0], [106, "白色波斯菊·二", 0], [26, "紫色波斯菊", 1]]}, {"n": "向日葵", "l": "Helianthus annuus", "f": "菊科 向日葵属", "t": "7–9 月", "y": "忠诚、阳光、爱慕", "d": "花盘年轻时会跟着太阳转，开花后就固定朝东。花盘里的螺旋排列符合斐波那契数列，熟了就是我们吃的瓜子。", "k": [[5, "向日葵", 0]]}, {"n": "洋甘菊", "l": "Matricaria chamomilla", "f": "菊科 母菊属", "t": "5–7 月", "y": "逆境中的活力", "d": "小小的白瓣黄心，闻起来有苹果香。晒干后可以泡洋甘菊茶，常用来帮助放松和入睡。", "k": [[44, "洋甘菊", 0]]}, {"n": "矢车菊", "l": "Centaurea cyanus", "f": "菊科 矢车菊属", "t": "4–6 月", "y": "遇见幸福、细致", "d": "花瓣像一圈细小的喇叭，蓝得纯正，是德国的国花。传说普鲁士王后曾用它为孩子们编花环。", "k": [[45, "蓝色矢车菊", 0]]}, {"n": "天人菊", "l": "Gaillardia", "f": "菊科 天人菊属", "t": "6–10 月", "y": "团结、协力", "d": "花瓣外缘金黄、里面红褐，像一团燃烧的火焰。耐旱耐晒，常种在海边和路边。", "k": [[52, "天人菊", 0]]}, {"n": "松果菊", "l": "Echinacea", "f": "菊科 松果菊属", "t": "6–9 月", "y": "懂得珍惜", "d": "花心高高隆起像个小松果，花瓣向下垂。根可以入药，是很受欢迎的草本植物。", "k": [[53, "粉色松果菊", 0], [77, "蓝紫松果菊", 1]]}, {"n": "蓝目菊", "l": "Osteospermum", "f": "菊科 骨子菊属", "t": "3–6 月", "y": "自信、活力", "d": "又叫南非万寿菊，花心是深蓝紫色，像一只眼睛。晚上和阴天花会合起来。", "k": [[65, "白色蓝目菊", 0]]}, {"n": "玛格丽特", "l": "Argyranthemum frutescens", "f": "菊科 木茼蒿属", "t": "2–5 月", "y": "期待的爱", "d": "白瓣黄心的“小雏菊”模样，女孩们常拿它一瓣瓣地数“爱我、不爱我”。", "k": [[76, "白色玛格丽特", 0]]}, {"n": "非洲菊", "l": "Gerbera jamesonii", "f": "菊科 大丁草属", "t": "几乎全年", "y": "神秘、互敬互爱", "d": "又叫扶郎花，花瓣整齐地排成一圈，颜色鲜亮，是花店里最常见的切花之一。", "k": [[86, "粉色非洲菊", 0]]}, {"n": "金光菊", "l": "Rudbeckia hirta", "f": "菊科 金光菊属", "t": "6–9 月", "y": "公平、正义", "d": "明黄色花瓣配深棕色花心，又叫“黑心菊”，在夏天的田野和花境里很显眼。", "k": [[96, "金光菊", 0]]}, {"n": "紫菀", "l": "Aster", "f": "菊科 紫菀属", "t": "8–10 月", "y": "回忆、真挚", "d": "细细的紫色花瓣围着黄色花心，秋天成片开放。英文名 Aster 是“星星”的意思。", "k": [[97, "紫菀", 0]]}, {"n": "满天星", "l": "Gypsophila paniculata", "f": "石竹科 石头花属", "t": "5–7 月", "y": "思念、甘愿做配角", "d": "无数米粒大的小白花像夜空的星星，最常给玫瑰当配花，晒干后也能保持很久。", "k": [[98, "白色满天星", 0], [132, "白色满天星·二", 0], [34, "粉色满天星", 0]]}, {"n": "康乃馨", "l": "Dianthus caryophyllus", "f": "石竹科 石竹属", "t": "4–9 月", "y": "母爱、感恩", "d": "花瓣边缘像锯齿剪过一样，是母亲节的代表花。粉色康乃馨表达对母亲的感谢。", "k": [[99, "粉色康乃馨", 0]]}, {"n": "石竹", "l": "Dianthus chinensis", "f": "石竹科 石竹属", "t": "5–9 月", "y": "纯洁的爱、才能", "d": "康乃馨的小个子亲戚，花瓣边缘也有细齿，常常成丛开放，花色粉红到紫红。", "k": [[135, "粉色石竹", 1]]}, {"n": "山茶", "l": "Camellia japonica", "f": "山茶科 山茶属", "t": "12–次年 4 月", "y": "理想的爱、谦让", "d": "冬春开花，叶子油亮。山茶谢的时候常常整朵落下，被称为“断头花”。云南山茶尤其有名。", "k": [[35, "玫红山茶", 0], [167, "白山茶", 1]]}, {"n": "西番莲", "l": "Passiflora caerulea", "f": "西番莲科 西番莲属", "t": "5–7 月", "y": "憧憬、神圣的爱", "d": "一圈细丝状的副花冠像钟表的刻度，所以又叫“时钟花”。它的果实就是百香果的亲戚。", "k": [[41, "西番莲", 0]]}, {"n": "蝴蝶兰", "l": "Phalaenopsis", "f": "兰科 蝴蝶兰属", "t": "冬春", "y": "幸福向你飞来", "d": "花形像展翅的蝴蝶，一枝能开两三个月，是年宵花里最受欢迎的兰花。", "k": [[43, "紫色蝴蝶兰", 0], [42, "黄色蝴蝶兰", 0]]}, {"n": "水仙", "l": "Narcissus", "f": "石蒜科 水仙属", "t": "1–4 月", "y": "自尊、思念", "d": "希腊神话里，少年纳西索斯爱上自己的倒影，化成了水仙。中国水仙清水就能养；喇叭水仙中间有一个大喇叭形的副冠。", "k": [[46, "白色多花水仙", 0], [59, "橙心喇叭水仙", 0]]}, {"n": "花毛茛", "l": "Ranunculus asiaticus", "f": "毛茛科 毛茛属", "t": "3–5 月", "y": "受欢迎、魅力", "d": "又叫洋牡丹，花瓣极薄、层层叠叠像纸做的，是婚礼捧花的常客。", "k": [[47, "白色花毛茛", 0], [75, "粉色花毛茛", 0], [152, "橙色花毛茛", 1]]}, {"n": "桔梗", "l": "Platycodon grandiflorus", "f": "桔梗科 桔梗属", "t": "6–9 月", "y": "永恒的爱、无望的爱", "d": "花苞鼓起来像个小气球，开成五角星形，花瓣上有细细的脉纹。根可以做菜，朝鲜族的“道拉基”就是桔梗。", "k": [[48, "紫色桔梗", 0]]}, {"n": "风铃草", "l": "Campanula", "f": "桔梗科 风铃草属", "t": "5–7 月", "y": "感谢、温柔的爱", "d": "一朵朵紫色小钟垂在枝头，像一串风铃，欧洲的花园和窗台上很常见。", "k": [[69, "紫色风铃草", 0]]}, {"n": "小苍兰", "l": "Freesia", "f": "鸢尾科 香雪兰属", "t": "2–4 月", "y": "纯洁、天真", "d": "又叫香雪兰，花朵在花茎的一侧排成一排，香味清新甜美，常用来做香水。", "k": [[57, "紫白小苍兰", 0]]}, {"n": "番红花", "l": "Crocus", "f": "鸢尾科 番红花属", "t": "2–4 月", "y": "青春的喜悦", "d": "早春最早钻出雪地的花之一。做香料的“藏红花”就是番红花的红色柱头，非常名贵。", "k": [[62, "紫色番红花", 0], [159, "淡紫番红花", 0]]}, {"n": "风信子", "l": "Hyacinthus orientalis", "f": "天门冬科 风信子属", "t": "3–4 月", "y": "重生的爱（蓝）、浪漫（粉）", "d": "几十朵小花密密地挤成一根花穗，香气浓郁。球根放在水瓶里就能开花，是很好的窗台花。", "k": [[58, "粉色风信子", 0], [60, "蓝色风信子", 0]]}, {"n": "六出花", "l": "Alstroemeria", "f": "六出花科 六出花属", "t": "5–7 月", "y": "期待重逢", "d": "又叫秘鲁百合，六片花瓣中有两片带着虎纹般的条纹。切花能放两三周，非常耐看。", "k": [[63, "粉色六出花", 0], [166, "紫色六出花", 1]]}, {"n": "玉兰", "l": "Yulania", "f": "木兰科 玉兰属", "t": "2–4 月", "y": "报恩、高洁", "d": "先开花后长叶，满树像停着白鸽。白玉兰是上海市花，粉色的叫“二乔玉兰”或紫玉兰。", "k": [[64, "白玉兰", 0], [142, "粉玉兰", 0]]}, {"n": "羽扇豆", "l": "Lupinus", "f": "豆科 羽扇豆属", "t": "4–6 月", "y": "母爱、幸福", "d": "花穗像一座小宝塔，叶子像一把张开的扇子，所以叫羽扇豆，又叫鲁冰花。", "k": [[68, "粉色羽扇豆", 0]]}, {"n": "琉璃苣", "l": "Borago officinalis", "f": "紫草科 琉璃苣属", "t": "5–9 月", "y": "勇气", "d": "蓝色五角星形的小花，可以撒在沙拉里吃，带一点黄瓜的清香。", "k": [[70, "蓝色琉璃苣", 0]]}, {"n": "粉蝶花", "l": "Nemophila menziesii", "f": "紫草科 粉蝶花属", "t": "3–5 月", "y": "到处都是成功", "d": "又叫琉璃唐草，蓝色小花铺满山坡时像一片蓝天，日本的“国营常陆海滨公园”因它出名。", "k": [[108, "蓝色粉蝶花", 1]]}, {"n": "金合欢", "l": "Acacia", "f": "豆科 金合欢属", "t": "2–4 月", "y": "稍纵即逝的快乐、友谊", "d": "一团团毛茸茸的金色小绒球，意大利在三八节有送“含羞草”（其实就是金合欢）的习俗。", "k": [[71, "金合欢", 0]]}, {"n": "大花葱", "l": "Allium giganteum", "f": "石蒜科 葱属", "t": "5–6 月", "y": "聪明、坚定", "d": "是洋葱、大葱的亲戚，几百朵小花组成一个紫色大圆球，高高地举在花茎顶端。", "k": [[72, "紫色大花葱", 0]]}, {"n": "洋桔梗", "l": "Eustoma grandiflorum", "f": "龙胆科 洋桔梗属", "t": "5–9 月", "y": "不变的爱", "d": "名字里有“桔梗”但其实是龙胆科，重瓣品种的样子很像玫瑰，又叫“草原龙胆”，切花非常耐放。", "k": [[74, "深紫洋桔梗", 0], [144, "淡紫洋桔梗", 0], [114, "紫色洋桔梗", 1]]}, {"n": "荷包牡丹", "l": "Lamprocapnos spectabilis", "f": "罂粟科 荷包牡丹属", "t": "4–6 月", "y": "答应我的追求", "d": "一颗颗粉色“爱心”整齐地挂在弯弯的花枝上，英文名叫“滴血的心”。", "k": [[78, "荷包牡丹", 0]]}, {"n": "报春花", "l": "Primula", "f": "报春花科 报春花属", "t": "1–4 月", "y": "初恋、希望", "d": "早春开花，像是来报告春天到了。品种很多，常见黄、白、粉、紫，花心有一个小小的“眼睛”。", "k": [[79, "黄色报春花", 1], [130, "奶黄报春花", 0], [137, "白色报春花", 1], [133, "粉色报春花", 0], [176, "粉色报春花·二", 1]]}, {"n": "香雪球", "l": "Lobularia maritima", "f": "十字花科 香雪球属", "t": "3–6 月", "y": "优美、超越美的价值", "d": "矮矮的一片小白花，凑近有蜂蜜般的香味，常种在花坛边缘。", "k": [[126, "白色香雪球", 1]]}, {"n": "红千层", "l": "Callistemon", "f": "桃金娘科 红千层属", "t": "3–5 月", "y": "热情、温暖", "d": "一根根红色雄蕊排成一个圆柱，样子就像洗瓶子的刷子，英文名就叫“瓶刷子树”。", "k": [[82, "红千层", 0]]}, {"n": "虞美人", "l": "Papaver rhoeas", "f": "罂粟科 罂粟属", "t": "4–6 月", "y": "安慰、怀念", "d": "花瓣薄得像绉纱，风一吹就轻轻颤动。名字来自项羽的爱人虞姬，欧洲用它纪念战争中逝去的人。", "k": [[124, "红色虞美人", 0]]}, {"n": "铁线莲", "l": "Clematis", "f": "毛茛科 铁线莲属", "t": "4–9 月", "y": "高洁、美丽的心", "d": "藤本，茎细得像铁丝却很结实，攀在架子上开满大花，被称为“藤本皇后”。", "k": [[121, "紫色铁线莲", 0], [161, "蓝色铁线莲", 1], [149, "淡蓝紫重瓣铁线莲", 1]]}, {"n": "飞燕草", "l": "Delphinium", "f": "毛茛科 翠雀属", "t": "5–7 月", "y": "清静、轻盈", "d": "小花的样子像一只飞翔的燕子，蓝色非常纯正，常一串串地开在高高的花穗上。", "k": [[154, "蓝色飞燕草", 1]]}, {"n": "牵牛花", "l": "Ipomoea nil", "f": "旋花科 番薯属", "t": "6–10 月", "y": "爱情永固、平凡的美", "d": "清晨开放、中午就合上，所以又叫“朝颜”。喇叭形的花朵顺着藤蔓一路攀爬。", "k": [[128, "蓝紫牵牛花", 0]]}, {"n": "福禄考", "l": "Phlox", "f": "花荵科 天蓝绣球属", "t": "4–9 月", "y": "欢聚一堂", "d": "五片圆圆的花瓣聚成一个个花球，颜色温柔，铺地开放的品种叫“芝樱”。", "k": [[140, "粉色福禄考", 1]]}, {"n": "蓝雪花", "l": "Plumbago auriculata", "f": "白花丹科 白花丹属", "t": "5–11 月", "y": "冷淡、忧郁", "d": "淡蓝色小花一簇簇开，夏天看着就清凉，花期特别长。", "k": [[141, "蓝紫蓝雪花", 1]]}, {"n": "杜鹃", "l": "Rhododendron", "f": "杜鹃花科 杜鹃花属", "t": "3–5 月", "y": "节制、思乡", "d": "又叫映山红，春天开得漫山遍野。传说杜鹃鸟啼血染红了花，所以有“杜鹃啼血”的故事。", "k": [[156, "粉色杜鹃", 1]]}, {"n": "锦葵", "l": "Malva", "f": "锦葵科 锦葵属", "t": "5–10 月", "y": "恩惠、温柔", "d": "花瓣上有深色放射状的纹路，像画上去的一样，田边路旁常能见到。", "k": [[162, "淡紫锦葵", 1]]}, {"n": "萱草", "l": "Hemerocallis", "f": "阿福花科 萱草属", "t": "5–8 月", "y": "忘忧、母爱", "d": "中国的“母亲花”，古人在母亲住的北堂种萱草，所以“萱堂”代指母亲。每朵花只开一天。", "k": [[169, "橙色萱草", 1]]}, {"n": "二月兰", "l": "Orychophragmus violaceus", "f": "十字花科 诸葛菜属", "t": "2–5 月", "y": "谦逊、质朴", "d": "早春在树下铺开一片淡紫色，四片花瓣十字排列。又叫诸葛菜，传说诸葛亮曾拿它充军粮。", "k": [[170, "紫色二月兰", 1]]}, {"n": "蓍草", "l": "Achillea millefolium", "f": "菊科 蓍属", "t": "6–9 月", "y": "治愈、勇气", "d": "很多小白花聚成平顶的花盘，叶子细碎如羽毛。古人用蓍草的茎来占卜。", "k": [[172, "白色蓍草", 1]]}, {"n": "油菜花", "l": "Brassica napus", "f": "十字花科 芸薹属", "t": "3–4 月", "y": "加油、幸福", "d": "春天田野里一望无际的金黄色，四片花瓣排成十字。种子可以榨菜籽油。", "k": [[173, "油菜花", 1]]}, {"n": "香堇菜", "l": "Viola odorata", "f": "堇菜科 堇菜属", "t": "2–4 月", "y": "谦虚、诚实", "d": "三色堇的野生亲戚，花小而香，紫色心形叶子贴地生长。维多利亚时代的人特别喜爱它。", "k": [[174, "紫色香堇菜", 1]]}, {"n": "金鱼草", "l": "Antirrhinum majus", "f": "车前科 金鱼草属", "t": "5–7 月", "y": "清纯、热闹", "d": "轻轻捏一下花的两侧，花口就会张开，像一条金鱼在吐泡泡。", "k": [[175, "橙红金鱼草", 1]]}, {"n": "薰衣草", "l": "Lavandula angustifolia", "f": "唇形科 薰衣草属", "t": "6–8 月", "y": "等待爱情", "d": "一根根紫色花穗带着清新的香气，法国普罗旺斯和新疆伊犁都有大片的薰衣草田。", "k": [[13, "薰衣草", 0], [134, "薰衣草·二", 0]]}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const face=k=>{const b=BB[BBI.charCodeAt(k)-48],bw=b[2]-b[0],bh=b[3]-b[1],x=(k%AC)*184+b[0],y=Math.floor(k/AC)*230+b[1];
+ return `background-size:${AC*184/bw*100}% ${AR*230/bh*100}%;background-position:${x/(AC*184-bw)*100}% ${y/(AR*230-bh)*100}%`};
+const byK={};S.forEach((s,i)=>s.k.forEach(t=>byK[t[0]]={s:i,t}));
+const list=document.getElementById('list'),q=document.getElementById('q'),onlyG=document.getElementById('onlyG'),empty=document.getElementById('empty');
+document.getElementById('idx').innerHTML=S.map((s,i)=>`<a href="#s${i}">${esc(s.n)}</a>`).join('');
+const pool=[5,0,10,43,1,7,45,9];
+document.getElementById('pool').innerHTML=pool.map((k,i)=>`<div class="tl" style="${face(k)};left:${4+i*12}%;bottom:${10+(i%3)*9}%;rotate:${(i%2?1:-1)*(3+i%4*2)}deg;animation-delay:${-i*0.7}s"></div>`).join('');
+function render(){
+ const v=q.value.trim(),g=onlyG.getAttribute('aria-pressed')==='true',num=/^#?\d{1,3}$/.test(v)?+v.replace('#',''):null;let shown=0;
+ list.innerHTML=S.map((s,i)=>{
+  const hitS=!v||num===null&&[s.n,s.l,s.y,s.f].some(x=>x.toLowerCase().includes(v.toLowerCase()));
+  const ks=s.k.filter(t=>(!g||t[2])&&(hitS||(num!==null?t[0]===num:t[1].includes(v))));
+  if(!ks.length)return '';shown++;
+  return `<section class="sp" id="s${i}"><div><h2 class="tt">${esc(s.n)}<small>${esc(s.l)}</small><em>${s.k.length} 块</em></h2>
+<dl><dt>科属</dt><dd>${esc(s.f)}</dd><dt>花期</dt><dd>${esc(s.t)}</dd><dt>花语</dt><dd class="y">${esc(s.y)}</dd></dl><p>${esc(s.d)}</p></div>
+<div class="tg">${ks.map(t=>`<div class="tc"><button class="tile tl" data-k="${t[0]}" style="${face(t[0])}" aria-label="${esc(t[1])}，编号 ${t[0]}"></button><span class="nm">${esc(t[1])}${t[2]?'<span class="gs">推测</span>':''}</span><span class="no">编号 ${t[0]}</span></div>`).join('')}</div></section>`}).join('');
+ empty.hidden=shown>0}
+q.addEventListener('input',render);
+onlyG.addEventListener('click',()=>{onlyG.setAttribute('aria-pressed',onlyG.getAttribute('aria-pressed')==='true'?'false':'true');render()});
+const dlg=document.getElementById('dlg'),dv=document.getElementById('dv');
+list.addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;const k=+b.dataset.k,{s,t}=byK[k],sp=S[s];
+ dv.innerHTML=`<div class="tl" style="${face(k)}"></div><div><h3 class="tt">${esc(t[1])}</h3><div class="no">编号 ${k} · ${esc(sp.n)} ${esc(sp.l)}${t[2]?' <span class="gs">推测</span>':''}</div><p>${esc(sp.d)}</p><p>花期 ${esc(sp.t)} · 花语 <span style="color:var(--rose)">${esc(sp.y)}</span></p></div>`;
+ if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')});
+document.getElementById('dx').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+render();
+}
+</script>
+</body>
+</html>

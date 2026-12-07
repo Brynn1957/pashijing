@@ -166,6 +166,15 @@ button:focus-visible{outline:3px solid var(--mustard);outline-offset:3px}
 .toggles{display:flex;gap:1cqw}
 .tg{font:inherit;font-size:max(13px,1.8cqw);padding:.3em 1em;border-radius:999px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
 .tg[aria-pressed="true"]{background:var(--mint);color:#fff}
+.sndset{display:flex;flex-direction:column;gap:1.2cqw;width:max(240px,40cqw)}
+.sndrow{display:flex;align-items:center;gap:1.2cqw}
+.sndrow .tg{flex:none;min-width:6.5em}
+.sndrow .tg::after{content:' 开';font-size:.85em}.sndrow .tg[aria-pressed="false"]::after{content:' 关'}
+.sndrow input[type=range]{flex:1;min-width:0;height:max(28px,3.6cqw);margin:0;accent-color:var(--ketchup);cursor:pointer;touch-action:none}
+.sndrow input[type=range]:disabled{opacity:.4}
+.sndrow .volv{flex:none;width:2.4em;text-align:right;font-family:var(--font-num);font-weight:800;font-size:max(14px,1.9cqw)}
+.sndpop{position:absolute;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:rgba(36,22,14,.55)}
+.sndpop .panel{padding:2.4cqw 3.6cqw;display:flex;flex-direction:column;align-items:center;gap:1.6cqw}
 
 #scrAlm .pdef{margin-top:auto;font-size:max(11px,1.25cqw);color:#8a6a50;border-top:1px dashed rgba(90,60,40,.3);padding-top:.8cqw}
 #scrAlm .panel{width:min(100%,92cqw);height:100%;max-height:100%;display:flex;flex-direction:column;gap:1cqw;padding:1.6cqw 2cqw;box-sizing:border-box}
@@ -325,8 +334,7 @@ body.app #stage{width:min(100%,calc(100dvh * 1.5625));border-radius:0;box-shadow
       <div class="row">
         <button class="btn small plain" id="btnLvBack">返回</button>
         <button class="tg" id="tgEasy" aria-pressed="false">轻松模式</button>
-        <button class="tg" data-snd="music" aria-pressed="true">音乐</button>
-        <button class="tg" data-snd="sfx" aria-pressed="true">音效</button>
+        <button class="tg sndbtn" id="btnSndSet">🔊 声音</button>
         <button class="btn small alt" id="btnEndless">无尽派对</button>
       </div>
     </section>
@@ -372,10 +380,7 @@ body.app #stage{width:min(100%,calc(100dvh * 1.5625));border-radius:0;box-shadow
     <section class="screen" id="scrPause" hidden>
       <div class="panel">
         <h2>暂停一下</h2>
-        <div class="toggles">
-          <button class="tg" data-snd="music" aria-pressed="true">音乐</button>
-          <button class="tg" data-snd="sfx" aria-pressed="true">音效</button>
-        </div>
+        <div class="sndslot"></div>
         <div class="row">
           <button class="btn" id="btnResume">继续</button>
           <button class="btn small alt" id="btnRestart">重新开始</button>
@@ -383,6 +388,14 @@ body.app #stage{width:min(100%,calc(100dvh * 1.5625));border-radius:0;box-shadow
         </div>
       </div>
     </section>
+
+    <div class="sndpop" id="sndPop" hidden>
+      <div class="panel">
+        <h2>声音</h2>
+        <div class="sndslot"></div>
+        <div class="row"><button class="btn small" id="btnSndOk">好啦</button></div>
+      </div>
+    </div>
 
     <section class="screen" id="scrBye" hidden>
       <div class="panel">
@@ -3490,7 +3503,7 @@ const IS_IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='
 function silentWav(){const n=1600,buf=new Uint8Array(44+n),dv=new DataView(buf.buffer);const w=(o,s)=>{for(let i=0;i<s.length;i++) buf[o+i]=s.charCodeAt(i);};
   w(0,'RIFF');dv.setUint32(4,36+n,true);w(8,'WAVE');w(12,'fmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,8000,true);dv.setUint32(28,8000,true);dv.setUint16(32,1,true);dv.setUint16(34,8,true);w(36,'data');dv.setUint32(40,n,true);buf.fill(128,44);
   let s='';for(let i=0;i<buf.length;i++) s+=String.fromCharCode(buf[i]);return 'data:audio/wav;base64,'+btoa(s);}
-const Snd={ctx:null,sfx:save.sfx!==false,music:save.music!==false,last:{},buf:null,tag:null,warmed:false,
+const Snd={ctx:null,sfx:save.sfx!==false,music:save.music!==false,musVol:save.musVol==null?80:save.musVol,sfxVol:save.sfxVol==null?80:save.sfxVol,last:{},buf:null,tag:null,warmed:false,
   timer:null,nextT:0,step:0,cycle:0,mel:null,mood:'day',duckV:1,comboN:0,comboT:0,
   // cozy lo-fi "吃播" groove: tempo, transpose, and how busy each kind of tasty ASMR sound is
   // 窗外大风大雨（听不见），屋里壁炉噼啪、咖啡冒热气、夜宵、大床——慢、暖、低
@@ -3512,7 +3525,7 @@ const Snd={ctx:null,sfx:save.sfx!==false,music:save.music!==false,last:{},buf:nu
       this.out=c.createGain();this.out.gain.value=2.6;this.out.connect(comp);
       this.rev=c.createConvolver();this.rev.buffer=this.makeIR(3.8,2.0);
       const wet=c.createGain();wet.gain.value=.55;this.rev.connect(wet);wet.connect(this.out);
-      this.musBus=c.createGain();this.musBus.gain.value=this.music?.6:0;this.musBus.connect(this.out);
+      this.musBus=c.createGain();this.musBus.gain.value=this.music?this.mg():0;this.musBus.connect(this.out);
       const ms=c.createGain();ms.gain.value=.95;this.musBus.connect(ms);ms.connect(this.rev);
       // instruments go through a warm, slightly muffled lo-fi filter; the eating-ASMR layer stays crisp and close
       this.musIn=c.createGain();this.musIn.gain.value=1.15;const warm=c.createBiquadFilter();warm.type='lowpass';warm.frequency.value=1400;warm.Q.value=.5;
@@ -3520,7 +3533,7 @@ const Snd={ctx:null,sfx:save.sfx!==false,music:save.music!==false,last:{},buf:nu
       this.ambIn=c.createGain();this.ambIn.gain.value=2.4;const ah=c.createBiquadFilter();ah.type='highpass';ah.frequency.value=140;const al=c.createBiquadFilter();al.type='lowpass';al.frequency.value=3200;al.Q.value=.4;
       this.ambIn.connect(ah);ah.connect(al);al.connect(this.musBus);
       // 音效分两条路：大部分走「柔和」通道（削掉刺耳的高频、多一点混响，听起来软软的）；盐瓶等特色音走原来的明亮通道
-      this.sfxGate=c.createGain();this.sfxGate.gain.value=this.sfx?1.2:0;this.sfxGate.connect(this.out);
+      this.sfxGate=c.createGain();this.sfxGate.gain.value=this.sfx?this.sg():0;this.sfxGate.connect(this.out);
       const ss=c.createGain();ss.gain.value=.36;this.sfxGate.connect(ss);ss.connect(this.rev);
       this.sfxBus=c.createGain();const sl=c.createBiquadFilter();sl.type='lowpass';sl.frequency.value=3600;sl.Q.value=.4;
       const sh=c.createBiquadFilter();sh.type='highshelf';sh.frequency.value=2400;sh.gain.value=-5;
@@ -3543,9 +3556,13 @@ const Snd={ctx:null,sfx:save.sfx!==false,music:save.music!==false,last:{},buf:nu
   },
   resume(){this.unlock();},
   suspend(){if(this.ctx&&this.ctx.state==='running'){try{this.ctx.suspend();}catch(e){}}if(this.tag&&!this.tag.paused) this.tag.pause();},
-  setMusic(on){this.music=on;save.music=on;persist();if(this.musBus) this.musBus.gain.setTargetAtTime(on?.6*this.duckV:0,this.ctx.currentTime,.15);},
-  setSfx(on){this.sfx=on;save.sfx=on;persist();if(this.sfxGate) this.sfxGate.gain.setTargetAtTime(on?1.2:0,this.ctx.currentTime,.05);},
-  duck(v){this.duckV=v;if(this.musBus&&this.music) this.musBus.gain.setTargetAtTime(.6*v,this.ctx.currentTime,.4);},
+  // 音量滑块 0–100，80 是原来的默认响度
+  mg(){return .6*this.duckV*Math.pow(this.musVol/80,1.6);},sg(){return 1.2*Math.pow(this.sfxVol/80,1.6);},
+  setMusic(on){this.music=on;save.music=on;persist();if(this.musBus) this.musBus.gain.setTargetAtTime(on?this.mg():0,this.ctx.currentTime,.15);},
+  setSfx(on){this.sfx=on;save.sfx=on;persist();if(this.sfxGate) this.sfxGate.gain.setTargetAtTime(on?this.sg():0,this.ctx.currentTime,.05);},
+  setMusVol(v){this.musVol=v;save.musVol=v;persist();if(this.musBus&&this.music) this.musBus.gain.setTargetAtTime(this.mg(),this.ctx.currentTime,.08);},
+  setSfxVol(v){this.sfxVol=v;save.sfxVol=v;persist();if(this.sfxGate&&this.sfx) this.sfxGate.gain.setTargetAtTime(this.sg(),this.ctx.currentTime,.05);},
+  duck(v){this.duckV=v;if(this.musBus&&this.music) this.musBus.gain.setTargetAtTime(this.mg(),this.ctx.currentTime,.4);},
   setMood(m){this.mood=m;},
   // ---------- voices ----------
   tone(f,t,dur,vol,type,to,dest,a){const c=this.ctx,o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(to) o.frequency.exponentialRampToValueAtTime(to,t+dur*.85);
@@ -3775,11 +3792,20 @@ const Snd={ctx:null,sfx:save.sfx!==false,music:save.music!==false,last:{},buf:nu
         this.tone(380,t+.12,.1,.16,'sine',1050,0,.003);this.tone(760,t+.12,.07,.05,'triangle',2000,0,.003); // 啵！（弹回来）
         this.nz(t+.12,.04,.06,'bandpass',2400,1.5,0,.002);
         [84,88,91,96].forEach((m,i)=>this.bell(mf(m),t+.2+i*.04,.03,.4,0,(i-1.5)*.25));break;}
-      case 'shojiopen':{ // 拉开「唰————」+ 到边「咚」+ 新年亮晶晶
-        this.nz(t,.62,.08,'bandpass',1500,1,520,.06);this.nz(t,.6,.025,'highpass',3600,.6,0,.1);
-        this.tone(170,t+.66,.12,.14,'sine',80,0,.003);this.nz(t+.66,.04,.08,'bandpass',900,1.5,0,.002);
-        for(let i=0;i<8;i++) this.bell(mf(84+[0,2,4,7,9,12,16,19][i]),t+.12+i*.06,.035,.7,0,(i-3.5)*.15);
-        this.bell(mf(72),t+.1,.05,1.4,0,0);this.bell(mf(79),t+.1,.03,1.4,0,0);break;}
+      case 'shojiopen':{ // 两扇木框纸拉门向左右滑开：轻轻「咔」一下松开 → 木头在轨道上「沙——」地滑（先慢后快再慢）→ 到边「笃」
+        const c=this.ctx,D=.8;
+        for(const side of [-1,1]){const pn=this.pan(this.sfxBus,side*.55),st=t+(side>0?.012:0);
+          this.nz(st,.012,.05,'bandpass',1300,2,0,.001,pn);this.tone(420,st,.03,.03,'triangle',300,pn,.002);           // 咔（门松开）
+          const src=c.createBufferSource();src.buffer=this.buf;const bp=c.createBiquadFilter();bp.type='bandpass';bp.Q.value=1.4;  // 沙——（木框擦着木轨）
+          bp.frequency.setValueAtTime(520,st);bp.frequency.linearRampToValueAtTime(820,st+D*.5);bp.frequency.linearRampToValueAtTime(600,st+D);
+          const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1800;const g=c.createGain();
+          g.gain.setValueAtTime(.0001,st);g.gain.linearRampToValueAtTime(.012,st+D*.25);g.gain.linearRampToValueAtTime(.05,st+D*.5);g.gain.linearRampToValueAtTime(.018,st+D*.82);g.gain.linearRampToValueAtTime(.0001,st+D);
+          src.connect(bp);bp.connect(lp);lp.connect(g);g.connect(pn);src.start(st,Math.random()*1.5);src.stop(st+D+.05);
+          this.nz(st+.05,D*.85,.02,'lowpass',180,.7,0,.25,pn);                                                             // 轨道里低低的「隆」
+          for(let i=0;i<3;i++) this.nz(st+.1+i*(.12+Math.random()*.08),.008,.012,'bandpass',700+Math.random()*300,3,0,.001,pn); // 纸框微微的咯哒
+          this.tone(190,st+D,.09,.09,'sine',150,pn,.002);this.nz(st+D,.035,.05,'bandpass',650,1.8,0,.001,pn);          // 笃（到边）
+        }
+        this.pluck(mf(67),t+D+.05,.035,1.6);this.pluck(mf(72),t+D+.12,.03,1.8);break;}                                 // 门开了，轻轻一声「叮咚」欢迎
       case 'kfdrop': // 大碗从天上掉下来：「咻——」
         this.tone(1500,t,.4,.06,'sine',420,0,.04);this.tone(1510,t,.4,.025,'triangle',430,0,.04);this.nz(t,.42,.07,'bandpass',900,1.2,2600,.15);break;
       case 'whoosh':this.nz(t,.2,.03,'bandpass',1500,1.5,500,.03);break;
@@ -6010,8 +6036,21 @@ function show(id){for(const s of document.querySelectorAll('.screen')) s.hidden=
 function hideScreens(){for(const s of document.querySelectorAll('.screen')) s.hidden=true;}
 function pauseGame(){if(state!=='play') return;state='pause';show('scrPause');syncToggles();Snd.duck(.35);$('btnResume').focus();}
 function resumeGame(){state='play';hideScreens();Snd.resume();Snd.duck(1);}
-function syncToggles(){for(const b of document.querySelectorAll('[data-snd]')) b.setAttribute('aria-pressed',String(b.dataset.snd==='music'?Snd.music:Snd.sfx));}
+// 声音面板：音乐、音效各有开关 + 音量滑块（暂停页和选关页的「声音」里都有）
+for(const slot of document.querySelectorAll('.sndslot')){slot.className='sndset';
+  slot.innerHTML=[['music','音乐'],['sfx','音效']].map(([k,nm])=>'<div class="sndrow"><button class="tg" data-snd="'+k+'" aria-pressed="true">'+nm+'</button><input type="range" min="0" max="100" step="5" data-vol="'+k+'" aria-label="'+nm+'音量"><b class="volv" data-volv="'+k+'"></b></div>').join('');}
+function syncToggles(){
+  for(const b of document.querySelectorAll('[data-snd]')) b.setAttribute('aria-pressed',String(b.dataset.snd==='music'?Snd.music:Snd.sfx));
+  for(const r of document.querySelectorAll('[data-vol]')){const m=r.dataset.vol==='music';r.value=m?Snd.musVol:Snd.sfxVol;r.disabled=false;r.style.opacity=(m?Snd.music:Snd.sfx)?'':'.45';}
+  for(const v of document.querySelectorAll('[data-volv]')) v.textContent=v.dataset.volv==='music'?Snd.musVol:Snd.sfxVol;}
 for(const b of document.querySelectorAll('[data-snd]')) b.onclick=()=>{Snd.unlock();if(b.dataset.snd==='music') Snd.setMusic(!Snd.music);else Snd.setSfx(!Snd.sfx);syncToggles();};
+for(const r of document.querySelectorAll('[data-vol]')) r.oninput=()=>{Snd.unlock();const v=+r.value;
+  if(r.dataset.vol==='music'){if(!Snd.music) Snd.setMusic(true);Snd.setMusVol(v);}else{if(!Snd.sfx) Snd.setSfx(true);Snd.setSfxVol(v);Snd.play('select');}
+  syncToggles();};
+$('btnSndSet').onclick=()=>{Snd.unlock();syncToggles();$('sndPop').hidden=false;};
+$('btnSndOk').onclick=()=>{$('sndPop').hidden=true;};
+$('sndPop').onclick=ev=>{if(ev.target===$('sndPop')) $('sndPop').hidden=true;};
+syncToggles();
 $('btnResume').onclick=resumeGame;
 $('btnRestart').onclick=()=>{const cards=G.cards.map(c=>c.k);startLevel(G.li,cards);};
 $('btnQuit').onclick=()=>{G=null;openLevels();};

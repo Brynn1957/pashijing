@@ -31,6 +31,8 @@ button:focus-visible{outline:2px solid var(--rose2);outline-offset:3px}
 #water,#fx{position:fixed;inset:0;width:100%;height:100%;display:block}
 #fx{pointer-events:none;z-index:40}
 #drift{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#deco{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#deco svg{position:absolute;opacity:.9;filter:blur(.4px) drop-shadow(5px 10px 5px rgba(0,80,100,.28))}
 #drift i{position:absolute;left:0;top:0;will-change:transform}
 #drift .pt{width:18px;height:11px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;filter:drop-shadow(4px 9px 3px rgba(0,90,110,.22))}
 #drift .bb{width:10px;height:10px;border-radius:50%;border:1px solid rgba(255,255,255,.85);background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.9) 0 18%,rgba(255,255,255,.08) 40%,transparent 70%)}
@@ -123,7 +125,7 @@ button:focus-visible{outline:2px solid var(--rose2);outline-offset:3px}
 .stats{font-size:14px;color:var(--ink2);margin-bottom:6px}
 #ld{position:fixed;left:50%;top:50%;z-index:44;transform:translate(-50%,-50%);padding:14px 22px;border-radius:24px;background:rgba(255,255,255,.88);border:1px solid #fff;box-shadow:0 10px 26px rgba(0,80,100,.2);font-size:16px;color:#0d4f5c;text-align:center;display:none}
 #ld.on{display:block}#ld i{display:block;height:6px;margin-top:10px;border-radius:3px;background:linear-gradient(90deg,#5fd3e0,#ff8fb4) 0 0/var(--p,0%) 100% no-repeat,rgba(0,120,140,.12)}
-#toast{position:fixed;left:50%;top:40%;z-index:45;transform:translate(-50%,-50%) scale(.9);padding:10px 18px;border-radius:22px;background:rgba(255,255,255,.85);border:1px solid #fff;box-shadow:0 10px 26px rgba(0,80,100,.2);font-size:15px;opacity:0;pointer-events:none;transition:.3s;white-space:nowrap;max-width:90vw}
+#toast{position:fixed;left:50%;top:40%;z-index:45;transform:translate(-50%,-50%) scale(.9);padding:10px 18px;border-radius:22px;background:rgba(255,255,255,.85);border:1px solid #fff;box-shadow:0 10px 26px rgba(0,80,100,.2);font-size:15px;opacity:0;pointer-events:none;transition:.3s;width:max-content;max-width:86vw;text-align:center;line-height:1.5}
 #toast.on{opacity:1;transform:translate(-50%,-50%)}
 @media (prefers-reduced-motion:reduce){.tile.in{animation-duration:.01s}.deco .tile{animation:none}}
 
@@ -160,6 +162,7 @@ button:focus-visible{outline:2px solid var(--rose2);outline-offset:3px}
 </head>
 <body>
 <canvas id="water"></canvas>
+<div id="deco"></div>
 <div id="drift"></div>
 <div id="app">
  <div id="top">
@@ -337,6 +340,24 @@ void main(){
  return{resize,ripple(x,y,s=1){rip.set([x*sc,(innerHeight-y)*sc,now(),s],ri*4);ri=(ri+1)%8}};
 })();
 
+/* ---------- starfish and little shells resting on the pool floor ---------- */
+(()=>{
+ const star=(id,c0,c1,c2)=>{let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?17:46;d+=(i?'L':'M')+(50+r*Math.cos(a)).toFixed(1)+' '+(50+r*Math.sin(a)).toFixed(1)}
+  let dots='';for(let i=0;i<5;i++){const a=-Math.PI/2+i*Math.PI*2/5;for(const r of [14,24,33])dots+=`<circle cx="${(50+r*Math.cos(a)).toFixed(1)}" cy="${(50+r*Math.sin(a)).toFixed(1)}" r="${(4.2-r/12).toFixed(1)}" fill="${c2}"/>`}
+  return `<svg viewBox="0 0 100 100"><defs><radialGradient id="${id}" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="${c0}"/><stop offset="1" stop-color="${c1}"/></radialGradient></defs><path d="${d}Z" fill="url(#${id})" stroke="url(#${id})" stroke-width="13" stroke-linejoin="round"/>${dots}<circle cx="50" cy="50" r="4" fill="${c2}"/></svg>`};
+ const scallop=(id,c0,c1,c2)=>{let rib='';for(let i=0;i<9;i++){const a=Math.PI*(.12+.76*i/8);rib+=`<path d="M50 84 L${(50-44*Math.cos(a)).toFixed(1)} ${(80-60*Math.sin(a)).toFixed(1)}" stroke="${c2}" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>`}
+  return `<svg viewBox="0 0 100 100"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c0}"/><stop offset="1" stop-color="${c1}"/></linearGradient></defs><path d="M50 86 C30 84 8 66 6 44 C9 34 16 29 22 26 C26 18 34 14 41 16 C45 12 55 12 59 16 C66 14 74 18 78 26 C84 29 91 34 94 44 C92 66 70 84 50 86Z" fill="url(#${id})"/>${rib}<path d="M38 84 L44 94 L56 94 L62 84Z" fill="${c1}"/><path d="M30 30 C38 22 46 22 52 24" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"/></svg>`};
+ const cowrie=(id,c0,c1)=>`<svg viewBox="0 0 100 100"><defs><radialGradient id="${id}" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="${c0}"/><stop offset="1" stop-color="${c1}"/></radialGradient></defs><ellipse cx="50" cy="50" rx="30" ry="42" fill="url(#${id})"/><path d="M50 16 C44 36 44 64 50 84" stroke="${c1}" stroke-width="3" fill="none" stroke-linecap="round"/>${[26,36,46,56,66,76].map(y=>`<path d="M${46.5+Math.abs(y-50)/12} ${y}h-5M${53.5-Math.abs(y-50)/12} ${y}h5" stroke="${c1}" stroke-width="2" stroke-linecap="round" opacity=".7"/>`).join('')}<ellipse cx="40" cy="34" rx="7" ry="11" fill="#fff" opacity=".55"/></svg>`;
+ const items=[
+  [star('dg1','#ffc08a','#ef6a4a','#ffe6cf'),{left:'2%',top:'23%'},58,-18],
+  [scallop('dg2','#fff3ec','#f7a9b8','#d9788f'),{right:'27%',bottom:'10.5%'},40,14],
+  [cowrie('dg3','#ffe7c4','#c98a5a'),{left:'6%',bottom:'15%'},30,-35],
+  [star('dg4','#ffb3cf','#c45a9a','#ffe0ef'),{right:'3%',bottom:'12%'},52,30],
+  [scallop('dg5','#fffaf0','#ffd29a','#d49a5a'),{left:'24%',bottom:'10.5%'},32,-12],
+  [cowrie('dg6','#fde0ec','#b97a95'),{right:'18%',top:'24%'},24,50]];
+ const box=$('#deco');for(const [svg,pos,w,rot] of items){box.insertAdjacentHTML('beforeend',svg);const e=box.lastElementChild;Object.assign(e.style,pos);e.style.width=w+'px';e.style.height=w+'px';e.style.transform=`rotate(${rot}deg)`}
+})();
+
 /* ---------- petals and bubbles drifting on the surface ---------- */
 (()=>{
  const box=$('#drift');const items=[];const r=Math.random;
@@ -505,7 +526,7 @@ function genLevel(lv,aspect,maxC=14,maxR=12){
  const cap=Math.ceil(N/wsum(cf.layers)/.66);let R=Math.max(3,Math.ceil(Math.sqrt(cap/(aspect*TR)))),C=Math.max(3,Math.round(cap/R));
  C=Math.min(C,14,maxC);R=Math.min(R,12,maxR);
  // keep the blocks big on a phone: when the footprint is capped, stack higher instead of spreading wider
- while(cf.layers<24&&N/wsum(cf.layers)>C*R*.6)cf.layers++;
+ while(cf.layers<30&&N/wsum(cf.layers)>C*R*.6)cf.layers++;
  let g=null;
  for(let grow=0;!g&&grow<16;grow++){for(let t=0;!g&&t<30;t++)g=tryGen(cf,C,R,rng);if(!g){if(grow%2===0&&C<16)C++;else R++}}
  // trim the grid to the stack's real footprint so the board fills the screen
@@ -544,8 +565,8 @@ function slotPos(i){const s=slots[i];return{left:s.offsetLeft,top:s.offsetTop}}
 function layout(){
  sizeTray();if(!G)return;
  const bw=board.clientWidth,bh=board.clientHeight,pad=8;
- const L=G.L;const u=Math.min((bw-pad*2)/(G.GW+.3+L*.09),(bh-pad*2)/(G.GH*TR+.5+L*.14));
- const dl=u*.09,dt=u*.14;const W=G.GW*u+L*dl,H=G.GH*TR*u+L*dt;
+ const L=G.L,ko=Math.min(1,10/L);const u=Math.min((bw-pad*2)/(G.GW+.3+L*.09*ko),(bh-pad*2)/(G.GH*TR+.5+L*.14*ko));
+ const dl=u*.09*ko,dt=u*.14*ko;const W=G.GW*u+L*dl,H=G.GH*TR*u+L*dt;
  geo={...geo,u,tw:2*u*.97,th:2*u*TR*.97,dl,dt};
  stage.style.left=(bw-W)/2+L*dl+'px';stage.style.top=(bh-H)/2+L*dt+'px';
  stage.style.setProperty('--tw',geo.tw+'px');stage.style.setProperty('--th',geo.th+'px');
@@ -575,9 +596,9 @@ function start(lv,quiet){
  if(G){for(const t of G.tiles)t.el&&t.el.remove()}
  trayT.innerHTML='';flyL.innerHTML='';busy=false;queued=null;
  if(G)G.cap=4;slots[4].classList.remove('on');sizeTray();
- // blocks at least ~66 px wide: cap the footprint to what fits the board at that size
- const bw=board.clientWidth,bh=board.clientHeight,a=Math.max(.4,bw/Math.max(1,bh)),L0=cfg(lv).layers,U=34;
- const mC=Math.max(3,Math.floor(((bw-16)/U-.3-L0*.09)/2)),mR=Math.max(3,Math.floor(((bh-16)/U-.5-L0*.14)/(2*TR)));
+ // blocks at least ~80 px wide: cap the footprint to what fits the board at that size
+ const bw=board.clientWidth,bh=board.clientHeight,a=Math.max(.4,bw/Math.max(1,bh)),L0=cfg(lv).layers,U=40;
+ const mC=Math.max(4,Math.floor(((bw-16)/U-.3-Math.min(.9,L0*.09))/2)),mR=Math.max(4,Math.floor(((bh-16)/U-.5-Math.min(1.4,L0*.14))/(2*TR)));
  const g=genLevel(lv,a,mC,mR);G={...g,lv,rm:new Array(g.N).fill(false),tray:[],hist:[],undo:g.cf.aids,hint:g.cf.aids,used:0,cleared:0,state:'play',t0:Date.now(),cap:4,uses:{shuffle:0},combo:0,lastM:0,comboPts:0,maxCombo:0};
  store.set('cur',lv);
  const dts=[];for(const t of G.tiles){const e=newTile(t);e.classList.add('in');const dd=t.l*Math.min(.12,1.9/G.L)+Math.random()*.18;dts.push(dd+.24);e.style.setProperty('--d',dd.toFixed(2)+'s');e.addEventListener('animationend',ev=>{if(ev.animationName==='drop')e.classList.remove('in')});stage.appendChild(e)}

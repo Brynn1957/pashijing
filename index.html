@@ -3573,6 +3573,11 @@ const Snd={ctx:null,sfx:save.sfx!==false,music:save.music!==false,musVol:save.mu
       this.sfxBus.connect(sl);sl.connect(sh);sh.connect(this.sfxGate);
       this.brightBus=c.createGain();const sw=c.createBiquadFilter();sw.type='lowpass';sw.frequency.value=7000;this.brightBus.connect(sw);sw.connect(this.sfxGate);
       const n=c.sampleRate*3;this.buf=c.createBuffer(1,n,c.sampleRate);const d=this.buf.getChannelData(0);for(let i=0;i<n;i++) d[i]=Math.random()*2-1;
+      // 摩擦用的「颗粒」噪声：很多大小不一的细小咔哒（大多很轻，偶尔一颗大的），底下垫一点点沙沙声
+      {const sr=c.sampleRate,fn=sr*2.5|0,R=Math.random;this.fric=c.createBuffer(1,fn,sr);const fd=this.fric.getChannelData(0);
+        for(let i=0;i<fn;i++) fd[i]=(R()*2-1)*.05;
+        for(let i=0;i<fn;){const L=2+(R()*R()*26|0),a=Math.pow(R(),3)*(R()<.5?-1:1);for(let k=0;k<L&&i+k<fn;k++) fd[i+k]+=a*(R()*2-1)*Math.exp(-k/(L*.4));i+=1+(-Math.log(1-R())*sr/1100|0);}
+        let e=0;for(let i=0;i<fn;i++) e+=fd[i]*fd[i];const k=.25/Math.sqrt(e/fn);for(let i=0;i<fn;i++) fd[i]*=k;}
     }catch(e){this.ctx=null;}
   },
   makeIR(dur,decay){const c=this.ctx,n=Math.floor(c.sampleRate*dur),b=c.createBuffer(2,n,c.sampleRate);
@@ -3611,6 +3616,15 @@ const Snd={ctx:null,sfx:save.sfx!==false,music:save.music!==false,musVol:save.mu
       o.frequency.setValueAtTime(f0*m*1.04,t);o.frequency.exponentialRampToValueAtTime(f0*m,t+.018);
       g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol*a,t+.0015);g.gain.exponentialRampToValueAtTime(.0001,t+dec*d);o.connect(g);g.connect(out);o.start(t);o.stop(t+dec*d+.03);}
     this.nz(t,dec*.35,vol*.9,'bandpass',f0*1.02,9,0,.001,out);this.nz(t,.005,vol*.5,'bandpass',f0*4.5,1.3,0,.0006,out);},
+  // 硬东西（石头、瓷砖）的「嗑」：几个很短的不成倍数的共振
+  knock(t,f0,vol,dec,out,M){const c=this.ctx;
+    for(const [m,a,d] of M){const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f0*m;
+      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol*a,t+.001);g.gain.exponentialRampToValueAtTime(.0001,t+dec*d);o.connect(g);g.connect(out);o.start(t);o.stop(t+dec*d+.03);}},
+  // 摩擦声「沙沙…咔哧」：用一段预先做好的「细碎颗粒」噪声，过一个滤波器再包个起伏，像布纹、棉签贴着耳朵蹭
+  rub(t,dur,vol,freq,q,out,rate,a){const c=this.ctx,s=c.createBufferSource();s.buffer=this.fric;s.playbackRate.value=rate||1;
+    const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=freq;f.Q.value=q||.7;const g=c.createGain();a=a||dur*.35;
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    s.connect(f);f.connect(g);g.connect(out||this.cur||this.sfxBus);s.start(t,Math.random()*1.8);s.stop(t+dur+.05);},
   // kalimba / music box: sine + a quickly fading bright partial
   pluck(f,t,vol,dec,dest,p,gl){const c=this.ctx;let out=dest||this.cur||this.sfxBus;if(p) out=this.pan(out,p);const sf=this.soft!==false,at=sf?.009:.005;
     for(const [m,amp,dm] of (sf?[[1,1,1],[2,.1,.45],[4.07,.06,.15]]:[[1,1,1],[2,.12,.45],[4.07,.22,.18]])){const o=c.createOscillator(),g=c.createGain();o.type='sine';if(gl){o.frequency.setValueAtTime(f*m*.94,t);o.frequency.exponentialRampToValueAtTime(f*m,t+.09);}else o.frequency.value=f*m;
@@ -3724,31 +3738,43 @@ const Snd={ctx:null,sfx:save.sfx!==false,music:save.music!==false,musVol:save.mu
         const sc=[76,79,81,84,86,88,91,93,96,98,100],m=sc[this.comboN];
         this.pluck(mf(m),t,.14,.8,0,pn());this.bell(mf(m+12),t+.06,.05,.6,0,pn());this.bell(mf(m+19),t+.13,.025,.5,0,pn());break;}
       case 'place':{ // 把美食放到格子上：落地那一下（时间对上落地动画），放在什么上面就是什么声音
-        const R=Math.random,w=O.w||0,t0=t+.09,out=O.p?this.pan(this.sfxBus,O.p):this.sfxBus;
-        if(O.surf==='tray'){ // 漂在池塘上的红木托盘：「笃」一声实木闷响 → 托盘被压得往下一沉「咕噗」→ 水轻轻拍两下托盘边
-          const j=.94+R()*.12,f0=(330-70*w)*j;
-          this.tone(120-25*w,t0,.08+.05*w,.14+.1*w,'sine',62,out,.002);          // 压下去的那点重量
-          this.wood(t0,f0,.115+.035*w,.16+.06*w,out);                               // 红木的「笃」
+        const R=Math.random,w=O.w||0,t0=t+.09,j=.95+R()*.1,sf=O.surf||'ground';
+        const out=O.p?this.pan(this.sfxBus,O.p):this.sfxBus,brt=O.p?this.pan(this.brightBus,O.p):this.brightBus;
+        if(sf==='tray'||sf==='wood'){ // 红木托盘 / 木桌：「笃」一声实木闷响
+          const f0=(330-70*w)*j;
+          this.tone(sf==='wood'?140-30*w:120-25*w,t0,.08+.05*w,sf==='wood'?.17+.1*w:.14+.1*w,'sine',62,out,.002); // 压下去的那点重量
+          this.wood(t0,f0,.115+.035*w,.16+.06*w,out);                               // 实木的「笃」
           if(R()<.55) this.wood(t0+.012+R()*.01,f0*(1.18+R()*.1),.022,.08,out);    // 碗底没完全放平，又轻轻磕一下
-          this.nz(t0+.015,.09+.05*w,.05+.04*w,'lowpass',420,.7,170,.012,out);      // 托盘往水里一沉「噗」
-          const nb=1+(R()<.5?1:0)+(w>.5?1:0);
-          for(let k=0;k<nb;k++){const bf=300+R()*260-80*w;this.tone(bf,t0+.05+k*(.05+R()*.06),.04+R()*.03,.022+R()*.012,'sine',bf*(1.7+R()*.7),out,.003);} // 冒出来的小气泡「啵」
-          const lap=.038+.03*w,lt=t0+.06+R()*.03,per=.24+.08*w+R()*.06;
-          for(let k=0;k<3;k++){const v=[1,.55,.28][k];this.nz(lt+k*per,.2+.06*w,lap*v,'bandpass',(820+R()*240)*(1-.1*k),1.1,380+R()*80,.05,out); // 托盘一上一下晃，水拍着边「哗…哗…」
-            if(R()<.5){const bf=380+R()*300;this.tone(bf,lt+k*per+.04+R()*.1,.03,.014*v,'sine',bf*1.8,out,.003);}}           // 水里偶尔「咕」一个小泡
-          if(R()<.35) this.wood(lt+per*1.1,f0*1.6,.008,.05,out);                    // 晃的时候碗和托盘又碰了一下，很轻
-        } else if(O.surf==='cloth'){ // 野餐布 / 花布 / 桌布 / 地毯：像拍在软垫上「嘭！」——干脆利落、回弹一下「噗叽」，很解压
-          const j=.95+R()*.1,lw=1-.15*w;
-          this.nz(t0,.004,.03,'bandpass',2600*j,1.2,0,.0006,out);                   // 碰到布面那一下很轻的「嗒」，让声音有个干脆的头
-          this.tone(260*j*lw,t0,.11+.04*w,.27,'sine',85*j,out,.002);                 // 「嘭」：音高很快往下掉，短而有弹性，不拖尾巴
-          this.tone(500*j*lw,t0,.05,.085,'sine',280*j,out,.002);                     // 中频的「嘭」字，手机小喇叭也听得清
-          this.nz(t0+.002,.07,.1,'bandpass',1300*j,.9,480,.003,out);                  // 布被压下去，空气「噗」地挤出来
-          this.nz(t0,.05,.075,'lowpass',700*j,.7,0,.002,out);
-          const bt=t0+.095+R()*.015,bf=(360-60*w)*j;
-          this.tone(bf,bt,.055,.05-.015*w,'sine',bf*(1.7+R()*.2),out,.006);         // 美食回弹起来「噗叽~」（对上弹回去的动画）
-          this.tone(210*j*lw,t0+.21,.06,.04,'sine',120,out,.004);                     // 最后轻轻落稳
-        } else { // 其它地面：还是那一下软软的「嘭」，每次略有一点点不一样
-          const j=.95+R()*.1;this.tone(175*j*(1-.12*w),t0,.17+.05*w,.28,'sine',52*j,out);this.nz(t0,.06,.11,'lowpass',420*j,0,0,0,out);}
+          if(sf==='tray'){ // 托盘漂在池塘上：被压得往下一沉「咕噗」→ 水轻轻拍两下托盘边
+            this.nz(t0+.015,.09+.05*w,.05+.04*w,'lowpass',420,.7,170,.012,out);
+            const nb=1+(R()<.5?1:0)+(w>.5?1:0);
+            for(let k=0;k<nb;k++){const bf=300+R()*260-80*w;this.tone(bf,t0+.05+k*(.05+R()*.06),.04+R()*.03,.022+R()*.012,'sine',bf*(1.7+R()*.7),out,.003);} // 冒出来的小气泡「啵」
+            const lap=.038+.03*w,lt=t0+.06+R()*.03,per=.24+.08*w+R()*.06;
+            for(let k=0;k<3;k++){const v=[1,.55,.28][k];this.nz(lt+k*per,.2+.06*w,lap*v,'bandpass',(820+R()*240)*(1-.1*k),1.1,380+R()*80,.05,out); // 托盘一上一下晃，水拍着边「哗…哗…」
+              if(R()<.5){const bf=380+R()*300;this.tone(bf,lt+k*per+.04+R()*.1,.03,.014*v,'sine',bf*1.8,out,.003);}}           // 水里偶尔「咕」一个小泡
+            if(R()<.35) this.wood(lt+per*1.1,f0*1.6,.008,.05,out);                  // 晃的时候碗和托盘又碰了一下，很轻
+          }
+        } else if(sf==='cloth'){ // 野餐布 / 花布 / 桌布 / 花毯：软软的「嘭」+ 贴着耳朵的布面摩擦声「唰…沙沙…咔哧」，像采耳那种
+          const lw=1-.15*w;this.soft=false;
+          this.tone(230*j*lw,t0,.09+.03*w,.2,'sine',85*j,out,.002);                  // 软软的「嘭」，短，不拖尾
+          this.tone(480*j*lw,t0,.04,.05,'sine',280*j,out,.002);
+          this.nz(t0+.002,.05,.065,'bandpass',1100*j,.9,500,.003,out);               // 布被压下去「噗」
+          this.rub(t0,.16+.05*w,.14+.05*w,2900*j,.8,brt,.95+R()*.15,.012);         // 布纹被压着蹭了一下「唰」
+          this.rub(t0+.004,.12,.07+.03*w,1500*j,.9,out,1,.01);                       // 底下那层厚一点的「沙」
+          this.rub(t0+.075+R()*.02,.15,.085,3500*j,1,brt,1.1+R()*.15,.055);          // 回弹的时候布又蹭回去「沙~」
+          const nc=3+(R()*4|0)+(w>.5?2:0);let ct=t0+.17+R()*.03;                     // 落稳时几下细细的「咔哧咔哧」
+          for(let k=0;k<nc;k++){const v=(.03+R()*.03)*(1-k/nc*.6);this.nz(ct,.0015+R()*.003,v,'bandpass',2400+R()*2200,1.4,0,.0004,brt);ct+=.014+R()*.035;}
+        } else if(sf==='stone'||sf==='tile'){ // 石板 / 青砖 / 瓷砖 / 大理石：硬地面，清脆的「嗑」，碗还会弹一两下「嗒嗒」
+          const st=sf==='stone';this.soft=false;
+          const f0=(st?780-120*w:1350-160*w)*j,M=st?[[1,1,1],[1.62,.5,.6],[2.45,.3,.4],[3.7,.15,.25]]:[[1,1,1],[2.32,.35,.55],[3.86,.15,.3]];
+          const hit=(tt,v)=>{this.nz(tt,.004,(st?.1:.09)*v,'bandpass',(st?3300:4600)*j,1.3,0,.0005,brt);this.knock(tt,f0,(st?.09:.08)*v,st?.05:.075,brt,M);};
+          this.tone((st?170:200)-40*w,t0,.05+.03*w,.1+.08*w,'sine',st?75:95,out,.002); // 底下一点点分量
+          hit(t0,1);
+          if(st) this.rub(t0+.004,.06,.016,4200*j,1,brt,1,.004);                    // 石面粗粗的，蹭出一点点沙粒声
+          const n=w>.6?1:(R()<.6?2:1);let bt=t0+.032+R()*.014,gap=.022+R()*.008,v=.32;  // 弹起来又落下「嗒…嗒」，一次比一次快、一次比一次轻
+          for(let k=0;k<n;k++){hit(bt,v);bt+=gap;gap*=.6;v*=.4;}
+        } else { // 其它地面（榻榻米、芭蕉叶、荷叶、黄土…）：还是那一下软软的「嘭」，每次略有一点点不一样
+          this.tone(175*j*(1-.12*w),t0,.17+.05*w,.28,'sine',52*j,out);this.nz(t0,.06,.11,'lowpass',420*j,0,0,0,out);}
         break;}
       case 'pickadd':{ // 选关页把美食加进出战队伍：保持原来的「嗖——咚！叮咚~」
         this.nz(t,.09,.05,'bandpass',2600,1.4,700,.01);
@@ -5040,9 +5066,10 @@ function update(dt){
 }
 // 放下美食时的落地反馈：地面涟漪 + 小星星 + 扣掉的盐晶数（和落地动画同一刻出现）
 // 放置音效的参数：放在什么上面（池塘里的红木托盘 / 普通地面）、这道菜有多「沉」、在左边还是右边
-const CLOTH_THEMES={0:1,20:1,22:1,24:1};  // 铺着布的关卡：野餐布、东北花布炕、云贵蜡染桌布、新疆花毯
+// 每个场景的地面是什么材质：布（野餐布、东北花布炕、云贵蜡染桌布、新疆花毯）、木头桌面、石板青砖、瓷砖大理石
+const SURF={0:'cloth',20:'cloth',22:'cloth',24:'cloth',2:'wood',3:'wood',5:'wood',10:'wood',12:'wood',11:'stone',14:'stone',15:'stone',16:'stone',17:'stone',23:'stone',1:'tile',7:'tile',8:'tile',9:'tile',25:'tile'};
 function placeSnd(k,r,col){const f=FOODS[k]||{},hp=Math.min(f.hp||300,4000);
-  return{surf:G.stream&&G.plates&&G.plates[r]&&G.plates[r][col]?'tray':CLOTH_THEMES[G.theme]?'cloth':'ground',w:clamp(Math.log(hp/300)/Math.log(4000/300),0,1),p:(col/(COLS-1)-.5)*.6};}
+  return{surf:G.stream&&G.plates&&G.plates[r]&&G.plates[r][col]?'tray':SURF[G.theme]||'ground',w:clamp(Math.log(hp/300)/Math.log(4000/300),0,1),p:(col/(COLS-1)-.5)*.6};}
 function placeFx(r,col,cost){const x=cellX(col),y=rowY(r);
   addP({x,y:y+2,t:-.1,life:.5,shape:'shock',size:78,color:'rgba(255,255,255,.95)'});
   addP({x,y:y+2,t:-.1,life:.65,shape:'shock',size:50,color:'rgba(255,210,60,.9)'});

@@ -12,7 +12,6 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
-<link rel="preload" href="tiles.webp" as="image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
@@ -70,7 +69,7 @@ button:focus-visible{outline:2px solid var(--rose2);outline-offset:3px}
 /* crystal blocks: body (shadow, thickness, clear fill) / flower / cover tint / faceted frame */
 .tile{position:absolute;width:var(--tw);height:var(--th);touch-action:none}
 .tile::before{content:"";position:absolute;left:8%;right:8%;top:6%;bottom:4%;border-radius:16%;box-shadow:calc(var(--tw)*.07) calc(var(--tw)*.16) calc(var(--tw)*.16) rgba(0,70,100,.42);pointer-events:none}
-.tile .f{position:absolute;inset:0;background-image:url(tiles.webp);background-size:1600% 1200%;background-repeat:no-repeat;transition:filter .3s}
+.tile .f{position:absolute;inset:0;background-image:var(--atlas,none);background-size:1600% 1200%;background-repeat:no-repeat;transition:filter .3s}
 .tile.cv .f{filter:brightness(.58) saturate(.75)}
 .tile.in{animation:drop .55s cubic-bezier(.2,1.25,.4,1) both;animation-delay:var(--d)}
 .tile.drag{z-index:100000!important}
@@ -122,6 +121,8 @@ button:focus-visible{outline:2px solid var(--rose2);outline-offset:3px}
 .stars svg.off{filter:none}
 .stars svg.off path{fill:rgba(255,255,255,.55);stroke:rgba(11,67,80,.18)}
 .stats{font-size:14px;color:var(--ink2);margin-bottom:6px}
+#ld{position:fixed;left:50%;top:50%;z-index:44;transform:translate(-50%,-50%);padding:14px 22px;border-radius:24px;background:rgba(255,255,255,.88);border:1px solid #fff;box-shadow:0 10px 26px rgba(0,80,100,.2);font-size:16px;color:#0d4f5c;text-align:center;display:none}
+#ld.on{display:block}#ld i{display:block;height:6px;margin-top:10px;border-radius:3px;background:linear-gradient(90deg,#5fd3e0,#ff8fb4) 0 0/var(--p,0%) 100% no-repeat,rgba(0,120,140,.12)}
 #toast{position:fixed;left:50%;top:40%;z-index:45;transform:translate(-50%,-50%) scale(.9);padding:10px 18px;border-radius:22px;background:rgba(255,255,255,.85);border:1px solid #fff;box-shadow:0 10px 26px rgba(0,80,100,.2);font-size:15px;opacity:0;pointer-events:none;transition:.3s;white-space:nowrap;max-width:90vw}
 #toast.on{opacity:1;transform:translate(-50%,-50%)}
 @media (prefers-reduced-motion:reduce){.tile.in{animation-duration:.01s}.deco .tile{animation:none}}
@@ -179,7 +180,7 @@ button:focus-visible{outline:2px solid var(--rose2);outline-offset:3px}
 </div>
 <div id="fly"></div>
 <canvas id="fx"></canvas>
-<div id="toast"></div>
+<div id="toast"></div><div id="ld"><span>水晶花正在浮上来…</span><i></i></div>
 <div id="ov" class="on">
  <section class="pn on" id="pHome">
   <div class="deco" id="deco"></div>
@@ -560,7 +561,17 @@ function hud(){$('#lvl').textContent=`第 ${G.lv} 关`;$('#left').textContent=`�
  slots.forEach((s,i)=>s.classList.toggle('empty',i>=G.tray.length));trayEl.classList.toggle('warn',G.tray.length===G.cap-1&&G.state==='play')}
 function setB(sel,n){const b=$(sel),e=b.querySelector('b');if(n===null){e.textContent='✓';e.className='';b.disabled=true;return}b.disabled=false;e.textContent=n>0?n:'+';e.className=n>0?'':'buy'}
 
+/* the flower atlas is big: deal only once it is really here, retry when the network drops it, and show progress */
+const ATLAS={ok:false,wait:null};
+(function loadAtlas(n=0){const ld=$('#ld'),bar=ld.querySelector('i'),txt=ld.querySelector('span');
+ const done=url=>{const im=new Image();im.onload=()=>{const f=()=>{document.documentElement.style.setProperty('--atlas',`url("${url}")`);ATLAS.ok=true;ld.classList.remove('on');if(ATLAS.wait){const w=ATLAS.wait;ATLAS.wait=null;start(w[0],w[1])}};im.decode?im.decode().then(f,f):f()};im.onerror=()=>retry();im.src=url};
+ const retry=()=>{txt.textContent='网络有点慢，正在重新加载水晶花…';setTimeout(()=>loadAtlas(n+1),Math.min(5000,800*(n+1)))};
+ if(!window.fetch||!window.ReadableStream){done('tiles.webp'+(n?'?r='+n:''));return}
+ fetch('tiles.webp'+(n?'?r='+n:''),{cache:n?'reload':'default'}).then(r=>{if(!r.ok||!r.body)throw 0;const tot=+r.headers.get('content-length')||1852596,rd=r.body.getReader(),parts=[];let got=0;
+  const pump=()=>rd.read().then(({done:d,value})=>{if(d){done(URL.createObjectURL(new Blob(parts,{type:'image/webp'})));return}parts.push(value);got+=value.length;const pc=Math.min(99,Math.round(got/tot*100));bar.style.setProperty('--p',pc+'%');if(!ATLAS.ok)txt.textContent=`水晶花正在浮上来… ${pc}%`;return pump()});
+  return pump()}).catch(retry)})();
 function start(lv,quiet){
+ if(!ATLAS.ok){ATLAS.wait=[lv,quiet];$('#ld').classList.add('on');return}
  if(G){for(const t of G.tiles)t.el&&t.el.remove()}
  trayT.innerHTML='';flyL.innerHTML='';busy=false;queued=null;
  if(G)G.cap=4;slots[4].classList.remove('on');sizeTray();

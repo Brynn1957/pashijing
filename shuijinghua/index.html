@@ -74,7 +74,7 @@ button:focus-visible{outline:2px solid var(--rose2);outline-offset:3px}
 .tile::before{content:"";position:absolute;left:8%;right:8%;top:6%;bottom:4%;border-radius:16%;box-shadow:calc(var(--tw)*.07) calc(var(--tw)*.16) calc(var(--tw)*.16) rgba(0,70,100,.26);pointer-events:none}
 /* light from the lamp below glowing up through the crystal */
 #stage .tile::after{content:"";position:absolute;left:5%;right:5%;top:4%;bottom:3%;border-radius:14%;pointer-events:none;background:radial-gradient(ellipse 75% 55% at 50% 100%,rgba(255,247,222,.42),rgba(255,247,222,.12) 55%,rgba(255,247,222,0) 80%),radial-gradient(ellipse 60% 40% at 50% 0,rgba(255,255,255,.14),rgba(255,255,255,0))}
-.tile .f{position:absolute;inset:0;background-image:var(--atlas,none);background-size:1600% 1200%;background-repeat:no-repeat;transition:filter .3s}
+.tile .f{position:absolute;inset:0;background-image:var(--atlas,none);background-repeat:no-repeat;transition:filter .3s}
 .tile.cv .f{filter:brightness(.8) saturate(.88)}
 .tile.in{animation:drop .55s cubic-bezier(.2,1.25,.4,1) both;animation-delay:var(--d)}
 .tile.drag{z-index:100000!important}
@@ -258,7 +258,10 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TOP=(()=>{try{return window.top===window.self}catch(e){return false}})();
 function rngOf(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function shuffle(a,r){for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function face(k){return `background-position:${(k%AC)/(AC-1)*100}% ${Math.floor(k/AC)/(AR-1)*100}%`}
+// each crystal block is drawn at a slightly different size inside its atlas cell: crop to the block so every tile is the same size
+const BB=[[13,0,170,230],[8,1,176,230],[3,1,181,230],[3,1,180,229],[1,9,183,221],[1,9,183,220],[1,18,183,212],[1,2,183,228],[2,6,183,225],[15,2,170,229]],BBI='011111111122222233333333333333333334444444445555444444555555555555544444445555555556666666666666666677777777788888888888888888888888888888888899999999999999999999999999999999999';
+function face(k){const b=BB[BBI.charCodeAt(k)-48],bw=b[2]-b[0],bh=b[3]-b[1],x=(k%AC)*184+b[0],y=Math.floor(k/AC)*230+b[1];
+ return `background-size:${AC*184/bw*100}% ${AR*230/bh*100}%;background-position:${x/(AC*184-bw)*100}% ${y/(AR*230-bh)*100}%`}
 const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 
 /* ---------- clear water: lagoon floor, prism caustics, ripples (WebGL) ---------- */

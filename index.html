@@ -3493,9 +3493,10 @@ function silentWav(){const n=1600,buf=new Uint8Array(44+n),dv=new DataView(buf.b
 const Snd={ctx:null,sfx:save.sfx!==false,music:save.music!==false,last:{},buf:null,tag:null,warmed:false,
   timer:null,nextT:0,step:0,cycle:0,mel:null,mood:'day',duckV:1,comboN:0,comboT:0,
   // cozy lo-fi "吃播" groove: tempo, transpose, and how busy each kind of tasty ASMR sound is
-  MUS:{day:{bpm:64,tr:0,bub:.22,clink:.1,crunch:.06,sip:.035},
-       night:{bpm:56,tr:-3,bub:.55,clink:.07,crunch:.025,sip:.05},
-       asia:{bpm:60,tr:2,bub:.3,clink:.13,crunch:.04,sip:.05}},
+  MUS:{day:{bpm:58,tr:0,bub:.2,clink:.045,crunch:.025,sip:.03},
+       night:{bpm:52,tr:-3,bub:.45,clink:.03,crunch:.012,sip:.04},
+       asia:{bpm:56,tr:2,bub:.26,clink:.055,crunch:.018,sip:.04}},
+  KEEP:{salt:1,saltout:1,saltpop:1,collect:1},  // 盐瓶、盐晶这几个保留原来亮晶晶的特色，其余音效都走柔和的通道
   // jazzy lo-fi: Fmaj9 – Em7 – Dm9 – G13 – Cmaj9 – Am9 – Dm9 – Gsus  [bass, chord]
   PROG:[[41,[57,60,64,67]],[40,[55,59,62,64]],[38,[53,57,60,64]],[43,[53,57,59,64]],
         [36,[52,55,59,62]],[45,[55,59,60,64]],[38,[53,57,60,64]],[43,[53,57,60,62]]],
@@ -3513,14 +3514,17 @@ const Snd={ctx:null,sfx:save.sfx!==false,music:save.music!==false,last:{},buf:nu
       this.musBus=c.createGain();this.musBus.gain.value=this.music?.6:0;this.musBus.connect(this.out);
       const ms=c.createGain();ms.gain.value=.95;this.musBus.connect(ms);ms.connect(this.rev);
       // instruments go through a warm, slightly muffled lo-fi filter; the eating-ASMR layer stays crisp and close
-      this.musIn=c.createGain();this.musIn.gain.value=1.15;const warm=c.createBiquadFilter();warm.type='lowpass';warm.frequency.value=2200;warm.Q.value=.5;
+      this.musIn=c.createGain();this.musIn.gain.value=1.15;const warm=c.createBiquadFilter();warm.type='lowpass';warm.frequency.value=1750;warm.Q.value=.5;
       this.musIn.connect(warm);warm.connect(this.musBus);
-      this.ambIn=c.createGain();this.ambIn.gain.value=3.2;const ah=c.createBiquadFilter();ah.type='highpass';ah.frequency.value=140;
-      this.ambIn.connect(ah);ah.connect(this.musBus);
-      this.sfxBus=c.createGain();this.sfxBus.gain.value=this.sfx?1.2:0;
-      const sw=c.createBiquadFilter();sw.type='lowpass';sw.frequency.value=7000;
-      this.sfxBus.connect(sw);sw.connect(this.out);
-      const ss=c.createGain();ss.gain.value=.28;sw.connect(ss);ss.connect(this.rev);
+      this.ambIn=c.createGain();this.ambIn.gain.value=2.4;const ah=c.createBiquadFilter();ah.type='highpass';ah.frequency.value=140;const al=c.createBiquadFilter();al.type='lowpass';al.frequency.value=3200;al.Q.value=.4;
+      this.ambIn.connect(ah);ah.connect(al);al.connect(this.musBus);
+      // 音效分两条路：大部分走「柔和」通道（削掉刺耳的高频、多一点混响，听起来软软的）；盐瓶等特色音走原来的明亮通道
+      this.sfxGate=c.createGain();this.sfxGate.gain.value=this.sfx?1.2:0;this.sfxGate.connect(this.out);
+      const ss=c.createGain();ss.gain.value=.36;this.sfxGate.connect(ss);ss.connect(this.rev);
+      this.sfxBus=c.createGain();const sl=c.createBiquadFilter();sl.type='lowpass';sl.frequency.value=3600;sl.Q.value=.4;
+      const sh=c.createBiquadFilter();sh.type='highshelf';sh.frequency.value=2400;sh.gain.value=-5;
+      this.sfxBus.connect(sl);sl.connect(sh);sh.connect(this.sfxGate);
+      this.brightBus=c.createGain();const sw=c.createBiquadFilter();sw.type='lowpass';sw.frequency.value=7000;this.brightBus.connect(sw);sw.connect(this.sfxGate);
       const n=c.sampleRate*3;this.buf=c.createBuffer(1,n,c.sampleRate);const d=this.buf.getChannelData(0);for(let i=0;i<n;i++) d[i]=Math.random()*2-1;
     }catch(e){this.ctx=null;}
   },
@@ -3539,23 +3543,24 @@ const Snd={ctx:null,sfx:save.sfx!==false,music:save.music!==false,last:{},buf:nu
   resume(){this.unlock();},
   suspend(){if(this.ctx&&this.ctx.state==='running'){try{this.ctx.suspend();}catch(e){}}if(this.tag&&!this.tag.paused) this.tag.pause();},
   setMusic(on){this.music=on;save.music=on;persist();if(this.musBus) this.musBus.gain.setTargetAtTime(on?.6*this.duckV:0,this.ctx.currentTime,.15);},
-  setSfx(on){this.sfx=on;save.sfx=on;persist();if(this.sfxBus) this.sfxBus.gain.setTargetAtTime(on?1.2:0,this.ctx.currentTime,.05);},
+  setSfx(on){this.sfx=on;save.sfx=on;persist();if(this.sfxGate) this.sfxGate.gain.setTargetAtTime(on?1.2:0,this.ctx.currentTime,.05);},
   duck(v){this.duckV=v;if(this.musBus&&this.music) this.musBus.gain.setTargetAtTime(.6*v,this.ctx.currentTime,.4);},
   setMood(m){this.mood=m;},
   // ---------- voices ----------
   tone(f,t,dur,vol,type,to,dest,a){const c=this.ctx,o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(to) o.frequency.exponentialRampToValueAtTime(to,t+dur*.85);
-    a=a||.005;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,vol),t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+dur);o.connect(g);g.connect(dest||this.sfxBus);o.start(t);o.stop(t+a+dur+.05);},
+    a=a||.005;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,vol),t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+dur);o.connect(g);g.connect(dest||this.cur||this.sfxBus);o.start(t);o.stop(t+a+dur+.05);},
   nz(t,dur,vol,type,freq,q,to,a,dest){const c=this.ctx,s=c.createBufferSource();s.buffer=this.buf;const f=c.createBiquadFilter();f.type=type||'lowpass';f.frequency.setValueAtTime(freq||1000,t);if(to) f.frequency.exponentialRampToValueAtTime(to,t+dur);f.Q.value=q||.7;
+    if(this.soft!==false&&(type==='highpass'||(freq||0)>3000)) vol*=.45;  // 柔和：刺啦刺啦的高频噪声减半
     const g=c.createGain();a=a||.004;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,vol),t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+dur);
-    s.connect(f);f.connect(g);g.connect(dest||this.sfxBus);s.start(t,Math.random()*Math.max(0,2.9-dur-a));s.stop(t+a+dur+.05);},
+    s.connect(f);f.connect(g);g.connect(dest||this.cur||this.sfxBus);s.start(t,Math.random()*Math.max(0,2.9-dur-a));s.stop(t+a+dur+.05);},
   pan(dest,p){if(!this.ctx.createStereoPanner) return dest;const n=this.ctx.createStereoPanner();n.pan.value=p;n.connect(dest);return n;},
   // kalimba / music box: sine + a quickly fading bright partial
-  pluck(f,t,vol,dec,dest,p,gl){const c=this.ctx;let out=dest||this.sfxBus;if(p) out=this.pan(out,p);
-    for(const [m,amp,dm] of [[1,1,1],[2,.12,.45],[4.07,.22,.18]]){const o=c.createOscillator(),g=c.createGain();o.type='sine';if(gl){o.frequency.setValueAtTime(f*m*.94,t);o.frequency.exponentialRampToValueAtTime(f*m,t+.09);}else o.frequency.value=f*m;
-      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol*amp,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+dec*dm);o.connect(g);g.connect(out);o.start(t);o.stop(t+dec*dm+.05);}},
-  bell(f,t,vol,dec,dest,p){const c=this.ctx;let out=dest||this.sfxBus;if(p) out=this.pan(out,p);
-    for(const [m,amp,dm] of [[1,1,1],[2.76,.3,.5],[5.4,.1,.25]]){const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f*m;
-      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol*amp,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+dec*dm);o.connect(g);g.connect(out);o.start(t);o.stop(t+dec*dm+.05);}},
+  pluck(f,t,vol,dec,dest,p,gl){const c=this.ctx;let out=dest||this.cur||this.sfxBus;if(p) out=this.pan(out,p);const sf=this.soft!==false,at=sf?.009:.005;
+    for(const [m,amp,dm] of (sf?[[1,1,1],[2,.1,.45],[4.07,.06,.15]]:[[1,1,1],[2,.12,.45],[4.07,.22,.18]])){const o=c.createOscillator(),g=c.createGain();o.type='sine';if(gl){o.frequency.setValueAtTime(f*m*.94,t);o.frequency.exponentialRampToValueAtTime(f*m,t+.09);}else o.frequency.value=f*m;
+      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol*amp,t+at);g.gain.exponentialRampToValueAtTime(.0001,t+dec*dm);o.connect(g);g.connect(out);o.start(t);o.stop(t+dec*dm+.05);}},
+  bell(f,t,vol,dec,dest,p){const c=this.ctx;let out=dest||this.cur||this.sfxBus;if(p) out=this.pan(out,p);const sf=this.soft!==false;
+    for(const [m,amp,dm] of (sf?[[1,1,1],[2.76,.1,.45],[5.4,.025,.2]]:[[1,1,1],[2.76,.3,.5],[5.4,.1,.25]])){const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f*m;
+      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol*amp,t+(sf?.012:.003));g.gain.exponentialRampToValueAtTime(.0001,t+dec*dm);o.connect(g);g.connect(out);o.start(t);o.stop(t+dec*dm+.05);}},
   pad(notes,t,dur,vol){const c=this.ctx,f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=1000;f.Q.value=.3;const g=c.createGain();
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.8);g.gain.setValueAtTime(vol,t+dur-.2);g.gain.exponentialRampToValueAtTime(.0001,t+dur+1.4);
     f.connect(g);g.connect(this.musIn);
@@ -3569,6 +3574,13 @@ const Snd={ctx:null,sfx:save.sfx!==false,music:save.music!==false,last:{},buf:nu
       eg.gain.setValueAtTime(.0001,tt);eg.gain.exponentialRampToValueAtTime(vol,tt+.015);eg.gain.exponentialRampToValueAtTime(vol*.4,tt+.5);eg.gain.exponentialRampToValueAtTime(.0001,tt+dur);
       car.connect(eg);eg.connect(g);car.start(tt);mod.start(tt);car.stop(tt+dur+.05);mod.stop(tt+dur+.05);});
     lfo.start(t);lfo.stop(t+dur+.2);},
+  // 小陶笛：圆圆的、带一点颤音，偶尔吹一小段俏皮的「嘟嘟嘟~」
+  oca(n,t,dur,vol,p){const c=this.ctx,f=mf(n),o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain(),lfo=c.createOscillator(),lg=c.createGain();let out=this.musIn;if(p) out=this.pan(out,p);
+    o.type='sine';o2.type='triangle';o.frequency.setValueAtTime(f*.97,t);o.frequency.exponentialRampToValueAtTime(f,t+.06);o2.frequency.value=f*2;
+    lfo.frequency.value=5.2;lg.gain.value=f*.007;lfo.connect(lg);lg.connect(o.frequency);
+    const g2=c.createGain();g2.gain.value=.08;o2.connect(g2);g2.connect(g);o.connect(g);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.07);g.gain.setValueAtTime(vol,t+dur*.6);g.gain.exponentialRampToValueAtTime(.0001,t+dur+.25);g.connect(out);
+    for(const x of [o,o2,lfo]){x.start(t);x.stop(t+dur+.3);}},
   // ---------- eating ASMR: simmering pot, porcelain, crunchy bites, happy sips ----------
   blup(t,vol,p){const c=this.ctx,o=c.createOscillator(),g=c.createGain(),f=170+Math.random()*280,d=.025+Math.random()*.05;
     o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*(1.7+Math.random()*.9),t+d);
@@ -3621,10 +3633,11 @@ const Snd={ctx:null,sfx:save.sfx!==false,music:save.music!==false,last:{},buf:nu
         if(s===5&&!brk) this.tone(mf(bass+(bar%2?19:24)+tr),t+sw,step*2.4,.075,'sine',0,mi,.03);
         if(this.chr&&this.chr.includes(s)){const v=s?.026:.034,nt=s?ch.slice(0,3):ch;this.ep(nt.map(n=>n+tr),t+sw,s?step*2.6:step*4.5,v,(Math.random()-.5)*.3);}
         if(!brk){
-          if(s===0||s===5) this.tone(74,t+sw,.28,.06,'sine',44,mi,.008);
-          if(s===2||s===6) this.nz(t,.2,.016,'bandpass',1800,.7,1000,.02,mi);
-          if(s%2===1) this.nz(t+sw,.035,.008,'highpass',5200,.7,0,.008,mi);
-          const m=this.mel[i];if(m) this.pluck(mf(m+tr),t+sw,.065,2.6,mi,(Math.random()-.5)*.3,this.mood==='asia');
+          if(s===0||s===5) this.tone(70,t+sw,.3,.045,'sine',44,mi,.012);
+          if(s===2||s===6) this.nz(t,.22,.011,'bandpass',1500,.7,900,.03,mi);
+          if(s===3||s===7) this.nz(t+sw,.05,.006,'bandpass',4200,.8,0,.012,mi);
+          const m=this.mel[i];if(m) this.pluck(mf(m+tr),t+sw,.055,2.8,mi,(Math.random()-.5)*.3,this.mood==='asia');
+          if(s===0&&bar%4===3&&Math.random()<.55){const pk=Math.random()<.5?[1,2,3]:[3,2,1];pk.forEach((k,j)=>this.oca(ch[k]+24+tr,t+step*(1+j*.75),j===2?step*1.8:step*.55,.022,j%2?.25:-.2));}
         } else if(s===0||s===4){const top=ch[3]+12+tr;this.pluck(mf(top),t+step*.5,.028,1.8,mi,.25*(s?1:-1));}
         // the tasty little sounds of a feast
         const R=Math.random,P=()=>(R()-.5)*1.3;
@@ -3643,7 +3656,8 @@ const Snd={ctx:null,sfx:save.sfx!==false,music:save.music!==false,last:{},buf:nu
     if(!this.ctx||!this.sfx||this.ctx.state!=='running') return;
     const now=performance.now();if(now-(this.last[n]||0)<(this.gap[n]||35)) return;this.last[n]=now;
     const t=this.ctx.currentTime+.005,P=[72,74,76,79,81],rp=()=>P[Math.floor(Math.random()*5)],pn=()=>(Math.random()-.5)*.6;
-    switch(n){
+    const keep=!!this.KEEP[n];this.soft=!keep;this.cur=keep?this.brightBus:this.sfxBus;
+    try{switch(n){
       case 'collect':{ // rising pentatonic sparkle; quick pickups climb the scale
         if(t-this.comboT<1.4) this.comboN=Math.min(this.comboN+1,10);else this.comboN=0;this.comboT=t;
         const sc=[76,79,81,84,86,88,91,93,96,98,100],m=sc[this.comboN];
@@ -3777,7 +3791,7 @@ const Snd={ctx:null,sfx:save.sfx!==false,music:save.music!==false,last:{},buf:nu
         this.tone(700,t+.2,.09,.05,'sine',620);this.tone(620,t+.27,.12,.04,'sine',700);
         for(let i=0;i<9;i++) this.bell(mf(91+[0,4,7,12,16,19,24,28,31][i]),t+.1+i*.03,.022,.5,0,(i-4)*.12);break;}
       case 'reward':for(let i=0;i<8;i++) this.bell(mf([84,86,88,91,93,96,98,100][i]),t+i*.045,.035,.5,0,(i-3.5)*.1);break;
-    }
+    }}finally{this.soft=true;this.cur=null;}
   }
 };
 

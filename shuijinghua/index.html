@@ -308,6 +308,15 @@ const AU={ctx:null,on:store.get('snd',true),m:null,
  air(at,dur,vol){if(!this.ctx||!this.on)return;const c=this.ctx,t=c.currentTime+at,n=c.sampleRate*dur|0,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
   const s=c.createBufferSource();s.buffer=b;const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=7000;f.Q.value=.8;const g=c.createGain();
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+dur*.3);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(g);g.connect(this.m);s.start(t)},
+ // crystal on crystal: a bright, inharmonic ping with a tiny glassy tick, sometimes a second touch right after
+ clink(at=0,vol=.05){if(!this.ctx||!this.on)return;this.bus();const c=this.ctx,R=Math.random,t=c.currentTime+at,f=2300+R()*1500;
+  [[1,1,.32],[2.32,.42,.16],[4.25,.2,.08],[6.63,.08,.04]].forEach(([r,a,d])=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f*r*(1+(R()-.5)*.01);
+   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*a,t+.0015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(this.m);g.connect(this.rv);o.start(t);o.stop(t+d+.03)});
+  if(!this.tick){const n=c.sampleRate*.006|0;this.tick=c.createBuffer(1,n,c.sampleRate);const d=this.tick.getChannelData(0);for(let i=0;i<n;i++)d[i]=(R()*2-1)*Math.pow(1-i/n,2)}
+  const s=c.createBufferSource(),hp=c.createBiquadFilter(),g=c.createGain();s.buffer=this.tick;hp.type='highpass';hp.frequency.value=5000;g.gain.value=vol*.5;s.connect(hp);hp.connect(g);g.connect(this.m);s.start(t)},
+ deal(times){if(!this.ctx||!this.on)return;const ts=times.slice().sort((a,b)=>a-b),pick=[];for(const x of ts)if(!pick.length||x-pick[pick.length-1]>.045)pick.push(x);
+  const n=Math.min(pick.length,36),step=pick.length/n,v=.085/Math.sqrt(Math.max(1,n/8));
+  for(let i=0;i<n;i++){const at=pick[Math.floor(i*step)];this.clink(at,v*(.75+Math.random()*.4));if(Math.random()<.3)this.clink(at+.02+Math.random()*.03,v*.45)}},
  lift(){this.bell(1568,{vol:.03,dec:.35})},
  send(n=0){this.bell([1046.5,1174.7,1318.5,1568][Math.min(3,n)],{vol:.055,dec:.6})},
  land(){this.bell(523.3,{vol:.04,dec:.18,wet:0})},
@@ -317,13 +326,24 @@ const AU={ctx:null,on:store.get('snd',true),m:null,
  fail(){[659.3,523.3,440].forEach((f,i)=>this.bell(f,{at:i*.3,vol:.055,dec:1.6}))},
  win(){[523.3,659.3,784,880,1046.5,1318.5,1568,2093].forEach((f,i)=>this.bell(f,{at:i*.09,vol:.045,dec:1.5}));
   [523.3,784,1318.5].forEach(f=>this.bell(f,{at:.9,vol:.04,dec:2.6}));this.air(.85,1.2,.014)},
- ambient(){const c=this.ctx,R=Math.random;
-  // the earlier, quieter water bed: low-passed brown noise, now in stereo and with a seamless loop
-  const len=c.sampleRate*8,buf=c.createBuffer(2,len,c.sampleRate);
-  for(let ch=0;ch<2;ch++){const d=buf.getChannelData(ch);let l=0;for(let i=0;i<len;i++){l=(l+.02*(R()*2-1))/1.02;d[i]=l*3.2}const e=d[len-1]-d[0];for(let i=0;i<len;i++)d[i]-=e*i/len}
-  const s=c.createBufferSource();s.buffer=buf;s.loop=true;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=600;const g=c.createGain();g.gain.value=.04;s.connect(lp);lp.connect(g);g.connect(this.m);s.start();
-  // the same soft bubbles as before, sometimes two or three in a row
-  const bub=()=>{if(this.on&&document.visibilityState==='visible'){const n=R()<.25?2+Math.floor(R()*2):1;for(let i=0;i<n;i++){const f=600+R()*800;this.tone(f,.12,{f2:f*1.8,vol:.02*(1-i*.25),at:i*(.09+R()*.08)})}}setTimeout(bub,2500+R()*5000)};setTimeout(bub,3000)}
+ ambient(){const c=this.ctx,R=Math.random,sr=c.sampleRate;
+  // a calm sea at night: a low distant rumble, and slow waves that swell in, break softly and draw back over the sand
+  const noise=(sec,kind)=>{const len=sr*sec,buf=c.createBuffer(2,len,sr);for(let ch=0;ch<2;ch++){const d=buf.getChannelData(ch);
+    let l=0,b0=0,b1=0,b2=0;for(let i=0;i<len;i++){const w=R()*2-1;if(kind==='brown'){l=(l+.02*w)/1.02;d[i]=l*3.2}else{b0=.997*b0+.029591*w;b1=.985*b1+.032534*w;b2=.95*b2+.048056*w;d[i]=(b0+b1+b2+w*.05)*.9}}
+    if(kind==='brown'){const e=d[len-1]-d[0];for(let i=0;i<len;i++)d[i]-=e*i/len}}return buf};
+  const src=(buf)=>{const s=c.createBufferSource();s.buffer=buf;s.loop=true;s.start(0,R()*buf.duration);return s};
+  const rum=src(noise(10,'brown')),rl=c.createBiquadFilter(),rg=c.createGain();rl.type='lowpass';rl.frequency.value=170;rg.gain.value=.05;rum.connect(rl);rl.connect(rg);rg.connect(this.m);
+  const pink=noise(12,'pink');
+  const surf=src(pink),sl=c.createBiquadFilter(),sg=c.createGain();sl.type='lowpass';sl.Q.value=.2;sl.frequency.value=300;sg.gain.value=.004;surf.connect(sl);sl.connect(sg);
+  const foam=src(pink),fh=c.createBiquadFilter(),fl=c.createBiquadFilter(),fg=c.createGain();fh.type='highpass';fh.frequency.value=1800;fl.type='lowpass';fl.frequency.value=6500;fg.gain.value=0;foam.connect(fh);fh.connect(fl);fl.connect(fg);
+  let out=this.m;if(c.createStereoPanner){this.pan=c.createStereoPanner();this.pan.connect(this.m);out=this.pan}sg.connect(out);fg.connect(out);
+  const wave=()=>{const t=c.currentTime+.05,P=9+R()*5,up=P*(.36+R()*.08),A=.05+R()*.035;
+    if(this.pan)this.pan.pan.setTargetAtTime((R()-.5)*.5,t,P*.3);
+    sg.gain.cancelScheduledValues(t);sg.gain.setTargetAtTime(A,t,up*.45);sg.gain.setTargetAtTime(.005,t+up,P*.2);
+    sl.frequency.cancelScheduledValues(t);sl.frequency.setTargetAtTime(1100+R()*500,t,up*.45);sl.frequency.setTargetAtTime(320,t+up,P*.18);
+    fg.gain.cancelScheduledValues(t);fg.gain.setTargetAtTime(0,t,.5);fg.gain.setTargetAtTime(A*.32,t+up*.85,.35);fg.gain.setTargetAtTime(0,t+up+.6,P*.16);
+    setTimeout(wave,P*1000)};
+  wave()}
 };
 
 /* ---------- level design ---------- */
@@ -417,8 +437,9 @@ function start(lv,quiet){
  sizeTray();const a=Math.max(.4,board.clientWidth/Math.max(1,board.clientHeight));
  const g=genLevel(lv,a);G={...g,lv,rm:new Array(g.N).fill(false),tray:[],hist:[],undo:3,hint:3,used:0,cleared:0,state:'play',t0:Date.now()};
  store.set('cur',lv);
- for(const t of G.tiles){const e=newTile(t);e.classList.add('in');e.style.setProperty('--d',(t.l*.12+Math.random()*.18).toFixed(2)+'s');e.addEventListener('animationend',ev=>{if(ev.animationName==='drop')e.classList.remove('in')});stage.appendChild(e)}
+ const dts=[];for(const t of G.tiles){const e=newTile(t);e.classList.add('in');const dd=t.l*.12+Math.random()*.18;dts.push(dd+.24);e.style.setProperty('--d',dd.toFixed(2)+'s');e.addEventListener('animationend',ev=>{if(ev.animationName==='drop')e.classList.remove('in')});stage.appendChild(e)}
  layout();refreshCover();hud();
+ if(!quiet)AU.deal(dts);
  if(!quiet){closeOv();enterPlay();toast(`第 ${lv} 关 · ${G.cf.kinds} 种水晶花 · ${G.N} 块`)}
  const r=board.getBoundingClientRect();setTimeout(()=>Water.ripple(r.left+r.width/2,r.top+r.height/2,1.4),250);
 }

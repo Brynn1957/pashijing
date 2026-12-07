@@ -226,7 +226,7 @@ button:focus-visible{outline:2px solid var(--rose2);outline-offset:3px}
  <section class="pn" id="pShop">
   <h2 class="tt">积分商店</h2>
   <div class="shopTop"><svg class="gem" viewBox="0 0 24 24"><path d="M7 3h10l5 6-10 12L2 9z" fill="#8ff0f5" stroke="#1f9fb8" stroke-width="1.4" stroke-linejoin="round"/><path d="M2 9h20M7 3l5 18M17 3l-5 18M7 3l-2 6M17 3l2 6" fill="none" stroke="#1f9fb8" stroke-width="1" stroke-linejoin="round" opacity=".7"/></svg><span id="shopPts">0</span></div>
-  <p>过关得到的积分都在这里。每样道具第一次买 <b>半价</b>，3 个装再省 20%。</p>
+  <p>过关得到的积分都在这里。每样道具第一次买 <b>半价</b>，3 个装买二送一。</p>
   <div id="shopList"></div>
   <button class="btn" id="bShopBack">返回</button>
  </section>
@@ -712,16 +712,16 @@ function win(){
  const ST=store.get('st',{}),BS=store.get('bs',{}),first=!ST[G.lv];
  unlocked=Math.min(MAXLV,Math.max(unlocked,G.lv+1));store.set('max',unlocked);store.set('cur',Math.min(MAXLV,G.lv+1));
  const used=G.used,stars=used===0?3:used<=2?2:1;const sec=Math.max(1,Math.round((Date.now()-G.t0)/1000));
- const base=G.N*10,par=G.N*4+20,speed=Math.max(0,Math.round(base*.6*(1-sec/par))),combo=G.comboPts,
-  clean=used===0?Math.round(base*.5):used<=2?Math.round(base*.2):0,chal=boss(G.lv)?Math.round(base*.5):0,
-  sub=base+speed+combo+clean+chal,fb=first?sub:0,total=sub+fb,earn=Math.max(1,Math.round(total/10)),rec=!first&&total>(BS[G.lv]||0);
+ const R50=v=>Math.round(v/50)*50,base=R50(G.N*10),par=G.N*4+20,speed=Math.max(0,R50(base*.6*(1-sec/par))),combo=R50(G.comboPts),
+  clean=used===0?R50(base*.5):used<=2?R50(base*.2):0,chal=boss(G.lv)?R50(base*.5):0,
+  sub=base+speed+combo+clean+chal,fb=first?sub:0,total=sub+fb,earn=Math.max(50,Math.ceil(total/10/50)*50),rec=!first&&total>(BS[G.lv]||0);
  ST[G.lv]=Math.max(ST[G.lv]||0,stars);BS[G.lv]=Math.max(BS[G.lv]||0,total);store.set('st',ST);store.set('bs',BS);
  const before=PTS;PTS+=earn;saveW(true);
  const S='<svg viewBox="0 0 48 48"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#ffd0e0"/><stop offset="1" stop-color="#ff8fb4"/></linearGradient></defs><path d="M24 4l5.9 12.6 13.6 1.6-10 9.4 2.6 13.5L24 34.4 11.9 41.1l2.6-13.5-10-9.4 13.6-1.6z" fill="url(#sg)" stroke="#ff6f9c" stroke-width="2" stroke-linejoin="round"/></svg>';
  $('#stars').innerHTML=[0,1,2].map(i=>i<stars?S:S.replace('<svg','<svg class="off"')).join('');
  $('#wT').textContent=G.lv>=MAXLV?`${MAXLV} 关全部通关！`:`第 ${G.lv} 关 · 花开满池`;$('#bNext').textContent=G.lv>=MAXLV?'从第 1 关重新开始':'下一关';
  $('#wS').textContent=`用时 ${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')} · ${G.N} 块 · ${used?`用了 ${used} 次道具`:'一次道具都没用'}`;
- const rows=[[`消除 ${G.N} 块`,base],['速度奖励',speed],[`连消奖励（最高 ×${G.maxCombo}）`,combo],[used===0?'零道具奖励':'少用道具奖励',clean],['挑战关奖励',chal],['首次通关 ×2',fb]].filter((r,i)=>i===0||r[1]>0);
+ const rows=[['消除奖励',base],['速度奖励',speed],[`连消奖励（最高 ×${G.maxCombo}）`,combo],[used===0?'零道具奖励':'少用道具奖励',clean],['挑战关奖励',chal],['首次通关 ×2',fb]].filter((r,i)=>i===0||r[1]>0);
  $('#wB').innerHTML=rows.map(r=>`<div><span>${r[0]}</span><b>+${r[1]}</b></div>`).join('')+`<div class="tot"><span>本关得分</span><b id="wTot">0</b></div>`;
  $('#wE').innerHTML=`${GEM}<span>+${earn} 积分</span>${first?'<em>首次通关</em>':rec?'<em>新纪录</em>':''}`;$('#wE').classList.remove('on');
  AU.win();buzz([20,40,20,40,60]);const cx=innerWidth/2,cy=innerHeight/2;Water.ripple(cx,cy,1.6);
@@ -742,9 +742,10 @@ const ITEMS={undo:{n:'撤回',p:300,d:'把卡槽里最后放进去的花退回�
  slot:{n:'加槽',p:900,d:'这一关多一个卡槽，变成 5 个；卡槽满了也能救回来',i:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>'}};
 let PTS=store.get('pts',-1),INV=store.get('inv',null),FB=store.get('fb',{}),NEWBIE=false;
 if(PTS<0||!INV){PTS=500;INV={undo:2,hint:2,shuffle:1,slot:1};NEWBIE=true;store.set('pts',PTS);store.set('inv',INV)}
+PTS=Math.ceil(PTS/50)*50;
 function saveW(quiet){store.set('pts',PTS);store.set('inv',INV);store.set('fb',FB);if(!quiet)$('#ptsN').textContent=PTS;if(G)hud()}
-function price(k,q){const p=ITEMS[k].p;return q===3?Math.round(p*2.4/10)*10:FB[k]?p:p/2}
-function buy(k,q){const c=price(k,q);if(PTS<c){toast(`积分还差 ${c-PTS}，再过几关就够啦`,2200);return false}
+function price(k,q){const p=ITEMS[k].p;return q===3?p*2:FB[k]?p:p/2}
+function buy(k,q){const c=price(k,q);if(PTS<c){toast('积分还不够，再过几关就够啦',2200);return false}
  PTS-=c;INV[k]+=q;FB[k]=1;saveW();AU.chime();buzz(15);toast(`买到了 ${ITEMS[k].n} ×${q}`);return true}
 function haveAid(k){return((k==='undo'?G.undo:k==='hint'?G.hint:0)+INV[k])>0}
 function spendAid(k){if(k==='undo'&&G.undo>0)G.undo--;else if(k==='hint'&&G.hint>0)G.hint--;else{INV[k]--;saveW()}G.used++}
@@ -761,7 +762,7 @@ function openShop(ret){shopRet=ret===undefined?curPanel():ret;drawShop();showOv(
 function drawShop(){$('#shopPts').textContent=PTS;
  $('#shopList').innerHTML=Object.entries(ITEMS).map(([k,it])=>{const c1=price(k,1),c3=price(k,3);
   return`<div class="it"><svg viewBox="0 0 24 24">${it.i}</svg><div><h3>${it.n}</h3><p>${it.d}</p></div><div class="own">有 ${INV[k]} 个</div>
-  <div class="bb"><button data-k="${k}" data-q="1" class="${FB[k]?'':'hot'}">${FB[k]?'':`<s>${it.p}</s>`}1 个 · ${c1}</button><button data-k="${k}" data-q="3">3 个 · ${c3}（省 20%）</button></div></div>`}).join('')}
+  <div class="bb"><button data-k="${k}" data-q="1" class="${FB[k]?'':'hot'}">${FB[k]?'':`<s>${it.p}</s>`}1 个 · ${c1}</button><button data-k="${k}" data-q="3">3 个 · ${c3}（买二送一）</button></div></div>`}).join('')}
 $('#shopList').onclick=e=>{const b=e.target.closest('button');if(b&&buy(b.dataset.k,+b.dataset.q))drawShop()};
 $('#bShopBack').onclick=()=>retTo(shopRet);
 $('#bPts').onclick=()=>{AU.init();openShop(curPanel())};$('#bShop').onclick=()=>openShop('pHome');

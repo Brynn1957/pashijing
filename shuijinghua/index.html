@@ -446,7 +446,7 @@ function genLevel(lv,aspect){
 
 /* ---------- game ---------- */
 const stage=$('#stage'),board=$('#board'),trayEl=$('#tray'),trayT=$('#trayTiles'),flyL=$('#fly');
-let G=null,busy=false,queued=null,unlocked=Math.min(MAXLV,store.get('max',1)),geo={u:20,tw:40,th:48,dl:2,dt:3,sw:72,gap:10};
+let G=null,busy=false,queued=null,unlocked=window.SJH_TEST?MAXLV:Math.min(MAXLV,store.get('max',1)),geo={u:20,tw:40,th:48,dl:2,dt:3,sw:72,gap:10};
 const slots=[];
 for(let i=0;i<4;i++){const s=mk('div','slot empty');trayEl.insertBefore(s,trayT);slots.push(s)}
 

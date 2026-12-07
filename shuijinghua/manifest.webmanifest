@@ -1,0 +1,16 @@
+{
+ "name": "水晶花消消乐",
+ "short_name": "水晶花",
+ "description": "水波里层层叠叠的水晶花牌，两两配对消除。",
+ "lang": "zh-CN",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "fullscreen",
+ "background_color": "#06343f",
+ "theme_color": "#06343f",
+ "icons": [
+  {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+  {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+  {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ]
+}

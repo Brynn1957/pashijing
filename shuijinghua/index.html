@@ -241,9 +241,9 @@ void main(){
  b+=(vec2(vn(b*.5+vec2(t*.22,1.3)),vn(b*.5+vec2(5.2,-t*.2)))-.5)*1.3;
  b+=(vec2(vn(b*1.3+vec2(-t*.3,7.1)),vn(b*1.3+vec2(2.9,t*.27)))-.5)*.42;
  float wd=.014+.04*vn(b*.7+vec2(t*.2,3.3));
- float ch=.012;
- vec3 e=vec3(edg(b+vec2(ch,0.),t*.45),edg(b,t*.45),edg(b-vec2(ch,0.),t*.45));
- vec3 L1=smoothstep(wd,0.,e)+exp(-e*9.)*.22;
+ float e0=edg(b,t*.45);
+ vec3 e=vec3(e0);
+ vec3 L1=(smoothstep(wd,0.,e0)+exp(-e0*9.)*.22)*vec3(.94,1.,1.);
  float e2=edg(b*1.7+3.1,t*.6);float L2=exp(-e2*7.)*.5;
  // the net shows only where the light catches it; elsewhere it fades into clear water
  float mo=.2+1.05*smoothstep(.22,.72,vn(q*1.5+vec2(-t*.12,t*.09)));
@@ -272,9 +272,11 @@ void main(){
   const a=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
   uR=gl.getUniformLocation(pr,'R');uT=gl.getUniformLocation(pr,'T');uP=gl.getUniformLocation(pr,'P[0]');
  }catch(e){console.warn(e);gl=null;return{ripple(){},resize(){}}}
- let QM=1300000,lt=0,fa=0,fn=0;
- function resize(){const w=innerWidth,h=innerHeight;let s=Math.min(devicePixelRatio||1,2);const mx=QM;if(w*h*s*s>mx)s=Math.sqrt(mx/(w*h));sc=s;cv.width=Math.round(w*s);cv.height=Math.round(h*s);gl.viewport(0,0,cv.width,cv.height)}
- function frame(){const n=performance.now();if(lt){const d=n-lt;if(d<200){fa+=d;fn++}if(fn>=90){if(fa/fn>24&&QM>560000){QM*=.75;resize()}fa=0;fn=0}}lt=n;gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,now());gl.uniform4fv(uP,rip);gl.drawArrays(gl.TRIANGLES,0,3);requestAnimationFrame(frame)}
+ let QM=850000,fa=0,fn=0,last=0,drew=false;
+ function resize(){const w=innerWidth,h=innerHeight;let s=Math.min(devicePixelRatio||1,1.5);const mx=QM;if(w*h*s*s>mx)s=Math.sqrt(mx/(w*h));sc=s;cv.width=Math.round(w*s);cv.height=Math.round(h*s);gl.viewport(0,0,cv.width,cv.height);drew=false}
+ // slow water needs no more than ~30 fps; while a menu is open the water holds still behind the frosted panel
+ function frame(n){requestAnimationFrame(frame);const ov=document.getElementById('ov');if(drew&&ov&&ov.classList.contains('on'))return;if(n-last<31)return;
+  if(last){const d=n-last;if(d<200){fa+=d;fn++}if(fn>=60){if(fa/fn>45&&QM>420000){QM*=.75;resize()}fa=0;fn=0}}last=n;drew=true;gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,now());gl.uniform4fv(uP,rip);gl.drawArrays(gl.TRIANGLES,0,3)}
  resize();requestAnimationFrame(frame);
  return{resize,ripple(x,y,s=1){rip.set([x*sc,(innerHeight-y)*sc,now(),s],ri*4);ri=(ri+1)%8}};
 })();
@@ -285,7 +287,7 @@ void main(){
  const pc=['#ffd1dc','#fff4f6','#ffb3c7','#ffe9b0','#f3d1ff'];
  for(let i=0;i<9;i++){const e=mk('i','pt');e.style.background=`radial-gradient(circle at 35% 35%,#fff,${pc[i%pc.length]} 60%)`;box.appendChild(e);items.push({e,x:r()*innerWidth,y:r()*innerHeight,vx:(r()-.5)*.25,vy:(r()-.3)*.18,a:r()*360,va:(r()-.5)*.4,s:.7+r()*.7})}
  for(let i=0;i<7;i++){const e=mk('i','bb');box.appendChild(e);items.push({e,x:r()*innerWidth,y:r()*innerHeight,vx:(r()-.5)*.1,vy:-.05-r()*.12,a:0,va:0,s:.6+r()*1.2})}
- function tick(){const W=innerWidth+80,H=innerHeight+80;for(const it of items){it.x+=it.vx;it.y+=it.vy;it.a+=it.va;if(it.x>W)it.x=-60;if(it.x<-80)it.x=W-20;if(it.y>H)it.y=-60;if(it.y<-80)it.y=H-20;it.e.style.transform=`translate(${it.x}px,${it.y}px) rotate(${it.a}deg) scale(${it.s})`}if(!RM)requestAnimationFrame(tick)}
+ let dl=0;function tick(n=0){if(!RM)requestAnimationFrame(tick);const ov=document.getElementById('ov');if(dl&&(n-dl<31||(ov&&ov.classList.contains('on'))))return;const k=dl?Math.min(3,(n-dl)/16.7):1;dl=n||1;const W=innerWidth+80,H=innerHeight+80;for(const it of items){it.x+=it.vx*k;it.y+=it.vy*k;it.a+=it.va*k;if(it.x>W)it.x=-60;if(it.x<-80)it.x=W-20;if(it.y>H)it.y=-60;if(it.y<-80)it.y=H-20;it.e.style.transform=`translate(${it.x}px,${it.y}px) rotate(${it.a}deg) scale(${it.s})`}}
  tick();
 })();
 

@@ -297,35 +297,33 @@ const AU={ctx:null,on:store.get('snd',true),m:null,
   try{const C=window.AudioContext||window.webkitAudioContext;this.ctx=new C();this.m=this.ctx.createGain();this.m.gain.value=this.on?.7:0;this.m.connect(this.ctx.destination);this.ambient()}catch(e){this.ctx=null}},
  set(v){this.on=v;store.set('snd',v);if(this.m)this.m.gain.setTargetAtTime(v?.7:0,this.ctx.currentTime,.05)},
  tone(f,dur,{type='sine',vol=.2,f2=0,at=0,att=.005}={}){if(!this.ctx||!this.on)return;const c=this.ctx,t=c.currentTime+at,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur*.8);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(this.m);o.start(t);o.stop(t+dur+.05)},
- plip(){this.tone(880,.16,{f2:320,vol:.15});this.tone(1500,.06,{vol:.04,type:'triangle'})},
- land(){this.tone(2093,.25,{vol:.06});this.tone(1046.5,.18,{type:'triangle',vol:.06})},
- chime(){[1318.5,1760,2637,3520].forEach((f,i)=>this.tone(f,1.2-i*.2,{vol:.085-i*.017,at:i*.04,att:.01}));this.tone(523.3,.5,{vol:.05,at:.02})},
- nope(){this.tone(260,.12,{vol:.07,type:'triangle',f2:210})},
- fail(){[392,330,262].forEach((f,i)=>this.tone(f,.6,{vol:.09,at:i*.18,type:'triangle'}))},
- win(){[523.3,659.3,784,1046.5,1318.5,1568,2093].forEach((f,i)=>this.tone(f,1.2,{vol:.08,at:i*.1,att:.01}))},
+ // every effect is a small crystal bell: a few soft sine partials, a short glassy ring, a touch of room
+ bus(){if(this.rv||!this.ctx)return;const c=this.ctx,ir=c.createBuffer(2,c.sampleRate*1.8,c.sampleRate);
+  for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,4)}
+  this.rv=c.createConvolver();this.rv.buffer=ir;const w=c.createGain();w.gain.value=.32;this.rv.connect(w);w.connect(this.m)},
+ bell(f,{at=0,vol=.05,dec=.8,wet=1}={}){if(!this.ctx||!this.on)return;this.bus();const c=this.ctx,t=c.currentTime+at;
+  [[1,1,1],[2,.22,.55],[2.76,.1,.35],[5.4,.035,.2]].forEach(([r,a,d])=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f*r;
+   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*a*1.35,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+dec*d);
+   o.connect(g);g.connect(this.m);if(wet)g.connect(this.rv);o.start(t);o.stop(t+dec*d+.05)})},
+ air(at,dur,vol){if(!this.ctx||!this.on)return;const c=this.ctx,t=c.currentTime+at,n=c.sampleRate*dur|0,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
+  const s=c.createBufferSource();s.buffer=b;const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=7000;f.Q.value=.8;const g=c.createGain();
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+dur*.3);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(g);g.connect(this.m);s.start(t)},
+ lift(){this.bell(1568,{vol:.03,dec:.35})},
+ send(n=0){this.bell([1046.5,1174.7,1318.5,1568][Math.min(3,n)],{vol:.055,dec:.6})},
+ land(){this.bell(523.3,{vol:.04,dec:.18,wet:0})},
+ undo(){this.bell(784,{vol:.04,dec:.4});this.bell(659.3,{at:.08,vol:.035,dec:.5})},
+ nope(){this.bell(220,{vol:.05,dec:.22,wet:0})},
+ chime(){[1318.5,1568,2093].forEach((f,i)=>this.bell(f,{at:i*.065,vol:.05-i*.008,dec:1.3}));this.air(.02,.5,.012)},
+ fail(){[659.3,523.3,440].forEach((f,i)=>this.bell(f,{at:i*.3,vol:.055,dec:1.6}))},
+ win(){[523.3,659.3,784,880,1046.5,1318.5,1568,2093].forEach((f,i)=>this.bell(f,{at:i*.09,vol:.045,dec:1.5}));
+  [523.3,784,1318.5].forEach(f=>this.bell(f,{at:.9,vol:.04,dec:2.6}));this.air(.85,1.2,.014)},
  ambient(){const c=this.ctx,R=Math.random;
-  // soft room: a short generated reverb so everything sounds like it is heard over water
-  const ir=c.createBuffer(2,c.sampleRate*3.2,c.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<d.length;i++)d[i]=(R()*2-1)*Math.pow(1-i/d.length,3.2)}
-  const rv=c.createConvolver();rv.buffer=ir;const rg=c.createGain();rg.gain.value=.55;rv.connect(rg);rg.connect(this.m);this.rv=rv;
-  // gentle swell: brown noise, low-passed, breathing in and out like small waves on the shore
-  const mk=(sec)=>{const len=c.sampleRate*sec,buf=c.createBuffer(2,len,c.sampleRate);for(let ch=0;ch<2;ch++){const d=buf.getChannelData(ch);let l=0;for(let i=0;i<len;i++){l=(l+.02*(R()*2-1))/1.02;d[i]=l*3.4}}return buf};
-  const wave=(fq,vol,per,ph)=>{const s=c.createBufferSource();s.buffer=mk(6);s.loop=true;s.loopStart=R();const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=fq;f.Q.value=.3;
-   const g=c.createGain();g.gain.value=vol;const lfo=c.createOscillator(),lg=c.createGain();lfo.frequency.value=1/per;lg.gain.value=vol*.8;lfo.connect(lg);lg.connect(g.gain);
-   s.connect(f);f.connect(g);g.connect(this.m);s.start();lfo.start(c.currentTime+ph)};
-  wave(520,.05,8.5,0);wave(1500,.012,6.3,2.1);
-  // tiny water drops falling into the pool
-  const drop=(at=0,v=.05)=>{const t=c.currentTime+at,f=900+R()*900,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*2.3,t+.07);
-   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.12);o.connect(g);g.connect(this.m);g.connect(rv);o.start(t);o.stop(t+.15)};
-  // a slow, quiet pentatonic melody and pad
-  const note=(f,at,dur,v,type='sine')=>{const t=c.currentTime+at,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+Math.min(dur*.35,1.6));g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(rv);g.connect(this.m);o.start(t);o.stop(t+dur+.1)};
-  const bell=(f,at,v)=>{note(f,at,3.4,v);note(f*2.01,at,1.6,v*.25);note(f*3,at,.8,v*.08)};
-  const CH=[[130.8,196,329.6,392],[110,164.8,261.6,329.6],[87.3,130.8,220,261.6],[98,146.8,246.9,293.7]];
-  const SC=[523.3,587.3,659.3,784,880,1046.5,1174.7,1318.5];let bar=0,pos=3;
-  const live=()=>this.on&&document.visibilityState==='visible'&&c.state==='running';
-  const tick=()=>{if(live()){const ch=CH[bar%4];ch.forEach((f,i)=>note(f,i*.05,9.5,i<2?.022:.012,i<2?'sine':'triangle'));
-    let at=.4;const n=3+Math.floor(R()*3);for(let i=0;i<n;i++){pos=Math.max(0,Math.min(SC.length-1,pos+[-2,-1,-1,1,1,2][Math.floor(R()*6)]));bell(SC[pos],at,.035);at+=[.9,1.2,1.8][Math.floor(R()*3)]}
-    bar++}setTimeout(tick,8000)};setTimeout(tick,600);
-  const drips=()=>{if(live()){drop(0,.03+R()*.03);if(R()<.35)drop(.13+R()*.1,.02)}setTimeout(drips,1800+R()*4200)};setTimeout(drips,2500)}
+  // the earlier, quieter water bed: low-passed brown noise, now in stereo and with a seamless loop
+  const len=c.sampleRate*8,buf=c.createBuffer(2,len,c.sampleRate);
+  for(let ch=0;ch<2;ch++){const d=buf.getChannelData(ch);let l=0;for(let i=0;i<len;i++){l=(l+.02*(R()*2-1))/1.02;d[i]=l*3.2}const e=d[len-1]-d[0];for(let i=0;i<len;i++)d[i]-=e*i/len}
+  const s=c.createBufferSource();s.buffer=buf;s.loop=true;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=600;const g=c.createGain();g.gain.value=.04;s.connect(lp);lp.connect(g);g.connect(this.m);s.start();
+  // the same soft bubbles as before, sometimes two or three in a row
+  const bub=()=>{if(this.on&&document.visibilityState==='visible'){const n=R()<.25?2+Math.floor(R()*2):1;for(let i=0;i<n;i++){const f=600+R()*800;this.tone(f,.12,{f2:f*1.8,vol:.02*(1-i*.25),at:i*(.09+R()*.08)})}}setTimeout(bub,2500+R()*5000)};setTimeout(bub,3000)}
 };
 
 /* ---------- level design ---------- */
@@ -436,7 +434,7 @@ stage.addEventListener('pointerdown',e=>{
 stage.addEventListener('pointermove',e=>{
  if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
  if(!drag.moved&&Math.hypot(dx,dy)<10)return;
- if(!drag.moved){drag.moved=true;drag.el.classList.add('drag');AU.plip();buzz(8)}
+ if(!drag.moved){drag.moved=true;drag.el.classList.add('drag');AU.lift();buzz(8)}
  drag.el.style.transform=`translate(${dx}px,${dy}px) scale(1.08)`;trayEl.classList.toggle('hot',overTray(e.clientX,e.clientY));
 });
 function overTray(x,y){const r=trayEl.getBoundingClientRect();return x>r.left-24&&x<r.right+24&&y>r.top-30&&y<r.bottom+30}
@@ -467,7 +465,7 @@ function send(t){
  const mi=G.tray.findIndex(x=>x.k===t.k);const idx=mi>=0?mi+1:G.tray.length;G.tray.splice(idx,0,t);
  G.tray.forEach((x,i)=>{if(x!==t){const p=slotPos(i);x.el.style.left=p.left+'px';x.el.style.top=p.top+'px'}});
  const tr=trayT.getBoundingClientRect(),p=slotPos(idx);
- Water.ripple(from.left+from.width/2,from.top+from.height/2,.9);AU.plip();buzz(10);
+ Water.ripple(from.left+from.width/2,from.top+from.height/2,.9);AU.send(G.tray.length);buzz(10);
  fly(el,from,{left:tr.left+p.left,top:tr.top+p.top,width:geo.sw,height:geo.sw*TR},300,40,()=>{
   el.style.cssText='';el.getAnimations().forEach(a=>a.cancel());trayT.appendChild(el);const q=slotPos(G.tray.indexOf(t));el.style.left=q.left+'px';el.style.top=q.top+'px';
   AU.land();land(t,mi>=0?G.tray[mi]:null);
@@ -494,7 +492,7 @@ function undo(){
  const t=G.tiles[id];G.undo--;G.used++;G.state='play';closeOv();busy=true;
  const from=t.el.getBoundingClientRect();G.tray=G.tray.filter(x=>x!==t);
  G.tray.forEach((x,i)=>{const p=slotPos(i);x.el.style.left=p.left+'px';x.el.style.top=p.top+'px'});
- G.rm[t.id]=false;AU.plip();buzz(10);
+ G.rm[t.id]=false;AU.undo();buzz(10);
  fly(t.el,from,boardRect(t),320,30,()=>{const el=t.el;el.style.cssText='';el.getAnimations().forEach(a=>a.cancel());stage.appendChild(el);placeEl(t);refreshCover();const r=boardRect(t);Water.ripple(r.left+r.width/2,r.top+r.height/2,.9);busy=false;hud()});
  hud();
 }
@@ -574,7 +572,7 @@ let rt,wide=innerWidth/innerHeight>=1.25;addEventListener('resize',()=>{clearTim
 {const d=$('#deco');const ks=shuffle([...KINDS.keys()],Math.random).slice(0,5);ks.forEach((k,i)=>{const e=newTile({k});e.style.left=8+i*50+'px';e.style.top=[30,12,0,12,30][i]+'px';e.style.zIndex=[1,2,3,2,1][i];e.style.setProperty('--rr',[-14,-7,0,7,14][i]+'deg');e.style.animationDelay=i*.3+'s';d.appendChild(e)})}
 sizeTray();
 start(Math.min(store.get('cur',1),unlocked),true);showOv('pHome');
-window.__sjh={get G(){return G},get busy(){return busy},send,solveNext,start};
+window.__sjh={AU,get G(){return G},get busy(){return busy},send,solveNext,start};
 if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 }
 </script>

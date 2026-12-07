@@ -46,7 +46,7 @@ button:focus-visible{outline:2px solid var(--rose2);outline-offset:3px}
 #bar i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,#9ff2ef,#ffffff 50%,#ffc1d6);transition:width .4s}
 #left{font-size:13px;color:var(--ink2);line-height:1.1}
 /* crystal slot bar */
-#tray{grid-area:tray;justify-self:center;position:relative;display:flex;gap:var(--gap);padding:12px 14px;margin:10px 16px 6px;border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.22));border:1px solid var(--line);box-shadow:0 14px 30px rgba(0,90,110,.18),inset 0 1px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:box-shadow .25s,background .25s}
+#tray{grid-area:tray;justify-self:center;position:relative;display:flex;gap:var(--gap);padding:12px 14px;margin:10px 16px 6px;border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(240,252,253,.5));border:1px solid var(--line);box-shadow:0 14px 30px rgba(0,90,110,.18),inset 0 1px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.5);transition:box-shadow .25s,background .25s}
 #tray::after{content:"";position:absolute;left:18px;right:18px;top:3px;height:40%;border-radius:20px 20px 40% 40%;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,0));pointer-events:none}
 #tray.hot{box-shadow:0 0 0 3px rgba(255,140,180,.75),0 14px 30px rgba(0,90,110,.2),inset 0 1px 0 #fff}
 #tray.shake{animation:shake .5s}
@@ -59,7 +59,7 @@ button:focus-visible{outline:2px solid var(--rose2);outline-offset:3px}
 @keyframes lamp{from{opacity:.82}to{opacity:1}}
 #stage{position:absolute;left:0;top:0}
 /* bottom action bar */
-#tools{grid-area:tools;display:flex;gap:8px;margin:4px 16px 0;padding:8px 8px calc(var(--safe-b) + 6px);border-radius:24px 24px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.3));border:1px solid var(--line);border-bottom:0;box-shadow:0 -8px 24px rgba(0,90,110,.12),inset 0 1px 0 #fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#tools{grid-area:tools;display:flex;gap:8px;margin:4px 16px 0;padding:8px 8px calc(var(--safe-b) + 6px);border-radius:24px 24px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.68),rgba(240,252,253,.55));border:1px solid var(--line);border-bottom:0;box-shadow:0 -8px 24px rgba(0,90,110,.12),inset 0 1px 0 #fff;}
 .tb{position:relative;flex:1;height:60px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:500;color:var(--ink)}
 .tb:active{background:rgba(255,255,255,.5)}
 .tb b{position:absolute;top:4px;left:calc(50% + 8px);min-width:20px;height:20px;border-radius:10px;background:linear-gradient(var(--rose1),var(--rose2));color:#fff;font-size:12px;line-height:20px;text-align:center;padding:0 5px;box-shadow:0 2px 6px rgba(255,80,130,.4)}
@@ -405,13 +405,14 @@ void main(){
   const a=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
   uR=gl.getUniformLocation(pr,'R');uT=gl.getUniformLocation(pr,'T');uP=gl.getUniformLocation(pr,'P[0]');
  }catch(e){console.warn(e);gl=null;return{ripple(){},resize(){}}}
- let QM=850000,fa=0,fn=0,last=0,drew=false;
- function resize(){const w=innerWidth,h=innerHeight;let s=Math.min(devicePixelRatio||1,1.5);const mx=QM;if(w*h*s*s>mx)s=Math.sqrt(mx/(w*h));sc=s;cv.width=Math.round(w*s);cv.height=Math.round(h*s);gl.viewport(0,0,cv.width,cv.height);drew=false}
+ let QM=240000,fa=0,fn=0,last=0,drew=false,act=performance.now();
+ addEventListener('pointerdown',()=>act=performance.now(),{passive:true});
+ function resize(){const w=innerWidth,h=innerHeight;let s=1;const mx=QM;if(w*h*s*s>mx)s=Math.sqrt(mx/(w*h));sc=s;cv.width=Math.round(w*s);cv.height=Math.round(h*s);gl.viewport(0,0,cv.width,cv.height);drew=false}
  // slow water needs no more than ~30 fps; while a menu is open the water holds still behind the frosted panel
- function frame(n){requestAnimationFrame(frame);const ov=document.getElementById('ov');if(drew&&ov&&ov.classList.contains('on'))return;if(n-last<31)return;
-  if(last){const d=n-last;if(d<200){fa+=d;fn++}if(fn>=60){if(fa/fn>45&&QM>420000){QM*=.75;resize()}fa=0;fn=0}}last=n;drew=true;gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,now());gl.uniform4fv(uP,rip);gl.drawArrays(gl.TRIANGLES,0,3)}
+ function frame(n){requestAnimationFrame(frame);const ov=document.getElementById('ov');if(drew&&ov&&ov.classList.contains('on'))return;const idle=n-act>15000;if(n-last<(idle?95:48))return;
+  if(last){const d=n-last;if(d<200){fa+=d;fn++}if(fn>=60){if(fa/fn>70&&QM>120000){QM*=.75;resize()}fa=0;fn=0}}last=n;drew=true;gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,now());gl.uniform4fv(uP,rip);gl.drawArrays(gl.TRIANGLES,0,3)}
  resize();requestAnimationFrame(frame);
- return{resize,ripple(x,y,s=1){rip.set([x*sc,(innerHeight-y)*sc,now(),s],ri*4);ri=(ri+1)%8}};
+ return{resize,ripple(x,y,s=1){act=performance.now();rip.set([x*sc,(innerHeight-y)*sc,now(),s],ri*4);ri=(ri+1)%8}};
 })();
 
 /* ---------- starfish and little shells resting on the pool floor ---------- */
@@ -438,7 +439,7 @@ void main(){
  const pc=['#ffd1dc','#fff4f6','#ffb3c7','#ffe9b0','#f3d1ff'];
  for(let i=0;i<9;i++){const e=mk('i','pt');e.style.background=`radial-gradient(circle at 35% 35%,#fff,${pc[i%pc.length]} 60%)`;box.appendChild(e);items.push({e,x:r()*innerWidth,y:r()*innerHeight,vx:(r()-.5)*.25,vy:(r()-.3)*.18,a:r()*360,va:(r()-.5)*.4,s:.7+r()*.7})}
  for(let i=0;i<7;i++){const e=mk('i','bb');box.appendChild(e);items.push({e,x:r()*innerWidth,y:r()*innerHeight,vx:(r()-.5)*.1,vy:-.05-r()*.12,a:0,va:0,s:.6+r()*1.2})}
- let dl=0;function tick(n=0){if(!RM)requestAnimationFrame(tick);const ov=document.getElementById('ov');if(dl&&(n-dl<31||(ov&&ov.classList.contains('on'))))return;const k=dl?Math.min(3,(n-dl)/16.7):1;dl=n||1;const W=innerWidth+80,H=innerHeight+80;for(const it of items){it.x+=it.vx*k;it.y+=it.vy*k;it.a+=it.va*k;if(it.x>W)it.x=-60;if(it.x<-80)it.x=W-20;if(it.y>H)it.y=-60;if(it.y<-80)it.y=H-20;it.e.style.transform=`translate(${it.x}px,${it.y}px) rotate(${it.a}deg) scale(${it.s})`}}
+ let dl=0;function tick(n=0){if(!RM)requestAnimationFrame(tick);const ov=document.getElementById('ov');if(dl&&(n-dl<50||(ov&&ov.classList.contains('on'))))return;const k=dl?Math.min(3,(n-dl)/16.7):1;dl=n||1;const W=innerWidth+80,H=innerHeight+80;for(const it of items){it.x+=it.vx*k;it.y+=it.vy*k;it.a+=it.va*k;if(it.x>W)it.x=-60;if(it.x<-80)it.x=W-20;if(it.y>H)it.y=-60;if(it.y<-80)it.y=H-20;it.e.style.transform=`translate(${it.x}px,${it.y}px) rotate(${it.a}deg) scale(${it.s})`}}
  tick();
 })();
 

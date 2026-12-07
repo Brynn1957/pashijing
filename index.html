@@ -5644,9 +5644,9 @@ function drawFork(c,x,y,s,rot){
 }
 // HUD geometry
 const CARD_X=110,CARD_Y=10,CARD_W=66,CARD_H=90,CARD_STEP=72,BELT_V=34;
-const BTN={speed:{x:830,y:8,w:48,h:42},mute:{x:884,y:8,w:48,h:42},pause:{x:938,y:8,w:48,h:42}};
+const BTN={speed:{x:830,y:8,w:42,h:42},mute:{x:889,y:8,w:42,h:42},pause:{x:948,y:8,w:42,h:42}};
 // 手指点的范围比画出来的按钮大一圈（一直延伸到画面顶边和右边），手机上好按
-const BTN_HIT={speed:{x:826,y:0,w:55,h:62},mute:{x:881,y:0,w:54,h:62},pause:{x:935,y:0,w:65,h:62}};
+const BTN_HIT={speed:{x:826,y:0,w:55,h:62},mute:{x:881,y:0,w:58,h:62},pause:{x:939,y:0,w:61,h:62}};
 const forkRect=()=>({x:CARD_X+(G.box?9:G.cards.length)*CARD_STEP+4,y:CARD_Y+6,w:62,h:78});
 function drawHUD(c,t){
   // counter

@@ -18,8 +18,8 @@
 <link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
 <style>
 /* VOICE  crystal clear and luminous: sunlight through shallow water, cut glass, petals
-   IDEA   the player's own crystal flower blocks, adrift over a clear Maldives lagoon
-   PICTURE the board itself: the blocks exactly as drawn, over live caustics on white sand
+   IDEA   the player's own crystal flower blocks, floating on clear, sunlit pool water
+   PICTURE the board itself: the blocks exactly as drawn, over a close-up net of pool light, sun glow and twinkles; sound is soft water and a slow pentatonic melody
    COLOUR Maldives lagoon turquoise over white sand, white glass UI, deep teal ink, rose accent
    TYPE   ZCOOL XiaoWei for titles, Android system sans (Noto Sans CJK) for UI; four sizes
    LAYOUT Android portrait: app bar, four crystal slots, board, bottom action bar over the gesture bar */
@@ -208,7 +208,8 @@ float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i)
 vec2 vor(vec2 p,float t){vec2 n=floor(p),f=fract(p);float a=9.,b=9.;
  for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 g=vec2(float(i),float(j));vec2 o=h2(n+g);o=.5+.42*sin(t+6.2831*o);float d=length(g+o-f);if(d<a){b=a;a=d;}else if(d<b){b=d;}}
  return vec2(a,b);}
-float cau(vec2 p,float t,float w){vec2 c=vor(p,t);return 1.-smoothstep(0.,w,c.y-c.x);}
+float edg(vec2 p,float t){vec2 c=vor(p,t);return c.y-c.x;}
+float ln(float e){return smoothstep(.05,.0,e)+exp(-e*13.)*.3;}
 void main(){
  vec2 fc=gl_FragCoord.xy;vec2 uv=fc/R.y;float t=T;
  vec2 disp=vec2(0.);float ring=0.;
@@ -216,24 +217,39 @@ void main(){
   if(age>0.&&age<2.6){vec2 d=(fc-r.xy)/R.y;float dist=length(d);float w=dist-age*.3;
    float env=exp(-w*w*420.)*(1.-age/2.6)*r.w;float s=sin(w*95.);disp+=d/(dist+.001)*s*env*.014;ring+=env*s;}}
  vec2 p=uv+disp;
- vec2 q=p+.01*vec2(sin(p.y*7.+t*.8)+sin(p.y*13.-t*.6),cos(p.x*6.-t*.7)+cos(p.x*11.+t*.5));
- vec2 sn=fc/R-.5;sn.x*=R.x/R.y;
- // white coral sand under glass-clear lagoon water: pale aqua shallows, blue deeper patches
- float dep=clamp(.05+.55*vn(q*.9+vec2(7.,3.))+.18*vn(q*2.4-1.3)+.5*dot(sn,sn),0.,1.);
- float rip=sin(q.y*38.+vn(q*3.)*9.+q.x*6.)*.5+.5;
- float sr=.9+.06*rip+.04*vn(q*40.);
- vec3 sand=vec3(1.,.98,.92)*sr;
- vec3 tint=mix(vec3(.78,1.,.97),vec3(.25,.86,.9),smoothstep(.1,.6,dep));
- tint=mix(tint,vec3(.0,.55,.78),smoothstep(.55,1.,dep));
- vec3 col=sand*tint*.92;
- float n=vn(q*2.2+vec2(t*.07,-t*.05));
- vec2 b=q*6.+n*1.1;float sp=.012;
- vec3 pr=vec3(cau(b+vec2(sp,0.),t*.6,.1),cau(b,t*.6,.1),cau(b-vec2(sp,0.),t*.6,.1));
- float c2=cau(q*10.5-n*.8+3.1,t*.8,.08);
- float m=(.55+.45*vn(q*1.6-t*.09))*(1.-.45*dep);
- col*=.9+.1*m;
- col+=(pr*.3+vec3(c2)*.2)*m*vec3(.9,1.,1.);
- col-=vec3(.05,.03,.0)*(1.-pr.g)*m*(1.-dep);
+ // close-up of a clear pool: the surface gently bends the light into a net of thin bright lines
+ vec2 w=vec2(vn(p*2.1+vec2(t*.12,0.)),vn(p*2.1+vec2(3.7,-t*.1)))-.5;
+ vec2 q=p+w*.16;
+ vec2 sn=fc/R-.5;
+ float sh=vn(p*1.2+vec2(1.7,4.1));
+ vec3 col=mix(vec3(.36,.88,.91),vec3(.10,.68,.82),smoothstep(.3,.95,sh*.75+length(sn)*.7));
+ col*=.975+.025*vn(p*60.);
+ col-=vec3(.05,.035,.02)*smoothstep(.74,.92,vn(p*22.+9.));
+ float sc=5.;vec2 b=q*sc;
+ // bend the cell walls so the light net curves like real water, not cracked glass
+ b+=(vec2(vn(b*.5+vec2(t*.22,1.3)),vn(b*.5+vec2(5.2,-t*.2)))-.5)*1.3;
+ b+=(vec2(vn(b*1.3+vec2(-t*.3,7.1)),vn(b*1.3+vec2(2.9,t*.27)))-.5)*.42;
+ float wd=.014+.04*vn(b*.7+vec2(t*.2,3.3));
+ float ch=.012;
+ vec3 e=vec3(edg(b+vec2(ch,0.),t*.45),edg(b,t*.45),edg(b-vec2(ch,0.),t*.45));
+ vec3 L1=smoothstep(wd,0.,e)+exp(-e*9.)*.22;
+ float e2=edg(b*1.7+3.1,t*.6);float L2=exp(-e2*7.)*.5;
+ // the net shows only where the light catches it; elsewhere it fades into clear water
+ float mo=.2+1.05*smoothstep(.22,.72,vn(q*1.5+vec2(-t*.12,t*.09)));
+ col*=.94+.06*L2;
+ col+=L1*1.05*mo+vec3(.7,1.,1.)*L2*.06+vec3(.8,1.,1.)*exp(-e.g*4.)*.07*mo;
+ // sunlight: a warm glow from the upper left and slow shafts slanting down through the water
+ vec2 su=fc/R.y-vec2(.12*R.x/R.y,1.08);
+ col=mix(col,vec3(.95,1.,.97),.55*exp(-length(su)*2.))+vec3(.06,.07,.05)*smoothstep(.3,1.,fc.y/R.y);
+ float ax=dot(uv,vec2(.92,.39));
+ float ray=pow(vn(vec2(ax*9.,t*.12)),3.)*.7+pow(vn(vec2(ax*23.+4.,t*.2)),4.)*.5;
+ col+=vec3(.9,1.,.97)*ray*.17*smoothstep(-.2,1.,fc.y/R.y);
+ // twinkling sparkles on the surface
+ vec2 gu=uv*9.;vec2 gi=floor(gu);float gh=h1(gi+13.);
+ if(gh>.74){vec2 gp=fract(gu)-(.25+.5*h2(gi));float tw=pow(max(0.,sin(t*(1.2+gh*2.)+gh*40.)),12.);
+  float st=exp(-dot(gp,gp)*1500.)+exp(-dot(gp,gp)*110.)*.22+(exp(-abs(gp.x)*22.-gp.y*gp.y*9000.)+exp(-abs(gp.y)*22.-gp.x*gp.x*9000.))*.75;
+  col+=vec3(1.,1.,.95)*st*tw*(.5+.6*mo);}
+
  col+=vec3(1.)*ring*.13;
  float g=pow(vn(q*17.+t*.45)*vn(q*10.-t*.3),5.)*3.;col+=g*.3;
  col+=vec3(.06,.06,.03)*smoothstep(.9,0.,length(fc/R-vec2(.22,.92)));
@@ -245,8 +261,9 @@ void main(){
   const a=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
   uR=gl.getUniformLocation(pr,'R');uT=gl.getUniformLocation(pr,'T');uP=gl.getUniformLocation(pr,'P[0]');
  }catch(e){console.warn(e);gl=null;return{ripple(){},resize(){}}}
- function resize(){const w=innerWidth,h=innerHeight;let s=Math.min(devicePixelRatio||1,1.25);const mx=400000;if(w*h*s*s>mx)s=Math.sqrt(mx/(w*h));sc=s;cv.width=Math.round(w*s);cv.height=Math.round(h*s);gl.viewport(0,0,cv.width,cv.height)}
- function frame(){gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,now());gl.uniform4fv(uP,rip);gl.drawArrays(gl.TRIANGLES,0,3);requestAnimationFrame(frame)}
+ let QM=1300000,lt=0,fa=0,fn=0;
+ function resize(){const w=innerWidth,h=innerHeight;let s=Math.min(devicePixelRatio||1,2);const mx=QM;if(w*h*s*s>mx)s=Math.sqrt(mx/(w*h));sc=s;cv.width=Math.round(w*s);cv.height=Math.round(h*s);gl.viewport(0,0,cv.width,cv.height)}
+ function frame(){const n=performance.now();if(lt){const d=n-lt;if(d<200){fa+=d;fn++}if(fn>=90){if(fa/fn>24&&QM>560000){QM*=.75;resize()}fa=0;fn=0}}lt=n;gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,now());gl.uniform4fv(uP,rip);gl.drawArrays(gl.TRIANGLES,0,3);requestAnimationFrame(frame)}
  resize();requestAnimationFrame(frame);
  return{resize,ripple(x,y,s=1){rip.set([x*sc,(innerHeight-y)*sc,now(),s],ri*4);ri=(ri+1)%8}};
 })();
@@ -286,9 +303,29 @@ const AU={ctx:null,on:store.get('snd',true),m:null,
  nope(){this.tone(260,.12,{vol:.07,type:'triangle',f2:210})},
  fail(){[392,330,262].forEach((f,i)=>this.tone(f,.6,{vol:.09,at:i*.18,type:'triangle'}))},
  win(){[523.3,659.3,784,1046.5,1318.5,1568,2093].forEach((f,i)=>this.tone(f,1.2,{vol:.08,at:i*.1,att:.01}))},
- ambient(){const c=this.ctx;const len=c.sampleRate*4,buf=c.createBuffer(1,len,c.sampleRate),d=buf.getChannelData(0);let last=0;for(let i=0;i<len;i++){last=(last+.02*(Math.random()*2-1))/1.02;d[i]=last*3.2}
-  const s=c.createBufferSource();s.buffer=buf;s.loop=true;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=600;const g=c.createGain();g.gain.value=.04;s.connect(lp);lp.connect(g);g.connect(this.m);s.start();
-  const bub=()=>{if(this.on&&document.visibilityState==='visible'){const f=600+Math.random()*800;this.tone(f,.12,{f2:f*1.8,vol:.02})}setTimeout(bub,2500+Math.random()*5000)};setTimeout(bub,3000)}
+ ambient(){const c=this.ctx,R=Math.random;
+  // soft room: a short generated reverb so everything sounds like it is heard over water
+  const ir=c.createBuffer(2,c.sampleRate*3.2,c.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<d.length;i++)d[i]=(R()*2-1)*Math.pow(1-i/d.length,3.2)}
+  const rv=c.createConvolver();rv.buffer=ir;const rg=c.createGain();rg.gain.value=.55;rv.connect(rg);rg.connect(this.m);this.rv=rv;
+  // gentle swell: brown noise, low-passed, breathing in and out like small waves on the shore
+  const mk=(sec)=>{const len=c.sampleRate*sec,buf=c.createBuffer(2,len,c.sampleRate);for(let ch=0;ch<2;ch++){const d=buf.getChannelData(ch);let l=0;for(let i=0;i<len;i++){l=(l+.02*(R()*2-1))/1.02;d[i]=l*3.4}}return buf};
+  const wave=(fq,vol,per,ph)=>{const s=c.createBufferSource();s.buffer=mk(6);s.loop=true;s.loopStart=R();const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=fq;f.Q.value=.3;
+   const g=c.createGain();g.gain.value=vol;const lfo=c.createOscillator(),lg=c.createGain();lfo.frequency.value=1/per;lg.gain.value=vol*.8;lfo.connect(lg);lg.connect(g.gain);
+   s.connect(f);f.connect(g);g.connect(this.m);s.start();lfo.start(c.currentTime+ph)};
+  wave(520,.05,8.5,0);wave(1500,.012,6.3,2.1);
+  // tiny water drops falling into the pool
+  const drop=(at=0,v=.05)=>{const t=c.currentTime+at,f=900+R()*900,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*2.3,t+.07);
+   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.12);o.connect(g);g.connect(this.m);g.connect(rv);o.start(t);o.stop(t+.15)};
+  // a slow, quiet pentatonic melody and pad
+  const note=(f,at,dur,v,type='sine')=>{const t=c.currentTime+at,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+Math.min(dur*.35,1.6));g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(rv);g.connect(this.m);o.start(t);o.stop(t+dur+.1)};
+  const bell=(f,at,v)=>{note(f,at,3.4,v);note(f*2.01,at,1.6,v*.25);note(f*3,at,.8,v*.08)};
+  const CH=[[130.8,196,329.6,392],[110,164.8,261.6,329.6],[87.3,130.8,220,261.6],[98,146.8,246.9,293.7]];
+  const SC=[523.3,587.3,659.3,784,880,1046.5,1174.7,1318.5];let bar=0,pos=3;
+  const live=()=>this.on&&document.visibilityState==='visible'&&c.state==='running';
+  const tick=()=>{if(live()){const ch=CH[bar%4];ch.forEach((f,i)=>note(f,i*.05,9.5,i<2?.022:.012,i<2?'sine':'triangle'));
+    let at=.4;const n=3+Math.floor(R()*3);for(let i=0;i<n;i++){pos=Math.max(0,Math.min(SC.length-1,pos+[-2,-1,-1,1,1,2][Math.floor(R()*6)]));bell(SC[pos],at,.035);at+=[.9,1.2,1.8][Math.floor(R()*3)]}
+    bar++}setTimeout(tick,8000)};setTimeout(tick,600);
+  const drips=()=>{if(live()){drop(0,.03+R()*.03);if(R()<.35)drop(.13+R()*.1,.02)}setTimeout(drips,1800+R()*4200)};setTimeout(drips,2500)}
 };
 
 /* ---------- level design ---------- */
@@ -514,6 +551,7 @@ function enterPlay(){
 }
 addEventListener('popstate',()=>{if(!$('#ov').classList.contains('on')&&G&&G.state==='play')showOv('pHome');else if($('#pLv').classList.contains('on'))showOv('pHome')});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&G&&!$('#ov').classList.contains('on'))enterPlay()});
+document.addEventListener('visibilitychange',()=>{if(!AU.ctx)return;if(document.visibilityState==='visible')AU.ctx.resume();else AU.ctx.suspend()});
 document.addEventListener('contextmenu',e=>e.preventDefault());
 $('#bGo').onclick=()=>{AU.init();const lv=Math.min(store.get('cur',1),unlocked);
  if(inGame()){closeOv();enterPlay()}

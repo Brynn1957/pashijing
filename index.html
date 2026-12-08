@@ -1030,6 +1030,9 @@ const RNG={ketchup:6,chips:5,shaomai:6,kaolengmian:5.5,maodu:5,
 const rngOf=k=>k&&RNG[k]!=null&&RNG[k]<9?RNG[k]:null;
 let RLIM=1e9;   // 正在出手的伙伴能打到的最远处（enemyAhead / nearestAhead 会看它）
 for(const k in RNG){const f=FOODS[k];if(!f) continue;const r=rngOf(k);f.rng=r;if(r){f.stat=f.stat.replace(/穿透(整行|一整排)/,'一路穿透')+' · 射程 '+r+' 格';}else if(RNG[k]>=9) f.stat+=' · 射程整行';}
+// 面条捆人不是每次都成：越贵越强的面，捆住的几率越高（旁边被溅到的再打六折）
+const BINDP={buldak:.7,lamian:.5,banmian:.45,guoqiao:.4,paomian:.35,dandanmian:.35,suanlafen:.3,youpomian:.25,xiaoguo:.25,kaolengmian:.2,xiaomian:.2};
+for(const k in BINDP){const f=FOODS[k];if(f) f.stat=f.stat.replace(/ ?捆住/,' '+Math.round(BINDP[k]*100)+'% 几率捆住');}
 const newFoodAt=li=>FOOD_ORDER.find(k=>FOOD_UNLOCK[k]===li)||FEAST_ORDER.find(k=>FEAST_UNLOCK[k]===li)||null;
 NEWCH.forEach((C,ci)=>{const from=LEVELS.length;CHAPTERS.push({name:C.name,from});
   C.names.forEach((nm,idx)=>{const li=LEVELS.length,k=li-50,last=idx===C.names.length-1,nf=newFoodAt(li);
@@ -5389,8 +5392,9 @@ function decohere(e){e.qSup=0;e.qTun=0;if(e.qEnt){e.qEnt.qEnt=null;e.qEnt=null;}
   addP({x:e.x,y:rowY(e.row)-e.R*2-12,vy:-30,g:0,life:.9,shape:'text',text:'退相干！',size:15,color:'#ffd0a0'});burst(e.x,rowY(e.row)-e.R,8,['#7ff0ff','#ff9ac8','#ffffff'],110,3.5);}
 // 面条捆绑：被面条一圈圈缠住，原地动弹不得（不能走也不能咬）。
 // 刚被捆过的会有一小段「挣脱后的空档」，不会被一直捆死；大 Boss 捆不住，只会被拖慢。
-function bindNoodle(e,dur,col){
+function bindNoodle(e,dur,col,side){
   if(e.dead||e.air||e.bubble||e.phased||e.state==='jump'||e.type==='cyst'||e.x>W-12) return false;
+  {const pb=BINDP[G.curSrc];if(pb!=null&&!(G.feast||G.box)&&Math.random()>=pb*(side?.6:1)){if(!side&&e.txtT<=0&&Math.random()<.35){e.txtT=1;addP({x:e.x,y:rowY(e.row)-e.R*2-12,vy:-30,g:0,life:.8,shape:'text',text:'挣开了！',size:13,color:'#e8e0d0'});}return false;}}
   if(BOSS[e.type]){e.slowT=Math.max(e.slowT,dur*1.5);return false;}
   if(e.bindImm>0||e.stunT>0) return false;
   e.stunT=dur;e.stunK='noodle';e.nMax=dur;e.nCol=col||null;e.bindImm=dur+1.3;
@@ -5731,7 +5735,8 @@ function updateDefB(d,dt,f,b){
     case 'buldak':d.timer-=dt*b;if(d.timer<=0){d.timer=.25;let hit=false;
       for(const e of G.enemies){if(e.dead||e.row!==d.row||e.state==='jump'||e.x>W-12||e.x<d.x-10||e.x>d.x+CW*2.6) continue;hurtEnemy(e,f.dmg*.25*(d.gold?1.6:1),{bypassShield:true,bypassArmor:true,hot:true});hit=true;}
       if(hit){d.lash=(d.lash||0)-.25;if(d.lash<=0){let tg=null;for(const e of G.enemies){if(e.dead||e.row!==d.row||e.stunT>0||e.bindImm>0||e.x<d.x-10||e.x>d.x+CW*2.6||e.state==='jump') continue;if(!tg||e.x<tg.x) tg=e;}   // 火鸡面：每 3.5 秒甩出一根火辣面条捆住最近的一只
-          if(tg&&bindNoodle(tg,.9,['#e8432f','#ff9a6a'])){d.lash=3.5;addP({x:d.x+16,y:d.y-44,g:0,life:.4,shape:'noodle',size:Math.max(30,tg.x-d.x-16),rot:0,color:'#ff6a4a'});}}}
+          if(tg){bindNoodle(tg,.9,['#e8432f','#ff9a6a']);d.lash=3.5;   // 甩一次就要歇 3.5 秒，没捆住也一样
+            addP({x:d.x+16,y:d.y-44,g:0,life:.4,shape:'noodle',size:Math.max(30,tg.x-d.x-16),rot:0,color:'#ff6a4a'});}}}
       if(hit){d.anim=.3;Snd.play('flame');for(let i=0;i<5;i++) addP({x:d.x+22,y:d.y-52,vx:rand(240,CW*2.6*1.7),vy:rand(-40,30),g:-30,life:rand(.3,.5),size:rand(5,10),color:pick(['rgba(255,210,58,.85)','rgba(255,138,60,.85)','rgba(232,67,47,.8)']),shape:'puff'});}}break;
     case 'suancai':d.timer-=dt*b;if(d.timer<=0){const tg=nearestAhead(d.row,d.x);if(tg){d.timer=f.rate;d.anim=.3;lobK(d,tg,'soup',f.dmg,1);}else d.timer=0;}break;
     case 'bobo':d.timer-=dt*b;if(d.timer<=0){let tg=null,best=-1;for(const e of G.enemies){if(!inPlay(e)||e.x>W-20||e.x<GX||e.state==='jump') continue;const v=e.hp+e.armor+e.shield;if(v>best){best=v;tg=e;}}
@@ -5748,7 +5753,7 @@ function updateDefB(d,dt,f,b){
     case 'xianhuabing':d.timer-=dt*b;if(d.timer<=0){d.timer=17/(d.pw||1);d.anim=.5;dropPopcorn(d.x+rand(-8,8),d.y-56,d.y-rand(0,14),50,true);Snd.play('salt');burst(d.x,d.y-50,8,['#ff8ab0','#ffd0e0','#ffffff'],80,3.5);}break;
     case 'lamian':d.timer-=dt*b;if(d.timer<=0){const near=G.enemies.some(e=>e.row===d.row&&inPlay(e)&&e.x>d.x-10&&e.x<d.x+CW*2.3&&e.state!=='jump');
       if(near){d.timer=f.rate;d.anim=.45;Snd.play('whoosh');for(const e of G.enemies){if(!inPlay(e)||e.state==='jump') continue;const dx=e.x-d.x;
-          if(e.row===d.row&&dx>-10&&dx<CW*2.3){hurtEnemy(e,f.dmg,{bypassShield:true});if(!e.dead) bindNoodle(e,1,['#f6e6b0','#e8d090']);}else if(Math.abs(e.row-d.row)===1&&dx>-10&&dx<CW*1.6){hurtEnemy(e,f.dmg*.55,{bypassShield:true});if(!e.dead) bindNoodle(e,.6,['#f6e6b0','#e8d090']);}}
+          if(e.row===d.row&&dx>-10&&dx<CW*2.3){hurtEnemy(e,f.dmg,{bypassShield:true});if(!e.dead) bindNoodle(e,1,['#f6e6b0','#e8d090']);}else if(Math.abs(e.row-d.row)===1&&dx>-10&&dx<CW*1.6){hurtEnemy(e,f.dmg*.55,{bypassShield:true});if(!e.dead) bindNoodle(e,.6,['#f6e6b0','#e8d090'],1);}}
         addP({x:d.x+16,y:d.y-44,g:0,life:.4,shape:'noodle',size:CW*2.3,rot:0});}else d.timer=0;}break;
     case 'dapanji':d.timer-=dt*b;if(d.timer<=0){const tg=nearestAhead(d.row,d.x);if(tg){d.timer=f.rate;d.anim=.35;lobK(d,tg,'dpj',f.dmg,1.05);}else d.timer=0;}break;
     case 'haishen':d.hp=Math.min(d.maxHp,d.hp+30*(d.pw||1)*dt);if(d.hp<d.maxHp&&Math.random()<dt*2) addP({x:d.x+rand(-16,16),y:d.y-rand(10,40),vy:-30,g:0,life:.7,shape:'text',text:'+',size:13,color:'#8fe07a'});break;
@@ -6007,7 +6012,7 @@ function updateProj(p,dt){
       else if(p.kind==='nest'){let main=null,md=1e9;for(const e of G.enemies){if(e.dead||e.row!==p.row||e.state==='jump'||e.phased) continue;const dd=Math.abs(e.x-p.tx);if(dd<e.R+26&&dd<md){md=dd;main=e;}}   // 一团面落下来：砸中的捆 1.3 秒，挨着的也捆一下
         const bd=p.bind||1.3,bc=p.bindC||['#f6e0a8','#e8432f'];
         if(main){bonk(main,p);hurtEnemy(main,p.dmg,{bypassShield:true});if(!main.dead) bindNoodle(main,bd,bc);}
-        for(const e of G.enemies){if(e===main||e.dead||e.row!==p.row||e.phased||e.state==='jump'||Math.abs(e.x-p.tx)>62) continue;hurtEnemy(e,p.dmg*.35,{bypassShield:true});if(!e.dead) bindNoodle(e,bd*.5,bc);}
+        for(const e of G.enemies){if(e===main||e.dead||e.row!==p.row||e.phased||e.state==='jump'||Math.abs(e.x-p.tx)>62) continue;hurtEnemy(e,p.dmg*.35,{bypassShield:true});if(!e.dead) bindNoodle(e,bd*.5,bc,1);}
         burst(p.tx,p.ty,10,[bc[0],bc[1],'#ffffff'],140,3.5,300);addP({x:p.tx,y:p.ty+10,g:0,life:.4,shape:'noodle',size:46,rot:0,color:bc[0]});Snd.play('splat');}
       else if(p.kind==='soup'){let main=null,md=1e9;for(const e of G.enemies){if(e.dead||e.row!==p.row||e.state==='jump'||e.phased) continue;const dd=Math.abs(e.x-p.tx);if(dd<e.R+26&&dd<md){md=dd;main=e;}}
         if(main){bonk(main,p);hurtEnemy(main,p.dmg,{bypassShield:true});if(p.bind&&!main.dead) bindNoodle(main,p.bind,p.bindC);}G.puddles.push({row:p.row,x:p.tx,w:CW*1.3,t:5,pw:p.pw||1});burst(p.tx,p.ty,10,['#f0d660','#fff8ee','#d6332a'],150,4,300);Snd.play('splat');}
@@ -7360,7 +7365,7 @@ window.__androidBack=()=>{try{
 window.__androidHide=()=>{try{if(state==='play'&&G&&!G.over) pauseGame();Snd.suspend();}catch(e){}};
 window.__androidShow=()=>{try{if(Snd.ctx&&Snd.warmed) Snd.ctx.resume();}catch(e){}};
 // test hook
-window.__fg={newFoodAt,lvIcons,ICON,CHAPTERS,BOSS,drawProj,hurtEnemy,germTalk,gibber,startWhisper,talkY,talkLine,foodTalk,drawMeiqiPilot,Snd,FOODS,FUN,FEAST,FEAST_ORDER,ICON,FD,drawGerm,GERMS,LEVELS,render:(t)=>render(t),addBox,revealBox,foodsFor,get G(){return G;},startLevel,update,save:()=>save,spawnEnemy:(k,r,x)=>spawnEnemy(k,r,x),placeDef,drawChef,startQuest,questFor,get state(){return state;},openPick,get pick(){return {sel:pickSel.slice(),peek:pickPeek};}};
+window.__fg={bindNoodle,newFoodAt,lvIcons,ICON,CHAPTERS,BOSS,drawProj,hurtEnemy,germTalk,gibber,startWhisper,talkY,talkLine,foodTalk,drawMeiqiPilot,Snd,FOODS,FUN,FEAST,FEAST_ORDER,ICON,FD,drawGerm,GERMS,LEVELS,render:(t)=>render(t),addBox,revealBox,foodsFor,get G(){return G;},startLevel,update,save:()=>save,spawnEnemy:(k,r,x)=>spawnEnemy(k,r,x),placeDef,drawChef,startQuest,questFor,get state(){return state;},openPick,get pick(){return {sel:pickSel.slice(),peek:pickPeek};}};
 })();
 </script>
 <script>// 趴食精的配音：中文语音合成 → 压低嗓子 + 再叠一层更低的恶魔声 + 嘶哑气声 + 过载失真 + 低频颤动 + 地下大厅回声，听起来像邪恶的怪物；每句一段小 mp3

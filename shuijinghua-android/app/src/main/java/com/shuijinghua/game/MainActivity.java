@@ -68,7 +68,8 @@ public class MainActivity extends Activity {
                     if (splash != null) {
                         final ImageView sp = splash;
                         splash = null;
-                        sp.animate().alpha(0f).setDuration(350).withEndAction(() -> {
+                        view.evaluateJavascript("window.SJH_intro&&SJH_intro()", null);
+                        sp.animate().alpha(0f).scaleX(1.08f).scaleY(1.08f).setDuration(900).setInterpolator(new android.view.animation.DecelerateInterpolator(1.5f)).withEndAction(() -> {
                             ((FrameLayout) sp.getParent()).removeView(sp);
                             sp.setImageDrawable(null);
                         }).start();

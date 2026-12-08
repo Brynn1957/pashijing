@@ -975,6 +975,7 @@ start(Math.min(store.get('cur',1),unlocked),true);showOv('pHome');$('#ptsN').tex
 if(NEWBIE)setTimeout(()=>toast('新手礼包到账：500 积分，撤回 ×2、提示 ×2、洗牌 ×1、加槽 ×1',3200),900);
 window.__sjh={AU,dexAdd,DEX,get DEXD(){return DEXD},get PTS(){return PTS},get INV(){return INV},shuffleBoard,addSlot,get G(){return G},get busy(){return busy},send,solveNext,start};
 // Android app shell: the back key opens the menu, then returns to the home panel, then leaves the app
+window.SJH_intro=()=>{const p=$('#pHome');if(p&&p.animate)p.animate([{opacity:0,transform:'translateY(28px) scale(.96)'},{opacity:1,transform:'none'}],{duration:1000,delay:200,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})};
 window.SJH_back=()=>{if(curPanel()==='pDex'&&$('#pDex').classList.contains('book')){shelf();return true}if(!$('#ov').classList.contains('on')){$('#bHome').click();return true}if(curPanel()!=='pHome'){showOv('pHome');return true}return false};
 window.SJH_pause=p=>{try{if(AU.ctx)p?AU.ctx.suspend():AU.ctx.resume()}catch(e){}};
 if('serviceWorker' in navigator&&location.protocol==='https:'&&location.hostname!=='appassets.androidplatform.net'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}

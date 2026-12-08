@@ -5537,7 +5537,7 @@ function render(rt){
     if(k==='guantang'){cx.fillStyle='rgba(255,170,50,.16)';rrect(cx,GX+(hv.col-.45)*CW,GY+hv.row*CH,CW*1.75,CH,12);cx.fill();}
     if(k==='tiaotang'){cx.fillStyle='rgba(255,92,138,.14)';rrect(cx,GX,GY+hv.row*CH,COLS*CW,CH,12);cx.fill();}
     if(k==='jiemo'){cx.fillStyle='rgba(124,207,74,.17)';rrect(cx,GX+(hv.col-2)*CW,GY+hv.row*CH,CW*5,CH,12);cx.fill();for(const r of G.rows) if(r!==hv.row){rrect(cx,GX+hv.col*CW,GY+r*CH,CW,CH,12);cx.fill();}}
-    if((FOODS[k].like||k)==='gaoyaguo'){cx.fillStyle='rgba(232,67,47,.14)';rrect(cx,GX+(hv.col-2)*CW,GY+(hv.row-1)*CH,CW*5,CH*3,12);cx.fill();}
+    if(k&&(FOODS[k].like||k)==='gaoyaguo'){ /* 拿着叉子时 k 是空的，不能去查 FOODS[k] */ cx.fillStyle='rgba(232,67,47,.14)';rrect(cx,GX+(hv.col-2)*CW,GY+(hv.row-1)*CH,CW*5,CH*3,12);cx.fill();}
     if(k==='pidan'){cx.fillStyle='rgba(140,170,70,.16)';rrect(cx,GX+(hv.col-1)*CW,GY+(hv.row-1)*CH,CW*3,CH*3,12);cx.fill();}
     if(k==='guihua'){cx.fillStyle='rgba(255,190,60,.16)';rrect(cx,GX+(hv.col-2.5)*CW,GY+(hv.row-1)*CH,CW*5,CH*3,12);cx.fill();}
     if(k==='cola'||k==='coffee'||k==='hotpot'||k==='dango'||k==='hargow'||k==='longjing'||k==='maodoufu'||k==='tieguodun'){cx.fillStyle=(k==='cola'||k==='hotpot')?'rgba(232,67,47,.16)':k==='dango'?'rgba(120,200,110,.2)':'rgba(140,90,50,.14)';rrect(cx,GX+(hv.col-1)*CW,GY+(hv.row-1)*CH,CW*3,CH*3,12);cx.fill();}

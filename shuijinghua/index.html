@@ -736,7 +736,6 @@ let drag=null;
 stage.addEventListener('pointerdown',e=>{
  AU.init();const el=e.target.closest('.tile');if(!el||!G||G.state!=='play')return;const t=el._t;
  if(!isFree(t)){el.classList.remove('nope');void el.offsetWidth;el.classList.add('nope');AU.nope();buzz(12);Water.ripple(e.clientX,e.clientY,.5);return}
- if(t.hid){flipTile(t);return}
  el.classList.remove('in','back','hint');el.style.transform='';
  drag={t,el,x:e.clientX,y:e.clientY,moved:false,id:e.pointerId};try{el.setPointerCapture(e.pointerId)}catch(_){}
 });
@@ -749,8 +748,8 @@ stage.addEventListener('pointermove',e=>{
 function overTray(x,y){const r=trayEl.getBoundingClientRect();return x>r.left-24&&x<r.right+24&&y>r.top-30&&y<r.bottom+30}
 function endDrag(e,cancel){
  if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;trayEl.classList.remove('hot');
- if(!d.moved){if(!cancel)send(d.t);return}
- if(!cancel&&overTray(e.clientX,e.clientY)&&G.tray.length<G.cap){d.el.classList.remove('drag');send(d.t);return}
+ if(!d.moved){if(!cancel){if(d.t.hid)flipTile(d.t);else send(d.t)}return}
+ if(!cancel&&overTray(e.clientX,e.clientY)&&G.tray.length<G.cap){if(d.t.hid)toast('扣着的牌要先点一下翻开');else{d.el.classList.remove('drag');send(d.t);return}}
  const el=d.el;el.classList.remove('drag');el.classList.add('back');el.style.transform='';
  const r=boardRect(d.t);Water.ripple(r.left+r.width/2,r.top+r.height/2,.7);AU.clack(.16,.09);AU.clack(.19,.04);setTimeout(()=>buzz(8),160);
  setTimeout(()=>el.classList.remove('back'),520);

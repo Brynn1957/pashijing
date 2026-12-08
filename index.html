@@ -484,6 +484,7 @@ const CNF='"ZCOOL KuaiLe","PingFang SC","Microsoft YaHei",sans-serif';
 const FOODS={
   haiyan:{name:'海盐罐罐',cost:100,cd:20,hp:500,block:1,onto:'popcorn',stat:'小盐瓶升级版 · 叠在小盐瓶上 · 每 15 秒开盖摇出 2 颗盐晶（共 50）',desc:'圆滚滚的白瓷罐，画着蓝色的海浪，盖子上顶着一颗小盐晶，里面装满晒好的海盐。轻轻摇两下，再“啵”地一挤，盖子一掀就蹦出两颗亮晶晶的盐晶，产盐速度是小盐瓶的三倍多！它不能直接种在空地上，要叠在场上的小盐瓶上把它升级。'},
   popcorn:{name:'小盐瓶',cost:50,cd:7.5,hp:300,block:1,stat:'每 24 秒撒出 25 盐晶',desc:'透明的小盐瓶，攒满了就“沙沙”摇一摇，撒出亮晶晶的盐晶。盐是百味之首，菜有了盐才有力气，摆上一切美食都要用它，开局一定要多种几个。趴食精最怕盐，所以总想先把盐瓶拆了。'},
+  baomihua:{name:'爆米花桶',cost:125,cd:7.5,hp:300,block:1,rate:1.5,dmg:14,stat:'越打越快 · 伤害 14 · 连着打会越来越热，最快每 0.45 秒一发',desc:'红白条纹的纸桶装得满满的，香喷喷还会冒热气。刚开始只是“啵……啵……”慢慢地蹦，越打越热、越蹦越快，最后“噼里啪啦”连成一片！趴食精都跑光了，它就慢慢凉下来。以前攒盐晶的活儿交给了小盐瓶，现在它终于可以专心打架啦。'},
   ketchup:{name:'番茄酱瓶',cost:100,cd:7.5,hp:300,block:1,rate:1.4,dmg:20,stat:'伤害 20 · 每 1.4 秒一发',desc:'挤一挤就朝前方射出番茄酱弹，最可靠的主力射手。'},
   bread:{name:'大面包',cost:50,cd:30,hp:4000,block:1,stat:'超高耐久 4000',desc:'松松软软却特别耐啃，放在前排能挡住趴食精很久。个子很高，弹弹菌跳不过去。'},
   cola:{name:'可乐炸弹',cost:150,cd:45,hp:9999,block:0,stat:'3×3 范围 1800 伤害',desc:'摇一摇……砰！种下 1 秒后喷发，炸飞周围 3×3 格子里的所有趴食精。'},
@@ -543,8 +544,8 @@ const FOODS={
   pidan:{name:'皮蛋',cost:50,cd:25,hp:300,block:1,mine:1,stat:'地雷 · 10 秒埋好 · 3×3 臭晕 3 秒 + 600',desc:'带着松花纹的皮蛋，埋好后趴食精一踩就“噗”地炸开一团臭气，周围 3×3 的趴食精都被熏晕 3 秒。'},
   zongzi:{name:'粽子',cost:25,cd:25,hp:300,block:1,mine:1,stat:'中华 · 埋好后 1800 伤害',desc:'种下 12 秒后钻进土里埋伏，第一个踩上来的趴食精会被炸飞。还没埋好时容易被吃掉。'},
 };
-const FOOD_ORDER=['popcorn','ketchup','bread','cola','icecream','lemon','bao','pizza','donut','coffee','haiyan','tanghulu','hotpot','sushi','takoyaki','dango','kimchi','bibimbap','tteok','zongzi','chuanchuan','suancai','charsiu','duck','friedchicken','buldak','hargow','bobo','teriyaki','zhouzi','guihua','mochi','shuangpi','tiramisu','tangcu','haishen','juhua','longjing','huamei','shaoe','lizhi','duojiao','maodoufu','kaishui','guobaorou','tieguodun','dongli','roujiamo','yangrouchuan','lamian','guoqiao','suantangyu','xianhuabing','dapanji','tiaotang','tangyuan','jiemo','pidan','qiguoji','guantang'];
-const FOOD_UNLOCK={popcorn:0,ketchup:0,bread:1,cola:2,icecream:3,lemon:4,bao:5,pizza:6,donut:7,coffee:8,haiyan:9,tanghulu:10,hotpot:11,sushi:12,takoyaki:13,dango:14,kimchi:15,bibimbap:16,tteok:17,zongzi:18,chuanchuan:20,suancai:21,charsiu:22,duck:23,friedchicken:24,buldak:25,hargow:26,bobo:27,teriyaki:28,zhouzi:29,tangcu:30,haishen:31,juhua:32,longjing:33,huamei:34,shaoe:35,lizhi:36,duojiao:37,maodoufu:38,kaishui:39,guobaorou:40,tieguodun:41,dongli:42,roujiamo:43,yangrouchuan:44,lamian:45,guoqiao:46,suantangyu:47,xianhuabing:48,dapanji:49,tiaotang:52,tangyuan:55,jiemo:58,pidan:61,qiguoji:64,guantang:67,guihua:'tea',mochi:'tea',shuangpi:'tea',tiramisu:'tea'};
+const FOOD_ORDER=['popcorn','ketchup','bread','cola','icecream','lemon','bao','pizza','donut','coffee','haiyan','tanghulu','hotpot','sushi','takoyaki','dango','kimchi','bibimbap','tteok','zongzi','baomihua','chuanchuan','suancai','charsiu','duck','friedchicken','buldak','hargow','bobo','teriyaki','zhouzi','guihua','mochi','shuangpi','tiramisu','tangcu','haishen','juhua','longjing','huamei','shaoe','lizhi','duojiao','maodoufu','kaishui','guobaorou','tieguodun','dongli','roujiamo','yangrouchuan','lamian','guoqiao','suantangyu','xianhuabing','dapanji','tiaotang','tangyuan','jiemo','pidan','qiguoji','guantang'];
+const FOOD_UNLOCK={popcorn:0,ketchup:0,bread:1,cola:2,icecream:3,lemon:4,bao:5,pizza:6,donut:7,coffee:8,haiyan:9,tanghulu:10,hotpot:11,sushi:12,takoyaki:13,dango:14,kimchi:15,bibimbap:16,tteok:17,zongzi:18,baomihua:19,chuanchuan:20,suancai:21,charsiu:22,duck:23,friedchicken:24,buldak:25,hargow:26,bobo:27,teriyaki:28,zhouzi:29,tangcu:30,haishen:31,juhua:32,longjing:33,huamei:34,shaoe:35,lizhi:36,duojiao:37,maodoufu:38,kaishui:39,guobaorou:40,tieguodun:41,dongli:42,roujiamo:43,yangrouchuan:44,lamian:45,guoqiao:46,suantangyu:47,xianhuabing:48,dapanji:49,tiaotang:52,tangyuan:55,jiemo:58,pidan:61,qiguoji:64,guantang:67,guihua:'tea',mochi:'tea',shuangpi:'tea',tiramisu:'tea'};
 const HOT=['hotpot','buldak','suancai','yuanyang'];
 // ---------- 宴席限定菜：借用一位老伙伴的本事（like），换上自己的样子和“子弹”（bit） ----------
 const FEAST_ORDER=[];
@@ -1077,6 +1078,27 @@ FD.haiyan=(c,t,d)=>{ // 海盐罐罐：圆肚子的白瓷罐，蓝色海浪釉�
     c.beginPath();c.moveTo(0,-r);c.quadraticCurveTo(0,0,r,0);c.quadraticCurveTo(0,0,0,r);c.quadraticCurveTo(0,0,-r,0);c.quadraticCurveTo(0,0,0,-r);c.fill();c.stroke();c.restore();}}
   // 摇的时候从罐口撒下盐
   if(a>0){c.fillStyle='#ffffff';c.strokeStyle='rgba(90,170,230,.9)';c.lineWidth=.8;for(let i=0;i<7;i++){const k=(.4-a)/.4,x=-10+i*3.2+Math.sin(i*2)*3,y=-66-k*20-i%3*4;c.save();c.translate(x,y);c.rotate(.785);c.fillRect(-1.4,-1.4,2.8,2.8);c.strokeRect(-1.4,-1.4,2.8,2.8);c.restore();}}
+};
+// 爆米花桶：红白条纹纸桶，顶上堆满爆米花；越打越热，爆米花越抖越厉害，脸红红的还冒热气
+FD.baomihua=(c,t,d)=>{
+  const a=d?d.anim:0,h=d?d.heat||0:0,j=h>.04?Math.sin(t*(22+34*h))*(.5+2.3*h):0;
+  c.scale(1+a*.4,1-a*.32);
+  const P=[[-15,-50,9],[-4,-57,10],[8,-55,9.5],[17,-48,8],[-9,-65,8],[4,-68,8.5],[14,-61,7.5]];
+  P.forEach(([px,py,r],i)=>{const jj=j*(i%2?1:-.8);circ(c,px+jj*(px>0?.4:-.4),py-Math.abs(jj)*.6,r);c.fillStyle='#fff8dc';c.fill();c.lineWidth=1.8;c.strokeStyle=INK;c.stroke();});
+  c.fillStyle='#f5d36e';P.forEach(([px,py,r],i)=>{const jj=j*(i%2?1:-.8);circ(c,px+r*.3+jj*(px>0?.4:-.4),py+r*.28-Math.abs(jj)*.6,r*.33);c.fill();});
+  const b=new Path2D();b.moveTo(-23,-44);b.lineTo(23,-44);b.lineTo(17,0);b.lineTo(-17,0);b.closePath();
+  c.fillStyle='#fffaf2';c.fill(b);
+  c.save();c.clip(b);c.fillStyle='#e8432f';
+  for(let i=-4;i<=4;i+=2){c.beginPath();c.moveTo(i*5.75-2.9,-46);c.lineTo(i*5.75+2.9,-46);c.lineTo(i*4.25+2.1,2);c.lineTo(i*4.25-2.1,2);c.closePath();c.fill();}
+  if(h>.3){c.fillStyle='rgba(255,150,60,'+((h-.3)*.35).toFixed(3)+')';c.fillRect(-25,-46,50,48);}   // 越打越热，纸桶微微泛红
+  c.restore();
+  c.lineWidth=2.3;c.strokeStyle=INK;c.stroke(b);
+  rrect(c,-25,-49,50,8,4);c.fillStyle='#ffc93c';c.fill();c.stroke();
+  rrect(c,-12.5,-34,25,21,8);c.fillStyle='#fffaf2';c.fill();
+  face(c,0,-26,.82,{eyes:h>.55?'happy':'normal',blink:d&&blinkOf(t,d.seed),noBlush:h<.35});
+  if(h>.45){c.save();c.globalAlpha=(h-.45)*1.4;c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=2.2;c.lineCap='round';   // 冒热气
+    for(const [sx,ph] of [[-9,0],[7,2.1]]){const k=(t*.9+ph)%1;c.globalAlpha=(h-.45)*1.4*(1-k);c.beginPath();for(let i=0;i<=6;i++){const yy=-76-k*16-i*3;c.lineTo(sx+Math.sin(i*1.1+t*4+ph)*2.6,yy);}c.stroke();}
+    c.restore();}
 };
 FD.ketchup=(c,t,d)=>{
   const a=d?d.anim:0;
@@ -3726,7 +3748,7 @@ const Snd={ctx:null,sfx:save.sfx!==false,music:save.music!==false,musVol:save.mu
     }
   },
   // ---------- sound effects ----------
-  gap:{salt:200,snow:300,yuck:500,honk:300,bloom:300,para:300,clink:300,flame:300,slurp:550,freeze:200,slip:120,whoosh:110,shield:300,unbox:80,juice:200,sizzle:400,heal:900,rattle:40,saltout:120,crackle:200,wink:200,charm:150,hup:150,wasabi:200,hiss:120,squish:200,saltpop:50,phase:200,spore:200,bubble:60,steal:150,shoot:80,hit:60,metal:70,chomp:180,tick:70,spray:150,splat:70,die:45,ice:80,ring:90,lob:90,pop:60,place:60,ui:40},
+  gap:{corn:45,salt:200,snow:300,yuck:500,honk:300,bloom:300,para:300,clink:300,flame:300,slurp:550,freeze:200,slip:120,whoosh:110,shield:300,unbox:80,juice:200,sizzle:400,heal:900,rattle:40,saltout:120,crackle:200,wink:200,charm:150,hup:150,wasabi:200,hiss:120,squish:200,saltpop:50,phase:200,spore:200,bubble:60,steal:150,shoot:80,hit:60,metal:70,chomp:180,tick:70,spray:150,splat:70,die:45,ice:80,ring:90,lob:90,pop:60,place:60,ui:40},
   play(n,o){
     if(!this.ctx||!this.sfx||this.ctx.state!=='running') return;const O=o||{};
     const now=performance.now();if(now-(this.last[n]||0)<(this.gap[n]||35)) return;this.last[n]=now;
@@ -3808,6 +3830,9 @@ const Snd={ctx:null,sfx:save.sfx!==false,music:save.music!==false,musVol:save.mu
       case 'crack':for(let i=0;i<6;i++) this.nz(t+i*.022+Math.random()*.012,.03,.09,'bandpass',1400+Math.random()*2400,1.4);break;
       case 'armor':this.tone(380,t,.16,.08,'sine',900);this.bell(1500,t+.05,.03,.3);break;
       case 'die':this.tone(320,t,.08,.1,'sine',1250,this.pan(this.sfxBus,pn()));this.pluck(mf(rp()+12),t+.04,.04,.5,0,pn());break;
+      case 'corn':{ // 爆米花「啵」：短短的、软软的一颗，每颗音高都不一样，打快了就像锅里噼里啪啦
+        const R=Math.random,f=620+R()*380,o=this.pan(this.sfxBus,pn());this.tone(f,t,.035,.075,'sine',f*1.8,o,.002);this.nz(t,.01,.07,'bandpass',1500+R()*900,1.3,0,.0008,o);
+        if(R()<.3) this.tone(f*1.25,t+.03+R()*.03,.025,.03,'sine',f*2.1,o,.002);break;}
       case 'pop':this.tone(620,t,.06,.09,'sine',1500);this.nz(t,.012,.04,'highpass',3000);break;
       case 'rattle':this.nz(t,.055,.05,'highpass',4800+Math.random()*1400,.8);this.nz(t+.03,.04,.025,'highpass',6500,.8);break;
       case 'wink':this.bell(mf(96),t,.04,.4);this.bell(mf(100),t+.07,.035,.4);break;
@@ -4824,7 +4849,7 @@ function inPlay(e){return !e.dead&&e.x<W-12&&!e.phased;}
 function decohere(e){e.qSup=0;e.qTun=0;if(e.qEnt){e.qEnt.qEnt=null;e.qEnt=null;}
   addP({x:e.x,y:rowY(e.row)-e.R*2-12,vy:-30,g:0,life:.9,shape:'text',text:'退相干！',size:15,color:'#ffd0a0'});burst(e.x,rowY(e.row)-e.R,8,['#7ff0ff','#ff9ac8','#ffffff'],110,3.5);}
 function knock(e,px){if(e.dead||BOSS[e.type]||e.type==='cyst') return;if(e.type==='giardia'&&e.state==='eat'){if(e.txtT<=0){e.txtT=1.2;addP({x:e.x,y:rowY(e.row)-e.R*2-10,vy:-30,g:0,life:.8,shape:'text',text:'吸盘吸住啦！',size:14,color:'#efe4ff'});}return;}if(e.type==='fatty') px*=.3;e.x=Math.min(e.x+px,W-14);if(e.state==='eat'){e.state='walk';e.target=null;}}
-const KCOL={bean:['#8a6a3a','#c8a870'],enoki:['#fffaf0','#fff4d8'],combo:['#8a5a2e','#fff4d8','#c8a06a'],meatball:['#a8642e','#e8b070'],lamb:['#e88a8a','#fff0ea'],jade:['#ffffff','#e8f6ff'],crabm:['#c8a06a','#fff2d8'],bolete:['#8a5a2e','#f0d8a8'],grapes:['#7a3a8a','#c890e0'],gbr:['#e8b050','#ffe2a0'],rjm:['#e8c890','#8a3a1e'],yrc:['#8a3a1e','#e8a040'],mixian:['#fbf6e4','#ffffff'],sty:['#e8432f','#ffb0a0'],dpj:['#e8902a','#f2d060'],skewer:['#8a3a1e','#e8432f'],drum:['#c8742a','#ffd27a'],wrap:['#f6e7c4','#ffffff'],glaze:['#9a4a1a','#e8b84a'],ketchup:['#e23b2e','#ff7a6a'],haw:['#d6282b','#ffd0a0'],wasabi:['#8fcf4a','#d8f5b0'],tako:['#d4903f','#6a3418'],kimchi:['#e2502e','#f3e6b0'],mix:['#ffd23a','#5fae4a','#ff8a3c']};
+const KCOL={corn:['#fff8dc','#f5d36e','#ffffff'],bean:['#8a6a3a','#c8a870'],enoki:['#fffaf0','#fff4d8'],combo:['#8a5a2e','#fff4d8','#c8a06a'],meatball:['#a8642e','#e8b070'],lamb:['#e88a8a','#fff0ea'],jade:['#ffffff','#e8f6ff'],crabm:['#c8a06a','#fff2d8'],bolete:['#8a5a2e','#f0d8a8'],grapes:['#7a3a8a','#c890e0'],gbr:['#e8b050','#ffe2a0'],rjm:['#e8c890','#8a3a1e'],yrc:['#8a3a1e','#e8a040'],mixian:['#fbf6e4','#ffffff'],sty:['#e8432f','#ffb0a0'],dpj:['#e8902a','#f2d060'],skewer:['#8a3a1e','#e8432f'],drum:['#c8742a','#ffd27a'],wrap:['#f6e7c4','#ffffff'],glaze:['#9a4a1a','#e8b84a'],ketchup:['#e23b2e','#ff7a6a'],haw:['#d6282b','#ffd0a0'],wasabi:['#8fcf4a','#d8f5b0'],tako:['#d4903f','#6a3418'],kimchi:['#e2502e','#f3e6b0'],mix:['#ffd23a','#5fae4a','#ff8a3c']};
 function enemyAhead(row,x){for(const e of G.enemies) if(e.row===row&&inPlay(e)&&e.x>x-10) return true;return false;}
 function nearestAhead(row,x){let b=null;for(const e of G.enemies) if(e.row===row&&inPlay(e)&&e.x>x+10&&e.state!=='jump'&&(!b||e.x<b.x)) b=e;return b;}
 
@@ -4833,7 +4858,8 @@ function collect(p){if(p.state==='fly') return;G.popcorn+=p.val;G.collected+=p.v
 
 function fire(d){
   const f=FOODS[d.type],x=d.x+22,y=d.y-46;
-  if(d.type==='ketchup'){G.projs.push({kind:'ketchup',row:d.row,x,y,vx:430,dmg:f.dmg,rot:0});Snd.play('shoot');}
+  if(d.type==='baomihua'){const h=d.heat||0;G.projs.push({kind:'corn',row:d.row,x:d.x+8,y:d.y-70,ty:d.y-46+rand(-5,5)*h,vx:390+rand(-15,35),dmg:f.dmg,rot:rand(0,6)});Snd.play('corn');}
+  else   if(d.type==='ketchup'){G.projs.push({kind:'ketchup',row:d.row,x,y,vx:430,dmg:f.dmg,rot:0});Snd.play('shoot');}
   else if(d.type==='icecream'){G.projs.push({kind:'ice',row:d.row,x,y:y-14,vx:410,dmg:f.dmg,rot:0});Snd.play('ice');}
   else if(d.type==='donut'){G.projs.push({kind:'ring',row:d.row,x,y:d.y-30,vx:330,dmg:f.dmg,rot:0,hit:new Set(),pierce:1});Snd.play('ring');}
   else if(d.type==='chuanchuan'){G.projs.push({kind:'skewer',row:d.row,x,y:d.y-40,vx:470,dmg:f.dmg,rot:0,hit:new Set(),pierce:1,bs:1});Snd.play('whoosh');}
@@ -5104,6 +5130,11 @@ function updateDefB(d,dt,f,b){
   switch(d.type){
     case 'haiyan':d.timer-=dt*b;if(d.timer<=0){d.timer=rand(14.5,15.5);d.anim=.4;for(let i=0;i<2;i++) dropPopcorn(d.x+rand(-8,8),d.y-74,d.y-rand(0,14),25,true);Snd.play('salt');}break;
     case 'popcorn':d.timer-=dt*b;if(d.timer<=0){d.timer=rand(22,25);d.anim=.4;dropPopcorn(d.x+rand(-8,8),d.y-62,d.y-rand(0,14),25,true);Snd.play('salt');}break;
+    case 'baomihua':{ // 爆米花桶：有趴食精就越打越热、越热越快；没有就慢慢凉下来
+      const on=enemyAhead(d.row,d.x);d.heat=clamp((d.heat||0)+(on?dt*b/6.5:-dt/4),0,1);
+      d.timer-=dt*b;if(d.timer<=0){if(on){d.timer=f.rate-1.05*Math.pow(d.heat,1.1);d.anim=.14+.08*(1-d.heat);fire(d);}else d.timer=0;}
+      if(d.heat>.5&&Math.random()<dt*d.heat*5) addP({x:d.x+rand(-14,14),y:d.y-70,vx:rand(-50,50),vy:rand(-170,-110),g:520,life:.5,size:rand(.7,1),rot:rand(0,6),vr:rand(-8,8),shape:'corn'}); // 热到蹦出几颗
+      break;}
     case 'tanghulu':
       if(d.burst>0){d.burstT-=dt;if(d.burstT<=0){d.burst--;d.burstT=.14;G.projs.push({kind:'haw',row:d.row,x:d.x+14,y:d.y-60,vx:440,dmg:f.dmg,rot:0});Snd.play('shoot');}}
       d.timer-=dt*b;if(d.timer<=0){if(enemyAhead(d.row,d.x)){d.timer=f.rate;d.anim=.3;d.burst=3;d.burstT=0;}else d.timer=0;}break;
@@ -5771,6 +5802,9 @@ function drawProj(c,p,t){
   else if(p.kind==='ice'){circ(c,0,0,9);c.fillStyle='#c8f0ff';c.fill();c.strokeStyle=INK;c.lineWidth=1.8;c.stroke();c.fillStyle='#fff';circ(c,-3,-3,3);c.fill();c.strokeStyle='rgba(255,255,255,.8)';c.lineWidth=1.5;for(let i=0;i<3;i++){c.beginPath();c.moveTo(-12-i*6,(i-1)*4);c.lineTo(-17-i*6,(i-1)*4);c.stroke();}}
   else if(p.kind==='ring'){c.rotate(p.rot);c.scale(1,.55);c.lineWidth=7;c.strokeStyle=INK;c.beginPath();c.arc(0,0,12,0,TAU);c.stroke();c.lineWidth=4.5;c.strokeStyle='#ff8fbf';c.stroke();c.strokeStyle='#fff';c.lineWidth=2;c.beginPath();c.arc(0,0,12,0,.6);c.stroke();}
   else if(p.kind==='bao'){c.rotate(p.t*6);const B=new Path2D();B.moveTo(-10,5);B.bezierCurveTo(-12,-6,-4,-11,0,-13);B.bezierCurveTo(4,-11,12,-6,10,5);B.closePath();c.fillStyle='#fffaf0';c.fill(B);c.strokeStyle=INK;c.lineWidth=1.8;c.stroke(B);c.strokeStyle='#d8cbb0';c.lineWidth=1.2;c.beginPath();c.moveTo(0,-12);c.lineTo(-5,-2);c.moveTo(0,-12);c.lineTo(5,-2);c.stroke();}
+  else if(p.kind==='corn'){c.rotate(p.rot*.5);const Q=[[-4,-2,5.5],[3,-4,5],[4,3,5],[-3,4,4.5]];
+    c.fillStyle=INK;for(const [x,y,r] of Q){circ(c,x,y,r+1.5);c.fill();}c.fillStyle='#fff8dc';for(const [x,y,r] of Q){circ(c,x,y,r);c.fill();}
+    c.fillStyle='#f5d36e';circ(c,1.5,1.5,2.3);c.fill();c.fillStyle='rgba(255,255,255,.95)';circ(c,-5,-4,1.7);c.fill();}
   else if(p.kind==='haw'){circ(c,0,0,7.5);c.fillStyle='#d6282b';c.fill();c.strokeStyle=INK;c.lineWidth=1.8;c.stroke();c.fillStyle='rgba(255,255,255,.8)';ell(c,-2.5,-3,2.6,1.5,-.5);c.fill();}
   else if(p.kind==='wasabi'){circ(c,0,0,8);c.fillStyle='#8fcf4a';c.fill();c.strokeStyle=INK;c.lineWidth=1.8;c.stroke();c.fillStyle='#c4ee90';circ(c,-2,-3,2.5);c.fill();}
   else if(p.kind==='tako'){circ(c,0,0,9);c.fillStyle='#d4903f';c.fill();c.strokeStyle=INK;c.lineWidth=1.8;c.stroke();c.fillStyle='#6a3418';c.beginPath();c.ellipse(0,-2,7.5,4.5,0,Math.PI,TAU);c.fill();c.strokeStyle='#fffaf0';c.lineWidth=1.2;c.beginPath();c.moveTo(-5,-4);c.lineTo(-2,-1);c.lineTo(1,-4);c.lineTo(4,-1);c.stroke();}
@@ -5836,6 +5870,8 @@ function drawParts(c){
     switch(p.shape){
       case 'dot':circ(c,0,0,p.size);c.fillStyle=p.color;c.fill();break;
       case 'puff':circ(c,0,0,p.size*(1+k));c.fillStyle=p.color;c.fill();break;
+      case 'corn':{c.globalAlpha=1;const sz=p.size*Math.min(1,(1-k)*4);c.scale(sz,sz);  // 不变透明（会发灰），最后缩小落回桶里
+       const Q=[[-3,-1,4],[2,-3,3.6],[3,2,3.6],[-2,3,3.2]];c.fillStyle=INK;for(const [x,y,r] of Q){circ(c,x,y,r+1.2);c.fill();}c.fillStyle='#fff8dc';for(const [x,y,r] of Q){circ(c,x,y,r);c.fill();}c.fillStyle='#f5d36e';circ(c,1,1,1.6);c.fill();break;}
       case 'shock':c.rotate(-p.rot);c.lineWidth=7*(1-k)+1;c.strokeStyle=p.color;ell(c,0,0,p.size*(.25+k),p.size*(.25+k)*.32);c.stroke();break;
       case 'ring':c.rotate(-p.rot);c.lineWidth=8*(1-k)+1;c.strokeStyle=p.color;circ(c,0,0,p.size+k*120);c.stroke();break;
       case 'text':c.rotate(-p.rot);c.font=p.size+'px '+CNF;c.textAlign='center';otext(c,p.text,0,0,p.color,INK,4);break;

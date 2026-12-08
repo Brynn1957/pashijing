@@ -745,6 +745,67 @@ const TALK={
   king:{enter:['小的们，给我上！','本大王饿啦！']},
   queen:{enter:['孩子们，冲呀～','本宫要吃点心！']},
   meiqi:{enter:['哈哈哈！我的移动实验室！']},mecha:{enter:['霉奇机甲，出发！']},quantum:{enter:['量子的力量，你们不懂！']}};
+// ---------- 食物口味标签（台词互动用，以后相生相克也用这套） ----------
+const FTAGS={
+  烫:'hotpot yuanyang bao guantang xiefen suancai tieguodun lamian guoqiao suantangyu gaoyaguo qiguoji tangyuan doenjang maodu yachang huanghou yangrou yaxue fotiao yandu kaishui paomo xiaoguo xiaoji chuanchuan takoyaki buldak dapanji tteok bibimbap',
+  辣:'buldak tteok chuanchuan bobo kimchi suancai duojiao latiao yabo dapanji maodu yachang huanghou yuanyang jiemo chongjijiao jiaomaji dandanmian zhongshui chaoshou liangfen xiaomian suanlafen yangrouchuan youpomian xiangmao friedchicken',
+  酸:'lemon kimchi suancai tangcu huamei suantangyu xihu chongjijiao liangfen suanlafen suannai dongli liangpi guobaorou lizhi',
+  冰:'icecream shuangpi tiramisu dongli madie pudding jelly bingfen liangfen liangpi suannai bananamilk mochi cola',
+  甜:'tanghulu donut dango guihua mochi shuangpi tiramisu tiaotang tangyuan jelly macaron shortcake pudding souffle crepe bananamilk boluofan ouhua qingtuan dingsheng danta liusha boluobao niandoubao zenggao shoutao bingfen tangyouguozi yeerba sandapao danhonggao putao hamigua marentang xianhuabing icecream madie cola baomihua lizhi tangcu guobaorou huamei dongli charsiu',
+  咸:'haiyan popcorn chips pidan zongzi huixiangdou yandu latiao liusha',
+  鲜:'sushi gunkan hargow longjing haishen ebiten takoyaki guantang xiefen tangcu xihu guiyu duojiao suancai suantangyu xiangmao fotiao',
+  生:'sushi gunkan ssam',
+  米:'bibimbap zongzi teriyaki zhutong boluofan zhuafan changfen tteok mochi dango guoqiao xiaoguo zenggao qingtuan dingsheng yeerba sandapao niandoubao tangyuan luobogao sushi gunkan',
+  炸:'friedchicken ebiten chips donut guobaorou tangyouguozi maodoufu choudoufu guiyu samgyeop zhouzi dongpo latiao ruzhu shaoe duck yatui kaobaozi nangkengrou youpomian baomihua lizhi tangcu',
+  奶蛋:'shuangpi tiramisu pudding souffle danta liusha tamago pidan shortcake crepe bananamilk suannai rushan pizza icecream madie macaron danhonggao',
+  禽:'friedchicken bobo dapanji jiaomaji xiaoji fengzhua chongjijiao teriyaki jiaohua gaoyaguo qiguoji duck yatui shaoe yabo yachang yaxue',
+  茶:'longjing matcha',
+  菌:'junpan niuganjun xiaoji',
+  坚果:'marentang huixiangdou dandanmian tangyuan baomihua',
+  发酵:'kimchi suancai doenjang maodoufu choudoufu suannai pidan'};
+const FT={},NOTAG=new Set();for(const tg in FTAGS) for(const k of FTAGS[tg].split(' ')) (FT[k]||(FT[k]=new Set())).add(tg);
+function ftags(k){return FT[k]||NOTAG;}
+// 啃到某种口味时说的话
+const EATT={烫:['好烫好烫！','呼呼…烫嘴！'],辣:['辣辣辣！舌头着火啦！','{f}好辣，停不下来！'],酸:['酸掉牙了…','好酸！口水直流～'],冰:['好冰！脑袋疼…','{f}冻牙齿！'],
+  甜:['甜甜的～好幸福','{f}甜到心里～'],咸:['咸咸的，真下饭','好咸！要喝水～'],鲜:['海鲜！鲜掉眉毛～'],生:['生的！我最爱生的～'],米:['米饭香喷喷～'],
+  炸:['炸得酥酥脆脆～','油汪汪的，香！'],奶蛋:['奶香奶香的～'],禽:['{f}，肉肉的～'],茶:['茶味…好清醒…'],菌:['蘑菇！是亲戚吗？'],坚果:['嘎嘣脆！'],发酵:['臭臭的…好香～']};
+// 被某种口味打中时说的话
+const HITT={烫:['好烫！'],辣:['辣死我啦！'],酸:['酸掉牙！'],冰:['冻僵啦…'],甜:['黏糊糊的糖！'],咸:['好咸，伤口好疼！'],炸:['油溅我身上了！'],茶:['茶香…头晕…'],鲜:['一股海腥味！'],发酵:['好臭好臭！'],坚果:['嘎嘣！砸到头了！']};
+// 各种趴食精爱吃什么（按真实的食品安全知识）：看见了、啃到了都会说
+const GLOVE={
+  vibrio:{tags:['鲜','咸','生'],eat:['海鲜！我的最爱！','咸咸的海水味～'],see:['闻到{f}了…海鲜！']},
+  salmo:{tags:['奶蛋','禽','生'],eat:['{f}里有蛋！我的老家～','没煮熟吧？嘿嘿'],see:['{f}…有蛋的味道～']},
+  campy:{tags:['禽','生'],eat:['{f}！没熟透吧？嘿嘿','鸡肉是我的最爱～'],see:['{f}！鸡肉的味道～']},
+  cereus:{tags:['米'],eat:['米饭！放凉了更好吃～','{f}，剩一点给我～'],see:['{f}！米饭的味道～']},
+  staph:{tags:['甜','奶蛋'],eat:['奶油点心～我的最爱','{f}放久点更好～'],see:['{f}…奶油的香味～']},
+  listeria:{tags:['冰','奶蛋'],eat:['冰冰凉，我不怕～','冷藏的{f}最好吃～'],see:['{f}…冰冰凉～']},
+  afla:{tags:['坚果','米'],eat:['花生玉米！发霉了更香～'],see:['{f}…有花生味～']},
+  noro:{tags:['生','鲜'],eat:['生蚝在哪儿？{f}也行～'],see:['{f}…生的吗？']},
+  cocos:{tags:['菌','发酵','米'],eat:['木耳！泡久点～','发酵的最香啦～'],see:['{f}…泡发好了吗？']},
+  brucella:{tags:['奶蛋'],eat:['生奶！咕嘟咕嘟～'],see:['{f}…有奶味～']},
+  botul:{tags:['咸','发酵'],eat:['腌的…密封的…好地方～'],see:['{f}…腌过的吧？']},
+  giardia:{tags:['冰','生'],eat:['凉凉的，像生水～'],see:['{f}…凉凉的～']},
+  frost:{tags:['冰'],eat:['冰冰凉，舒服～'],see:['{f}…冰冰的，喜欢～']},
+  greasy:{tags:['炸'],eat:['油上加油！香！'],see:['{f}…油汪汪～']},
+  jianshou:{tags:['菌'],eat:['蘑菇兄弟！','都是菌，别客气～'],see:['{f}！蘑菇兄弟！']},
+  spore:{tags:['菌'],eat:['蘑菇兄弟！'],see:['{f}！蘑菇兄弟！']},
+  straw:{tags:['烫'],eat:['吸溜～汤好鲜！'],see:['{f}…有汤！吸溜～']}};
+// 各种趴食精被特定口味打中时的反应（怕的 / 不怕的）
+const GHIT={vibrio:{酸:['怕酸怕酸！'],烫:['好烫！我要熟了！']},afla:{烫:['不怕热～嘻嘻']},listeria:{冰:['冷？我不怕～']},frost:{烫:['我要化啦！']},
+  greasy:{酸:['醋…解腻…不要！'],茶:['茶…解腻…不要！']},cereus:{烫:['芽孢不怕烫～']},staph:{烫:['毒素煮不坏～']},botul:{酸:['好酸…长不了了…']},salmo:{烫:['烫…蛋要熟了！']},
+  noro:{冰:['冻不死我～']},giardia:{烫:['好烫！要被煮开了！']}};
+// 美食被啃时回嘴
+const FREP={酸:['酸死你！','尝尝我的厉害～酸！'],烫:['小心烫嘴哦！','烫死你！'],辣:['辣不死你！','哼，辣哭你！'],冰:['冻住你！','冰得你牙疼！'],
+  甜:['甜也不给你吃！'],咸:['咸死你！'],炸:['我很脆的！'],发酵:['熏晕你！'],茶:['清醒一点！'],_:['别啃我！','救命呀～','走开走开！','呜呜…我不好吃！']};
+const FREPK={bread:['我很耐啃的哦！','啃不动吧～'],lieba:['我比石头还硬！','啃不动吧～'],choudoufu:['闻闻我～熏晕你！'],jiemo:['冲！冲上脑门！']};
+// 每波来之前的「恶魔低语」
+const WHISPER={open:['嘻嘻嘻……','沙沙…沙沙……','咕噜…咕噜……','嘘……嘘……','闻…到…了……'],mid:['我…来…了……','我们…来…了……','便当…在…哪…儿……','好香…好香……'],
+  end:['好…饿……','肚子…咕咕…叫……','好饿…好饿……','开…饭…咯……'],big:['好多…好多…同伴……','大家…一起…上……','这次…来…更多……'],last:['最后…一波……','全…都…是…我…的……'],
+  g:{salmo:'蛋壳…裂开了……',listeria:'冰箱…好冷…我喜欢……',cereus:'剩饭…放凉了吗……',vibrio:'海水…的…味道……',noro:'一个…两个…好多个……',afla:'花生…发霉了吗……',
+    botul:'罐头…鼓起来了……',cocos:'木耳…泡好了吗……',brucella:'生奶…好喝吗……',jianshou:'小人…在…跳舞……',giardia:'生水…好喝吗……',pseudo:'海绵…湿漉漉……',
+    staph:'没…洗手…吧……',campy:'鸡肉…熟了吗……',fly:'嗡…嗡…嗡……',drone:'螺旋桨…转起来……',frost:'好…冷…好…冷……',greasy:'滑…溜…溜……',straw:'吸…溜…吸…溜……',
+    ghost:'你…看…不…见…我……',thief:'盐晶…都…是…我…的……',nurse:'伤口…我来…治……',spore:'孢子…飘呀…飘……',bubble:'泡泡…飘过来了……',jumper:'跳…跳…跳……',
+    shield:'饼干…举…好……',splitter:'一个…变…两个……',can:'咣当…咣当……',cap:'瓶盖…戴…好了……',runner:'快…快…快……',fatty:'饿…饿…饿……'}};
 const GERM_ORDER=['germ','cap','runner','can','jumper','shield','splitter','mini','fatty','king','bubble','ghost','nurse','spore','thief','queen','frost','greasy','straw','salmo','campy','listeria','staph','cereus','noro','botul','afla','cocos','brucella','jianshou','fly','drone','meiqi','giardia','cyst','vibrio','pseudo','mecha','quantum'];
 const GERM_INTRO={quantum:195,giardia:50,vibrio:70,pseudo:75,mecha:189,fly:44,drone:48,meiqi:49,bubble:10,ghost:12,nurse:13,spore:15,thief:17,queen:19,frost:21,greasy:23,straw:25,salmo:30,campy:31,listeria:32,staph:34,cereus:35,noro:36,botul:37,afla:38,cocos:40,brucella:43,jianshou:46};
 const GS={
@@ -3812,7 +3873,7 @@ const Snd={ctx:null,sfx:save.sfx!==false,music:save.music!==false,musVol:save.mu
     }
   },
   // ---------- sound effects ----------
-  gap:{corn:45,tie:90,fold:80,bonk:60,swing:120,salt:200,snow:300,yuck:500,honk:300,bloom:300,para:300,clink:300,flame:300,slurp:550,freeze:200,slip:120,whoosh:110,shield:300,unbox:80,juice:200,sizzle:400,heal:900,rattle:40,saltout:120,crackle:200,wink:200,charm:150,hup:150,wasabi:200,hiss:120,squish:200,saltpop:50,phase:200,spore:200,bubble:60,steal:150,shoot:80,hit:60,metal:70,chomp:180,tick:70,spray:150,splat:70,die:45,ice:80,ring:90,lob:90,pop:60,place:60,ui:40},
+  gap:{whisper:1500,growl:1200,corn:45,tie:90,fold:80,bonk:60,swing:120,salt:200,snow:300,yuck:500,honk:300,bloom:300,para:300,clink:300,flame:300,slurp:550,freeze:200,slip:120,whoosh:110,shield:300,unbox:80,juice:200,sizzle:400,heal:900,rattle:40,saltout:120,crackle:200,wink:200,charm:150,hup:150,wasabi:200,hiss:120,squish:200,saltpop:50,phase:200,spore:200,bubble:60,steal:150,shoot:80,hit:60,metal:70,chomp:180,tick:70,spray:150,splat:70,die:45,ice:80,ring:90,lob:90,pop:60,place:60,ui:40},
   play(n,o){
     if(!this.ctx||!this.sfx||this.ctx.state!=='running') return;const O=o||{};
     const now=performance.now();if(now-(this.last[n]||0)<(this.gap[n]||35)) return;this.last[n]=now;
@@ -3899,6 +3960,18 @@ const Snd={ctx:null,sfx:save.sfx!==false,music:save.music!==false,musVol:save.mu
         if(R()<.3) this.tone(f*1.25,t+.03+R()*.03,.025,.03,'sine',f*2.1,o,.002);break;}
       case 'fold':{ // 卷饼「啪嗒」一下合起来夹住：软软的饼皮拍在一起
         const o=this.pan(this.sfxBus,pn());this.nz(t,.05,.07,'bandpass',1100,.9,500,.003,o);this.nz(t+.045,.04,.06,'lowpass',600,.7,0,.002,o);this.tone(220,t+.045,.06,.06,'sine',140,o,.002);break;}
+      case 'whisper':{ // 恶魔低语：一串气声「嘶…呼…」从右往左飘，底下垫一层很低的嗡嗡声
+        const R=Math.random,out=this.sfxBus;this.soft=false;
+        this.tone(55,t,2.8,.045,'sine',51,out,.7);this.tone(82.4,t+.15,2.5,.035,'triangle',79,out,.8);this.tone(110.8,t+.3,2.2,.018,'sine',108,out,.9);
+        this.nz(t,1.4,.05,'lowpass',260,.7,2200,1.1,out);
+        for(let i=0;i<9;i++){const ti=t+.1+i*.27+R()*.08,pp=.75-i*.17,d=.2+R()*.16,po=this.pan(out,pp);
+          this.nz(ti,d,.16+R()*.06,'bandpass',1100+R()*900,1.1,900+R()*500,.08,po);this.nz(ti+d*.15,d*.8,.08,'bandpass',2600+R()*600,2,null,.06,po);if(R()<.55) this.nz(ti+d*.5,.14,.09,'bandpass',5200+R()*1200,3,null,.05,po);}
+        break;}
+      case 'growl':{ // 肚子「咕噜噜～」：低低的、一抖一抖的，最后冒个小泡
+        const c=this.ctx,R=Math.random,lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=380;lp.Q.value=5;lp.connect(this.sfxBus);
+        for(let i=0;i<8;i++){const ti=t+i*.075+R()*.02,f=75+R()*55;this.tone(f,ti,.11,.1,'sawtooth',f*(.75+R()*.6),lp,.012);}
+        this.tone(150,t+.62,.3,.12,'sine',85,lp,.02);this.tone(320,t+.95,.05,.05,'sine',560,this.sfxBus,.004);this.tone(260,t+1.05,.05,.04,'sine',470,this.sfxBus,.004);
+        break;}
       case 'tie':{ // 面条「咻——啪」甩过去缠住：有点弹的一声
         const o=this.pan(this.sfxBus,pn()),R=Math.random;this.nz(t,.1,.035,'bandpass',700+R()*200,2,1900,.02,o);this.tone(320+R()*60,t+.08,.07,.05,'sine',190,o,.002);this.pluck(mf(67+(R()*3|0)*2),t+.09,.02,.25,o);break;}
       case 'bonk':{ // 大鸭腿抡下去「嘭！」砸中：肉乎乎的闷响
@@ -4755,7 +4828,9 @@ function startWave(){
   else if(G.L.boss&&last) list.unshift(BOSS[G.L.boss]?G.L.boss:'king');
   else if(G.endless&&(w+1)%15===0) list.unshift((w+1)%60===0&&save.unlocked>189?'mecha':(w+1)%45===0&&save.unlocked>49?'meiqi':(w+1)%30===0&&save.unlocked>19?'queen':'king');
   let delay=big?3.2:0,hp=0;
-  if(big){G.banner={text:last?'最后一波！':'一大波趴食精正在接近！',sub:last?'守住就赢啦':'',t:0,dur:3.2};Snd.play('wave');}
+  const wl=w===0?[G.L.newG&&WHISPER.g[G.L.newG]||pick(WHISPER.open),pick(WHISPER.mid),pick(WHISPER.end)]:big?[pick(last?WHISPER.last:WHISPER.big),pick(WHISPER.end)]:null;
+  const wd=wl?startWhisper(wl):0;
+  if(big){G.banner={text:last?'最后一波！':'一大波趴食精正在接近！',sub:last?'守住就赢啦':'',t:-wd*.8,dur:3.2,snd:'wave'};}
   list.forEach((k,i)=>{
     let row;
     if(BOSS[k]) row=G.L.boss==='both'&&G.rows.length>=5?(k==='king'?1:3):(G.rows.includes(2)?2:G.rows[0]);
@@ -4882,33 +4957,72 @@ function hurtEnemy(e,dmg,o){
   if(e.shield>0&&!o.bypassShield){e.shield-=dmg;if(e.shield<=0){dmg=-e.shield;e.shield=0;Snd.play('crack');germTalk(e,'shield');burst(e.x-e.R,rowY(e.row)-e.R,10,['#f3cf86','#c99b4e'],140,4);addP({x:e.x-e.R,y:rowY(e.row)-e.R,vx:-60,vy:-160,g:500,life:.9,shape:'cracker',size:1,vr:-6});}else{Snd.play('tick');return;}}
   if(e.armor>0&&!o.bypassArmor){e.armor-=dmg;if(e.armor<=0){dmg=-e.armor;e.armor=0;Snd.play('armor');germTalk(e,'armor');addP({x:e.x,y:rowY(e.row)-e.R*2.4,vx:rand(40,90),vy:-220,g:600,life:1,shape:e.type,size:1,vr:7});}else{Snd.play('metal');return;}}
   e.hp-=dmg;Snd.play('hit');
+  {const src=o.src||G.curSrc;if(src||o.hot||o.acid){const tg=new Set(src?ftags(src):NOTAG);if(o.hot) tg.add('烫');if(o.acid) tg.add('酸');if(tg.size&&e.hp>0) germTalk(e,'hit',tg);}}
   if(e.hp<=0) killEnemy(e);else if(!e.lowSaid&&e.hp<e.maxHp*.3){e.lowSaid=1;germTalk(e,'low');}
 }
+function fillF(x,F){return x.includes('{f}')?(F?x.replace(/\{f\}/g,F.name):null):x;}
+function talkLine(e,ev,o){
+  const T=TALK[e.type]||{},D=TALK._,L=GLOVE[e.type],vip=ev==='enter'&&o&&o.vip;
+  if(ev==='eat'&&o){const k=o.art||o.type,tg=ftags(k),F=FOODS[k];
+    if(L&&L.tags.some(x=>tg.has(x))) return fillF(pick(L.eat),F);
+    if(k==='choudoufu'&&Math.random()<.7) return '好臭！好香！';
+    const ts=[...tg].filter(x=>EATT[x]);if(ts.length&&Math.random()<.6) return fillF(pick(EATT[pick(ts)]),F);}
+  if(ev==='hit'){const ts=o?[...o]:[],H=GHIT[e.type];if(H){const x=ts.find(x=>H[x]);if(x) return pick(H[x]);}const g=ts.filter(x=>HITT[x]);return g.length?pick(HITT[pick(g)]):null;}
+  if(ev==='enter'&&L&&L.see&&Math.random()<.6){const d=G.defs.find(d=>!d.dead&&d.row===e.row&&L.tags.some(x=>ftags(d.art||d.type).has(x)));if(d) return fillF(pick(L.see),FOODS[d.art||d.type]);}
+  let pool=T[ev]&&(vip||!D[ev]||Math.random()<.65)?T[ev]:D[ev];if(!pool) return null;
+  const F=o&&o.type&&FOODS[o.art||o.type];pool=pool.map(x=>fillF(x,F)).filter(Boolean);return pool.length?pick(pool):null;}
 function germTalk(e,ev,o){
   if(!G||G.over||!e||e.type==='cyst'||e.inBox||(e.dead&&ev!=='die')) return false;
   if(!G.talks){G.talks=[];G.talkSeen={};G.talkCd=0;}
-  const T=TALK[e.type]||{},D=TALK._,boss=!!BOSS[e.type];
+  const boss=!!BOSS[e.type];
   const first=ev==='enter'&&!G.talkSeen[e.type];if(ev==='enter') G.talkSeen[e.type]=1;
-  const ch=boss&&ev==='enter'?1:first?1:({enter:.1,eat:.22,noodle:.45,taco:.55,low:.3,die:.14,armor:.4,shield:.5}[ev]||0);
+  const ch=boss&&ev==='enter'?1:first?1:({enter:.1,eat:.25,noodle:.45,taco:.55,low:.3,die:.14,armor:.4,shield:.5,hit:.03}[ev]||0);
   if(Math.random()>=ch) return false;
   const vip=first||boss;if(!vip&&G.talkCd>0) return false;
   if(G.talks.filter(b=>b.t<b.life).length>=(vip?3:2)) return false;
-  if(!boss&&(e.talkN||0)>=2) return false;
+  if(!boss&&(e.talkN||0)>=3) return false;
   if(G.talks.some(b=>b.e===e&&b.t<b.life-.3)) return false;
-  let pool=T[ev]&&(vip||!D[ev]||Math.random()<.65)?T[ev]:D[ev];if(!pool||!pool.length) return false;
-  const F=o&&FOODS[o.art||o.type];if(!F) pool=pool.filter(x=>!x.includes('{f}'));if(!pool.length) return false;
-  const text=pick(pool).replace(/\{f\}/g,F?F.name:'');
-  G.talks.push({e,text,t:0,life:1.9+text.length*.07,x:e.x,y:0,boss});e.talkN=(e.talkN||0)+1;G.talkCd=vip?1:1.8;return true;}
+  if(!G.talkLast) G.talkLast={};let text=null;for(let i=0;i<4&&!text;i++){const x=talkLine(e,ev,ev==='enter'?{vip}:o);if(x&&!(G.t-(G.talkLast[x]??-99)<25)) text=x;}   // 同一句话 25 秒内不重复
+  if(!text) return false;G.talkLast[text]=G.t;
+  G.talks.push({e,text,t:0,life:1.9+text.length*.07,x:e.x,y:0,boss});e.talkN=(e.talkN||0)+1;G.talkCd=vip?1:1.8;
+  if(ev==='eat'&&o&&o.type&&!o.dead&&Math.random()<.5) later(()=>foodTalk(o),.85);   // 美食回嘴
+  return true;}
+function foodTalk(d){if(!G||G.over||!d||d.dead||!G.talks) return;if(G.talks.some(b=>b.d===d&&b.t<b.life)) return;
+  const k=d.art||d.type,tg=[...ftags(k)].filter(x=>FREP[x]);const pool=FREPK[k]||(tg.length&&Math.random()<.7?FREP[pick(tg)]:FREP._);const text=pick(pool);
+  G.talks.push({d,text,t:0,life:1.7+text.length*.07,x:d.x,y:d.y-84,food:true});}
 function talkY(e){const fly=e.air?(e.type==='drone'?40:34):e.fallH>0?e.fallH:e.bubble?26:e.type==='ghost'?6:0;return rowY(e.row)+(e.yOff||0)-(e.jumpH||0)-fly-e.R*(BOSS[e.type]?2.5:2)-12;}
-function updTalks(dt){if(!G.talks) return;G.talkCd-=dt;for(const b of G.talks){b.t+=dt;if(b.e&&!b.e.dead&&!b.e.inBox){b.x=b.e.x;b.y=talkY(b.e);}else if(b.e){if(!b.y) b.y=talkY(b.e);b.e=null;b.life=Math.min(b.life,b.t+.9);}}
+function updTalks(dt){if(G.whisper) updWhisper(dt);if(!G.talks) return;G.talkCd-=dt;for(const b of G.talks){b.t+=dt;if(b.d){if(!b.d.dead){b.x=b.d.x;b.y=b.d.y-84;}else{b.d=null;b.life=Math.min(b.life,b.t+.6);}continue;}if(b.e&&!b.e.dead&&!b.e.inBox){b.x=b.e.x;b.y=talkY(b.e);}else if(b.e){if(!b.y) b.y=talkY(b.e);b.e=null;b.life=Math.min(b.life,b.t+.9);}}
   G.talks=G.talks.filter(b=>b.t<b.life);}
+// 恶魔低语：右边慢慢暗下来，一行行歪歪扭扭的字从右边飘进来，最后一行「好…饿……」配上肚子咕噜叫
+function startWhisper(lines){const st=lines.map((l,i)=>i*.8);const dur=st[st.length-1]+[...lines[lines.length-1]].length*.075+1.5;
+  G.whisper={lines,st,t:0,dur,said:0};Snd.play('whisper');return dur;}
+function updWhisper(dt){const w=G.whisper;w.t+=dt;const n=w.lines.length;if(!w.said&&w.t>=w.st[n-1]){w.said=1;Snd.play('growl');}if(w.t>w.dur) G.whisper=null;}
+function drawWhisper(c,t){const w=G.whisper;if(!w) return;const a=Math.min(1,w.t/.5,(w.dur-w.t)/.6);if(a<=0) return;
+  c.save();const R0=GRID_R,L0=GX+COLS*CW*.2;c.fillStyle='rgba(16,4,26,'+(.36*a)+')';c.fillRect(GX,GY,COLS*CW,ROWS*CH);   // 整张桌子先暗下来
+  let g=c.createLinearGradient(R0,0,L0,0);g.addColorStop(0,'rgba(20,4,32,'+(.72*a)+')');g.addColorStop(1,'rgba(28,8,40,0)');c.fillStyle=g;c.fillRect(GX,GY,COLS*CW,ROWS*CH);
+  g=c.createRadialGradient(GX+COLS*CW/2,GY+ROWS*CH/2,180,GX+COLS*CW/2,GY+ROWS*CH/2,620);g.addColorStop(0,'rgba(20,4,30,0)');g.addColorStop(1,'rgba(20,4,30,'+(.4*a)+')');c.fillStyle=g;c.fillRect(GX,GY,COLS*CW,ROWS*CH);
+  for(let i=0;i<5;i++){const fx=R0-((w.t*38+i*140)%(COLS*CW*.8)),fy=GY+ROWS*CH*(.2+.15*i)+Math.sin(t*1.3+i)*14;c.fillStyle='rgba(150,210,130,'+(.07*a)+')';ell(c,fx,fy,90,22);c.fill();}   // 飘着的雾
+  for(let i=0;i<4;i++){const ea=clamp((w.t-.25-i*.45)/.4,0,1)*a;if(ea<=0) continue;const ex=R0-34-(i%2)*46-Math.sin(i*2.3)*10,ey=GY+CH*(.45+i*1.25),bl=(t*.9+i*.37)%3<.12?.15:1,sz=1+.15*(i%2);   // 黑暗里一双双发光的小眼睛
+    c.save();c.globalAlpha=ea;c.translate(ex,ey);c.scale(sz,sz);c.shadowColor='rgba(190,255,120,.9)';c.shadowBlur=12;for(const q of[-1,1]){c.save();c.translate(q*9,0);c.rotate(q*.25);c.scale(1,bl);ell(c,0,0,6.5,4.2);c.fillStyle='#e4ff8a';c.fill();c.shadowBlur=0;c.fillStyle='#2a0e30';ell(c,-q*1.2,.6,2.2,2.6);c.fill();c.restore();}c.restore();}
+  const n=w.lines.length,cx0=GX+COLS*CW*.6;
+  for(let i=0;i<n;i++){const lt=w.t-w.st[i];if(lt<=0) continue;const ch=[...w.lines[i]],big=i===n-1,fs=big?40:30;c.font=fs+'px '+CNF;
+    const ws=ch.map(x=>c.measureText(x).width),tot=ws.reduce((x,y)=>x+y,0);let x=cx0-tot/2;const y=GY+ROWS*CH*(.5-(n-1)*.13+i*.26);
+    const bounce=big?Math.max(0,1-Math.abs(lt-ch.length*.075-.15)/.15)*6:0;
+    for(let j=0;j<ch.length;j++){const k=clamp((lt-j*.075)/.3,0,1);if(k>0){const dx=(1-k)*26+Math.sin(t*5+j*1.7+i)*1.6,dy=Math.sin(t*3.2+j*.9+i*2)*3-bounce;
+      c.globalAlpha=a*k*.22;c.fillStyle='#b8ffb0';c.fillText(ch[j],x+dx+7+Math.sin(t*4+j)*2,y+dy-3);   // 飘在后面的残影
+      c.globalAlpha=a*k*(.78+.22*Math.sin(t*7+j));c.lineJoin='round';c.lineWidth=6;c.strokeStyle='rgba(40,10,50,.85)';c.strokeText(ch[j],x+dx,y+dy);
+      c.shadowColor='rgba(150,255,120,.95)';c.shadowBlur=18;c.fillStyle=big?'#eaffc4':'#cdeeb4';c.fillText(ch[j],x+dx,y+dy);c.shadowBlur=0;}
+      x+=ws[j];}
+    if(big&&lt>ch.length*.075+.2){const dk=((lt-ch.length*.075-.2)%1.6)/1.6;c.globalAlpha=a*(1-dk*.6);c.fillStyle='#bfe8ff';c.strokeStyle='rgba(40,10,50,.7)';c.lineWidth=1.5;   // 口水滴下来
+      const qx=cx0-tot/2+ws[0]*.55,qy=y+8+dk*26;c.beginPath();c.moveTo(qx,qy-6);c.quadraticCurveTo(qx+4,qy,qx,qy+4);c.quadraticCurveTo(qx-4,qy,qx,qy-6);c.fill();c.stroke();}}
+  c.restore();}
 function drawTalks(c,t){if(!G.talks||!G.talks.length) return;c.save();c.font='700 16px '+CNF;c.textAlign='center';c.textBaseline='middle';const boxes=[];
   for(const b of G.talks){if(!b.y) b.y=b.e?talkY(b.e):rowY(0);const k=b.t/.2,pop=k>=1?1:1+2.2*Math.pow(k-1,3)+1.2*Math.pow(k-1,2),al=Math.min(1,(b.life-b.t)/.3,b.t/.08);if(al<=0) continue;
     const w=c.measureText(b.text).width+20,h=28;let x=clamp(b.x,GX+w/2+4,W-w/2-6),y=Math.max(h/2+4,b.y-h/2-6+Math.sin(t*3+b.x*.03)*1.2);
     for(let n=0;n<4;n++){const hit=boxes.find(q=>Math.abs(q.x-x)<(q.w+w)/2+2&&Math.abs(q.y-y)<h+2);if(!hit) break;y=hit.y-h-4;}boxes.push({x,y,w});
     c.save();c.globalAlpha=al;c.translate(x,y+h/2);c.scale(pop,pop);c.translate(0,-h/2);
     const tx=clamp(b.x-x,-w/2+10,w/2-10);c.beginPath();rrect(c,-w/2,-h/2,w,h,13);c.moveTo(tx-5,h/2-1);c.lineTo(tx+1,h/2+8);c.lineTo(tx+6,h/2-1);
-    c.fillStyle=b.boss?'#fff1c8':'#ffffff';c.strokeStyle=INK;c.lineWidth=3.4;c.stroke();c.fill();
+    c.fillStyle=b.boss?'#fff1c8':b.food?'#fff0dc':'#ffffff';c.strokeStyle=b.food?'#c8641e':INK;c.lineWidth=3.4;c.stroke();c.fill();
     c.fillStyle=INK;c.fillText(b.text,0,1);c.restore();}
   c.restore();}
 function killEnemy(e,noSplit){
@@ -5168,15 +5282,15 @@ function update(dt){
   }
   for(const q of G.spawnQ){q.at-=dt;if(q.at<=0){spawnEnemy(q.k,q.row);q.done=1;if(BOSS[q.k]){G.banner={text:q.k==='quantum'?'量子电脑启动！':q.k==='mecha'?'霉奇机甲出动！':q.k==='meiqi'?'霉奇博士驾到！':G.L.boss==='both'?'双王驾到！':q.k==='queen'?'霉菌皇后驾到！':'霉菌大王驾到！',sub:q.k==='quantum'?'趴食精要被量子加强啦，烫的能破解！':q.k==='mecha'?'小心跺脚和火箭拳！':q.k==='meiqi'?'看到红色准星就要小心！':'',t:0,dur:2.6};Snd.play('roar');}}}
   G.spawnQ=G.spawnQ.filter(q=>!q.done);
-  if(G.banner){G.banner.t+=dt;if(G.banner.t>G.banner.dur) G.banner=null;}
+  if(G.banner){G.banner.t+=dt;if(G.banner.snd&&G.banner.t>=0){Snd.play(G.banner.snd);G.banner.snd=null;}if(G.banner.t>G.banner.dur) G.banner=null;}
   // sky popcorn
   if(!G.box&&!G.night&&G.L.sky!==0) G.skyT-=dt;if(G.skyT<=0){G.skyT=rand(7.5,10.5)/(G.L.sky||1);const r=pick(G.rows),x=rand(GX+40,GRID_R-40);dropPopcorn(x,112,rowY(r)-rand(10,40),25,false);skyBoom(x);}
   // defenders
-  for(const d of G.defs){if(!d.dead) updateDef(d,dt);}
+  for(const d of G.defs){if(!d.dead){G.curSrc=d.art||d.type;updateDef(d,dt);}}G.curSrc=null;
   // enemies
   for(const e of G.enemies){if(!e.dead) updateEnemy(e,dt);if(G.over) break;}
   // projectiles
-  for(const p of G.projs) updateProj(p,dt);
+  for(const p of G.projs){G.curSrc=p.src||null;updateProj(p,dt);}G.curSrc=null;
   for(const pd of G.puddles){pd.t-=dt;for(const e of G.enemies){if(e.dead||e.row!==pd.row||e.bubble||e.air||e.sporeT2>0||e.state==='jump'||Math.abs(e.x-pd.x)>pd.w/2) continue;e.slowT=Math.max(e.slowT,.3);e.hp-=18*dt;if(e.hp<=0) killEnemy(e);}}
   G.puddles=G.puddles.filter(p=>p.t>0);
   for(const rn of G.rains){rn.t-=dt;if(rn.t<=0&&!rn.done){rn.done=1;for(const e of G.enemies){if(e.dead||Math.abs(e.row-rn.row)>1||Math.abs(e.x-rn.x)>58||e.x>W-12) continue;hurtEnemy(e,rn.dmg,{bypassShield:true,hot:true});if(!e.dead&&e.type!=='afla'){e.burnT=Math.max(e.burnT,4);e.burnDps=14;}}
@@ -5234,7 +5348,7 @@ function updateDef(d,dt){
   const f=FOODS[d.type],b=boostAt(d)*(d.gold?1.6:1),n0=G.projs.length;d.boost=b>1&&!d.gold;
   updateDefB(d,dt,f,b);
   if(d.art&&G.projs.length>n0&&FOODS[d.art].bit) for(let i=n0;i<G.projs.length;i++) G.projs[i].art=d.art;
-  {const FA=d.art?FOODS[d.art]:f;if(FA.bind&&G.projs.length>n0) for(let i=n0;i<G.projs.length;i++){const q=G.projs[i];if(q.bind==null){q.bind=FA.bind;q.bindC=FA.bindC||(FA.bit&&FA.bit.c)||null;}}}  // 面条类：打中就捆住
+  {const FA=d.art?FOODS[d.art]:f;for(let i=n0;i<G.projs.length;i++) if(!G.projs[i].src) G.projs[i].src=d.art||d.type;if(FA.bind&&G.projs.length>n0) for(let i=n0;i<G.projs.length;i++){const q=G.projs[i];if(q.bind==null){q.bind=FA.bind;q.bindC=FA.bindC||(FA.bit&&FA.bit.c)||null;}}}  // 面条类：打中就捆住
 }
 function updateDefB(d,dt,f,b){
   switch(d.type){
@@ -5744,7 +5858,7 @@ function render(rt){
     cx.lineCap='round';for(const [w,col] of [[11,INK],[6,'#ff5a4a']]){cx.lineWidth=w;cx.strokeStyle=col;cx.beginPath();cx.moveTo(x-14,y-14);cx.lineTo(x+14,y+14);cx.moveTo(x+14,y-14);cx.lineTo(x-14,y+14);cx.stroke();}cx.restore();}
   for(const p of G.pickups) drawPickup(cx,p,t);
   if(G.over==='lose') drawLosePeek(cx,t);
-  drawParts(cx);drawTalks(cx,t);
+  drawParts(cx);drawTalks(cx,t);drawWhisper(cx,t);
   if(G.reward) drawReward(cx,G.reward,t);
   cx.restore();
   if(G.over!=='lose'){drawHUD(cx,t);for(const p of G.projs) if(p.y<GY-6) drawProj(cx,p,t);if(G.pop) drawPop(cx,t);}
@@ -6238,6 +6352,7 @@ function drawHint(c,s){
   c.fillStyle=INK;c.textAlign='center';lines.forEach((l,i)=>c.fillText(l,x+w/2,y+30+i*26));
 }
 function drawBanner(c,b){
+  if(b.t<0) return;
   const k=b.t,s=k<.3?.5+k/.3*.6:k<.45?1.1-(k-.3)/.15*.1:1,a=k>b.dur-.4?(b.dur-k)/.4:1;
   c.save();c.globalAlpha=clamp(a,0,1);c.translate(GX+COLS*CW/2,H/2-10);c.scale(s,s);c.textAlign='center';
   c.font='52px '+CNF;otext(c,b.text,0,0,'#ffc93c',INK,10);
@@ -6701,7 +6816,7 @@ window.__androidBack=()=>{try{
 window.__androidHide=()=>{try{if(state==='play'&&G&&!G.over) pauseGame();Snd.suspend();}catch(e){}};
 window.__androidShow=()=>{try{if(Snd.ctx&&Snd.warmed) Snd.ctx.resume();}catch(e){}};
 // test hook
-window.__fg={hurtEnemy,germTalk,drawMeiqiPilot,Snd,FOODS,FUN,FEAST,FEAST_ORDER,ICON,FD,drawGerm,GERMS,LEVELS,render:(t)=>render(t),addBox,revealBox,foodsFor,get G(){return G;},startLevel,update,save:()=>save,spawnEnemy:(k,r,x)=>spawnEnemy(k,r,x),placeDef,drawChef,startQuest,questFor,get state(){return state;},openPick,get pick(){return {sel:pickSel.slice(),peek:pickPeek};}};
+window.__fg={hurtEnemy,germTalk,talkLine,foodTalk,drawMeiqiPilot,Snd,FOODS,FUN,FEAST,FEAST_ORDER,ICON,FD,drawGerm,GERMS,LEVELS,render:(t)=>render(t),addBox,revealBox,foodsFor,get G(){return G;},startLevel,update,save:()=>save,spawnEnemy:(k,r,x)=>spawnEnemy(k,r,x),placeDef,drawChef,startQuest,questFor,get state(){return state;},openPick,get pick(){return {sel:pickSel.slice(),peek:pickPeek};}};
 })();
 </script>
 

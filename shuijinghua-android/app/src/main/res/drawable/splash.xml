@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item><shape><gradient android:angle="270" android:startColor="#cfe9f2" android:centerColor="#e7d6f3" android:endColor="#f4d3e6" /></shape></item>
-    <item><bitmap android:src="@drawable/splash_art" android:gravity="center" /></item>
+    <item><shape><gradient android:angle="270" android:startColor="#8fe0e8" android:centerColor="#4fc7d6" android:endColor="#7fd8e6" /></shape></item>
 </layer-list>

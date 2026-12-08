@@ -7,6 +7,8 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.webkit.WebResourceRequest;
@@ -25,6 +27,8 @@ public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private static final String START = "https://" + HOST + "/index.html";
     private WebView web;
+    private ImageView splash;
+    private final long t0 = android.os.SystemClock.uptimeMillis();
 
     @Override
     protected void onCreate(Bundle state) {
@@ -59,7 +63,17 @@ public class MainActivity extends Activity {
 
             @Override
             public void onPageFinished(WebView view, String url) {
-                view.postDelayed(() -> view.setBackgroundColor(Color.rgb(0x7f, 0xd8, 0xe6)), 600);
+                view.postDelayed(() -> {
+                    view.setBackgroundColor(Color.rgb(0x7f, 0xd8, 0xe6));
+                    if (splash != null) {
+                        final ImageView sp = splash;
+                        splash = null;
+                        sp.animate().alpha(0f).setDuration(350).withEndAction(() -> {
+                            ((FrameLayout) sp.getParent()).removeView(sp);
+                            sp.setImageDrawable(null);
+                        }).start();
+                    }
+                }, Math.max(500, 1500 - (android.os.SystemClock.uptimeMillis() - t0)));
             }
 
             @Override
@@ -70,7 +84,15 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
-        setContentView(web);
+        FrameLayout root = new FrameLayout(this);
+        root.addView(web, new FrameLayout.LayoutParams(-1, -1));
+        if (state == null) {
+            splash = new ImageView(this);
+            splash.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            splash.setImageResource(R.drawable.splash_art);
+            root.addView(splash, new FrameLayout.LayoutParams(-1, -1));
+        }
+        setContentView(root);
         immersive();
         if (state != null) web.restoreState(state);
         if (web.getUrl() == null) web.loadUrl(START);

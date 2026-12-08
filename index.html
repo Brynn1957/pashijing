@@ -701,6 +701,50 @@ const GERMS={
   king:{name:'霉菌大王',hp:7000,speed:5,dps:400,cost:99,stat:'首领 · 速度 极慢',desc:'趴食精们的老大。会不停召唤手下，还会朝美食吐霉菌球。'},
 };
 const BOSS={king:1,queen:1,meiqi:1,mecha:1,quantum:1};
+// ---------- 趴食精台词：头顶冒小气泡说话（每关第一次出场的种类一定说一句，其他时候偶尔说） ----------
+const TALK={
+  _:{enter:['好香呀～','开饭咯！','便当在哪儿？','闻到好吃的啦！','冲呀～','嘿嘿，偷吃去～'],
+    eat:['嗷呜！','{f}真香～','吧唧吧唧～','{f}归我啦！','再来一口！','好吃到冒泡～','{f}，我开动啦！'],
+    noodle:['放开我！','被面条捆住啦！','呜呜动不了','谁的面这么长！','面条好筋道…'],
+    taco:['我被卷成饼啦？！','放我出去～','只露个头好丢人','这饼好香…不对！'],
+    low:['呜…好疼','打不过打不过','我要找妈妈！','救命呀～'],
+    die:['我还会回来的～','啊——','下次再来！','呜哇～']},
+  germ:{enter:['小绿菌出发！','慢慢爬，总会到的～']},
+  cap:{enter:['瓶盖头盔，超硬的！','打不动我～'],armor:['我的瓶盖！','头好凉…']},
+  runner:{enter:['让让让！','我最快！','冲冲冲——'],eat:['吃一口就跑！']},
+  can:{enter:['铁罐护体！','咣当咣当～'],armor:['我的铁罐！']},
+  jumper:{enter:['嘿咻嘿咻～','我能跳过去！']},
+  shield:{enter:['饼干盾，举高高！','打不着打不着～'],shield:['我的饼干！','盾…盾碎了！']},
+  splitter:{enter:['一个变两个～'],die:['分身术！','变两个！']},
+  mini:{enter:['等等我～','我也要吃！']},
+  fatty:{enter:['饿……好饿……','我能吃下一整桌！'],eat:['{f}不够塞牙缝～','再来十个{f}！']},
+  bubble:{enter:['飘呀飘～','泡泡飞行中～']},
+  ghost:{enter:['你看不见我～','嘘……']},
+  nurse:{enter:['护士来啦～','受伤的排好队！']},
+  spore:{enter:['撒孢子咯～','种蘑菇咯～']},
+  thief:{enter:['嘘，我是来进货的','盐晶归我啦～']},
+  frost:{enter:['好冷好冷～','冻住你们！']},
+  greasy:{enter:['滑溜溜～','子弹打滑咯～']},
+  straw:{enter:['吸溜吸溜～','隔空喝汤！']},
+  listeria:{enter:['冰箱里我也不怕冷！','冷藏室是我家～']},
+  campy:{enter:['生鸡肉最好吃～','拧呀拧，换一行！']},
+  afla:{enter:['发霉的花生是我家～','我的毒素煮不坏！']},
+  noro:{enter:['不好好洗手？我来啦！','一个、两个、好多个～']},
+  salmo:{enter:['鸡蛋没煮熟？我来啦～','蛋壳里好暖和～'],armor:['蛋壳碎啦，冲呀！','出壳啦，跑快快！']},
+  staph:{enter:['手上有伤口？嘿嘿～','我的毒素不怕煮！']},
+  cereus:{enter:['隔夜剩饭真香～','米饭放太久，我就来啦']},
+  botul:{enter:['鼓包的罐头是我家！','密封罐子里好舒服～'],armor:['我的罐头家！','罐头漏气啦！']},
+  cocos:{enter:['木耳泡太久，我就变大～','泡呀泡，越泡越大！']},
+  brucella:{enter:['生羊奶最好喝～','躲进细胞里～']},
+  jianshou:{enter:['没炒熟？请你看小人～','一碰就变蓝！']},
+  vibrio:{enter:['生海鲜，我的最爱！','爱吃盐的我来啦～']},
+  giardia:{enter:['生水里游泳真开心～','笑一个～嘿嘿']},
+  pseudo:{enter:['洗碗海绵是我家～','黏糊糊，抹一层！']},
+  fly:{enter:['嗡嗡嗡～','落一脚就走～']},
+  drone:{enter:['空中支援！','滴答～加点霉点！']},
+  king:{enter:['小的们，给我上！','本大王饿啦！']},
+  queen:{enter:['孩子们，冲呀～','本宫要吃点心！']},
+  meiqi:{enter:['哈哈哈！我的移动实验室！']},mecha:{enter:['霉奇机甲，出发！']},quantum:{enter:['量子的力量，你们不懂！']}};
 const GERM_ORDER=['germ','cap','runner','can','jumper','shield','splitter','mini','fatty','king','bubble','ghost','nurse','spore','thief','queen','frost','greasy','straw','salmo','campy','listeria','staph','cereus','noro','botul','afla','cocos','brucella','jianshou','fly','drone','meiqi','giardia','cyst','vibrio','pseudo','mecha','quantum'];
 const GERM_INTRO={quantum:195,giardia:50,vibrio:70,pseudo:75,mecha:189,fly:44,drone:48,meiqi:49,bubble:10,ghost:12,nurse:13,spore:15,thief:17,queen:19,frost:21,greasy:23,straw:25,salmo:30,campy:31,listeria:32,staph:34,cereus:35,noro:36,botul:37,afla:38,cocos:40,brucella:43,jianshou:46};
 const GS={
@@ -4835,13 +4879,40 @@ function hurtEnemy(e,dmg,o){
   if(e.type==='jianshou') e.bruise=Math.min(1,e.bruise+.18);
   e.flash=.08;if(e.glazeT>0) dmg*=1.3;
   if(e.bubble){e.bubble=false;e.speed=GERMS.germ.speed;Snd.play('bubble');burst(e.x,rowY(e.row)-e.R*2-20,10,['#ffffff','#bfefff','#ffc6ec'],140,3.5);}
-  if(e.shield>0&&!o.bypassShield){e.shield-=dmg;if(e.shield<=0){dmg=-e.shield;e.shield=0;Snd.play('crack');burst(e.x-e.R,rowY(e.row)-e.R,10,['#f3cf86','#c99b4e'],140,4);addP({x:e.x-e.R,y:rowY(e.row)-e.R,vx:-60,vy:-160,g:500,life:.9,shape:'cracker',size:1,vr:-6});}else{Snd.play('tick');return;}}
-  if(e.armor>0&&!o.bypassArmor){e.armor-=dmg;if(e.armor<=0){dmg=-e.armor;e.armor=0;Snd.play('armor');addP({x:e.x,y:rowY(e.row)-e.R*2.4,vx:rand(40,90),vy:-220,g:600,life:1,shape:e.type,size:1,vr:7});}else{Snd.play('metal');return;}}
+  if(e.shield>0&&!o.bypassShield){e.shield-=dmg;if(e.shield<=0){dmg=-e.shield;e.shield=0;Snd.play('crack');germTalk(e,'shield');burst(e.x-e.R,rowY(e.row)-e.R,10,['#f3cf86','#c99b4e'],140,4);addP({x:e.x-e.R,y:rowY(e.row)-e.R,vx:-60,vy:-160,g:500,life:.9,shape:'cracker',size:1,vr:-6});}else{Snd.play('tick');return;}}
+  if(e.armor>0&&!o.bypassArmor){e.armor-=dmg;if(e.armor<=0){dmg=-e.armor;e.armor=0;Snd.play('armor');germTalk(e,'armor');addP({x:e.x,y:rowY(e.row)-e.R*2.4,vx:rand(40,90),vy:-220,g:600,life:1,shape:e.type,size:1,vr:7});}else{Snd.play('metal');return;}}
   e.hp-=dmg;Snd.play('hit');
-  if(e.hp<=0) killEnemy(e);
+  if(e.hp<=0) killEnemy(e);else if(!e.lowSaid&&e.hp<e.maxHp*.3){e.lowSaid=1;germTalk(e,'low');}
 }
+function germTalk(e,ev,o){
+  if(!G||G.over||!e||e.type==='cyst'||e.inBox||(e.dead&&ev!=='die')) return false;
+  if(!G.talks){G.talks=[];G.talkSeen={};G.talkCd=0;}
+  const T=TALK[e.type]||{},D=TALK._,boss=!!BOSS[e.type];
+  const first=ev==='enter'&&!G.talkSeen[e.type];if(ev==='enter') G.talkSeen[e.type]=1;
+  const ch=boss&&ev==='enter'?1:first?1:({enter:.1,eat:.22,noodle:.45,taco:.55,low:.3,die:.14,armor:.4,shield:.5}[ev]||0);
+  if(Math.random()>=ch) return false;
+  const vip=first||boss;if(!vip&&G.talkCd>0) return false;
+  if(G.talks.filter(b=>b.t<b.life).length>=(vip?3:2)) return false;
+  if(!boss&&(e.talkN||0)>=2) return false;
+  if(G.talks.some(b=>b.e===e&&b.t<b.life-.3)) return false;
+  let pool=T[ev]&&(vip||!D[ev]||Math.random()<.65)?T[ev]:D[ev];if(!pool||!pool.length) return false;
+  const F=o&&FOODS[o.art||o.type];if(!F) pool=pool.filter(x=>!x.includes('{f}'));if(!pool.length) return false;
+  const text=pick(pool).replace(/\{f\}/g,F?F.name:'');
+  G.talks.push({e,text,t:0,life:1.9+text.length*.07,x:e.x,y:0,boss});e.talkN=(e.talkN||0)+1;G.talkCd=vip?1:1.8;return true;}
+function talkY(e){const fly=e.air?(e.type==='drone'?40:34):e.fallH>0?e.fallH:e.bubble?26:e.type==='ghost'?6:0;return rowY(e.row)+(e.yOff||0)-(e.jumpH||0)-fly-e.R*(BOSS[e.type]?2.5:2)-12;}
+function updTalks(dt){if(!G.talks) return;G.talkCd-=dt;for(const b of G.talks){b.t+=dt;if(b.e&&!b.e.dead&&!b.e.inBox){b.x=b.e.x;b.y=talkY(b.e);}else if(b.e){if(!b.y) b.y=talkY(b.e);b.e=null;b.life=Math.min(b.life,b.t+.9);}}
+  G.talks=G.talks.filter(b=>b.t<b.life);}
+function drawTalks(c,t){if(!G.talks||!G.talks.length) return;c.save();c.font='700 16px '+CNF;c.textAlign='center';c.textBaseline='middle';const boxes=[];
+  for(const b of G.talks){if(!b.y) b.y=b.e?talkY(b.e):rowY(0);const k=b.t/.2,pop=k>=1?1:1+2.2*Math.pow(k-1,3)+1.2*Math.pow(k-1,2),al=Math.min(1,(b.life-b.t)/.3,b.t/.08);if(al<=0) continue;
+    const w=c.measureText(b.text).width+20,h=28;let x=clamp(b.x,GX+w/2+4,W-w/2-6),y=Math.max(h/2+4,b.y-h/2-6+Math.sin(t*3+b.x*.03)*1.2);
+    for(let n=0;n<4;n++){const hit=boxes.find(q=>Math.abs(q.x-x)<(q.w+w)/2+2&&Math.abs(q.y-y)<h+2);if(!hit) break;y=hit.y-h-4;}boxes.push({x,y,w});
+    c.save();c.globalAlpha=al;c.translate(x,y+h/2);c.scale(pop,pop);c.translate(0,-h/2);
+    const tx=clamp(b.x-x,-w/2+10,w/2-10);c.beginPath();rrect(c,-w/2,-h/2,w,h,13);c.moveTo(tx-5,h/2-1);c.lineTo(tx+1,h/2+8);c.lineTo(tx+6,h/2-1);
+    c.fillStyle=b.boss?'#fff1c8':'#ffffff';c.strokeStyle=INK;c.lineWidth=3.4;c.stroke();c.fill();
+    c.fillStyle=INK;c.fillText(b.text,0,1);c.restore();}
+  c.restore();}
 function killEnemy(e,noSplit){
-  if(e.dead) return;e.dead=true;G.kills++;
+  if(e.dead) return;e.dead=true;G.kills++;germTalk(e,'die');
   const y=rowY(e.row)-e.R;G.lastKill={x:clamp(e.x,GX+40,GRID_R-30),y:rowY(e.row)-20};
   G.corpses.push({type:e.type,x:e.x,row:e.row,t:0,seed:e.seed,jumpH:e.jumpH});
   if(e.loot>0){for(let i=0;i<e.loot/25;i++) dropPopcorn(e.x+rand(-20,20),rowY(e.row)-40,rowY(e.row)-rand(0,24),25,true);e.loot=0;}
@@ -4884,7 +4955,7 @@ function bindNoodle(e,dur,col){
   e.stunT=dur;e.stunK='noodle';e.nMax=dur;e.nCol=col||null;e.bindImm=dur+1.3;
   if(e.state==='drink'){e.state='walk';e.dTarget=null;}
   if(e.txtT<=0){e.txtT=1;addP({x:e.x,y:rowY(e.row)-e.R*2-12,vy:-30,g:0,life:.8,shape:'text',text:'捆住啦',size:14,color:'#fff0c8'});}
-  Snd.play('tie');return true;}
+  Snd.play('tie');germTalk(e,'noodle');return true;}
 function knock(e,px){if(e.dead||BOSS[e.type]||e.type==='cyst') return;if(e.type==='giardia'&&e.state==='eat'){if(e.txtT<=0){e.txtT=1.2;addP({x:e.x,y:rowY(e.row)-e.R*2-10,vy:-30,g:0,life:.8,shape:'text',text:'吸盘吸住啦！',size:14,color:'#efe4ff'});}return;}if(e.type==='fatty') px*=.3;e.x=Math.min(e.x+px,W-14);if(e.state==='eat'){e.state='walk';e.target=null;}}
 const KCOL={corn:['#fff8dc','#f5d36e','#ffffff'],bean:['#8a6a3a','#c8a870'],enoki:['#fffaf0','#fff4d8'],combo:['#8a5a2e','#fff4d8','#c8a06a'],meatball:['#a8642e','#e8b070'],lamb:['#e88a8a','#fff0ea'],jade:['#ffffff','#e8f6ff'],crabm:['#c8a06a','#fff2d8'],bolete:['#8a5a2e','#f0d8a8'],grapes:['#7a3a8a','#c890e0'],gbr:['#e8b050','#ffe2a0'],rjm:['#e8c890','#8a3a1e'],yrc:['#8a3a1e','#e8a040'],mixian:['#fbf6e4','#ffffff'],sty:['#e8432f','#ffb0a0'],dpj:['#e8902a','#f2d060'],skewer:['#8a3a1e','#e8432f'],drum:['#c8742a','#ffd27a'],wrap:['#f6e7c4','#ffffff'],glaze:['#9a4a1a','#e8b84a'],ketchup:['#e23b2e','#ff7a6a'],haw:['#d6282b','#ffd0a0'],wasabi:['#8fcf4a','#d8f5b0'],tako:['#d4903f','#6a3418'],kimchi:['#e2502e','#f3e6b0'],mix:['#ffd23a','#5fae4a','#ff8a3c']};
 function enemyAhead(row,x){for(const e of G.enemies) if(e.row===row&&inPlay(e)&&e.x>x-10) return true;return false;}
@@ -5074,6 +5145,7 @@ function killDefQuiet(d){d.dead=true;if(G.grid[d.row][d.col]===d) G.grid[d.row][
 // ---------- update ----------
 function update(dt){
   G.t+=dt;
+  updTalks(dt);
   if(G.over){G.overT+=dt;updateParts(dt);if(G.over==='lose'){loseTick(dt);if(G.overT>6.4) showEnd(false);}if(G.over==='win'&&G.overT>1.9) showEnd(true);return;}
   if(G.boost.pin) for(const r of G.rows){const pn=G.pins[r];if(pn.state==='gone'&&!pn.re){pn.re=1;pn.state='idle';pn.x=GX-42;pn.spin=0;addP({x:GX-30,y:rowY(r)-50,vy:-30,g:0,life:1.3,shape:'text',text:'备用擀面杖！',size:15,color:'#fff'});}}
   if(G.quest) G.quest.goals.forEach((g,i)=>{if(g.bad&&!G.qwarn[i]&&!(G.qmask&(1<<i))&&g.bad()){G.qwarn[i]=1;addP({x:GX+COLS*CW/2,y:GY+34,vy:-12,g:0,life:2.6,shape:'text',text:'小任务没完成：'+g.txt,size:18,color:'#ffd6dc'});}});
@@ -5322,6 +5394,7 @@ function updateDefB(d,dt,f,b){
 function updateEnemy(e,dt){
   e.flash=Math.max(0,e.flash-dt);e.slowT=Math.max(0,e.slowT-dt);e.stickT=Math.max(0,e.stickT-dt);if(e.bounceCd>0) e.bounceCd-=dt;
   if(e.glazeT>0) e.glazeT-=dt;if(e.fragT>0) e.fragT-=dt;
+  if(!e.saidIn&&e.x<GRID_R-12){e.saidIn=1;germTalk(e,'enter');}
   e.txtT-=dt;if(e.sourT>0) e.sourT-=dt;if(e.bindImm>0) e.bindImm-=dt;if(e.noHealT>0) e.noHealT-=dt;if(e.dashT>0) e.dashT-=dt;
   if(e.yOff) e.yOff*=Math.pow(.004,dt);if(Math.abs(e.yOff)<.5) e.yOff=0;
   if(e.fallH>0) e.fallH=Math.max(0,e.fallH-dt*(e.type==='drone'?34:160));
@@ -5421,7 +5494,7 @@ function updateEnemy(e,dt){
       else{e.state='jump';e.jumpT=0;e.jumpFrom=e.x;e.jumpTo=blk.x-CW*.6;Snd.play('boing');}
       return;
     }
-    e.state='eat';e.target=blk;return;
+    e.state='eat';e.target=blk;germTalk(e,'eat',blk);return;
   }
   e.x-=e.speed*mul*dt;
   if(e.x<GX+8){const pin=G.pins[e.row];if(pin&&pin.state==='idle'){pin.state='roll';G.pinUsed=true;Snd.play('roll');}}
@@ -5505,7 +5578,7 @@ function updateProj(p,dt){
         if(p.burn&&!e.dead){e.burnT=Math.max(e.burnT,p.burn);e.burnDps=12;}
         if(p.knock&&!shielded) knock(e,p.knock);
         if(p.stun&&!shielded&&!BOSS[e.type]&&e.type!=='cyst'&&!e.dead){e.stunT=Math.max(e.stunT,p.stun);e.stunK=p.stunK||null;e.state=e.state==='drink'?'walk':e.state;
-          if(p.kind==='wrap'){e.stunK='taco';e.tacoMax=e.stunT;e.tacoArt=p.art||null;Snd.play('fold');}}
+          if(p.kind==='wrap'){e.stunK='taco';e.tacoMax=e.stunT;e.tacoArt=p.art||null;Snd.play('fold');germTalk(e,'taco');}}
         if(p.bind&&!e.dead) bindNoodle(e,p.bind,p.bindC);
         if(p.glaze) e.glazeT=p.glaze;
         Snd.play('splat');p.dead=true;break;}
@@ -5671,7 +5744,7 @@ function render(rt){
     cx.lineCap='round';for(const [w,col] of [[11,INK],[6,'#ff5a4a']]){cx.lineWidth=w;cx.strokeStyle=col;cx.beginPath();cx.moveTo(x-14,y-14);cx.lineTo(x+14,y+14);cx.moveTo(x+14,y-14);cx.lineTo(x-14,y+14);cx.stroke();}cx.restore();}
   for(const p of G.pickups) drawPickup(cx,p,t);
   if(G.over==='lose') drawLosePeek(cx,t);
-  drawParts(cx);
+  drawParts(cx);drawTalks(cx,t);
   if(G.reward) drawReward(cx,G.reward,t);
   cx.restore();
   if(G.over!=='lose'){drawHUD(cx,t);for(const p of G.projs) if(p.y<GY-6) drawProj(cx,p,t);if(G.pop) drawPop(cx,t);}
@@ -6580,7 +6653,7 @@ function renderAlm(){
     b.innerHTML='<img alt="'+(kn?DEF[k].name:'未解锁')+'" src="'+iconURL(kind,k)+'">';b.onclick=()=>{almSel=k;renderAlm();};g.appendChild(b);}
   const d=$('almDetail'),kn=known(almSel),o=DEF[almSel];
   const fz=fe?FEAST.find(F=>F.menu.includes(almSel)):null;
-  d.innerHTML=kn?'<img alt="" src="'+iconURL(kind,almSel)+'"><div class="nm">'+o.name+'</div><div class="st">'+(fe?(FEAST_UNLOCK[almSel]<save.unlocked?'宴席菜 · '+fz.name+' · 主线可带 · 花费 '+o.cost+' 盐晶 · ':'宴席限定 · '+fz.name+' · '):almTab==='food'?'花费 '+o.cost+' 盐晶 · ':'')+o.stat+'</div><p>'+o.desc+'</p>'+(o.sci?'<p class="sci">🔬 <b>病原体小课堂</b><br>'+o.sci+'</p>':'')
+  d.innerHTML=kn?'<img alt="" src="'+iconURL(kind,almSel)+'"><div class="nm">'+o.name+'</div><div class="st">'+(fe?(FEAST_UNLOCK[almSel]<save.unlocked?'宴席菜 · '+fz.name+' · 主线可带 · 花费 '+o.cost+' 盐晶 · ':'宴席限定 · '+fz.name+' · '):almTab==='food'?'花费 '+o.cost+' 盐晶 · ':'')+o.stat+'</div><p>'+o.desc+'</p>'+(almTab==='germ'&&TALK[almSel]&&TALK[almSel].enter?'<p>💬 它常说：「'+TALK[almSel].enter.join('」「')+'」</p>':'')+(o.sci?'<p class="sci">🔬 <b>病原体小课堂</b><br>'+o.sci+'</p>':'')
     :'<img alt="" style="filter:brightness(0) opacity(.3)" src="'+iconURL(kind,almSel)+'"><div class="nm">？？？</div><p>'+(fe?'品尝宴席「'+fz.name+'」，或者闯到主线第 '+(FEAST_UNLOCK[almSel]+1)+' 关，就能收进图鉴。':almTab==='food'&&typeof FOOD_UNLOCK[almSel]==='string'?'通关趣味关卡「甜品下午茶」就能解锁它。':'继续闯关就能解锁它。')+'</p>';
   if(almTab==='germ') d.innerHTML+='<p class="pdef">「趴食精」是英文 <b>Pathogen</b>（病原体，读作 /ˈpæθədʒən/）的音译——专门趴在食物上捣乱的小精怪。</p>';
 }
@@ -6628,7 +6701,7 @@ window.__androidBack=()=>{try{
 window.__androidHide=()=>{try{if(state==='play'&&G&&!G.over) pauseGame();Snd.suspend();}catch(e){}};
 window.__androidShow=()=>{try{if(Snd.ctx&&Snd.warmed) Snd.ctx.resume();}catch(e){}};
 // test hook
-window.__fg={hurtEnemy,drawMeiqiPilot,Snd,FOODS,FUN,FEAST,FEAST_ORDER,ICON,FD,drawGerm,GERMS,LEVELS,render:(t)=>render(t),addBox,revealBox,foodsFor,get G(){return G;},startLevel,update,save:()=>save,spawnEnemy:(k,r,x)=>spawnEnemy(k,r,x),placeDef,drawChef,startQuest,questFor,get state(){return state;},openPick,get pick(){return {sel:pickSel.slice(),peek:pickPeek};}};
+window.__fg={hurtEnemy,germTalk,drawMeiqiPilot,Snd,FOODS,FUN,FEAST,FEAST_ORDER,ICON,FD,drawGerm,GERMS,LEVELS,render:(t)=>render(t),addBox,revealBox,foodsFor,get G(){return G;},startLevel,update,save:()=>save,spawnEnemy:(k,r,x)=>spawnEnemy(k,r,x),placeDef,drawChef,startQuest,questFor,get state(){return state;},openPick,get pick(){return {sel:pickSel.slice(),peek:pickPeek};}};
 })();
 </script>
 

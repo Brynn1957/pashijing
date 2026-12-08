@@ -494,7 +494,7 @@ const FOODS={
   bao:{name:'小笼包',cost:150,cd:7.5,hp:300,block:1,rate:2.6,dmg:45,splash:15,stat:'投掷 45 · 溅射 15',desc:'把热乎乎的汤包抛向趴食精，越过饼干盾直接命中，汤汁还会溅到旁边。'},
   pizza:{name:'芝士披萨',cost:100,cd:7.5,hp:9999,block:0,dmg:18,stat:'每秒 18 伤害 · 粘住减速',desc:'平铺在地上，踩上来的趴食精会被拉丝芝士粘住，又慢又疼。趴食精不会去吃它。'},
   donut:{name:'甜甜圈',cost:200,cd:7.5,hp:300,block:1,rate:2.0,dmg:30,stat:'穿透一整排 · 伤害 30',desc:'抛出旋转的糖霜圈，一路穿透这一行里的所有趴食精。'},
-  coffee:{name:'浓缩咖啡',cost:75,cd:15,hp:300,block:1,stat:'周围 8 格加速 40%',desc:'香气提神！周围 8 格里的伙伴攻击更快，小盐瓶也摇得更勤快。'},
+  coffee:{name:'浓缩咖啡',cost:75,cd:15,hp:300,block:1,stat:'周围 8 格加速 60%',desc:'香气提神！周围 8 格里的伙伴攻击更快，小盐瓶也摇得更勤快。'},
   tanghulu:{name:'糖葫芦',cost:150,cd:7.5,hp:300,block:1,rate:2.1,dmg:16,stat:'中华 · 三连发 · 每颗 16',desc:'裹着亮晶晶糖衣的山楂串，一口气连射三颗酸甜山楂。'},
   hotpot:{name:'铜炉涮锅',cost:175,cd:7.5,hp:400,block:1,dmg:26,stat:'中华 · 周围 3×3 每秒 26',desc:'老北京铜炉，炭火烧得咕嘟咕嘟，涮羊肉的热气烫伤周围一圈的趴食精，隐身菌也躲不过。热乎乎的，冻冻菌冻不住它。'},
   sushi:{name:'三文鱼寿司',cost:125,cd:7.5,hp:300,block:1,rate:1.6,dmg:24,stat:'日式 · 伤害 24 · 击退',desc:'发射呛鼻的芥末球，打中的趴食精会被呛得往后退。'},
@@ -515,7 +515,7 @@ const FOODS={
   teriyaki:{name:'照烧鸡排饭',cost:175,cd:7.5,hp:300,block:1,rate:1.7,dmg:22,stat:'日式 · 照烧酱让趴食精多受 30% 伤害',desc:'甜咸的照烧酱一淋，趴食精黏糊糊的，4 秒内受到所有伙伴的伤害都增加 30%。'},
   zhouzi:{name:'红烧大肘子',cost:200,cd:40,hp:4000,block:1,stat:'东北 · 耐久 4000 · 啃它的会吃撑',desc:'油亮亮的大肘子，啃上一口就撑得走不动，啃它的趴食精会变慢、啃得也慢。'},
   guihua:{name:'桂花糕',cost:100,cd:15,hp:300,block:1,stat:'甜品 · 香气让周围趴食精陶醉变慢',desc:'桂花香飘满上下 3 行、左右 2 格半，闻到的趴食精陶醉得走不动路（速度 -40%）。'},
-  mochi:{name:'糯米糍',cost:50,cd:20,hp:800,block:1,stat:'甜品 · 便宜的软墙 · 把咬它的弹开',desc:'软软弹弹的糯米糍，趴食精咬上一口就会被弹回去。又便宜又好用。'},
+  mochi:{name:'糯米糍',cost:50,cd:20,hp:800,block:1,stat:'甜品 · 软墙 800 · 把咬它的弹开',desc:'软软弹弹的糯米糍，趴食精咬上一口就会被弹回去。又便宜又好用。'},
   shuangpi:{name:'双皮奶',cost:125,cd:40,hp:300,block:0,stat:'甜品 · 一次性 · 全场趴食精减速 6 秒',desc:'一勺奶香洒满全场，所有趴食精都被甜晕了，6 秒内慢吞吞的。'},
   tiramisu:{name:'提拉米苏',cost:150,cd:35,hp:300,block:0,stat:'甜品 · 一次性 · 带走本行最前面的趴食精',desc:'名字的意思是“带我走”。它会扇着小翅膀把本行跑得最前面的趴食精一把带走（首领太重带不走）。'},
   tangcu:{name:'糖醋鲤鱼',cost:175,cd:7.5,hp:300,block:1,rate:1.9,dmg:45,stat:'鲁菜 · 鲤鱼连跳打 3 个 · 越过饼干盾',desc:'金黄酥脆、浇满糖醋汁的大鲤鱼。“鲤鱼跃龙门”！弹出去的小鲤鱼会一路跳着连打三个趴食精，饼干盾也挡不住。'},
@@ -536,7 +536,7 @@ const FOODS={
   lamian:{name:'兰州牛肉面',cost:175,cd:7.5,hp:350,block:1,rate:2.2,dmg:55,stat:'西北 · 甩面 · 前方 2 格范围打击 · 捆住 1 秒',desc:'一清二白三红四绿：清汤、白萝卜、红辣油、绿香菜。趴食精靠近就“啪”地甩出面条，前方两格内的趴食精全挨打，上下两行也会被扫到。'},
   guoqiao:{name:'过桥米线',cost:175,cd:7.5,hp:300,block:1,rate:2.4,dmg:26,stat:'云南 · 米线穿透整行 · 捆住 0.8 秒 + 减速',desc:'滚烫的鸡汤上封着一层油，米线“过桥”下锅。甩出的长长米线一路穿过整行，缠得趴食精走不快。'},
   suantangyu:{name:'酸汤鱼',cost:150,cd:7.5,hp:300,block:1,rate:1.5,dmg:20,stat:'贵州 · 酸汤腐蚀铁罐、蛋壳和饼干盾',desc:'红酸汤配木姜子，酸辣开胃。酸汤泼上去会一点点腐蚀趴食精的铁罐、瓶盖、蛋壳和饼干盾。'},
-  xianhuabing:{name:'鲜花饼',cost:150,cd:7.5,hp:300,block:1,stat:'云南 · 每 17 秒产出 50 盐晶',desc:'用大理玫瑰做馅的鲜花饼，做的时候要撒一小撮盐把花香提出来。咬开酥皮，花香和盐晶一起蹦出来，一次 50，格子不够用的时候特别好用。'},
+  xianhuabing:{name:'鲜花饼',cost:150,cd:7.5,hp:300,block:1,stat:'云南 · 每 34 秒产出 50 盐晶',desc:'用大理玫瑰做馅的鲜花饼，做的时候要撒一小撮盐把花香提出来。咬开酥皮，花香和盐晶一起蹦出来，一次 50，格子不够用的时候特别好用。'},
   dapanji:{name:'大盘鸡',cost:250,cd:7.5,hp:300,block:1,rate:3.8,dmg:70,stat:'新疆 · 投掷 70 · 落地砸 3 行',desc:'一大盘辣子鸡块和土豆，吃完再拌上宽宽的皮带面。抛出去的一大勺落地就砸中上下三行的趴食精。'},
   guantang:{name:'蟹黄灌汤包',cost:100,cd:30,hp:300,block:1,stat:'一次性 · 趴食精靠近就跳起来砸扁 · 3000 伤害',desc:'上海的蟹黄灌汤包，好大一个，还插着一根吸管。趴食精一靠近（前面 1 格左右），它就皱起眉头“嘿！”地跳起来，一屁股砸下去，蟹黄汤汁溅一地。'},
   tiaotang:{name:'跳跳糖',cost:100,cd:35,hp:9999,block:0,stat:'一次性 · 整行噼里啪啦 · 每只 700 伤害',desc:'撕开小纸包往地上一撒，跳跳糖顺着这一整行“噼里啪啦”一路蹦过去，这一行的趴食精一个都跑不掉。'},
@@ -560,11 +560,11 @@ feastFood('macaron','takoyaki','马卡龙塔','甜品 · 同时打 3 行','五�
 feastFood('shortcake','mochi','草莓蛋糕','甜品 · 软墙 2000 · 把咬它的弹开 · 糊一脸奶油','奶油厚厚的草莓蛋糕，又软又弹。趴食精一口咬下去就被弹开，还糊了一脸奶油，走得慢、啃得也慢。',null,{hp:2000,cost:100,cd:25});
 feastFood('pudding','icecream','焦糖布丁','甜品 · 伤害 20 · 减速 50%','Q 弹的布丁一晃一晃，甩出黏黏的焦糖，被粘到的趴食精慢吞吞。',{s:'pud',c:['#c8782a','#ffd27a']});
 feastFood('souffle','cola','舒芙蕾','甜品 · 3×3 范围 1800 伤害','在烤箱里越鼓越高……噗！蓬松的舒芙蕾炸开，把周围一圈的趴食精全拍扁。');
-feastFood('crepe','duck','千层可丽饼','甜品 · 卷住趴食精 定身 1.8 秒','甩出一张薄薄的可丽饼，把趴食精卷成奶油卷，动弹不得。',{s:'crepe',c:['#f2d08a','#fff6e4']});
+feastFood('crepe','duck','千层可丽饼','甜品 · 泰山压顶 · 压住约两格宽的一片 2.5 秒 · 后面的也过不去 · 落地 30','二十层薄饼叠成的千层蛋糕，「啪叽」一声从天上砸下来，把底下一片趴食精压成小饼饼，动弹不得；后面赶来的也被这堵大蛋糕挡住。蛋糕一抬，它们才晕乎乎地弹回原形。',{s:'crepe',c:['#f2d08a','#fff6e4']},{rate:6.5,dmg:30});
 feastFood('gunkan','tanghulu','鱼子军舰','日式 · 三连发 · 每颗 16','海苔围着亮晶晶的鱼子，一口气弹出三颗，噗噗噗！',{s:'bead',c:['#ff8a2a','#ffd0a0']});
 feastFood('tamago','bread','玉子烧','日式 · 超高耐久 4000','一层层卷起来的厚蛋烧，海苔腰带系得紧紧的，特别耐啃。');
 feastFood('ebiten','chuanchuan','炸虾天妇罗','日式 · 穿透整行 · 无视饼干盾','酥脆的大虾嗖地飞出去，一路穿透整排趴食精。',{s:'shrimp',c:['#f2b84a','#e8432f']});
-feastFood('matcha','coffee','抹茶','日式 · 周围 8 格加速 40%','一碗绵密的抹茶，清香提神，周围的伙伴都更有干劲了。');
+feastFood('matcha','coffee','抹茶','日式 · 周围 8 格加速 60%','一碗绵密的抹茶，清香提神，周围的伙伴都更有干劲了。');
 feastFood('samgyeop','hotpot','烤五花肉','韩式 · 周围 3×3 每秒 26 · 不怕冻','铁板上的五花肉滋滋冒油，热气烫伤周围一圈的趴食精。');
 feastFood('ssam','duck','生菜包肉','韩式 · 包住趴食精 定身 1.8 秒','一片大生菜叶甩出去，把趴食精连肉带酱包成一团。',{s:'leaf',c:['#6cc04a','#b8ec8a']});
 feastFood('doenjang','suancai','大酱汤','韩式 · 酱汤水坑 减速 + 每秒 18','咕嘟咕嘟的大酱汤泼出去，地上留下一滩热汤，踩进去又慢又烫。',{s:'blob',in:'tofu',c:['#a8682a','#e8c07a']});
@@ -641,7 +641,7 @@ feastFood('kaoquanyang','bread','烤全羊','新疆 · 耐久 4000 · 香味把�
 feastFood('putao','takoyaki','吐鲁番葡萄','新疆 · 一串葡萄砸中后爆成 6 颗','甩出一整串葡萄，砸中趴食精“啪”地散开，6 颗葡萄往前方和上下两行乱飞，每颗再打 14。',null,{own:1,rate:2.2,dmg:30});
 feastFood('huixiangdou','tanghulu','茴香豆','江南 · 一口气连弹 4 颗豆','绍兴咸亨酒店的茴香豆，又香又有嚼劲！它一口气“嗒嗒嗒嗒”连弹 4 颗豆子，专打一直往前冲的趴食精。',null,{own:1,rate:2.4,dmg:15});
 feastFood('choudoufu','hotpot','臭豆腐','江南 · 每 6 秒臭晕周围 3×3','闻着臭、吃着香的绍兴臭豆腐！每 6 秒“噗”地冒出一团臭气，周围 3×3 的趴食精被熏得晕头转向，掉头往回走 2 秒，还掉 20 血。首领熏不晕，只会慢下来。',null,{own:1,rate:6,dmg:20,hp:400});
-feastFood('hamigua','tanghulu','哈密瓜','新疆 · 三连发 · 每颗 16','甜到心里的哈密瓜，一口气弹出三块瓜丁，噗噗噗！',{s:'cube',c:['#ffa848','#d8e080']});
+feastFood('hamigua','tanghulu','哈密瓜','新疆 · 三连发 · 每颗 16','甜到心里的哈密瓜，嘴一鼓，「噗噗噗」一口气吐出三颗瓜子！',{s:'seed',c:['#f8eed0','#d6c48e']});
 feastFood('suannai','shuangpi','新疆老酸奶','新疆 · 一次性 · 全场减速 6 秒 + 30 伤害','浓稠得能立住勺子的老酸奶，淋上蜂蜜和葡萄干。（喝的奶一定要消毒过哦！）放下就“哗”地一勺洒满全场。');
 feastFood('marentang','dongli','玛仁糖','新疆 · 耐久 1200 · 咬它会崩牙','核桃、葡萄干、红枣压成的一大块玛仁糖，硬邦邦！趴食精一口咬上去“崩牙”，愣住 1.6 秒。');
 
@@ -707,6 +707,7 @@ const TALK={
     eat:['嗷呜！','{f}真香～','吧唧吧唧～','{f}归我啦！','再来一口！','好吃到冒泡～','{f}，我开动啦！'],
     noodle:['放开我！','被面条捆住啦！','呜呜动不了','谁的面这么长！','面条好筋道…'],
     taco:['我被卷成饼啦？！','放我出去～','只露个头好丢人','这饼好香…不对！'],
+    press:['压扁啦！','好重好重！','蛋糕塌下来啦！','奶油糊我一脸～','喘…喘不过气…'],slab:['过不去啦！','谁放的大蛋糕？！','让一让嘛～','翻不过去…'],
     low:['呜…好疼','打不过打不过','我要找妈妈！','救命呀～'],
     die:['我还会回来的～','啊——','下次再来！','呜哇～']},
   germ:{enter:['小绿菌出发！','慢慢爬，总会到的～']},
@@ -923,7 +924,7 @@ LEVELS.push(
   {name:'泡菜坛子',theme:5,waves:13,pool:NEWP({bubble:1,ghost:1,nurse:1,spore:1.6}),newG:'spore',tip:'<strong>泡菜坛子</strong>的辣味让趴食精持续掉血，铁罐也挡不住。蘑菇菌撒下的孢子要用叉子清理。'},
   {name:'石锅拌饭',theme:5,waves:14,pool:NEWP({bubble:1,ghost:1,nurse:1,spore:1.2}),newG:null,tip:'<strong>石锅拌饭</strong>每一勺配料都不一样：鸡蛋、菠菜、胡萝卜、辣酱，各有各的本事。'},
   {name:'辣炒年糕',theme:5,waves:14,pool:NEWP({bubble:1,ghost:1,nurse:1,spore:1,thief:1.6}),newG:'thief',tip:'<strong>辣炒年糕</strong>谁咬谁掉血。私盐菌会戴着手套偷盐晶，偷够了就跑，抓住它就能拿回来！'},
-  {name:'端午粽香',theme:3,waves:15,pool:ALL2,newG:null,tip:'<strong>粽子</strong>只要 25 盐晶，埋好后就是一颗地雷。提前埋在趴食精的必经之路上吧。'},
+  {name:'端午粽香',theme:3,waves:15,pool:ALL2,newG:null,tip:'<strong>粽子</strong> 75 盐晶，埋好后就是一颗大地雷。提前埋在趴食精的必经之路上吧。'},
   {name:'霉菌皇后',theme:3,waves:13,boss:'queen',pool:ALL2,newG:'queen',tip:'最终决战！<strong>霉菌皇后</strong>会召唤泡泡菌、隐身菌和护士菌，还会给手下回血。'}
 );
 const NEWP3=(o)=>Object.assign({},ALL2,o);
@@ -973,6 +974,19 @@ const FEAST_UNLOCK={};
 FEAST_ORDER.forEach((k,i)=>{FEAST_UNLOCK[k]=50+Math.floor(i*140/FEAST_ORDER.length);});
 // 汽锅鸡变成了主线的一次性炸弹（第 65 关解锁），从宴席菜单里拿出来（其他宴席菜的解锁关不变）
 FEAST_ORDER.splice(FEAST_ORDER.indexOf('qiguoji'),1);delete FEAST_UNLOCK.qiguoji;
+// ======= 按真实物价定价 =======
+// 每样美食先按「真实价格（元）」排好，再用一条对数曲线换成盐晶价（¥1≈25 … ¥1500≈350，越贵越往上，但不会贵得离谱）。
+// 本事跟着价格一起变：变贵的，强度倍数 = 新价 ÷ 旧价（最多 3 倍）；变便宜的，倍数 = (新价 ÷ 旧价)^1.7——便宜的东西灵活好用，
+// 所以每颗盐买到的战斗力要稍微少一点（便宜没好货），这样机器人实测下来难度不会变低。
+// 攻击类：伤害 ×倍数；墙：耐久 ×倍数；辅助：回血/护盾/加速 ×倍数；鲜花饼：价格减半、产盐间隔加倍（回本时间不变）。
+// 传送带和盲盒关里美食是白送的，不算钱，本事保持原样。
+const REPRICE={xianhuabing:[75,0.3078,'e',6,'一个鲜花饼'],ketchup:[100,1,'d',10,'一瓶番茄酱'],chips:[75,0.6132,'d',7,'一包薯片'],shaomai:[125,1.25,'d',15,'一笼烧卖'],kaolengmian:[100,1,'d',8,'一份烤冷面'],maodu:[175,1.75,'d',45,'一盘毛肚'],icecream:[100,0.3862,'d',8,'一个甜筒'],pudding:[100,0.3862,'d',12,'一杯焦糖布丁'],madie:[100,0.3862,'d',10,'一根马迭尔冰棍'],liangfen:[100,0.3862,'d',10,'一碗伤心凉粉'],sushi:[125,1,'d',18,'两贯三文鱼寿司'],xihu:[225,1.8,'d',88,'一条西湖醋鱼'],niuganjun:[225,1.8,'d',78,'一盘炒牛肝菌'],tanghulu:[100,0.5019,'d',10,'一串糖葫芦'],gunkan:[150,1,'d',25,'两贯鱼子军舰'],yangrou:[175,1.1667,'d',48,'一盘羊肉卷'],tangyouguozi:[75,0.3078,'d',6,'一串糖油果子'],huixiangdou:[100,0.5019,'d',8,'一碟茴香豆'],hamigua:[150,1,'d',20,'一块哈密瓜'],chuanchuan:[175,1.1667,'d',45,'一锅串串香'],ebiten:[175,1.1667,'d',38,'一份炸虾天妇罗'],youpomian:[125,0.7335,'d',18,'一碗油泼面'],xiaoguo:[125,0.7335,'d',15,'一锅小锅米线'],donut:[100,0.3078,'d',8,'一个甜甜圈'],ouhua:[150,0.6132,'d',28,'一盘桂花糖藕'],lemon:[50,0.2106,'d',3,'一个柠檬'],xiangmao:[225,1.8,'d',80,'一条香茅草烤鱼'],takoyaki:[125,0.2617,'d',15,'一盒章鱼烧'],macaron:[250,0.8504,'d',120,'一座马卡龙塔'],junpan:[200,0.5819,'d',68,'一盘菌菇拼盘'],sandapao:[100,0.1791,'d',10,'一份三大炮'],putao:[125,0.2617,'d',15,'一斤吐鲁番葡萄'],kimchi:[150,1,'d',30,'一坛泡菜'],latiao:[50,0.1545,'d',2,'一包辣条'],chongjijiao:[150,1,'d',25,'一份舂鸡脚'],fengzhua:[150,1,'d',22,'一笼豉汁凤爪'],chaoshou:[125,0.7335,'d',16,'一碗红油抄手'],bibimbap:[175,0.6523,'d',35,'一碗石锅拌饭'],disanxian:[175,0.6523,'d',32,'一盘地三鲜'],zhuafan:[175,0.6523,'d',38,'一盘手抓饭'],teriyaki:[175,1,'d',32,'一份照烧鸡排饭'],guiyu:[250,1.4286,'d',168,'一条松鼠桂鱼'],xiaomian:[100,0.3862,'d',12,'一碗重庆小面'],duck:[275,1.8333,'d',228,'一只北京烤鸭'],crepe:[175,1.1667,'d',35,'一块千层蛋糕'],ssam:[200,1.3333,'d',58,'一份生菜包肉'],yachang:[175,1.1667,'d',32,'一盘鸭肠'],baoshao:[175,1.1667,'d',35,'一份芭蕉叶包烧'],changfen:[100,0.5019,'d',12,'一份肠粉'],liangpi:[100,0.5019,'d',10,'一碗凉皮'],siwawa:[125,0.7335,'d',15,'一份丝娃娃'],jiaomaji:[200,1.3333,'d',60,'一盘椒麻鸡'],friedchicken:[200,1.1429,'d',58,'一份韩式炸鸡'],guobaorou:[175,1.1667,'d',48,'一盘锅包肉'],roujiamo:[100,0.5019,'d',12,'一个肉夹馍'],yangrouchuan:[125,0.5644,'d',15,'三串羊肉串'],guoqiao:[175,1,'d',38,'一份过桥米线'],suantangyu:[225,1.5,'d',98,'一锅酸汤鱼'],tangcu:[225,1.2857,'d',78,'一条糖醋鲤鱼'],huamei:[200,1.3333,'d',58,'一盘话梅小排'],longjing:[250,1.6667,'d',128,'一盘龙井虾仁'],kaishui:[250,1.1111,'d',168,'一盅开水白菜'],juhua:[200,1.1429,'d',68,'一碗菊花豆腐'],baomihua:[150,1.2,'d',25,'一桶爆米花'],bao:[150,1,'d',20,'一笼小笼包'],yabo:[150,1,'d',25,'一盒麻辣鸭脖'],boluofan:[175,1.1667,'d',35,'一份菠萝饭'],shizitou:[175,1.1667,'d',38,'一个狮子头'],xiefen:[200,1.3333,'d',58,'一笼蟹粉小笼'],danta:[100,0.5019,'d',8,'一个葡式蛋挞'],liusha:[125,0.7335,'d',15,'一笼流沙包'],kaobaozi:[50,0.1545,'d',5,'一个烤包子'],posubao:[50,0.1545,'d',4,'一个破酥包'],zhongshui:[125,0.7335,'d',15,'一碗钟水饺'],bopibaozi:[125,0.7335,'d',15,'一笼薄皮包子'],suancai:[225,1.2857,'d',78,'一盆酸菜鱼'],doenjang:[150,0.7695,'d',25,'一碗大酱汤'],yandu:[200,1.1429,'d',68,'一锅腌笃鲜'],xiaoji:[200,1.1429,'d',68,'一锅小鸡炖蘑菇'],paomo:[175,1,'d',32,'一碗羊肉泡馍'],suanlafen:[100,0.3862,'d',12,'一碗酸辣粉'],paomian:[125,0.7335,'d',15,'一碗抛面'],dandanmian:[125,0.7335,'d',15,'一碗担担面'],banmian:[150,1,'d',22,'一盘拌面'],bobo:[175,0.7969,'d',35,'一钵钵钵鸡'],dapanji:[225,0.836,'d',98,'一盘大盘鸡'],lizhi:[175,1,'d',48,'一盘荔枝肉'],duojiao:[225,1.125,'d',98,'一份剁椒鱼头'],hotpot:[250,1.4286,'d',168,'一桌老北京铜锅涮肉'],samgyeop:[200,1.1429,'d',68,'一份烤五花肉'],yuanyang:[250,1.4286,'d',128,'一桌鸳鸯锅'],fotiao:[300,1.7143,'d',388,'一盅佛跳墙'],nangkengrou:[200,1.1429,'d',50,'一份馕坑肉'],choudoufu:[100,0.3862,'d',10,'一份臭豆腐'],buldak:[75,0.1887,'d',7,'一包火鸡面'],lamian:[125,0.5644,'d',16,'一碗兰州牛肉面'],yatui:[150,1,'d',25,'一只烤鸭腿'],shaoe:[225,1.2857,'d',98,'半只烧鹅'],pizza:[200,2,'d',60,'一个芝士披萨'],rushan:[100,1,'d',10,'一片烤乳扇'],cola:[100,0.5019,'d',12,'一大瓶可乐加一条曼妥思'],souffle:[175,1.1667,'d',38,'一份舒芙蕾'],yezi:[100,0.5019,'d',12,'一个椰子'],gaoyaguo:[225,1.125,'d',88,'一盅汽锅鸡'],qiguoji:[225,1.125,'d',88,'一盅汽锅鸡'],guantang:[175,1.75,'d',38,'一笼蟹黄灌汤包'],jiemo:[75,0.4196,'d',6,'一管芥末'],tiaotang:[50,0.3078,'d',1,'一包跳跳糖'],zongzi:[75,3,'d',6,'一个粽子'],jiaohua:[225,3,'d',98,'一只叫花鸡'],yeerba:[25,1,'d',3,'一个叶儿粑'],tangyuan:[100,3,'d',8,'一碗汤圆'],pidan:[25,0.3078,'d',2,'一个皮蛋'],charsiu:[100,1,'d',12,'一笼叉烧包'],bread:[75,1.5,'w',6,'一个大面包'],tamago:[125,2.5,'w',18,'一份玉子烧'],zhutong:[150,3,'w',25,'一筒竹筒饭'],boluobao:[100,2,'w',8,'一个菠萝包'],lieba:[175,3,'w',40,'一个大列巴'],kaoquanyang:[350,3,'w',1500,'一只烤全羊'],mochi:[100,2,'w',10,'一盒糯米糍'],jelly:[50,1,'w',5,'一杯彩虹果冻'],shortcake:[175,1.75,'w',35,'一块草莓蛋糕'],huanghou:[175,3,'w',38,'一盘黄喉'],yaxue:[125,2.5,'w',15,'一盘鸭血'],qingtuan:[75,1.5,'w',6,'一个青团'],niandoubao:[50,1,'w',5,'一个粘豆包'],zenggao:[100,2,'w',8,'一碗甑糕'],danhonggao:[75,1.5,'w',6,'一个蛋烘糕'],tteok:[150,1.2,'w',25,'一份辣炒年糕'],luobogao:[125,1,'w',18,'一盘萝卜糕'],nang:[50,0.2106,'w',5,'一个馕'],guokui:[100,0.6843,'w',8,'一个军屯锅盔'],zhouzi:[225,1.125,'w',88,'一个红烧大肘子'],ruzhu:[325,1.625,'w',688,'一只烤乳猪'],dongpo:[175,0.7969,'w',48,'一盘东坡肉'],dongli:[50,0.3078,'w',3,'一个冻梨'],marentang:[150,1.5,'w',30,'一块玛仁糖'],haishen:[300,2.4,'w',298,'一盘葱烧海参'],maodoufu:[150,1.2,'w',20,'一份毛豆腐'],coffee:[150,2,'s',25,'一杯浓缩咖啡'],matcha:[150,2,'s',30,'一杯抹茶'],dango:[100,1,'s',10,'一串三色团子'],bananamilk:[100,1,'s',8,'一瓶香蕉牛奶'],shoutao:[150,1.5,'s',20,'一个寿桃包'],hargow:[150,1.2,'s',28,'一笼水晶虾饺'],dingsheng:[100,0.6843,'s',8,'一块定胜糕'],tieguodun:[250,1.6667,'s',168,'一锅铁锅炖'],guihua:[125,1.25,'s',15,'一盒桂花糕'],shuangpi:[125,1,'s',15,'一碗双皮奶'],bingfen:[100,0.6843,'s',8,'一碗红糖冰粉'],suannai:[100,0.6843,'s',12,'一碗新疆老酸奶'],tiramisu:[175,1.1667,'s',35,'一块提拉米苏']};   // k:[新价, 强度倍数, 类型 d攻击/w墙/s辅助/e产盐, 参考价(元), 参考的那一份]
+(function(){
+  const sc=(s,pw)=>s.replace(/(×?)(\d+(?:\.\d+)?)(\s*)(秒|%|格|行|颗|×|倍|次|发|关|波|只|个|层|串)?/g,(m,x,n,sp,u)=>{if(x||u||+n<10||n.includes('.')) return m;const v=+n*pw;return (v>=200?Math.round(v/10)*10:Math.round(v))+sp;});
+  for(const k in REPRICE){const f=FOODS[k];if(!f) continue;const [c,pw,ro,y,ds]=REPRICE[k];
+    f.cost0=f.cost;f.cost=c;f.pw=pw;f.pwr=c/f.cost0;f.role=ro;f.yuan=y;f.yuanOf=ds;
+    if(pw!==1&&ro!=='e') f.stat=sc(f.stat,pw);}
+})();
 const newFoodAt=li=>FOOD_ORDER.find(k=>FOOD_UNLOCK[k]===li)||FEAST_ORDER.find(k=>FEAST_UNLOCK[k]===li)||null;
 NEWCH.forEach((C,ci)=>{const from=LEVELS.length;CHAPTERS.push({name:C.name,from});
   C.names.forEach((nm,idx)=>{const li=LEVELS.length,k=li-50,last=idx===C.names.length-1,nf=newFoodAt(li);
@@ -991,7 +1005,7 @@ const CNUM=['一','二','三','四','五','六','七','八','九','十','十一'
 function endlessPool(){const o=Object.assign({},ALL_POOL);for(const k in GERM_INTRO) if(k!=='queen'&&!BOSS[k]&&GERM_INTRO[k]<save.unlocked) o[k]=1;return o;}
 const FUN=[
   {id:'box',name:'美食盲盒',theme:7,waves:10,mode:'box',diff:3,need:4,icon:['food','giftbox'],pool:{germ:2,cap:2,runner:1.2,can:1.2,jumper:1,shield:1,splitter:1,fatty:.5,bubble:.8},tip:'不用选卡！餐桌上摆满了<strong>盲盒</strong>，点一下敲开：开出美食就在 5 秒内选个空位免费种下；也可能“哇”地蹦出<strong>趴食精</strong>！偷偷晃动的盒子要小心，金光闪闪的<strong>隐藏款</strong>里一定是好吃的。'},
-  {id:'tea',name:'甜品下午茶',theme:7,waves:9,mode:'menu',diff:1.5,need:4,icon:['food','tiramisu'],menu:['popcorn','mochi','guihua','icecream','tanghulu','donut','shuangpi','tiramisu','dango'],costs:{tanghulu:100,icecream:125,donut:150,guihua:75,shuangpi:100,tiramisu:100,dango:75},start:150,pool:{germ:2.5,cap:2,runner:1.2,can:1,jumper:.8,shield:1,splitter:.8,fatty:.5},tip:'今天只吃甜品！试试<strong>糯米糍</strong>、<strong>桂花糕</strong>、<strong>双皮奶</strong>和<strong>提拉米苏</strong>。通关后四款甜品永久加入你的队伍。'},
+  {id:'tea',name:'甜品下午茶',theme:7,waves:9,mode:'menu',diff:1.5,need:4,icon:['food','tiramisu'],menu:['popcorn','mochi','guihua','icecream','tanghulu','donut','shuangpi','tiramisu','dango'],costs:{tanghulu:75,icecream:75,donut:75,guihua:100,shuangpi:100,tiramisu:125,dango:75},start:150,pool:{germ:2.5,cap:2,runner:1.2,can:1,jumper:.8,shield:1,splitter:.8,fatty:.5},tip:'今天只吃甜品！试试<strong>糯米糍</strong>、<strong>桂花糕</strong>、<strong>双皮奶</strong>和<strong>提拉米苏</strong>。通关后四款甜品永久加入你的队伍。'},
   {id:'rush',name:'趴食精快闪',theme:1,waves:10,mode:'rush',diff:2,need:6,start:400,icon:['germ','runner'],pool:{germ:2,runner:2.5,cap:1,splitter:1,jumper:.6},tip:'趴食精喝了能量饮料，跑得飞快但是很脆！开局送你 400 盐晶，赶紧布防。'},
   {id:'lab',name:'霉奇实验室',theme:25,waves:9,diff:2,need:31,boss:'meiqi',bossMul:.4,bossTempo:1.7,icon:['germ','meiqi'],pool:{germ:2,cap:1.6,runner:1.2,can:1.2,jumper:1,shield:1,splitter:1,fatty:.6,bubble:.6,fly:1.4,drone:.3,ghost:.5,nurse:.5},tip:'闯进<strong>霉奇博士</strong>的秘密实验室！天上有会换行的<strong>嗡嗡菌</strong>和滴霉点的<strong>无人机菌</strong>。最后博士会亲自开着实验室出场：看到<strong>红色准星</strong>就是激光炮在瞄准，记得多种几个备用射手！'},
   {id:'chaos',name:'盲盒大乱斗',theme:6,waves:12,mode:'box',diff:7,need:21,boss:'both',icon:['germ','queen'],pool:{germ:2,cap:2,runner:1.2,can:1.4,jumper:1.2,shield:1.2,splitter:1.2,fatty:1.1,bubble:1,ghost:1,nurse:1,spore:1,frost:1,greasy:1,straw:1},tip:'餐桌盲盒 + 双首领！盒子里藏的趴食精更多更凶，敲开一大半盲盒后，霉菌大王和霉菌皇后会一起杀过来！'}
@@ -1021,7 +1035,7 @@ const FEAST=[
    pool:{germ:3,cap:2,runner:1.2,can:1,jumper:1},tip:'零食轰趴开始啦！不用盐晶，传送带送来什么就上什么：<strong>薯片</strong>咔嚓射击，<strong>彩虹果冻</strong>把趴食精弹飞，<strong>辣条</strong>辣到掉血，<strong>鸭脖</strong>越过饼干盾。'},
   {id:'dessert',name:'甜品大赏',theme:9,chap:0,after:10,waves:8,diff:2,mood:'day',icon:'macaron',menu:['macaron','shortcake','pudding','souffle','crepe','icecream','donut','tiramisu'],wt:{macaron:2.4,shortcake:1.6,pudding:2.2,souffle:.6,crepe:1.6,icecream:1,donut:1.2,tiramisu:.5},open:['pudding','macaron','shortcake'],
    belt:{track:'#f3d9c8',line:'rgba(200,140,110,.35)',plate:'#ffffff',inner:'#fdf6ee',style:'doily'},
-   pool:{germ:2.5,cap:2,runner:1,can:1,jumper:1,shield:1,splitter:1,fatty:.6},tip:'甜品大赏！<strong>马卡龙塔</strong>同时打三行，<strong>草莓蛋糕</strong>超级耐啃，<strong>千层可丽饼</strong>能把趴食精卷住，<strong>舒芙蕾</strong>鼓起来会噗地炸开。'},
+   pool:{germ:2.5,cap:2,runner:1,can:1,jumper:1,shield:1,splitter:1,fatty:.6},tip:'甜品大赏！<strong>马卡龙塔</strong>同时打三行，<strong>草莓蛋糕</strong>超级耐啃，<strong>千层可丽饼</strong>从天而降压住一片趴食精，<strong>舒芙蕾</strong>鼓起来会噗地炸开。'},
   {id:'kaiten',name:'回转寿司',theme:10,chap:1,after:15,waves:8,diff:2.6,bud:1.5,mood:'asia',icon:'gunkan',menu:['gunkan','tamago','ebiten','matcha','sushi','takoyaki','teriyaki','dango'],wt:{gunkan:2.2,tamago:1.6,ebiten:2,matcha:.9,sushi:2,takoyaki:1.4,teriyaki:1.2,dango:.8},open:['gunkan','tamago','sushi'],
    belt:{track:'#9aa4ae',line:'rgba(40,50,60,.35)',plates:['#e8432f','#3a6fd0','#f0b020','#3aa86a','#ffffff'],inner:'#ffffff',style:'kaiten'},
    pool:NEWP({bubble:1,ghost:1,nurse:.8}),tip:'欢迎光临～转到面前的寿司随便拿！<strong>鱼子军舰</strong>三连发，<strong>炸虾天妇罗</strong>能穿透一整排，<strong>抹茶</strong>让周围伙伴更有精神，<strong>玉子烧</strong>放前排挡着。'},
@@ -1983,7 +1997,7 @@ FD.yachang=(c,t,d)=>{const a=d?d.anim:0;
     for(let i=1;i<=8;i++){const x=-26+k*2+i*(52-k*4)/8;c.quadraticCurveTo(x-3,y+(i%2?-7:7)+wv*(i%2?1:-1),x,y);}
     c.strokeStyle=INK;c.lineWidth=7.5;c.stroke();c.strokeStyle=k%2?'#f6aeb4':'#f19aa2';c.lineWidth=4.8;c.stroke();c.strokeStyle='rgba(255,255,255,.6)';c.lineWidth=1.2;c.stroke();}
   face(c,0,-27,.85,fopt(d,t));};
-FD.huanghou=(c,t,d)=>{const a=d?d.anim:0,sp=d&&d.spring!=null?d.spring/6:1,bob=Math.sin(t*5+(d?d.seed:0));
+FD.huanghou=(c,t,d)=>{const a=d?d.anim:0,sp=d&&d.spring!=null?Math.min(1,d.spring/((d&&d.springMax)||6)):1,bob=Math.sin(t*5+(d?d.seed:0));
   dish(c,0,26,'#ffffff','#3a6fb0');c.fillStyle='rgba(120,160,210,.25)';ell(c,0,-2,30,5);c.fill();
   const squash=a>0?Math.sin(a/.4*Math.PI)*.32:0,sy=(.78+.22*sp)*(1-squash*.6)+bob*.015,sx=1+squash*.35+(1-sp)*.08;
   c.save();c.scale(sx,sy);
@@ -2003,7 +2017,7 @@ FD.huanghou=(c,t,d)=>{const a=d?d.anim:0,sp=d&&d.spring!=null?d.spring/6:1,bob=M
   c.fillStyle='#e8432f';for(const [x,y] of [[-18,-52],[14,-36],[-22,-16]]){ell(c,x,y,2.6,1.2,.5);c.fill();}c.fillStyle='#6cb84a';for(const [x,y] of [[10,-54],[-14,-34],[20,-14]]){circ(c,x,y,1.7);c.fill();}
   c.restore();
   face(c,0,-29*sy,.8,fopt(d,t,{noBlush:false}));
-  if(d&&d.spring!=null&&d.spring<6){c.fillStyle='rgba(58,36,24,.55)';for(let i=0;i<6;i++){circ(c,-12.5+i*5,10,1.8);c.fill();}c.fillStyle='#ffd25a';for(let i=0;i<d.spring;i++){circ(c,-12.5+i*5,10,1.6);c.fill();}}
+  if(d&&d.spring!=null&&d.spring<(d.springMax||6)){c.fillStyle='rgba(58,36,24,.55)';for(let i=0;i<6;i++){circ(c,-12.5+i*5,10,1.8);c.fill();}c.fillStyle='#ffd25a';for(let i=0;i<d.spring;i++){circ(c,-12.5+i*5,10,1.6);c.fill();}}
   if(a>0){c.strokeStyle='rgba(255,243,196,'+(a*2)+')';c.lineWidth=2;c.beginPath();c.moveTo(-36,-20);c.lineTo(-44,-26);c.moveTo(36,-20);c.lineTo(44,-26);c.moveTo(-30,-48);c.lineTo(-36,-58);c.moveTo(30,-48);c.lineTo(36,-58);c.stroke();}};
 FD.yangrou=(c,t,d)=>{const a=d?d.anim:0;
   dish(c,0,24,'#ffffff','#3a6fb0');
@@ -3321,7 +3335,7 @@ function quantumAI(e,dt){
     else{tg=cand.slice(0,A?5:3);for(const o of tg){o.qTun=1;o.qTunT=14;}}
     for(const o of tg) e.beams.push({x:o.x,y:rowY(o.row)-o.R,t:.7});
     Snd.play('quantum');addP({x:e.x-150,y:by-110,vy:-24,g:0,life:1.4,shape:'text',text:{sup:'量子叠加！',ent:'量子纠缠！',tun:'量子隧穿！'}[m],size:18,color:'#bfefff'});}
-  e.shotT-=dt;if(e.shotT<=0){const cand=G.defs.filter(d=>!d.dead&&d.x<e.x-40&&d.maxHp<9000&&!(d.mine&&d.armed));
+  e.shotT-=dt;if(e.shotT<=0){const cand=G.defs.filter(d=>!d.dead&&d.x<e.x-40&&!d.inv&&!(d.mine&&d.armed));
     if(cand.length>=2){e.shotT=(e.angry?7:10)*T;cand.sort((a,b)=>FOODS[b.type].cost-FOODS[a.type].cost);const a=pick(cand.slice(0,4));let b=pick(cand.filter(d=>d!==a));
       G.projs.push({kind:'qubit',sx:e.x-10,sy:by,a,b,ax:a.x,ay:a.y-30,bx:b.x,by:b.y-30,t:0,dur:1.4,x:e.x,y:by,row:a.row,dmg:e.angry?600:450});Snd.play('whoosh');}
     else e.shotT=2;}
@@ -3330,7 +3344,7 @@ function mechaStomp(e){G.shake=Math.max(G.shake,13);Snd.play('stomp');const y=ro
   addP({x:e.x-20,y:y-6,life:.7,shape:'shock',size:CW*2.6,color:'rgba(255,240,200,.9)'});
   for(let i=0;i<14;i++) addP({x:e.x-20+rand(-60,40),y:y-4,vx:rand(-160,80),vy:rand(-160,-40),g:500,life:.7,size:rand(3,6),color:pick(['#c8b89a','#a89878','#e8dcc0'])});
   for(const r of[e.row-1,e.row+1]) if(G.rows.includes(r)) addP({x:e.x-40,y:rowY(r)-6,life:.6,shape:'shock',size:CW*1.8,color:'rgba(255,240,200,.7)'});
-  let n=0;for(const d of G.defs){if(d.dead||Math.abs(d.row-e.row)>1||d.x>e.x+20||e.x-d.x>CW*2.4||d.maxHp>=9000||(d.mine&&d.armed)) continue;
+  let n=0;for(const d of G.defs){if(d.dead||Math.abs(d.row-e.row)>1||d.x>e.x+20||e.x-d.x>CW*2.4||d.inv||(d.mine&&d.armed)) continue;
     dmgDef(d,e.angry?260:200);d.hurt=.4;n++;if(d.hp<=0){killDef(d);continue;}d.shockT=e.angry?2.6:2;addP({x:d.x,y:d.y-90,vy:-26,g:0,life:.9,shape:'text',text:'震晕了',size:14,color:'#ffe9a0'});}
   addP({x:e.x-30,y:y-240,vy:-24,g:0,life:1,shape:'text',text:'咚！',size:22,color:'#ffe9a0'});}
 function mechaAI(e,dt){
@@ -3341,12 +3355,12 @@ function mechaAI(e,dt){
   // 火箭拳：先亮红色虚线瞄准一整行，再“嗖”地打出去，打完飞回来
   if(e.fist){const F=e.fist;F.t+=dt;
     if(F.ph==='aim'){if(F.t>=1.2){F.ph='go';F.t=0;F.x=e.x+40;Snd.play('rocket');}}
-    else if(F.ph==='go'){F.x-=620*dt;let hit=null;for(const d of G.defs){if(d.dead||d.row!==F.row||d.maxHp>=9000||(d.mine&&d.armed)) continue;if(d.x<F.x+12&&d.x>F.x-50&&(!hit||d.x>hit.x)) hit=d;}
+    else if(F.ph==='go'){F.x-=620*dt;let hit=null;for(const d of G.defs){if(d.dead||d.row!==F.row||d.inv||(d.mine&&d.armed)) continue;if(d.x<F.x+12&&d.x>F.x-50&&(!hit||d.x>hit.x)) hit=d;}
       if(hit){dmgDef(hit,e.angry?1100:850);hit.hurt=.5;G.shake=Math.max(G.shake,8);Snd.play('boom');burst(hit.x,hit.y-30,16,['#ffd23a','#ff8a3a','#ffffff','#9aa4b4'],200,5);
         addP({x:hit.x,y:hit.y-90,vy:-30,g:0,life:1,shape:'text',text:'火箭拳！',size:17,color:'#ffd0a0'});if(hit.hp<=0) killDef(hit);F.ph='back';F.t=0;}
       else if(F.x<GX-50){F.ph='back';F.t=0;}}
     else{F.x+=760*dt;if(F.x>=e.x+40){e.fist=null;Snd.play('metal');}}}
-  else{e.punchT-=dt;if(e.punchT<=0){const cand=G.defs.filter(d=>!d.dead&&d.x<e.x-80&&d.maxHp<9000&&!(d.mine&&d.armed));
+  else{e.punchT-=dt;if(e.punchT<=0){const cand=G.defs.filter(d=>!d.dead&&d.x<e.x-80&&!d.inv&&!(d.mine&&d.armed));
     if(cand.length){e.punchT=(e.angry?9:12)*T;cand.sort((a,b)=>FOODS[b.type].cost-FOODS[a.type].cost||b.x-a.x);const d=pick(cand.slice(0,3));e.fist={row:d.row,x:e.x-60,ph:'aim',t:0};Snd.play('tick');
       addP({x:GX+CW*1.5,y:rowY(d.row)-70,vy:-20,g:0,life:1.2,shape:'text',text:'火箭拳瞄准这一行！',size:15,color:'#ffb0b0'});}else e.punchT=2;}}
   // 培养罐：放出水里的细菌
@@ -3370,7 +3384,7 @@ function meiqiAI(e,dt){
       addP({x:d.x,y:d.y-86,vy:-30,g:0,life:1,shape:'text',text:'激光！',size:16,color:'#ffc0dc'});if(d.hp<=0) killDef(d);}
     if(L.t>=1.95) e.laser=null;}
   else{e.laserT-=dt;if(e.laserT<=0){e.laserT=(e.angry?8.5:11)*(G.L.bossTempo||1);
-    const cand=G.defs.filter(d=>!d.dead&&d.x<e.x-30&&d.type!=='pizza'&&d.maxHp<9000&&!(d.mine&&d.armed)&&FOODS[d.type].cost>=100);
+    const cand=G.defs.filter(d=>!d.dead&&d.x<e.x-30&&d.type!=='pizza'&&!d.inv&&!(d.mine&&d.armed)&&FOODS[d.type].cost>=100);
     if(cand.length){cand.sort((a,b)=>FOODS[b.type].cost-FOODS[a.type].cost||b.x-a.x);const d=pick(cand.slice(0,3));e.laser={d,t:0,fired:false};Snd.play('tick');
       addP({x:d.x,y:d.y-90,vy:-24,g:0,life:1.2,shape:'text',text:'锁定！',size:15,color:'#ff8ab8'});}else e.laserT=2;}}
   e.dropT-=dt;
@@ -5076,7 +5090,7 @@ function germTalk(e,ev,o){
   if(!G.talks){G.talks=[];G.talkSeen={};G.talkCd=0;}
   const boss=!!BOSS[e.type];
   const first=ev==='enter'&&!G.talkSeen[e.type];if(ev==='enter') G.talkSeen[e.type]=1;
-  const ch=boss&&ev==='enter'?1:first?1:({enter:.1,eat:.25,noodle:.45,taco:.55,low:.3,die:.14,armor:.4,shield:.5,hit:.03}[ev]||0);
+  const ch=boss&&ev==='enter'?1:first?1:({enter:.1,eat:.25,noodle:.45,taco:.55,press:.8,slab:.35,low:.3,die:.14,armor:.4,shield:.5,hit:.03}[ev]||0);
   if(Math.random()>=ch) return false;
   const vip=first||boss;if(!vip&&G.talkCd>0) return false;
   if(G.talks.filter(b=>b.t<b.life).length>=(vip?3:2)) return false;
@@ -5177,7 +5191,7 @@ function killEnemy(e,noSplit){
 function killDef(d){
   if(d.dead) return;
   if(G.stream&&G.plates&&G.plates[d.row][d.col]&&d.type!=='yaxue'){G.plates[d.row][d.col]=0;burst(d.x,d.y-4,10,['#7a2818','#5e1c10','#dea646'],140,3.5);addP({x:d.x,y:d.y-30,vy:-26,g:0,life:.9,shape:'text',text:'托盘被啃坏啦',size:14,color:'#ffffff'});Snd.play('crack');}
-  if(d.type==='yaxue'&&(d.split||0)<2){d.split=(d.split||0)+1;d.hp=d.maxHp=(d.split===1?450:250)*(d.gold?1.6:1);d.anim=.5;
+  if(d.type==='yaxue'&&(d.split||0)<2){d.split=(d.split||0)+1;d.hp=d.maxHp=(d.split===1?450:250)*(d.gold?1.6:1)*(d.pw||1);d.anim=.5;
     for(const e of G.enemies) if(!e.dead&&e.row===d.row&&(e.target===d||Math.abs(e.x-d.x)<CW*.8)) knock(e,42);
     burst(d.x,d.y-24,12,['#6a1a1e','#d8341f','#ffffff'],140,4);addP({x:d.x,y:d.y-76,vy:-30,g:0,life:.9,shape:'text',text:'啵～裂开啦',size:15,color:'#ffd0c8'});Snd.play('boing');return;}
   if(d.type==='yaxue'&&G.stream&&G.plates&&G.plates[d.row][d.col]){G.plates[d.row][d.col]=0;Snd.play('crack');}d.dead=true;G.lost++;if(G.grid[d.row][d.col]===d) G.grid[d.row][d.col]=null;
@@ -5185,8 +5199,46 @@ function killDef(d){
   burst(d.x,d.y-30,14,cols,140,5);Snd.play('gulp');
   if(d.type==='charsiu') charsiuBoom(d);
 }
-function boostAt(d){for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){if(!dr&&!dc) continue;const r=d.row+dr,cc=d.col+dc;if(r<0||r>=ROWS||cc<0||cc>=COLS) continue;const n=G.grid[r][cc];if(n&&n.type==='coffee'&&!n.dead) return 1.4;}return 1;}
+function boostAt(d){for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){if(!dr&&!dc) continue;const r=d.row+dr,cc=d.col+dc;if(r<0||r>=ROWS||cc<0||cc>=COLS) continue;const n=G.grid[r][cc];if(n&&n.type==='coffee'&&!n.dead) return 1+.4*Math.min(1.5,n.pw||1);}return 1;}
 function inPlay(e){return !e.dead&&e.x<W-12&&!e.phased;}
+// 千层可丽饼「泰山压顶」：一整块千层蛋糕从天而降，底下一片趴食精被压成小饼饼动不了，后面来的也被它挡住；蛋糕一抬它们才弹回原形（不压死，大王只被砸得一晃）
+const SLAB={hw:CW*.88,drop:.55,pin:2.5,lift:.4};
+function slabCan(e){return !e.dead&&!e.air&&!e.bubble&&!e.phased&&e.state!=='jump'&&e.type!=='cyst'&&!(e.fallH>0);}
+function crepeDrop(d){const fa=FOODS.crepe;let tg=null;for(const e of G.enemies){if(e.row!==d.row||!slabCan(e)||!inPlay(e)||e.x<d.x+10||(e.stunT>0&&e.stunK==='press')) continue;if(!tg||e.x<tg.x) tg=e;}
+  if(!tg){d.timer=.3;return;}d.timer=fa.rate;const x=clamp(tg.x-tg.speed*.55+SLAB.hw*.45,d.x+CW*.75,GRID_R-SLAB.hw*.35);   // 对准最前面那只，往后多盖一点，把挤在后面的也压住
+  (G.slabs||(G.slabs=[])).push({row:d.row,x,hw:SLAB.hw,t:0,ph:0,dmg:fa.dmg*(d.pw||1),pin:SLAB.pin,sd:Math.random()*9,under:[]});Snd.play('whoosh');}
+function updSlabs(dt){if(!G.slabs||!G.slabs.length) return;
+  for(const s of G.slabs){s.t+=dt;const y=rowY(s.row);
+    if(s.ph===0&&s.t>=SLAB.drop){s.ph=1;s.t0=s.t;G.shake=Math.max(G.shake,6);Snd.play('thump');Snd.play('splat',{z:2.2});   // 啪叽！落地
+      burst(s.x,y-6,16,['#fff6e4','#f2d08a','#ffffff'],170,4.5,260);for(const q of[-1,1]) for(let i=0;i<3;i++) addP({x:s.x+q*s.hw*.95,y:y-6,vx:q*rand(50,120),vy:-rand(10,50),g:0,life:.55,size:rand(9,15),color:'rgba(255,246,228,.75)',shape:'puff'});
+      addP({x:s.x,y:y-86,vy:-40,g:0,life:.85,shape:'text',text:pick(['啪叽！','泰山压顶！','压！']),size:20,color:'#fff3d0'});let n=0;
+      for(const e of G.enemies){if(e.row!==s.row||!slabCan(e)||Math.abs(e.x-s.x)>s.hw+e.R*.3) continue;hurtEnemy(e,s.dmg,{bypassShield:true});if(e.dead) continue;
+        if(BOSS[e.type]){e.bonkT=.3;e.slowT=Math.max(e.slowT,1.5);continue;}
+        e.stunT=Math.max(e.stunT,s.pin);e.stunK='press';e.state=e.state==='drink'?'walk':e.state;s.under.push(e);if(n++===0) germTalk(e,'press');}}
+    if(s.ph===1&&s.t-s.t0>=s.pin){s.ph=2;s.t2=s.t;Snd.play('pop');burst(s.x,y-30,10,['#fff6e4','#f2d08a'],120,4,100);   // 蛋糕抬起来：底下的「啵」地弹回原形，晕乎乎冒星星
+      for(const e of s.under) if(!e.dead&&e.stunK==='press'){e.stunT=0;e.stunK=null;e.starT=Math.max(e.starT||0,1.1);e.bonkT=.5;}}
+    if(s.ph===2&&s.t-s.t2>=SLAB.lift) s.done=1;}
+  G.slabs=G.slabs.filter(s=>!s.done);}
+function drawSlab(c,s,t){const y=rowY(s.row),hw=s.hw,H=48;let by,sq=0,a=1;
+  if(s.ph===0){const k=s.t/SLAB.drop;by=y-12-(1-k*k)*320;c.save();c.globalAlpha=.1+.3*k;c.fillStyle='#2a1408';ell(c,s.x,y+2,hw*(.45+.55*k),5+5*k);c.fill();c.restore();}   // 越掉越快，地上的影子越来越大
+  else if(s.ph===1){const k=s.t-s.t0;by=y-12;sq=Math.max(0,1-k/.3)*Math.cos(k*28)*.2;c.save();c.globalAlpha=.32;c.fillStyle='#2a1408';ell(c,s.x,y+2,hw*1.02,9);c.fill();c.restore();}
+  else{const k=Math.min(1,(s.t-s.t2)/SLAB.lift);by=y-12-Math.sin(k*Math.PI*.5)*30;a=1-k*k;}
+  c.save();c.globalAlpha*=a;c.translate(s.x,by);c.scale(1+sq*.55,1-sq);c.lineJoin='round';
+  const body=new Path2D();body.moveTo(-hw,-4);body.quadraticCurveTo(-hw,0,-hw+6,0);body.lineTo(hw-6,0);body.quadraticCurveTo(hw,0,hw,-4);body.lineTo(hw,-H+6);body.quadraticCurveTo(hw,-H,hw-8,-H);body.lineTo(-hw+8,-H);body.quadraticCurveTo(-hw,-H,-hw,-H+6);body.closePath();
+  c.save();c.clip(body);c.fillStyle='#fff6e4';c.fillRect(-hw,-H,hw*2,H);   // 侧面一层薄饼一层奶油，整整齐齐叠二十层
+  for(let i=0;i<9;i++){const yy=-H+6+i*(H-6)/9;c.beginPath();c.moveTo(-hw,yy);for(let q=0;q<=16;q++){const xx=-hw+q*hw/8;c.lineTo(xx,yy+Math.sin(q*1.3+i*2+s.sd)*.8);}c.lineTo(hw,yy+2.4);c.lineTo(-hw,yy+2.4);c.closePath();c.fillStyle=i%3===1?'#e8b860':'#f2d08a';c.fill();}
+  c.fillStyle='#c8782a';c.fillRect(-hw,-H,hw*2,6);c.fillStyle='rgba(255,255,255,.5)';for(let i=0;i<14;i++){circ(c,-hw+6+((i*37+s.sd*13)%(hw*2-12)),-H+2+(i%3),1.1);c.fill();}   // 顶上一层焦糖，撒一点糖粉
+  c.fillStyle='rgba(255,255,255,.35)';c.fillRect(-hw+6,-H+8,hw*2-12,3);c.restore();
+  c.lineWidth=2.2;c.strokeStyle=INK;c.stroke(body);
+  for(const q of[-.55,0,.55]){c.fillStyle='#fffaf0';c.beginPath();c.arc(q*hw,-H-1,7,Math.PI,0);c.fill();c.lineWidth=1.4;c.stroke();}   // 三朵奶油花
+  c.fillStyle='#e8343a';c.beginPath();c.moveTo(0,-H-17);c.quadraticCurveTo(8,-H-14,6,-H-5);c.quadraticCurveTo(0,-H-1,-6,-H-5);c.quadraticCurveTo(-8,-H-14,0,-H-17);c.fill();c.lineWidth=1.4;c.stroke();   // 草莓
+  c.fillStyle='#ffe08a';for(const [x0,y0] of[[-2,-H-11],[2,-H-8],[-1,-H-6]]){circ(c,x0,y0,.8);c.fill();}c.fillStyle='#5fae4a';ell(c,-3,-H-17,3.5,1.6,-.5);c.fill();ell(c,3,-H-17,3.5,1.6,.5);c.fill();
+  const ey=-H*.48;c.strokeStyle=INK;c.lineWidth=2;c.lineCap='round';   // 小脸：落下来和压着的时候使劲闭眼「嘿！」
+  if(s.ph===2){for(const q of[-1,1]){c.beginPath();c.arc(q*11,ey+1,3.4,Math.PI*1.1,Math.PI*1.9);c.stroke();}}
+  else{for(const q of[-1,1]){c.beginPath();c.moveTo(q*14,ey-3);c.lineTo(q*8,ey);c.lineTo(q*14,ey+3);c.stroke();}}
+  c.fillStyle='rgba(255,120,120,.45)';ell(c,-20,ey+6,4.5,2.6);c.fill();ell(c,20,ey+6,4.5,2.6);c.fill();
+  c.beginPath();if(s.ph===2) c.arc(0,ey+5,3,0,Math.PI);else{c.moveTo(-3,ey+7);c.lineTo(3,ey+7);}c.stroke();
+  c.restore();}
 function decohere(e){e.qSup=0;e.qTun=0;if(e.qEnt){e.qEnt.qEnt=null;e.qEnt=null;}
   addP({x:e.x,y:rowY(e.row)-e.R*2-12,vy:-30,g:0,life:.9,shape:'text',text:'退相干！',size:15,color:'#ffd0a0'});burst(e.x,rowY(e.row)-e.R,8,['#7ff0ff','#ff9ac8','#ffffff'],110,3.5);}
 // 面条捆绑：被面条一圈圈缠住，原地动弹不得（不能走也不能咬）。
@@ -5208,6 +5260,7 @@ function dropPopcorn(x,y,landY,val,fromFood){G.pickups.push({x,y,vx:fromFood?ran
 function collect(p){if(p.state==='fly') return;G.popcorn+=p.val;G.collected+=p.val;p.state='fly';p.fx=p.x;p.fy=p.y;p.t=0;Snd.play('collect');}
 
 function fire(d){
+  if(d.art==='crepe'){crepeDrop(d);return;}
   const f=FOODS[d.type],x=d.x+22,y=d.y-46;
   if(d.type==='baomihua'){const h=d.heat||0;G.projs.push({kind:'corn',row:d.row,x:d.x+8,y:d.y-70,ty:d.y-46+rand(-5,5)*h,vx:390+rand(-15,35),dmg:f.dmg,rot:rand(0,6)});Snd.play('corn');}
   else   if(d.type==='ketchup'){G.projs.push({kind:'ketchup',row:d.row,x,y,vx:430,dmg:f.dmg,rot:0});Snd.play('shoot');}
@@ -5238,9 +5291,10 @@ function lob(d,tg){
   G.projs.push({kind:'bao',row:d.row,sx:d.x,sy:d.y-56,tx,ty:rowY(d.row)-Math.max(26,tg.R*1.8),t:0,dur,arc:80+(tx-d.x)*.07,x:d.x,y:d.y-56,dmg:FOODS.bao.dmg,splash:FOODS.bao.splash});
   Snd.play('lob');
 }
+const mineR=d=>Math.sqrt(Math.max(1,Math.min(4,d.pwr||1)));   // 越贵的地雷炸得越开（叫花鸡连上下两行也炸到）
 function zongziBoom(d){
   killDefQuiet(d);
-  for(const e of G.enemies){if(!e.dead&&e.row===d.row&&Math.abs(e.x-d.x)<CW*.9) hurtEnemy(e,1800,{bypassShield:true,big:true});}
+  const mr=mineR(d),m3=(d.pwr||1)>=6;for(const e of G.enemies){if(!e.dead&&(e.row===d.row||(m3&&Math.abs(e.row-d.row)===1))&&Math.abs(e.x-d.x)<CW*.9*mr) hurtEnemy(e,1800*(d.pw||1),{bypassShield:true,big:true});}
   G.shake=6;Snd.play('thump');
   burst(d.x,d.y-10,26,['#fffaf0','#5fae4a','#8a6a48','#e0bf86'],260,5,400);
   addP({x:d.x,y:d.y-10,shape:'ring',size:10,life:.45,color:'#e0bf86'});
@@ -5261,34 +5315,34 @@ function updateAllies(dt){if(!G.allies||!G.allies.length) return;
   G.allies=G.allies.filter(a=>!a.dead);}
 function later(fn,t){(G.later||(G.later=[])).push({fn,t});}
 function guantangSlam(d){Snd.play('thump');Snd.play('splat');G.shake=Math.max(G.shake,9);
-  for(const e of G.enemies){if(!e.dead&&e.row===d.row&&!e.air&&Math.abs(e.x-d.x)<CW*.6) hurtEnemy(e,3000,{bypassShield:true,big:true});}
+  for(const e of G.enemies){if(!e.dead&&e.row===d.row&&!e.air&&Math.abs(e.x-d.x)<CW*.6) hurtEnemy(e,3000*(d.pw||1),{bypassShield:true,big:true});}
   addP({x:d.x,y:d.y-2,life:.45,size:60,color:'rgba(255,170,50,.9)',shape:'shock'});
   for(let i=0;i<26;i++){const an=-Math.PI*rand(.05,.95);addP({x:d.x+rand(-20,20),y:d.y-8,vx:Math.cos(an)*rand(80,260),vy:Math.sin(an)*rand(120,330),g:900,life:rand(.4,.75),size:rand(3,6.5),color:pick(['#ffb43a','#ff9a1e','#ffd27a','#fff6e4'])});}
   addP({x:d.x,y:d.y-56,vy:-40,g:0,life:.9,shape:'text',text:'啪叽！',size:20,color:'#ffd27a'});}
 function tiaotangBoom(d){killDefQuiet(d);Snd.play('crackle');G.shake=Math.max(G.shake,4);const y=d.y-14,cols=['#ff5c8a','#ffd23a','#5ec8ff','#8be06a','#c08bff','#ffffff'];
   for(let x=GX+14;x<=GX+COLS*CW-10;x+=26){const dl=Math.abs(x-d.x)/1100;for(let i=0;i<3;i++) addP({x:x+rand(-8,8),y:y+rand(-6,6),vx:rand(-50,50),vy:rand(-260,-120),g:700,t:-dl,life:rand(.35,.6),size:rand(2.5,4),color:pick(cols)});
     addP({x,y:y+8,t:-dl,life:.25,size:16,color:'rgba(255,255,255,.85)',shape:'shock'});}
-  for(const e of G.enemies){if(e.dead||e.row!==d.row) continue;later(()=>{if(!e.dead) hurtEnemy(e,700,{bypassShield:true});},Math.abs(e.x-d.x)/1100);}}
+  for(const e of G.enemies){if(e.dead||e.row!==d.row) continue;later(()=>{if(!e.dead) hurtEnemy(e,700*(d.pw||1),{bypassShield:true});},Math.abs(e.x-d.x)/1100);}}
 function jiemoBoom(d){killDefQuiet(d);Snd.play('wasabi');G.shake=Math.max(G.shake,7);
-  for(const e of G.enemies){if(e.dead) continue;const dx=Math.abs(e.x-d.x);if((e.row===d.row&&dx<CW*2.5)||dx<CW*.6){hurtEnemy(e,1200,{bypassShield:true,big:true});if(!e.dead&&!BOSS[e.type]) e.x=Math.min(e.x+46,GX+COLS*CW+30);}}
+  for(const e of G.enemies){if(e.dead) continue;const dx=Math.abs(e.x-d.x);if((e.row===d.row&&dx<CW*2.5)||dx<CW*.6){hurtEnemy(e,1200*(d.pw||1),{bypassShield:true,big:true});if(!e.dead&&!BOSS[e.type]) e.x=Math.min(e.x+46,GX+COLS*CW+30);}}
   const gs=['#7ccf4a','#b6ec7a','#e9ffd6','#4fa83a'];
   for(const [vx,vy,n] of [[1,0,16],[-1,0,16],[0,1,22],[0,-1,22]]) for(let i=0;i<n;i++){const sp=rand(250,620)*(vy?1.3:1);addP({x:d.x+rand(-6,6),y:d.y-24+rand(-6,6),vx:vx*sp+rand(-25,25),vy:vy*sp+rand(-25,25),g:0,life:rand(.35,.6),size:rand(4,8),color:pick(gs),shape:i%3?'dot':'puff'});}
   addP({x:d.x,y:d.y-24,life:.4,size:12,color:'#b6ec7a',shape:'ring'});}
 function gaoyaBoom(d){killDefQuiet(d);Snd.play('boom');Snd.play('thump');G.shake=14;
-  for(const e of G.enemies){if(!e.dead&&Math.abs(e.row-d.row)<=1&&Math.abs(e.x-d.x)<CW*2.5) hurtEnemy(e,2600,{bypassShield:true,big:true});}
+  for(const e of G.enemies){if(!e.dead&&Math.abs(e.row-d.row)<=1&&Math.abs(e.x-d.x)<CW*2.5) hurtEnemy(e,2600*(d.pw||1),{bypassShield:true,big:true});}
   addP({x:d.x,y:d.y-30,shape:'ring',size:26,life:.55,color:'#ffffff'});addP({x:d.x,y:d.y-30,shape:'ring',size:12,life:.7,color:'#c9d3dc'});
   burst(d.x,d.y-34,46,['#e7edf2','#c9d3dc','#ffffff','#ffcf70','#e8432f'],380,7,300);
   for(let i=0;i<18;i++) addP({x:d.x+rand(-110,110),y:d.y-rand(0,60),vx:rand(-60,60),vy:rand(-160,-60),g:-20,life:rand(.8,1.3),size:rand(12,22),color:'rgba(255,255,255,.75)',shape:'puff'});}
 function tangyuanBoom(d){killDefQuiet(d);Snd.play('thump');G.shake=Math.max(G.shake,5);
-  for(const e of G.enemies){if(!e.dead&&e.row===d.row&&Math.abs(e.x-d.x)<CW*.6) hurtEnemy(e,900,{bypassShield:true,big:true});}
+  for(const e of G.enemies){if(!e.dead&&e.row===d.row&&Math.abs(e.x-d.x)<CW*.6*mineR(d)) hurtEnemy(e,900*(d.pw||1),{bypassShield:true,big:true});}
   burst(d.x,d.y-10,22,['#ffffff','#fff4f6','#ffb3c8','#3a2418'],240,5,400);addP({x:d.x,y:d.y-10,shape:'ring',size:8,life:.4,color:'#ffffff'});}
 function pidanBoom(d){killDefQuiet(d);Snd.play('thump');Snd.play('yuck');G.shake=Math.max(G.shake,5);
-  for(const e of G.enemies){if(e.dead||Math.abs(e.row-d.row)>1||Math.abs(e.x-d.x)>=CW*1.5) continue;hurtEnemy(e,600,{bypassShield:true});if(!e.dead&&!BOSS[e.type]){e.stunT=Math.max(e.stunT,3);e.stunK='stink';}}
+  for(const e of G.enemies){if(e.dead||Math.abs(e.row-d.row)>1||Math.abs(e.x-d.x)>=CW*1.5) continue;hurtEnemy(e,600*(d.pw||1),{bypassShield:true});if(!e.dead&&!BOSS[e.type]){e.stunT=Math.max(e.stunT,3);e.stunK='stink';}}
   for(let i=0;i<22;i++) addP({x:d.x+rand(-CW*1.2,CW*1.2),y:d.y-rand(0,CH*1.4)+CH*.3,vx:rand(-30,30),vy:rand(-50,-10),g:0,life:rand(.9,1.5),size:rand(12,22),color:pick(['rgba(140,170,70,.55)','rgba(110,140,60,.5)','rgba(170,190,90,.45)']),shape:'puff'});
   burst(d.x,d.y-12,16,['#3a2a1a','#7a5a2a','#c9a35a'],220,4,400);}
 function colaBoom(d){
   killDefQuiet(d);
-  for(const e of G.enemies){if(e.dead) continue;if(Math.abs(e.row-d.row)<=1&&Math.abs(e.x-d.x)<CW*1.55) hurtEnemy(e,1800,{bypassShield:true,big:true});}
+  for(const e of G.enemies){if(e.dead) continue;if(Math.abs(e.row-d.row)<=1&&Math.abs(e.x-d.x)<CW*1.55) hurtEnemy(e,1800*(d.pw||1),{bypassShield:true,big:true});}
   G.shake=10;Snd.play('boom');
   addP({x:d.x,y:d.y-30,shape:'ring',size:20,life:.5,color:'#fff1dc'});
   addP({x:d.x,y:d.y-30,shape:'ring',size:10,life:.65,color:'#8a4a2a'});
@@ -5296,12 +5350,12 @@ function colaBoom(d){
   for(let i=0;i<14;i++) addP({x:d.x+rand(-60,60),y:d.y-10,vx:rand(-40,40),vy:rand(-420,-200),g:500,life:rand(.6,1),size:rand(6,11),color:'#fff1dc'});
 }
 function charsiuBoom(d){
-  for(const e of G.enemies){if(!e.dead&&e.row===d.row&&Math.abs(e.x-d.x)<CW*1.3) hurtEnemy(e,FOODS.charsiu.dmg*(d.gold?1.6:1),{bypassShield:true});}
+  for(const e of G.enemies){if(!e.dead&&e.row===d.row&&Math.abs(e.x-d.x)<CW*1.3) hurtEnemy(e,FOODS.charsiu.dmg*(d.gold?1.6:1)*(d.pw||1),{bypassShield:true});}
   if(!G.box) for(let i=0;i<2;i++) dropPopcorn(d.x+rand(-10,10),d.y-40,d.y-rand(0,14),25,true);
   burst(d.x,d.y-30,22,['#b8402a','#fffaf0','#ffd27a'],220,5);Snd.play('juice');G.shake=Math.max(G.shake,4);
 }
 function milkWave(d){killDefQuiet(d);G.milkT=1.2;Snd.play('milk');
-  for(const e of G.enemies){if(e.dead||e.x>W-10) continue;if(e.type!=='listeria') e.slowT=Math.max(e.slowT,6);hurtEnemy(e,30,{bypassShield:true});}}
+  for(const e of G.enemies){if(e.dead||e.x>W-10) continue;if(e.type!=='listeria') e.slowT=Math.max(e.slowT,6);hurtEnemy(e,30*(d.pw||1),{bypassShield:true});}}
 function carryAway(d,e){killDefQuiet(d);e.dead=true;G.kills++;
   if(e.loot>0){for(let i=0;i<e.loot/25;i++) dropPopcorn(e.x+rand(-20,20),rowY(e.row)-40,rowY(e.row)-rand(0,24),25,true);e.loot=0;}
   G.lastKill={x:clamp(e.x,GX+40,GRID_R-30),y:rowY(e.row)-20};
@@ -5421,12 +5475,13 @@ function update(dt){
   for(const e of G.enemies){if(!e.dead) updateEnemy(e,dt);if(G.over) break;}
   // projectiles
   for(const p of G.projs){G.curSrc=p.src||null;updateProj(p,dt);}G.curSrc=null;
-  for(const pd of G.puddles){pd.t-=dt;for(const e of G.enemies){if(e.dead||e.row!==pd.row||e.bubble||e.air||e.sporeT2>0||e.state==='jump'||Math.abs(e.x-pd.x)>pd.w/2) continue;e.slowT=Math.max(e.slowT,.3);e.hp-=18*dt;if(e.hp<=0) killEnemy(e);}}
+  for(const pd of G.puddles){pd.t-=dt;for(const e of G.enemies){if(e.dead||e.row!==pd.row||e.bubble||e.air||e.sporeT2>0||e.state==='jump'||Math.abs(e.x-pd.x)>pd.w/2) continue;e.slowT=Math.max(e.slowT,.3);e.hp-=18*(pd.pw||1)*dt;if(e.hp<=0) killEnemy(e);}}
   G.puddles=G.puddles.filter(p=>p.t>0);
   for(const rn of G.rains){rn.t-=dt;if(rn.t<=0&&!rn.done){rn.done=1;for(const e of G.enemies){if(e.dead||Math.abs(e.row-rn.row)>1||Math.abs(e.x-rn.x)>58||e.x>W-12) continue;hurtEnemy(e,rn.dmg,{bypassShield:true,hot:true});if(!e.dead&&e.type!=='afla'){e.burnT=Math.max(e.burnT,4);e.burnDps=14;}}
     for(const r of [rn.row-1,rn.row,rn.row+1]) if(G.rows.includes(r)) burst(rn.x,rowY(r)-20,8,['#e8281e','#ff8a3c','#3a8a2a'],120,3.5,200);Snd.play('flame');}}
   G.rains=G.rains.filter(r=>!r.done);
-  for(const tx of G.toxins){tx.t-=dt;for(const d of G.defs){if(d.dead||d.row!==tx.row||Math.abs(d.x-tx.x)>CW*.55||d.maxHp>=9000) continue;dmgDef(d,22*dt);d.hurt=.1;if(d.hp<=0) killDef(d);}}
+  updSlabs(dt);
+  for(const tx of G.toxins){tx.t-=dt;for(const d of G.defs){if(d.dead||d.row!==tx.row||Math.abs(d.x-tx.x)>CW*.55||d.inv) continue;dmgDef(d,22*dt);d.hurt=.1;if(d.hp<=0) killDef(d);}}
   G.toxins=G.toxins.filter(x=>x.t>0);
   if(!G.sci&&G.sciQ.length) G.sci={k:G.sciQ.shift(),t:0};
   if(G.sci){G.sci.t+=dt;if(G.sci.t>10) G.sci=null;}
@@ -5475,8 +5530,9 @@ function updateDef(d,dt){
   if(d.paraT>0){d.paraT-=dt;return;}
   if(d.shockT>0){d.shockT-=dt;return;}
   if(d.dizzyT>0){d.dizzyT-=dt;dt*=.4;}
-  const f=FOODS[d.type],b=boostAt(d)*(d.gold?1.6:1),n0=G.projs.length;d.boost=b>1&&!d.gold;
+  const f0=FOODS[d.type],f=d.pw&&d.pw!==1?(d.fp||(d.fp=Object.assign({},f0,{dmg:f0.dmg!=null?f0.dmg*d.pw:f0.dmg,splash:f0.splash!=null?f0.splash*d.pw:f0.splash}))):f0,b=boostAt(d)*(d.gold?1.6:1),n0=G.projs.length;d.boost=b>1&&!d.gold;
   updateDefB(d,dt,f,b);
+  if(d.pw!==1) for(let i=n0;i<G.projs.length;i++) G.projs[i].pw=d.pw;
   if(d.art&&G.projs.length>n0&&FOODS[d.art].bit) for(let i=n0;i<G.projs.length;i++) G.projs[i].art=d.art;
   {const FA=d.art?FOODS[d.art]:f;for(let i=n0;i<G.projs.length;i++) if(!G.projs[i].src) G.projs[i].src=d.art||d.type;if(FA.bind&&G.projs.length>n0) for(let i=n0;i<G.projs.length;i++){const q=G.projs[i];if(q.bind==null){q.bind=FA.bind;q.bindC=FA.bindC||(FA.bit&&FA.bit.c)||null;}}}  // 面条类：打中就捆住
 }
@@ -5508,7 +5564,7 @@ function updateDefB(d,dt,f,b){
       if(hit){d.anim=.3;Snd.play('sizzle');for(let i=0;i<6;i++) addP({x:d.x+rand(-24,24),y:d.y-40,vx:rand(-30,30),vy:rand(-80,-40),g:0,life:rand(.5,.9),size:rand(5,9),color:'rgba(255,140,110,.5)',shape:'puff'});}}break;
     case 'dango':d.timer-=dt*b;if(d.timer<=0){d.timer=.5;let healed=false;
       for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){const r=d.row+dr,cc=d.col+dc;if(r<0||r>=ROWS||cc<0||cc>=COLS) continue;const n=G.grid[r][cc];
-        if(n&&!n.dead&&n.maxHp<9000&&n.hp<n.maxHp){n.hp=Math.min(n.maxHp,n.hp+10);healed=true;if(Math.random()<.2) addP({x:n.x+rand(-14,14),y:n.y-rand(20,60),vy:-40,g:0,life:.8,shape:'text',text:'+',size:16,color:'#8fe07a'});}}
+        if(n&&!n.dead&&!n.inv&&n.hp<n.maxHp){n.hp=Math.min(n.maxHp,n.hp+10*(d.pw||1));healed=true;if(Math.random()<.2) addP({x:n.x+rand(-14,14),y:n.y-rand(20,60),vy:-40,g:0,life:.8,shape:'text',text:'+',size:16,color:'#8fe07a'});}}
       if(healed){d.anim=.2;d.hs=(d.hs||0)-.5;if(d.hs<=0){d.hs=5;Snd.play('heal');}}else d.hs=0;}break;
     case 'zongzi':if(!d.armed){d.timer-=dt*b;if(d.timer<=0){d.armed=true;Snd.play('arm');burst(d.x,d.y,8,['#8a6a48','#5fae4a'],80,3);}}
       else{for(const e of G.enemies){if(!e.dead&&e.row===d.row&&!e.bubble&&!e.air&&e.state!=='jump'&&Math.abs(e.x-d.x)<CW*.42){zongziBoom(d);break;}}}break;
@@ -5522,21 +5578,21 @@ function updateDefB(d,dt,f,b){
     case 'bobo':d.timer-=dt*b;if(d.timer<=0){let tg=null,best=-1;for(const e of G.enemies){if(!inPlay(e)||e.x>W-20||e.x<GX||e.state==='jump') continue;const v=e.hp+e.armor+e.shield;if(v>best){best=v;tg=e;}}
       if(tg){d.timer=f.rate;d.anim=.3;lobK(d,tg,'bobo',f.dmg,.9,true);}else d.timer=0;}break;
     case 'hargow':d.timer-=dt*b;if(d.timer<=0){d.timer=10;d.anim=.3;Snd.play('shield');
-      for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){const r=d.row+dr,cc=d.col+dc;if(r<0||r>=ROWS||cc<0||cc>=COLS) continue;const n=G.grid[r][cc];if(n&&!n.dead&&n.maxHp<9000){n.sh=Math.max(n.sh||0,120);burst(n.x,n.y-40,4,['#e2f5ff','#ffffff'],60,3,40);}}}break;
+      for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){const r=d.row+dr,cc=d.col+dc;if(r<0||r>=ROWS||cc<0||cc>=COLS) continue;const n=G.grid[r][cc];if(n&&!n.dead&&!n.inv){n.sh=Math.max(n.sh||0,120*(d.pw||1));burst(n.x,n.y-40,4,['#e2f5ff','#ffffff'],60,3,40);}}}break;
     case 'guihua':d.timer-=dt;if(d.timer<=0){d.timer=.3;for(const e of G.enemies){if(!e.dead&&Math.abs(e.row-d.row)<=1&&Math.abs(e.x-d.x)<CW*2.5&&e.x<W-12) e.fragT=.5;}}break;
     case 'shuangpi':d.timer-=dt;if(d.timer<=0) milkWave(d);break;
     case 'tiramisu':d.timer-=dt;if(d.timer<=0){let tg=null;for(const e of G.enemies){if(e.dead||e.row!==d.row||e.x>W-20||e.x<GX-40||BOSS[e.type]) continue;if(!tg||e.x<tg.x) tg=e;}
       if(tg) carryAway(d,tg);else d.timer=.3;}break;
-    case 'tieguodun':d.timer-=dt*b;if(d.timer<=0){d.timer=1;let any=false;for(const o of G.defs){if(o.dead||Math.abs(o.row-d.row)>1||Math.abs(o.col-d.col)>1||o.hp>=o.maxHp||o.maxHp>=9000) continue;any=true;o.hp=Math.min(o.maxHp,o.hp+150);
-        addP({x:o.x,y:o.y-70,vy:-36,g:0,life:.9,shape:'text',text:'+150',size:14,color:'#8fe07a'});burst(o.x,o.y-40,6,['#ffe9a0','#ffffff'],60,3,-40);}
+    case 'tieguodun':d.timer-=dt*b;if(d.timer<=0){d.timer=1;let any=false;for(const o of G.defs){if(o.dead||Math.abs(o.row-d.row)>1||Math.abs(o.col-d.col)>1||o.hp>=o.maxHp||o.inv) continue;any=true;o.hp=Math.min(o.maxHp,o.hp+150*(d.pw||1));
+        addP({x:o.x,y:o.y-70,vy:-36,g:0,life:.9,shape:'text',text:'+'+Math.round(150*(d.pw||1)),size:14,color:'#8fe07a'});burst(o.x,o.y-40,6,['#ffe9a0','#ffffff'],60,3,-40);}
       if(any){d.timer=8;d.anim=.5;Snd.play('heal');}}break;
-    case 'xianhuabing':d.timer-=dt*b;if(d.timer<=0){d.timer=17;d.anim=.5;dropPopcorn(d.x+rand(-8,8),d.y-56,d.y-rand(0,14),50,true);Snd.play('salt');burst(d.x,d.y-50,8,['#ff8ab0','#ffd0e0','#ffffff'],80,3.5);}break;
+    case 'xianhuabing':d.timer-=dt*b;if(d.timer<=0){d.timer=17/(d.pw||1);d.anim=.5;dropPopcorn(d.x+rand(-8,8),d.y-56,d.y-rand(0,14),50,true);Snd.play('salt');burst(d.x,d.y-50,8,['#ff8ab0','#ffd0e0','#ffffff'],80,3.5);}break;
     case 'lamian':d.timer-=dt*b;if(d.timer<=0){const near=G.enemies.some(e=>e.row===d.row&&inPlay(e)&&e.x>d.x-10&&e.x<d.x+CW*2.3&&e.state!=='jump');
       if(near){d.timer=f.rate;d.anim=.45;Snd.play('whoosh');for(const e of G.enemies){if(!inPlay(e)||e.state==='jump') continue;const dx=e.x-d.x;
           if(e.row===d.row&&dx>-10&&dx<CW*2.3){hurtEnemy(e,f.dmg,{bypassShield:true});if(!e.dead) bindNoodle(e,1,['#f6e6b0','#e8d090']);}else if(Math.abs(e.row-d.row)===1&&dx>-10&&dx<CW*1.6){hurtEnemy(e,f.dmg*.55,{bypassShield:true});if(!e.dead) bindNoodle(e,.6,['#f6e6b0','#e8d090']);}}
         addP({x:d.x+16,y:d.y-44,g:0,life:.4,shape:'noodle',size:CW*2.3,rot:0});}else d.timer=0;}break;
     case 'dapanji':d.timer-=dt*b;if(d.timer<=0){const tg=nearestAhead(d.row,d.x);if(tg){d.timer=f.rate;d.anim=.35;lobK(d,tg,'dpj',f.dmg,1.05);}else d.timer=0;}break;
-    case 'haishen':d.hp=Math.min(d.maxHp,d.hp+30*dt);if(d.hp<d.maxHp&&Math.random()<dt*2) addP({x:d.x+rand(-16,16),y:d.y-rand(10,40),vy:-30,g:0,life:.7,shape:'text',text:'+',size:13,color:'#8fe07a'});break;
+    case 'haishen':d.hp=Math.min(d.maxHp,d.hp+30*(d.pw||1)*dt);if(d.hp<d.maxHp&&Math.random()<dt*2) addP({x:d.x+rand(-16,16),y:d.y-rand(10,40),vy:-30,g:0,life:.7,shape:'text',text:'+',size:13,color:'#8fe07a'});break;
     case 'juhua':d.timer-=dt*b;if(d.timer<=0){if(G.enemies.some(e=>inPlay(e)&&Math.abs(e.row-d.row)<=2&&Math.abs(e.x-d.x)<CW*2.3)){d.timer=f.rate;d.anim=.5;Snd.play('bloom');
       for(let i=0;i<8;i++){const a=i/8*TAU+.2;G.projs.push({kind:'petal',x:d.x,y:d.y-40,vx:Math.cos(a)*310,vy:Math.sin(a)*240,life:.72,dmg:f.dmg,rot:a,hit:new Set(),row:-1});}}else d.timer=0;}break;
     case 'shaoe':d.timer-=dt*b;if(d.timer<=0){const tg=G.enemies.filter(e=>e.row===d.row&&inPlay(e)&&e.x>d.x-10&&e.x<d.x+CW*3.2&&e.state!=='jump');
@@ -5547,7 +5603,7 @@ function updateDefB(d,dt,f,b){
       if(tg){d.timer=f.rate;d.anim=.4;G.rains.push({x:tg.x-tg.speed*.4,row:tg.row,t:.65,dmg:f.dmg});Snd.play('whoosh');
         for(const r of [tg.row-1,tg.row,tg.row+1]){if(!G.rows.includes(r)) continue;for(let i=0;i<5;i++) addP({x:tg.x+rand(-40,30),y:rowY(r)-150-rand(0,60),vy:300,g:200,life:.62,size:1,rot:rand(0,6),vr:6,shape:'chili'});}}else d.timer=0;}break;
     case 'maodoufu':d.timer-=dt;if(d.timer<=0){d.timer=.5;let any=false;
-      for(const e of G.enemies){if(e.dead||Math.abs(e.row-d.row)>1||Math.abs(e.x-d.x)>CW*1.5||e.x>W-12||e.sporeT2>0) continue;any=true;e.noHealT=1;e.hp-=e.maxHp*((BOSS[e.type])?.003:.0125);if(e.hp<=0) killEnemy(e);}
+      for(const e of G.enemies){if(e.dead||Math.abs(e.row-d.row)>1||Math.abs(e.x-d.x)>CW*1.5||e.x>W-12||e.sporeT2>0) continue;any=true;e.noHealT=1;e.hp-=e.maxHp*((BOSS[e.type])?.003:.0125)*(d.pw||1);if(e.hp<=0) killEnemy(e);}
       for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){const k=(d.row+dr)+','+(d.col+dc);if(G.spores[k]){delete G.spores[k];burst(cellX(d.col+dc),rowY(d.row+dr)-10,6,['#ffffff','#e8e8e0'],60,3);}}
       if(any&&Math.random()<.6) addP({x:d.x+rand(-CW,CW),y:d.y-rand(10,60),vy:-20,vx:rand(-10,10),g:0,life:1,size:rand(2,3.5),color:'rgba(255,255,255,.85)'});}break;
     case 'ketchup':case 'icecream':case 'donut':case 'sushi':case 'kimchi':case 'bibimbap':case 'chuanchuan':case 'duck':case 'teriyaki':case 'tangcu':case 'huamei':case 'longjing':case 'kaishui':case 'guobaorou':case 'roujiamo':case 'yangrouchuan':case 'guoqiao':case 'suantangyu':
@@ -5581,10 +5637,10 @@ function updateDefB(d,dt,f,b){
     case 'maodu':d.timer-=dt*b;if(d.timer<=0){const tg=nearestAhead(d.row,d.x);if(tg){d.timer=f.rate;d.anim=.25;G.projs.push({kind:'tripe',row:d.row,x:d.x+20,y:d.y-44,vx:0,tg,hops:3,dmg:f.dmg,rot:0,hit:new Set(),home:1});Snd.play('whoosh');}else d.timer=0;}break;
     case 'yachang':d.timer-=dt*b;if(d.timer<=0){const tg=G.enemies.filter(e=>e.row===d.row&&inPlay(e)&&e.x>d.x-10&&e.x<d.x+CW*3.3&&e.state!=='jump'&&!e.air).sort((a,c2)=>a.x-c2.x).slice(0,3);
       if(tg.length){d.timer=f.rate;d.anim=.5;Snd.play('whoosh');let far=d.x+40;
-        for(const e of tg){far=Math.max(far,e.x);if(BOSS[e.type]){hurtEnemy(e,40,{bypassShield:true});continue;}e.stunT=Math.max(e.stunT,2.5);e.stunK='bind';e.bindDps=f.dmg*(d.gold?1.6:1);if(e.state==='drink'){e.state='walk';e.dTarget=null;}}
+        for(const e of tg){far=Math.max(far,e.x);if(BOSS[e.type]){hurtEnemy(e,40*(d.pw||1),{bypassShield:true});continue;}e.stunT=Math.max(e.stunT,2.5);e.stunK='bind';e.bindDps=f.dmg*(d.gold?1.6:1);if(e.state==='drink'){e.state='walk';e.dTarget=null;}}
         addP({x:d.x+16,y:d.y-40,g:0,life:.5,shape:'gut',size:far-d.x-16,rot:0});addP({x:tg[0].x,y:rowY(d.row)-tg[0].R*2-14,vy:-30,g:0,life:.9,shape:'text',text:'缠住啦！',size:15,color:'#ffc8d0'});}
       else d.timer=0;}break;
-    case 'huanghou':{if(d.spring==null) d.spring=6;d.timer-=dt*b;if(d.timer<=0){d.timer=2.5;if(d.spring<6) d.spring++;}
+    case 'huanghou':{if(d.spring==null) d.spring=d.springMax=Math.round(6*(d.pw||1));d.timer-=dt*b;if(d.timer<=0){d.timer=2.5;if(d.spring<(d.springMax||6)) d.spring++;}
       if(d.spring>0) for(const e of G.enemies){if(e.dead||e.row!==d.row||e.air||e.bubble||e.state==='jump'||e.x>W-12||e.bounceCd>0||Math.abs(e.x-d.x)>CW*.36) continue;
         e.bounceCd=1.2;d.spring--;d.anim=.4;hurtEnemy(e,f.dmg*(d.gold?1.6:1),{bypassShield:true});burst(d.x,d.y-30,8,['#fff3c4','#ecd08a','#ffffff'],130,3.5);
         if(e.dead) continue;
@@ -5606,7 +5662,7 @@ function updateDefB(d,dt,f,b){
       d.timer-=dt*b;if(d.timer<=0){d.timer=1;
         if(!d.mode){let hit=false;for(const e of G.enemies){if(e.dead||Math.abs(e.row-d.row)>1||Math.abs(e.x-d.x)>CW*1.5||e.state==='jump'||e.x>W-12) continue;hurtEnemy(e,f.dmg*(d.gold?1.6:1),{bypassShield:true,hot:true});hit=true;}
           if(hit){d.anim=.3;Snd.play('sizzle');for(let i=0;i<6;i++) addP({x:d.x+rand(-24,24),y:d.y-40,vx:rand(-30,30),vy:rand(-80,-40),g:0,life:rand(.5,.9),size:rand(5,9),color:'rgba(255,120,90,.5)',shape:'puff'});}}
-        else{let any=false;for(const o of G.defs){if(o.dead||Math.abs(o.row-d.row)>1||Math.abs(o.col-d.col)>1||o.maxHp>=9000) continue;
+        else{let any=false;for(const o of G.defs){if(o.dead||Math.abs(o.row-d.row)>1||Math.abs(o.col-d.col)>1||o.inv) continue;
             if(o.frozenT>0||o.paraT>0||o.dizzyT>0||o.shockT>0){o.frozenT=0;o.paraT=0;o.dizzyT=0;o.shockT=0;any=true;}
             if(o.hp<o.maxHp){o.hp=Math.min(o.maxHp,o.hp+25);any=true;if(Math.random()<.35) addP({x:o.x+rand(-12,12),y:o.y-rand(30,60),vy:-36,g:0,life:.8,shape:'text',text:'+',size:15,color:'#8fe07a'});}}
           if(any){d.anim=.25;d.hs=(d.hs||0)-1;if(d.hs<=0){d.hs=5;Snd.play('heal');}}else d.hs=0;}}
@@ -5666,21 +5722,21 @@ function updateEnemy(e,dt){
   if(e.type==='listeria'&&e.state==='walk'&&e.x<W-20){e.dashCd-=dt;if(e.dashCd<=0){e.dashCd=rand(5,7);e.dashT=.45;}}
   if(e.type==='campy'&&e.state==='walk'&&e.x<GRID_R&&e.x>GX+CW*.5){e.laneT-=dt;if(e.laneT<=0){e.laneT=rand(4,6);const opts=[e.row-1,e.row+1].filter(r=>G.rows.includes(r));
     if(opts.length){const nr=pick(opts);e.yOff+=rowY(e.row)-rowY(nr);e.row=nr;addP({x:e.x,y:rowY(nr)-e.R*2-8,vy:-30,g:0,life:.7,shape:'text',text:'钻～',size:14,color:'#ffd4c0'});}}}
-  if(e.type==='afla'&&e.x<GRID_R){e.toxT-=dt;if(e.toxT<=0){const tg=G.defs.filter(d=>!d.dead&&d.row===e.row&&d.x<e.x+10&&e.x-d.x<CW*2.2&&d.maxHp<9000).sort((a,b)=>b.x-a.x).slice(0,2);
+  if(e.type==='afla'&&e.x<GRID_R){e.toxT-=dt;if(e.toxT<=0){const tg=G.defs.filter(d=>!d.dead&&d.row===e.row&&d.x<e.x+10&&e.x-d.x<CW*2.2&&!d.inv).sort((a,b)=>b.x-a.x).slice(0,2);
     if(tg.length){e.toxT=6;for(const d of tg){dmgDef(d,90);d.hurt=.3;if(d.hp<=0) killDef(d);}Snd.play('spore');
       for(let i=0;i<14;i++) addP({x:e.x-10,y:rowY(e.row)-e.R*1.6,vx:rand(-CW*2.6,-60),vy:rand(-30,20),g:0,life:rand(.5,.8),size:rand(6,11),color:pick(['rgba(216,200,74,.6)','rgba(240,220,90,.55)','rgba(180,170,40,.5)']),shape:'puff'});}
     else e.toxT=.5;}}
   if(e.type==='noro'&&e.gen<2&&e.x<W-30){e.cloneT-=dt;if(e.cloneT<=0){e.cloneT=5;if(G.enemies.filter(o=>o.type==='noro'&&!o.dead).length<16){e.gen++;
     const opts=[e.row,e.row-1,e.row+1].filter(r=>G.rows.includes(r)),nr=pick(opts),m=spawnEnemy('noro',nr,Math.min(W-20,e.x+rand(14,34)));m.gen=2;m.yOff=rowY(e.row)-rowY(nr);m.flash=.3;
     Snd.play('pop');addP({x:e.x,y:rowY(e.row)-e.R*2-10,vy:-30,g:0,life:.8,shape:'text',text:'复制！',size:14,color:'#e4e0ff'});}}}
-  if(e.type==='botul'&&e.x<GRID_R){e.paraT-=dt;if(e.paraT<=0){const tg=G.defs.filter(d=>!d.dead&&d.row===e.row&&d.x<e.x+10&&e.x-d.x<CW*2&&d.maxHp<9000).sort((a,b)=>b.x-a.x).slice(0,2);
+  if(e.type==='botul'&&e.x<GRID_R){e.paraT-=dt;if(e.paraT<=0){const tg=G.defs.filter(d=>!d.dead&&d.row===e.row&&d.x<e.x+10&&e.x-d.x<CW*2&&!d.inv).sort((a,b)=>b.x-a.x).slice(0,2);
     if(tg.length){e.paraT=9;Snd.play('para');for(const d of tg){if(calmAt(d)) addP({x:d.x,y:d.y-78,vy:-30,g:0,life:1,shape:'text',text:'茶香护体',size:14,color:'#c8f0a0'});
       else{d.paraT=2.5;addP({x:d.x,y:d.y-78,vy:-30,g:0,life:1,shape:'text',text:'没力气…',size:14,color:'#d8c8ff'});burst(d.x,d.y-40,8,['#b8a8e0','#8e7ac8','#ffffff'],70,4,40);}}}
     else e.paraT=.5;}}
   if(e.type==='cocos'&&e.x<W-20&&e.swell<1.45){if(!e.hp0){e.hp0=e.maxHp;e.sp0=e.speed;}const m0=1+(e.swell-1)*2.2;e.swell=Math.min(1.45,e.swell+dt*.03);const m1=1+(e.swell-1)*2.2;
     e.maxHp=e.hp0*m1;e.hp*=m1/m0;e.speed=e.sp0*(1-(e.swell-1)*.6)*(e.slowT>0?1:1);if(e.swell>1.2&&!e.swTxt){e.swTxt=1;addP({x:e.x,y:rowY(e.row)-e.R*2.6,vy:-30,g:0,life:1,shape:'text',text:'越泡越大！',size:14,color:'#fff6d0'});}}
   if(e.type==='brucella'){e.cellT-=dt;if(e.cellT<=0&&e.cell<e.cellMax){if(e.cell<=0) addP({x:e.x,y:rowY(e.row)-e.R*2-10,vy:-30,g:0,life:.8,shape:'text',text:'躲回细胞',size:14,color:'#ffd0ec'});e.cell=Math.min(e.cellMax,e.cell+45*dt+.01);}}
-  if(e.type==='jianshou'){e.bruise=Math.max(0,e.bruise-dt*.08);if(e.x<GRID_R){e.dizzyCd-=dt;if(e.dizzyCd<=0){const tg=G.defs.filter(d=>!d.dead&&Math.abs(d.row-e.row)<=1&&d.x<e.x+10&&e.x-d.x<CW*2.2&&d.maxHp<9000).sort((a,b)=>b.x-a.x).slice(0,3);
+  if(e.type==='jianshou'){e.bruise=Math.max(0,e.bruise-dt*.08);if(e.x<GRID_R){e.dizzyCd-=dt;if(e.dizzyCd<=0){const tg=G.defs.filter(d=>!d.dead&&Math.abs(d.row-e.row)<=1&&d.x<e.x+10&&e.x-d.x<CW*2.2&&!d.inv).sort((a,b)=>b.x-a.x).slice(0,3);
     if(tg.length){e.dizzyCd=7;Snd.play('spore');for(let i=0;i<16;i++) addP({x:e.x-10,y:rowY(e.row)-e.R*2,vx:rand(-CW*2.4,-30),vy:rand(-50,50),g:0,life:rand(.5,.9),size:rand(4,8),color:pick(['rgba(180,140,255,.6)','rgba(120,200,255,.6)','rgba(255,170,220,.6)','rgba(255,240,140,.6)']),shape:'puff'});
       for(const d of tg){if(calmAt(d)) addP({x:d.x,y:d.y-78,vy:-30,g:0,life:1,shape:'text',text:'茶香清醒',size:14,color:'#c8f0a0'});else{d.dizzyT=3.5;addP({x:d.x,y:d.y-80,vy:-30,g:0,life:1,shape:'text',text:'看见小人啦',size:14,color:'#e8d8ff'});}}}
     else e.dizzyCd=.5;}}}
@@ -5698,7 +5754,7 @@ function updateEnemy(e,dt){
     for(const o of G.enemies){if(any>=3) break;if(o===e||o.dead||o.noHealT>0||Math.abs(o.row-e.row)>1||Math.abs(o.x-e.x)>CW*1.6||o.hp>=o.maxHp) continue;o.hp=Math.min(o.maxHp,o.hp+35);any++;addP({x:o.x,y:rowY(o.row)-o.R*2-6,vy:-40,g:0,life:.8,shape:'text',text:'+',size:18,color:'#ff8fb0'});}
     if(any) Snd.play('heal');}}
   if(e.type==='spore'&&e.x<GRID_R-4&&e.x>GX){e.sporeT-=dt;if(e.sporeT<=0){e.sporeT=6;const col=Math.floor((e.x-GX)/CW),d=G.grid[e.row][col];
-    if(d&&!d.dead){if(d.maxHp<9000){d.hp-=80;d.hurt=.3;if(d.hp<=0) killDef(d);}}else G.spores[e.row+','+col]=22;
+    if(d&&!d.dead){if(!d.inv){d.hp-=80;d.hurt=.3;if(d.hp<=0) killDef(d);}}else G.spores[e.row+','+col]=22;
     Snd.play('spore');burst(cellX(col),rowY(e.row)-10,8,['#b48fd6','#e6d4f5'],70,3,60);}}
   if(e.type==='thief'){
     if(e.flee){e.x+=42*dt;if(e.x>W+40){e.dead=true;addP({x:W-80,y:rowY(e.row)-50,vy:-20,g:0,life:1.4,shape:'text',text:'私盐菌溜走了',size:16,color:'#ffd0c8'});}return;}
@@ -5708,7 +5764,7 @@ function updateEnemy(e,dt){
   }
   if(e.air&&e.type==='fly'&&e.x<GRID_R-10&&e.x>GX+CW){e.laneT-=dt;if(e.laneT<=0){e.laneT=rand(2.8,4.2);const opts=[e.row-1,e.row+1].filter(r=>G.rows.includes(r));if(opts.length){const nr=pick(opts);e.yOff+=rowY(e.row)-rowY(nr);e.row=nr;Snd.play('whoosh');}}}
   if(e.air&&e.type==='drone'&&e.x<GRID_R-4&&e.x>GX){e.dripT-=dt;if(e.dripT<=0){const col=Math.floor((e.x-GX)/CW),d=G.grid[e.row][col];
-    if(d&&!d.dead&&d.maxHp<9000){e.dripT=4.5;G.projs.push({kind:'mold',sx:e.x,sy:rowY(e.row)-e.R*2-50,tx:d.x,ty:d.y-30,t:0,dur:.5,arc:0,x:e.x,y:0,target:d,row:d.row,dmg:70,small:1});}else e.dripT=.4;}}
+    if(d&&!d.dead&&!d.inv){e.dripT=4.5;G.projs.push({kind:'mold',sx:e.x,sy:rowY(e.row)-e.R*2-50,tx:d.x,ty:d.y-30,t:0,dur:.5,arc:0,x:e.x,y:0,target:d,row:d.row,dmg:70,small:1});}else e.dripT=.4;}}
   if(e.state==='jump'){e.jumpT+=dt;const k=Math.min(1,e.jumpT/.8);e.x=e.jumpFrom+(e.jumpTo-e.jumpFrom)*k;e.jumpH=Math.sin(k*Math.PI)*72;
     if(k>=1){e.state='walk';e.jumpH=0;e.jumped=true;e.speed=GERMS.germ.speed;}return;}
   if(e.type==='quantum') quantumAI(e,dt);
@@ -5724,7 +5780,7 @@ function updateEnemy(e,dt){
         for(let i=0;i<4;i++) addP({x:e.x-e.R*.6,y:rowY(e.row)-e.R,vx:rand(-50,10),vy:rand(-80,-30),g:200,life:.6,size:rand(1.5,2.4),color:'#ffffff'});}
       if(d.type==='niandoubao'){e.stickT=Math.max(e.stickT,2.5);if(e.txtT<=0){e.txtT=3;addP({x:e.x,y:rowY(e.row)-e.R*2-12,vy:-30,g:0,life:.9,shape:'text',text:'粘牙！',size:15,color:'#f0e0c0'});}}
       if(d.type==='dongli'&&!(e.chillCd>0)&&!BOSS[e.type]&&e.type!=='cyst'){e.brrT=1.6;e.chillCd=3.4;Snd.play('ice');burst(e.x,rowY(e.row)-e.R,8,['#cfefff','#ffffff','#8fd3ff'],100,3.5);addP({x:e.x,y:rowY(e.row)-e.R*2-12,vy:-30,g:0,life:.9,shape:'text',text:'崩牙！',size:15,color:'#cfefff'});}e.eatSnd-=dt;if(e.eatSnd<=0){Snd.play('chomp');e.eatSnd=.5;if(Math.random()<.6) burst(d.x+14,d.y-34,2,'#fff8dc',60,2.5);}
-      if(d.type==='tteok'){e.hp-=30*dt;if(Math.random()<dt*5) addP({x:e.x-8,y:rowY(e.row)-e.R*1.6,vx:rand(-20,20),vy:-60,g:0,life:.5,size:3,color:'#ff5a3a'});if(e.hp<=0){killEnemy(e);return;}}
+      if(d.type==='tteok'){e.hp-=30*(d.pw||1)*dt;if(Math.random()<dt*5) addP({x:e.x-8,y:rowY(e.row)-e.R*1.6,vx:rand(-20,20),vy:-60,g:0,life:.5,size:3,color:'#ff5a3a'});if(e.hp<=0){killEnemy(e);return;}}
       if(d.type==='zhouzi'&&!BOSS[e.type]&&e.type!=='cyst'){if(e.slowT<=0) addP({x:e.x,y:rowY(e.row)-e.R*2-8,vy:-30,g:0,life:.9,shape:'text',text:'吃撑了',size:14,color:'#ffe0b0'});e.slowT=Math.max(e.slowT,2.5);}
       if(d.type==='mochi'){d.timer-=dt;if(d.timer<=0){d.timer=2.5;d.anim=.3;knock(e,45);Snd.play('boing');}}
       if(d.hp<=0){killDef(d);e.state='walk';e.target=null;}return;}
@@ -5733,6 +5789,7 @@ function updateEnemy(e,dt){
     if(tg){e.state='drink';e.dTarget=tg;dmgDef(tg,e.dps*dt*mul);tg.hurt=.12;e.eatSnd-=dt;if(e.eatSnd<=0){e.eatSnd=.7;Snd.play('slurp');}if(tg.hp<=0){killDef(tg);e.state='walk';e.dTarget=null;}return;}
     else if(e.state==='drink'){e.state='walk';e.dTarget=null;}}
   const front=e.x-e.R*.75;let blk=null;
+  if(!e.bubble&&!e.air&&G.slabs&&G.slabs.length&&G.slabs.some(s=>s.row===e.row&&s.ph===1&&e.x>s.x&&front<=s.x+s.hw+2)){if(!e.slabSaid){e.slabSaid=1;germTalk(e,'slab');}return;}   // 被千层蛋糕挡住，过不去
   if(!e.bubble&&!e.air) for(const d of G.defs){if(d.dead||d.row!==e.row||!FOODS[d.type].block||(d.mine&&d.armed)) continue;
     if(front<=d.x+CW*.32&&e.x>d.x-CW*.2){if(!blk||d.x>blk.x) blk=d;}}
   if(blk){
@@ -5792,7 +5849,7 @@ function updateProj(p,dt){
         for(const e of G.enemies){if(e===main||e.dead||e.row!==p.row||e.phased||e.state==='jump'||Math.abs(e.x-p.tx)>62) continue;hurtEnemy(e,p.dmg*.35,{bypassShield:true});if(!e.dead) bindNoodle(e,bd*.5,bc);}
         burst(p.tx,p.ty,10,[bc[0],bc[1],'#ffffff'],140,3.5,300);addP({x:p.tx,y:p.ty+10,g:0,life:.4,shape:'noodle',size:46,rot:0,color:bc[0]});Snd.play('splat');}
       else if(p.kind==='soup'){let main=null,md=1e9;for(const e of G.enemies){if(e.dead||e.row!==p.row||e.state==='jump'||e.phased) continue;const dd=Math.abs(e.x-p.tx);if(dd<e.R+26&&dd<md){md=dd;main=e;}}
-        if(main){bonk(main,p);hurtEnemy(main,p.dmg,{bypassShield:true});if(p.bind&&!main.dead) bindNoodle(main,p.bind,p.bindC);}G.puddles.push({row:p.row,x:p.tx,w:CW*1.3,t:5});burst(p.tx,p.ty,10,['#f0d660','#fff8ee','#d6332a'],150,4,300);Snd.play('splat');}
+        if(main){bonk(main,p);hurtEnemy(main,p.dmg,{bypassShield:true});if(p.bind&&!main.dead) bindNoodle(main,p.bind,p.bindC);}G.puddles.push({row:p.row,x:p.tx,w:CW*1.3,t:5,pw:p.pw||1});burst(p.tx,p.ty,10,['#f0d660','#fff8ee','#d6332a'],150,4,300);Snd.play('splat');}
       else if(p.kind==='dpj'){bonk(lobMain(p),p);for(const e of G.enemies){if(e.dead||e.state==='jump'||e.phased||Math.abs(e.row-p.row)>1) continue;if(Math.abs(e.x-p.tx)<70) hurtEnemy(e,p.dmg,{bypassShield:true});}
         for(const r of [p.row-1,p.row,p.row+1]) if(G.rows.includes(r)) burst(p.tx,rowY(r)-26,8,['#e8902a','#f2d060','#e8432f','#ffffff'],140,4.5,300);G.shake=Math.max(G.shake,5);Snd.play('splat');}
       else if(p.kind==='lychee'){bonk(lobMain(p),p);for(const e of G.enemies){if(e.dead||e.state==='jump'||e.phased||Math.abs(e.row-p.row)>1) continue;const dd=Math.abs(e.x-p.tx);
@@ -5824,7 +5881,7 @@ function updateProj(p,dt){
         else if(p.kind==='ice'&&!shielded){e.slowT=3.5;burst(p.x,p.y,6,['#cfefff','#ffffff','#8fd3ff'],110,3.5);}
         else{const zs=clamp(pzs(p),.45,2.1);burst(p.x,p.y,Math.round(3+3.5*zs),p.art?FOODS[p.art].bit.c:KCOL[p.kind]||KCOL.ketchup,80+35*zs,2+1.6*zs);}
         if(p.slow&&!shielded) e.slowT=Math.max(e.slowT,p.slow);
-        if(p.burn&&!e.dead){e.burnT=Math.max(e.burnT,p.burn);e.burnDps=12;}
+        if(p.burn&&!e.dead){e.burnT=Math.max(e.burnT,p.burn);e.burnDps=12*(p.pw||1);}
         if(p.knock&&!shielded) knock(e,p.knock);
         if(p.stun&&!shielded&&!BOSS[e.type]&&e.type!=='cyst'&&!e.dead){e.stunT=Math.max(e.stunT,p.stun);e.stunK=p.stunK||null;e.state=e.state==='drink'?'walk':e.state;
           if(p.kind==='wrap'){e.stunK='taco';e.tacoMax=e.stunT;e.tacoArt=p.art||null;Snd.play('fold');germTalk(e,'taco');}}
@@ -5979,6 +6036,7 @@ function render(rt){
     for(const c of G.corpses) if(c.row===r) drawCorpse(cx,c,t);
     const es=G.enemies.filter(e=>e.row===r).sort((a,b)=>b.x-a.x);
     for(const e of es) if(!e.inBox) drawEnemy(cx,e,t);
+    if(G.slabs) for(const s of G.slabs) if(s.row===r) drawSlab(cx,s,t);
     if(G.allies) for(const a of G.allies) if(a.row===r){{const gy=rowY(r)-a.R,g=cx.createRadialGradient(a.x,gy,a.R*.3,a.x,gy,a.R*1.7);g.addColorStop(0,'rgba(255,140,190,.45)');g.addColorStop(1,'rgba(255,140,190,0)');cx.fillStyle=g;circ(cx,a.x,gy,a.R*1.7);cx.fill();}cx.save();cx.translate(a.x*2,0);cx.scale(-1,1);drawEnemy(cx,a,t);cx.restore();
       const hy=rowY(r)-a.R*2-14+Math.sin(t*5+a.x*.05)*3;cx.save();cx.font='700 18px '+CNF;cx.textAlign='center';cx.fillStyle='#ff5c8a';cx.strokeStyle='#fff';cx.lineWidth=3;cx.strokeText('❤',a.x,hy);cx.fillText('❤',a.x,hy);cx.restore();}
   }
@@ -6086,6 +6144,7 @@ function drawEnemy(c,e,t){
   if(e.state==='jump') c.rotate(-Math.sin(e.jumpT/.8*Math.PI)*.3);
   const tt=t*((e.slowT>0?.5:1)*(e.stickT>0?.6:1));
   const WK=e.stunT>0?e.stunK:null;if(WK==='taco'||WK==='noodle') drawWrapBack(c,e,t);
+  if(WK==='press'){c.save();c.translate(Math.sin(t*40+e.seed)*.6,0);c.scale(1.38,.36);}   // 被千层蛋糕压扁成小饼饼
   if(WK==='taco'){c.save();const tk=tacoK(e);c.translate(Math.sin(t*32+e.seed)*.9*tk,-e.R*.5*tk);c.scale(1-.24*tk,1+.06*tk);}   // 被卷住：身子挤瘦一点、往上冒出脑袋
   if(e.qSup>0){for(const s2 of[-1,1]){c.save();c.globalAlpha*=.3;c.translate(s2*(9+Math.sin(t*6)*5),-2);drawGerm(c,e.type,tt,e);c.restore();}}
   if(e.type==='vibrio'){const R=e.R,dv=e.phased;c.save();c.translate(0,(e.jumpH||0)+fly);
@@ -6097,10 +6156,9 @@ function drawEnemy(c,e,t){
       c.restore();}
     else{c.restore();drawGerm(c,e.type,tt,e);}}
   else if(e.swell>1){c.save();c.scale(e.swell,e.swell);drawGerm(c,e.type,tt,e);c.restore();}else drawGerm(c,e.type,tt,e);
-  if(WK==='taco') c.restore();
+  if(WK==='taco'||WK==='press') c.restore();
   if(e.marks&&e.marks.length&&WK!=='taco') drawMarks(c,e,t);
   if(e.starT>0) drawStars(c,e,t);
-  if(e.hpShow>0) drawHpMini(c,e);
   if(e.qSup>0){c.font='bold 11px '+NUMF;c.textAlign='center';otext(c,'|0⟩+|1⟩',0,-e.R*2-14,'#bfefff',INK,3);}
   if(e.qTun>0){const R=e.R;c.save();c.translate(0,(e.jumpH||0)+fly);c.setLineDash([5,4]);c.lineDashOffset=-t*24;c.strokeStyle='#7ff0ff';c.lineWidth=2.4;ell(c,0,-2,R*1.35,R*.42);c.stroke();c.setLineDash([]);
     c.globalAlpha=.6+.3*Math.sin(t*8);c.strokeStyle='#ffffff';c.lineWidth=1.4;ell(c,0,-2,R*1.0,R*.3);c.stroke();c.restore();}
@@ -6306,7 +6364,7 @@ function bonk(e,p){if(!e||e.dead) return;const B=p.art&&FOODS[p.art].bit,soft=p.
     addP({x:e.x+rand(-6,6),y:top-22,vy:-50,g:0,life:.6,shape:'text',text:pick(['咚！','啪！','砰！']),size:16,color:'#ffe08a'});Snd.play('bonk');}
   burst(e.x,top,5,['#ffffff','#ffe08a'],90,2.5,200);}
 // 子弹按「真实大小」画：一滴番茄酱、一颗茴香豆小小的，炸鸡腿、羊肉串、整条鱼大大的。[目标最长边px, 相对原画缩放]
-const PSZ={bean:[11,.69],grape:[11,.92],gunkan:[12,.75],'mix:gochu':[14,.56],corn:[15,.65],plum:[15,.62],petal:[16,.67],zhuafan:[16,1],ketchup:[20,.49],lj:[18,.86],haw:[18,.82],tangyouguozi:[18,1.12],'mix:carrot':[20,.77],sty:[20,.83],lychee:[20,.91],macaron:[20,.91],chips:[20,1],zhongshui:[20,.87],chaoshou:[20,.87],tako:[22,.73],crabm:[22,.81],shiitake:[22,.85],lamb:[22,1.16],xiefen:[22,.96],shaomai:[22,.96],wasabi:[24,.55],ice:[24,.92],glaze:[24,.96],'mix:spinach':[24,.75],disanxian:[24,.92],liangfen:[24,.92],siwawa:[24,1.33],bao:[26,1.13],bolete:[26,.93],danta:[26,.93],xiaoji:[26,1.18],sandapao:[26,1.04],bopibaozi:[26,1.13],hamigua:[26,1],fengzhua:[26,.76],'mix:egg':[28,1.08],gbr:[28,1.17],ouhua:[28,1.27],chongjijiao:[28,.82],ring:[30,1],soup:[30,1.25],grapes:[30,1.11],jade:[30,.75],tripe:[30,.97],dpj:[30,1],liusha:[30,.97],posubao:[30,1.2],kaobaozi:[30,1.15],kaolengmian:[30,1.67],latiao:[30,.88],kimchi:[32,1],pudding:[32,1.45],crepe:[32,1.19],rjm:[34,1.31],enoki:[34,1],ssam:[34,1.31],changfen:[34,1.26],liangpi:[34,1.26],madie:[34,1.26],doenjang:[34,.94],yandu:[34,.92],paomo:[34,1],suanlafen:[34,.92],broth:[36,.82],combo:[36,1.2],yabo:[36,1.38],wrap:[38,1.46],bobo:[38,1.27],baoshao:[38,1.27],dongpo:[38,1.46],boluofan:[38,2.11],meatball:[40,1.25],rushan:[40,1.18],xiaoguo:[40,1.18],xiaomian:[40,1.18],dandanmian:[40,1],banmian:[40,1],ebiten:[42,1.14],youpomian:[42,1.24],yrc:[46,1.44],drum:[48,1.6],mixian:[48,1],skewer:[50,1.14],xihu:[54,1.59],guiyu:[56,1.6],carp:[56,2]};
+const PSZ={bean:[11,.69],grape:[11,.92],gunkan:[12,.75],'mix:gochu':[14,.56],corn:[15,.65],plum:[15,.62],petal:[16,.67],zhuafan:[16,1],ketchup:[20,.49],lj:[18,.86],haw:[18,.82],tangyouguozi:[18,1.12],'mix:carrot':[20,.77],sty:[20,.83],lychee:[20,.91],macaron:[20,.91],chips:[20,1],zhongshui:[20,.87],chaoshou:[20,.87],tako:[22,.73],crabm:[22,.81],shiitake:[22,.85],lamb:[22,1.16],xiefen:[22,.96],shaomai:[22,.96],wasabi:[24,.55],ice:[24,.92],glaze:[24,.96],'mix:spinach':[24,.75],disanxian:[24,.92],liangfen:[24,.92],siwawa:[24,1.33],bao:[26,1.13],bolete:[26,.93],danta:[26,.93],xiaoji:[26,1.18],sandapao:[26,1.04],bopibaozi:[26,1.13],hamigua:[15,.83],fengzhua:[26,.76],'mix:egg':[28,1.08],gbr:[28,1.17],ouhua:[28,1.27],chongjijiao:[28,.82],ring:[30,1],soup:[30,1.25],grapes:[30,1.11],jade:[30,.75],tripe:[30,.97],dpj:[30,1],liusha:[30,.97],posubao:[30,1.2],kaobaozi:[30,1.15],kaolengmian:[30,1.67],latiao:[30,.88],kimchi:[32,1],pudding:[32,1.45],crepe:[32,1.19],rjm:[34,1.31],enoki:[34,1],ssam:[34,1.31],changfen:[34,1.26],liangpi:[34,1.26],madie:[34,1.26],doenjang:[34,.94],yandu:[34,.92],paomo:[34,1],suanlafen:[34,.92],broth:[36,.82],combo:[36,1.2],yabo:[36,1.38],wrap:[38,1.46],bobo:[38,1.27],baoshao:[38,1.27],dongpo:[38,1.46],boluofan:[38,2.11],meatball:[40,1.25],rushan:[40,1.18],xiaoguo:[40,1.18],xiaomian:[40,1.18],dandanmian:[40,1],banmian:[40,1],ebiten:[42,1.14],youpomian:[42,1.24],yrc:[46,1.44],drum:[48,1.6],mixian:[48,1],skewer:[50,1.14],xihu:[54,1.59],guiyu:[56,1.6],carp:[56,2]};
 function psz(p){return PSZ[p.art]||PSZ[p.kind==='mix'?'mix:'+p.top:p.kind]||null;}
 function pzs(p){const Z=psz(p);return Z?Z[0]/26:1;}   // 相对「一般大小」(26px) 的倍数：砸中的水花、印子、影子、声音都跟着它
 function drawProj(c,p,t){
@@ -6629,6 +6687,12 @@ function drawBit(c,p,t,B){
     case 'roll':c.rotate(rot*.5);circ(c,0,0,8);c.fillStyle=a;c.fill();c.stroke();c.strokeStyle=b;c.lineWidth=1.8;c.beginPath();for(let i=0;i<20;i++){const r=1+i*.33,an=i*.75;c.lineTo(Math.cos(an)*r,Math.sin(an)*r);}c.stroke();break;
     case 'shroom':c.rotate(Math.sin(rot)*.4);rrect(c,-3,-1,6,9,2);c.fillStyle=b;c.fill();c.stroke();c.beginPath();c.moveTo(-10,1);c.quadraticCurveTo(-10,-10,0,-10);c.quadraticCurveTo(10,-10,10,1);c.closePath();c.fillStyle=a;c.fill();c.stroke();c.fillStyle='rgba(255,255,255,.5)';circ(c,-3,-6,1.6);c.fill();break;
     case 'pine':circ(c,0,0,8);c.fillStyle=a;c.fill();c.stroke();c.fillStyle='rgba(255,255,255,.5)';for(const [x,y] of[[-3,-2],[2,-4],[3,2],[-2,3]]){ell(c,x,y,1.4,.8);c.fill();}rrect(c,1,-3,6,6,1.5);c.fillStyle=b;c.fill();c.lineWidth=1.2;c.stroke();break;
+    case 'seed':{const sd=p.sd||(p.sd=Math.random()*9),sp=p.x*.11+sd;c.rotate(sp);c.scale(1,.55+.45*Math.abs(Math.cos(sp*1.7)));   // 边飞边翻：一会儿看到正面一会儿看到侧面
+      c.beginPath();c.moveTo(-8,0);c.quadraticCurveTo(-4,-4.6,3,-4.4);c.quadraticCurveTo(8,-3.6,8,0);c.quadraticCurveTo(8,3.6,3,4.4);c.quadraticCurveTo(-4,4.6,-8,0);c.closePath();
+      const g=c.createLinearGradient(0,-5,0,5);g.addColorStop(0,'#fffaf0');g.addColorStop(1,a);c.fillStyle=g;c.fill();c.lineWidth=1.4;c.stroke();
+      c.strokeStyle=b;c.lineWidth=1;c.beginPath();c.moveTo(-5,0);c.quadraticCurveTo(1,-.8,6,0);c.stroke();
+      c.fillStyle='rgba(255,255,255,.85)';ell(c,1,-2.3,2.6,.9);c.fill();
+      if(sd%1<.6){c.fillStyle='#ffa848';ell(c,5,2,1.8,1.2,.4);c.fill();}break;}   // 沾了一点瓜瓤
     case 'cube':c.rotate(rot*.5);rrect(c,-9,-9,18,18,3);c.fillStyle=a;c.fill();c.stroke();c.fillStyle=b;c.fillRect(-8,-3,16,3);c.fillRect(-8,3,16,2);c.strokeStyle='#5fae4a';c.lineWidth=1.5;c.beginPath();c.moveTo(0,-9);c.lineTo(0,9);c.moveTo(-9,0);c.lineTo(9,0);c.stroke();break;
     case 'xlb':c.rotate(Math.sin(rot)*.3);c.beginPath();c.moveTo(-10,5);c.bezierCurveTo(-12,-6,-4,-11,0,-11);c.bezierCurveTo(4,-11,12,-6,10,5);c.quadraticCurveTo(0,8,-10,5);c.closePath();c.fillStyle=a;c.fill();c.stroke();c.fillStyle=b;circ(c,0,-10,2.6);c.fill();c.strokeStyle='rgba(200,180,150,.9)';c.lineWidth=1;for(const k of[-6,-2,2,6]){c.beginPath();c.moveTo(k*.3,-10);c.lineTo(k,0);c.stroke();}break;
     case 'lotus':c.rotate(rot);circ(c,0,0,10);c.fillStyle=a;c.fill();c.stroke();c.fillStyle=b;for(let i=0;i<6;i++){const g=i/6*TAU;circ(c,Math.cos(g)*5.5,Math.sin(g)*5.5,2);c.fill();}circ(c,0,0,1.8);c.fill();break;
@@ -6755,6 +6819,8 @@ function placeDef(k,row,col,gold){
   if(G) G.placed++;
   const f=FOODS[k],art=f.like?k:null;k=f.own?k:(f.like||k);
   const d={type:k,art,row,col,x:cellX(col),y:rowY(row),hp:f.hp,maxHp:f.hp,timer:k==='choudoufu'?1.5:k==='jiaomaji'?2:k==='shizitou'?1.5:k==='tieguodun'?2:k==='xianhuabing'?rand(8,10):k==='shaoe'?1:k==='juhua'?.8:k==='duojiao'?1.5:k==='popcorn'?rand(5,7.5):k==='tiaotang'?1:k==='jiemo'?.8:k==='gaoyaguo'?3:k==='tangyuan'?5:k==='pidan'?10:k==='haiyan'?rand(3,4.5):k==='cola'?1:k==='zongzi'?12:k==='hotpot'?1:k==='shuangpi'||k==='tiramisu'?.5:k==='hargow'?.8:rand(.15,.6),burst:0,burstT:0,armed:false,mine:!!f.mine,seed:Math.random()*10,anim:0,hurt:0,born:0,dead:false,boost:false};
+  {const free=!!(G&&(G.feast||G.box));d.pw=free?1:(f.pw||1);d.pwr=free?1:(f.pwr||1);d.inv=f.hp>=9000;   // 白送的关卡不算钱，本事不变
+   if(f.role==='w'&&d.pw!==1){d.hp=d.maxHp=Math.round(f.hp*d.pw);}}
   if(gold){d.gold=true;d.hp*=2;d.maxHp*=2;}
   if(G&&G.L&&G.L.fhm){d.hp*=G.L.fhm;d.maxHp*=G.L.fhm;}
   G.defs.push(d);G.grid[row][col]=d;
@@ -7070,7 +7136,7 @@ function renderAlm(){
     b.innerHTML='<img alt="'+(kn?DEF[k].name:'未解锁')+'" src="'+iconURL(kind,k)+'">';b.onclick=()=>{almSel=k;renderAlm();};g.appendChild(b);}
   const d=$('almDetail'),kn=known(almSel),o=DEF[almSel];
   const fz=fe?FEAST.find(F=>F.menu.includes(almSel)):null;
-  d.innerHTML=kn?'<img alt="" src="'+iconURL(kind,almSel)+'"><div class="nm">'+o.name+'</div><div class="st">'+(fe?(FEAST_UNLOCK[almSel]<save.unlocked?'宴席菜 · '+fz.name+' · 主线可带 · 花费 '+o.cost+' 盐晶 · ':'宴席限定 · '+fz.name+' · '):almTab==='food'?'花费 '+o.cost+' 盐晶 · ':'')+o.stat+'</div><p>'+o.desc+'</p>'+(almTab==='germ'?germRelHTML(almSel):foodTraitHTML(almSel))+(almTab==='germ'&&TALK[almSel]&&TALK[almSel].enter?'<p>💬 它常说：「'+TALK[almSel].enter.join('」「')+'」<br><span style="color:#3f8f22">🦠 细菌语原话：「'+gibber(almSel,'enter',5)+'」</span></p>':'')+(o.sci?'<p class="sci">🔬 <b>病原体小课堂</b><br>'+o.sci+'</p>':'')
+  d.innerHTML=kn?'<img alt="" src="'+iconURL(kind,almSel)+'"><div class="nm">'+o.name+'</div><div class="st">'+(fe?(FEAST_UNLOCK[almSel]<save.unlocked?'宴席菜 · '+fz.name+' · 主线可带 · 花费 '+o.cost+' 盐晶 · ':'宴席限定 · '+fz.name+' · '):almTab==='food'?'花费 '+o.cost+' 盐晶 · ':'')+o.stat+'</div><p>'+o.desc+'</p>'+(almTab!=='germ'&&o.yuan?'<p class="yuan">🏷️ 真实价格参考：'+o.yuanOf+' 约 ¥'+o.yuan+' · 越贵的美食本事越大</p>':'')+(almTab==='germ'?germRelHTML(almSel):foodTraitHTML(almSel))+(almTab==='germ'&&TALK[almSel]&&TALK[almSel].enter?'<p>💬 它常说：「'+TALK[almSel].enter.join('」「')+'」<br><span style="color:#3f8f22">🦠 细菌语原话：「'+gibber(almSel,'enter',5)+'」</span></p>':'')+(o.sci?'<p class="sci">🔬 <b>病原体小课堂</b><br>'+o.sci+'</p>':'')
     :'<img alt="" style="filter:brightness(0) opacity(.3)" src="'+iconURL(kind,almSel)+'"><div class="nm">？？？</div><p>'+(fe?'品尝宴席「'+fz.name+'」，或者闯到主线第 '+(FEAST_UNLOCK[almSel]+1)+' 关，就能收进图鉴。':almTab==='food'&&typeof FOOD_UNLOCK[almSel]==='string'?'通关趣味关卡「甜品下午茶」就能解锁它。':'继续闯关就能解锁它。')+'</p>';
   if(almTab==='germ') d.innerHTML+='<p class="pdef">「趴食精」是英文 <b>Pathogen</b>（病原体，读作 /ˈpæθədʒən/）的音译——专门趴在食物上捣乱的小精怪。</p>';
 }

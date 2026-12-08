@@ -30,7 +30,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         web = new WebView(this);
-        web.setBackgroundColor(Color.rgb(0x7f, 0xd8, 0xe6));
+        web.setBackgroundColor(Color.TRANSPARENT); // let the splash art show until the page paints
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -55,6 +55,11 @@ public class MainActivity extends Activity {
                 } catch (IOException e) {
                     return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", new HashMap<>(), null);
                 }
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                view.postDelayed(() -> view.setBackgroundColor(Color.rgb(0x7f, 0xd8, 0xe6)), 600);
             }
 
             @Override

@@ -4004,7 +4004,7 @@ const Snd={ctx:null,sfx:save.sfx!==false,music:save.music!==false,musVol:save.mu
       case 'ring':this.nz(t,.22,.03,'bandpass',700,1.2,2600,.04);this.bell(mf(rp()+12),t+.05,.03,.4);break;
       case 'lob':this.tone(240,t,.13,.06,'sine',520);break;
       case 'hit':this.nz(t,.05,.045,'lowpass',900);this.tone(230,t,.05,.035,'sine',150);break;
-      case 'splat':this.nz(t,.11,.08,'lowpass',520);this.tone(170,t,.1,.05,'sine',85);break;
+      case 'splat':{const z=clamp(O.z||1,.4,2.2);this.nz(t,.07+.03*z,.05+.025*z,'lowpass',820/Math.sqrt(z));this.tone(230/Math.sqrt(z),t,.07+.03*z,.035+.015*z,'sine',110/z);break;}   // 小的「啪」清脆，大的「噗咚」闷
       case 'metal':this.bell(2100+Math.random()*300,t,.022,.15);break;
       case 'tick':this.nz(t,.03,.04,'bandpass',1800,2);break;
       case 'crack':for(let i=0;i<6;i++) this.nz(t+i*.022+Math.random()*.012,.03,.09,'bandpass',1400+Math.random()*2400,1.4);break;
@@ -5822,7 +5822,7 @@ function updateProj(p,dt){
         if(p.conf&&!shielded&&!e.dead&&!BOSS[e.type]){e.confT=Math.max(e.confT||0,p.conf);if(e.state==='drink'){e.state='walk';e.dTarget=null;}if(e.txtT<=0){e.txtT=1.4;addP({x:e.x,y:rowY(e.row)-e.R*2-12,vy:-30,g:0,life:.9,shape:'text',text:'看见小人啦',size:14,color:'#e8d8ff'});}}if(p.sour&&!shielded){e.sourT=p.sour;if(e.txtT<=0){e.txtT=1.2;addP({x:e.x,y:rowY(e.row)-e.R*2-10,vy:-30,g:0,life:.8,shape:'text',text:'酸倒牙',size:14,color:'#e8d0ff'});}}
         if(p.kind==='ice'&&e.type==='listeria'){if(e.txtT<=0){e.txtT=1.5;addP({x:e.x,y:rowY(e.row)-e.R*2-10,vy:-30,g:0,life:.8,shape:'text',text:'不怕冷',size:14,color:'#c8eef5'});}burst(p.x,p.y,6,['#cfefff','#ffffff'],110,3.5);}
         else if(p.kind==='ice'&&!shielded){e.slowT=3.5;burst(p.x,p.y,6,['#cfefff','#ffffff','#8fd3ff'],110,3.5);}
-        else burst(p.x,p.y,6,p.art?FOODS[p.art].bit.c:KCOL[p.kind]||KCOL.ketchup,110,3.5);
+        else{const zs=clamp(pzs(p),.45,2.1);burst(p.x,p.y,Math.round(3+3.5*zs),p.art?FOODS[p.art].bit.c:KCOL[p.kind]||KCOL.ketchup,80+35*zs,2+1.6*zs);}
         if(p.slow&&!shielded) e.slowT=Math.max(e.slowT,p.slow);
         if(p.burn&&!e.dead){e.burnT=Math.max(e.burnT,p.burn);e.burnDps=12;}
         if(p.knock&&!shielded) knock(e,p.knock);
@@ -5831,7 +5831,7 @@ function updateProj(p,dt){
         if(p.bind&&!e.dead) bindNoodle(e,p.bind,p.bindC);
         if(p.glaze) e.glazeT=p.glaze;
         if(LH&&(LH.abs||LH.eff<=.75)) deflect(p);else if(!shielded) markHit(e,p);
-        Snd.play('splat');p.dead=true;break;}
+        Snd.play('splat',{z:pzs(p)});p.dead=true;break;}
     }
   }
 }
@@ -6277,7 +6277,7 @@ function markHit(e,p,top){if(!e||e.dead||e.type==='cyst') return;let M=null;cons
   if(B){if(B.s==='blob'||B.s==='fish') M=['splat',B.c[0],shadeHex(B.c[0],.62)];else if(B.s==='pud'||B.s==='pops') M=['cream',B.c[1],shadeHex(B.c[0],.8)];else if(B.ooze) M=['splat',B.c[1],shadeHex(B.c[1],.7)];}
   else if(p.kind==='mix') M={egg:['yolk','#ffc21a','#fffdf6'],spinach:['leaf','#3f8f2a','#8fcf6a'],gochu:['splat','#c8281e','#7a1008']}[p.top]||null;else M=MARK[p.kind];
   if(!M) return;const R=e.R,ms=e.marks||(e.marks=[]);if(ms.length>=4) ms.shift();
-  ms.push({k:M[0],c:M[1],c2:M[2],x:rand(-.42,.42)*R*(top?.5:1),y:-R*(top?rand(1.55,1.75):rand(.75,1.35)),r:clamp(R*.33,7,15)*(top?1.25:1)*(M[0]==='leaf'?1.15:1),rot:rand(-.6,.6),t:0,life:4,sd:Math.random()*9});
+  ms.push({k:M[0],c:M[1],c2:M[2],x:rand(-.42,.42)*R*(top?.5:1),y:-R*(top?rand(1.55,1.75):rand(.75,1.35)),r:clamp(R*.33,7,15)*(top?1.25:1)*(M[0]==='leaf'?1.15:1)*clamp(.3+.7*pzs(p),.6,1.5),rot:rand(-.6,.6),t:0,life:4,sd:Math.random()*9});
   if(M[0]==='smear'){const fy=rowY(e.row)+(e.yOff||0)-(e.jumpH||0)-R*1.15;for(const q of[-1,1]) for(let i=0;i<3;i++) addP({x:e.x+q*R*.45,y:fy,vx:q*rand(40,90),vy:-rand(90,150),g:520,life:.5,size:rand(1.8,2.8),color:'#8fd3ff'});   // 呛得飙眼泪
     if(e.txtT<=0){e.txtT=1;addP({x:e.x,y:fy-R-10,vy:-36,g:0,life:.7,shape:'text',text:pick(['呛！','冲鼻子！','辣眼睛！']),size:14,color:'#d2f4a8'});}}}
 function drawMarks(c,e,t){for(const m of e.marks){const a=Math.min(1,(m.life-m.t)/.8);if(a<=0) continue;const pop=m.t<.12?1.4-m.t/.12*.4:1,r=m.r;
@@ -6305,15 +6305,19 @@ function bonk(e,p){if(!e||e.dead) return;const B=p.art&&FOODS[p.art].bit,soft=p.
   else if(p.kind!=='nest'){addP({x:e.x,y:top-6,vx:rand(-90,-40),vy:-rand(230,290),g:950,life:.8,shape:'proj',q:Object.assign({},p,{x:0,y:0}),vr:rand(-10,-5)});
     addP({x:e.x+rand(-6,6),y:top-22,vy:-50,g:0,life:.6,shape:'text',text:pick(['咚！','啪！','砰！']),size:16,color:'#ffe08a'});Snd.play('bonk');}
   burst(e.x,top,5,['#ffffff','#ffe08a'],90,2.5,200);}
+// 子弹按「真实大小」画：一滴番茄酱、一颗茴香豆小小的，炸鸡腿、羊肉串、整条鱼大大的。[目标最长边px, 相对原画缩放]
+const PSZ={bean:[11,.69],grape:[11,.92],gunkan:[12,.75],'mix:gochu':[14,.56],corn:[15,.65],plum:[15,.62],petal:[16,.67],zhuafan:[16,1],ketchup:[20,.49],lj:[18,.86],haw:[18,.82],tangyouguozi:[18,1.12],'mix:carrot':[20,.77],sty:[20,.83],lychee:[20,.91],macaron:[20,.91],chips:[20,1],zhongshui:[20,.87],chaoshou:[20,.87],tako:[22,.73],crabm:[22,.81],shiitake:[22,.85],lamb:[22,1.16],xiefen:[22,.96],shaomai:[22,.96],wasabi:[24,.55],ice:[24,.92],glaze:[24,.96],'mix:spinach':[24,.75],disanxian:[24,.92],liangfen:[24,.92],siwawa:[24,1.33],bao:[26,1.13],bolete:[26,.93],danta:[26,.93],xiaoji:[26,1.18],sandapao:[26,1.04],bopibaozi:[26,1.13],hamigua:[26,1],fengzhua:[26,.76],'mix:egg':[28,1.08],gbr:[28,1.17],ouhua:[28,1.27],chongjijiao:[28,.82],ring:[30,1],soup:[30,1.25],grapes:[30,1.11],jade:[30,.75],tripe:[30,.97],dpj:[30,1],liusha:[30,.97],posubao:[30,1.2],kaobaozi:[30,1.15],kaolengmian:[30,1.67],latiao:[30,.88],kimchi:[32,1],pudding:[32,1.45],crepe:[32,1.19],rjm:[34,1.31],enoki:[34,1],ssam:[34,1.31],changfen:[34,1.26],liangpi:[34,1.26],madie:[34,1.26],doenjang:[34,.94],yandu:[34,.92],paomo:[34,1],suanlafen:[34,.92],broth:[36,.82],combo:[36,1.2],yabo:[36,1.38],wrap:[38,1.46],bobo:[38,1.27],baoshao:[38,1.27],dongpo:[38,1.46],boluofan:[38,2.11],meatball:[40,1.25],rushan:[40,1.18],xiaoguo:[40,1.18],xiaomian:[40,1.18],dandanmian:[40,1],banmian:[40,1],ebiten:[42,1.14],youpomian:[42,1.24],yrc:[46,1.44],drum:[48,1.6],mixian:[48,1],skewer:[50,1.14],xihu:[54,1.59],guiyu:[56,1.6],carp:[56,2]};
+function psz(p){return PSZ[p.art]||PSZ[p.kind==='mix'?'mix:'+p.top:p.kind]||null;}
+function pzs(p){const Z=psz(p);return Z?Z[0]/26:1;}   // 相对「一般大小」(26px) 的倍数：砸中的水花、印子、影子、声音都跟着它
 function drawProj(c,p,t){
   if(p.kind==='qubit'){const k=Math.min(1,p.t/p.dur),bx=p.sx+(p.bx-p.sx)*k,by=p.sy+(p.by-p.sy)*k-Math.sin(k*Math.PI)*110;c.save();
     c.setLineDash([4,5]);c.lineDashOffset=-t*30;c.strokeStyle='rgba(200,240,255,.7)';c.lineWidth=2;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(bx,by);c.stroke();c.setLineDash([]);
     for(const [x,y] of[[p.x,p.y],[bx,by]]){c.globalAlpha=.55+.25*Math.sin(t*12+x);const g=c.createRadialGradient(x,y,1,x,y,16);g.addColorStop(0,'#ffffff');g.addColorStop(.4,'#7ff0ff');g.addColorStop(1,'rgba(127,240,255,0)');c.fillStyle=g;circ(c,x,y,16);c.fill();
       circ(c,x,y,7);c.fillStyle='#ff9ac8';c.fill();c.lineWidth=1.4;c.strokeStyle=INK;c.stroke();c.strokeStyle='#ffffff';c.beginPath();c.ellipse(x,y,7,2.5,t*3,0,TAU);c.stroke();}
     c.restore();return;}
-  if(p.dur&&p.tx!=null&&!p.dead&&p.row>=0){const k=Math.min(1,p.t/p.dur);c.save();c.globalAlpha=.1+.28*k;c.fillStyle='#2a1408';ell(c,p.tx,rowY(p.row)+3,7+13*k,2.5+4*k);c.fill();c.restore();}   // 投手：地上先出现落点影子，越落越大
+  if(p.dur&&p.tx!=null&&!p.dead&&p.row>=0){const k=Math.min(1,p.t/p.dur);c.save();c.globalAlpha=.1+.28*k;c.fillStyle='#2a1408';const zs=clamp(pzs(p),.6,1.8);ell(c,p.tx,rowY(p.row)+3,(7+13*k)*zs,(2.5+4*k)*Math.sqrt(zs));c.fill();c.restore();}   // 投手：地上先出现落点影子，越落越大
   c.save();c.translate(p.x,p.y);
-  if(p.dmg&&p.kind!=='mold'&&p.kind!=='capsule'){const PS=clamp(1+Math.log2(p.dmg/20)*.18,.85,1.4);if(PS!==1) c.scale(PS,PS);}   // 越疼的子弹画得越大
+  if(p.kind!=='mold'&&p.kind!=='capsule'){const Z=psz(p),PS=(Z?Z[1]:1)*(p.dmg?clamp(1+Math.log2(p.dmg/20)*.07,.94,1.12):1);if(PS!==1) c.scale(PS,PS);}   // 按真实大小画，越疼的再大一丢丢
   if(!p.art&&drawProjX(c,p,t)){c.restore();return;}
   if(p.art){drawBit(c,p,t,FOODS[p.art].bit);c.restore();return;}
   if(p.kind==='capsule'){c.rotate(p.t*7);rrect(c,-14,-8,28,16,8);c.fillStyle='#ffffff';c.fill();c.save();rrect(c,-14,-8,28,16,8);c.clip();c.fillStyle='#6a3fb0';c.fillRect(0,-8,14,16);c.restore();c.lineWidth=2;c.strokeStyle=INK;c.stroke();circ(c,-6,0,3.5);c.fillStyle='#9ae04a';c.fill();c.lineWidth=1.2;c.stroke();c.restore();return;}
@@ -7114,7 +7118,7 @@ window.__androidBack=()=>{try{
 window.__androidHide=()=>{try{if(state==='play'&&G&&!G.over) pauseGame();Snd.suspend();}catch(e){}};
 window.__androidShow=()=>{try{if(Snd.ctx&&Snd.warmed) Snd.ctx.resume();}catch(e){}};
 // test hook
-window.__fg={hurtEnemy,germTalk,gibber,startWhisper,talkY,talkLine,foodTalk,drawMeiqiPilot,Snd,FOODS,FUN,FEAST,FEAST_ORDER,ICON,FD,drawGerm,GERMS,LEVELS,render:(t)=>render(t),addBox,revealBox,foodsFor,get G(){return G;},startLevel,update,save:()=>save,spawnEnemy:(k,r,x)=>spawnEnemy(k,r,x),placeDef,drawChef,startQuest,questFor,get state(){return state;},openPick,get pick(){return {sel:pickSel.slice(),peek:pickPeek};}};
+window.__fg={drawProj,hurtEnemy,germTalk,gibber,startWhisper,talkY,talkLine,foodTalk,drawMeiqiPilot,Snd,FOODS,FUN,FEAST,FEAST_ORDER,ICON,FD,drawGerm,GERMS,LEVELS,render:(t)=>render(t),addBox,revealBox,foodsFor,get G(){return G;},startLevel,update,save:()=>save,spawnEnemy:(k,r,x)=>spawnEnemy(k,r,x),placeDef,drawChef,startQuest,questFor,get state(){return state;},openPick,get pick(){return {sel:pickSel.slice(),peek:pickPeek};}};
 })();
 </script>
 

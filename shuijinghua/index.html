@@ -528,6 +528,10 @@ const AU={ctx:null,on:store.get('snd',true),m:null,
    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*a,t+.0015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(this.m);g.connect(this.rv);o.start(t);o.stop(t+d+.03)});
   if(!this.tick){const n=c.sampleRate*.006|0;this.tick=c.createBuffer(1,n,c.sampleRate);const d=this.tick.getChannelData(0);for(let i=0;i<n;i++)d[i]=(R()*2-1)*Math.pow(1-i/n,2)}
   const s=c.createBufferSource(),hp=c.createBiquadFilter(),g=c.createGain();s.buffer=this.tick;hp.type='highpass';hp.frequency.value=5000;g.gain.value=vol*.5;s.connect(hp);hp.connect(g);g.connect(this.m);s.start(t)},
+ glass(at=0,vol=.09){if(!this.ctx||!this.on)return;this.bus();const c=this.ctx,R=Math.random,t=c.currentTime+at,f=3100+R()*900;
+  [[1,1,.5],[2.32,.5,.3],[4.25,.28,.16],[5.4,.16,.1],[6.63,.1,.06]].forEach(([r,a,d])=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f*r*(1+(R()-.5)*.012);
+   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*a,t+.0012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(this.m);g.connect(this.rv);o.start(t);o.stop(t+d+.03)});
+  this.clink(at,vol*.35)},
  deal(times){if(!this.ctx||!this.on)return;const ts=times.slice().sort((a,b)=>a-b),pick=[];for(const x of ts)if(!pick.length||x-pick[pick.length-1]>.045)pick.push(x);
   const n=Math.min(pick.length,36),step=pick.length/n,v=.085/Math.sqrt(Math.max(1,n/8));
   for(let i=0;i<n;i++){const at=pick[Math.floor(i*step)];this.clack(at,v*(.7+Math.random()*.4));if(Math.random()<.35)this.clack(at+.02+Math.random()*.03,v*.45)}},
@@ -742,7 +746,7 @@ stage.addEventListener('pointerdown',e=>{
 stage.addEventListener('pointermove',e=>{
  if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
  if(!drag.moved&&Math.hypot(dx,dy)<10)return;
- if(!drag.moved){drag.moved=true;drag.el.classList.add('drag');AU.clack(0,.085);AU.clack(.018,.035);buzz(8)}
+ if(!drag.moved){drag.moved=true;drag.el.classList.add('drag');AU.glass(0,.085);AU.glass(.028,.03);buzz(8)}
  drag.el.style.transform=`translate(${dx}px,${dy}px) scale(1.08)`;trayEl.classList.toggle('hot',overTray(e.clientX,e.clientY));
 });
 function overTray(x,y){const r=trayEl.getBoundingClientRect();return x>r.left-24&&x<r.right+24&&y>r.top-30&&y<r.bottom+30}
@@ -751,7 +755,7 @@ function endDrag(e,cancel){
  if(!d.moved){if(!cancel){if(d.t.hid)flipTile(d.t);else send(d.t)}return}
  if(!cancel&&overTray(e.clientX,e.clientY)&&G.tray.length<G.cap){if(d.t.hid)toast('扣着的牌要先点一下翻开');else{d.el.classList.remove('drag');send(d.t);return}}
  const el=d.el;el.classList.remove('drag');el.classList.add('back');el.style.transform='';
- const r=boardRect(d.t);Water.ripple(r.left+r.width/2,r.top+r.height/2,.7);AU.clack(.16,.09);AU.clack(.19,.04);setTimeout(()=>buzz(8),160);
+ const r=boardRect(d.t);Water.ripple(r.left+r.width/2,r.top+r.height/2,.7);AU.glass(.16,.1);AU.glass(.195,.04);setTimeout(()=>buzz(8),160);
  setTimeout(()=>el.classList.remove('back'),520);
 }
 stage.addEventListener('pointerup',e=>endDrag(e,false));

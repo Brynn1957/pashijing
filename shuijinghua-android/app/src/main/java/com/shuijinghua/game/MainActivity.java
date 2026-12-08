@@ -28,7 +28,6 @@ public class MainActivity extends Activity {
     private static final String START = "https://" + HOST + "/index.html";
     private WebView web;
     private ImageView splash;
-    private final long t0 = android.os.SystemClock.uptimeMillis();
 
     @Override
     protected void onCreate(Bundle state) {
@@ -63,18 +62,18 @@ public class MainActivity extends Activity {
 
             @Override
             public void onPageFinished(WebView view, String url) {
+                // the page draws the same poster itself and animates it, so the native one only has to bridge the load
                 view.postDelayed(() -> {
                     view.setBackgroundColor(Color.rgb(0x7f, 0xd8, 0xe6));
                     if (splash != null) {
                         final ImageView sp = splash;
                         splash = null;
-                        view.evaluateJavascript("window.SJH_intro&&SJH_intro()", null);
-                        sp.animate().alpha(0f).scaleX(1.08f).scaleY(1.08f).setDuration(900).setInterpolator(new android.view.animation.DecelerateInterpolator(1.5f)).withEndAction(() -> {
+                        sp.animate().alpha(0f).setDuration(250).withEndAction(() -> {
                             ((FrameLayout) sp.getParent()).removeView(sp);
                             sp.setImageDrawable(null);
                         }).start();
                     }
-                }, Math.max(500, 1500 - (android.os.SystemClock.uptimeMillis() - t0)));
+                }, 120);
             }
 
             @Override

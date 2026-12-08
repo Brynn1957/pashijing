@@ -4,7 +4,7 @@ plugins { id 'com.android.application' }
 def web = rootProject.file('../shuijinghua')
 def www = layout.buildDirectory.dir('generated/www')
 tasks.register('copyWeb', Copy) {
-    from(web) { include 'index.html', 'tiles.webp', 'water.mp3', 'zcool.woff2', 'longcang.woff2', 'manifest.webmanifest', 'icon-192.png' }
+    from(web) { include 'index.html', 'tiles.webp', 'water.mp3', 'zcool.woff2', 'longcang.woff2', 'splash.webp', 'manifest.webmanifest', 'icon-192.png' }
     into(www.map { it.dir('www') })
 }
 
@@ -15,8 +15,8 @@ android {
         applicationId 'com.shuijinghua.game'
         minSdk 24
         targetSdk 35
-        versionCode 21
-        versionName '1.5.9'
+        versionCode 22
+        versionName '1.6'
     }
     signingConfigs {
         release {

@@ -855,9 +855,16 @@ const GHIT={vibrio:{酸:['怕酸怕酸！住手！'],烫:['好烫！我要熟了
   greasy:{酸:['醋…解腻…不要！'],茶:['茶…解腻…不要！']},cereus:{烫:['芽孢不怕烫～白费力气！']},staph:{烫:['毒素煮不坏～哈哈！']},botul:{酸:['好酸…长不了了…']},salmo:{烫:['烫…蛋要熟了！']},
   noro:{冰:['冻不死我～冻不死我～']},giardia:{烫:['好烫！要被煮开了！']}};
 // 美食被啃时回嘴
-const FREP={酸:['酸死你！','尝尝我的厉害～酸！'],烫:['小心烫嘴哦！','烫死你！'],辣:['辣不死你！','哼，辣哭你！'],冰:['冻住你！','冰得你牙疼！'],
-  甜:['甜也不给你吃！'],咸:['咸死你！'],炸:['我很脆的！'],发酵:['熏晕你！'],茶:['清醒一点！'],_:['别啃我！','救命呀～','走开走开！','呜呜…我不好吃！']};
-const FREPK={bread:['我很耐啃的哦！','啃不动吧～'],lieba:['我比石头还硬！','啃不动吧～'],choudoufu:['闻闻我～熏晕你！'],jiemo:['冲！冲上脑门！']};
+const FREP={酸:['酸死你！','敢咬我？酸到你怀疑人生！','柠檬精附体，酸掉你的牙！'],烫:['烫不死你算我输！','心急吃不了热豆腐，懂？','来啊，烫的就是你！'],辣:['辣不死你算我输！','这点辣都受不了？弱！','辣哭你，还得给我道歉！'],冰:['冻成冰棍，摆你上桌！','冷静点！给我冻住！','透心凉？这才刚开始！'],
+  甜:['甜？甜你一拳！','我是甜品，不是软柿子！','吃甜的？蛀光你的牙！'],咸:['咸死你，再腌了你！','盐值爆表，齁到你跪！','咸鱼翻身，先翻了你！'],炸:['我很脆，你很脆弱！','外酥里嫩，硌掉你的牙！','油锅里滚过的，怕你？'],发酵:['我臭我骄傲，熏你没商量！','闻一口，倒地三天！'],茶:['喝口茶清醒一下——然后滚！','来，敬你一杯——送客！'],
+  米:['粒粒皆辛苦，一粒都不给你！','干饭？你也配？'],鲜:['我鲜，你完了！','海鲜一出手，鲜得你发抖！'],_:['你礼貌吗？','吃播请先付费！','咬我？问过我的伙伴了吗！','就这牙口，也敢来？','你完了，我记住你的脸了！','伙伴们，给我揍它！','有本事别跑！']};
+// 某些美食自己的狠话（一半时间说自己的，一半说口味的）
+const FREPK={bread:['面包会有的，给你是没有的！','啃吧，啃到牙掉！'],lieba:['大列巴，专崩牙口好的！','我比石头还硬，你牙呢？'],choudoufu:['闻起来臭，打起来更狠！','我臭我骄傲，熏你没商量！'],jiemo:['冲！冲上你天灵盖！'],
+  mochi:['软？我软你就欺负我？弹飞你！'],tteok:['辣炒年糕，专治不服！'],dongli:['冻梨要缓着吃，急着找打吗？'],zhouzi:['大肘子在此，啃得动算你赢！'],dongpo:['苏东坡都不敢这么馋！','肥而不腻，腻死你！'],tamago:['卷了二十层，你啃到明年吧！'],
+  haishen:['啃吧，我还能长回来，你能吗？'],yaxue:['碎了也能再挡你两回！'],huanghou:['嘣！回去吧您内！','七上八下，弹你回老家！'],charsiu:['吃我？等着爆汁吧！'],zhutong:['竹子硬，你牙软，认命吧！'],ruzhu:['烤乳猪也是你能啃的？撑死你！'],
+  jelly:['Duang！弹你回老家！'],shortcake:['奶油糊你一脸，丑哭你！'],qingtuan:['清明时节雨纷纷，啃我的菌欲断魂！'],ketchup:['番茄酱一挤，你就是番茄炒菌！'],dango:['团子要团结，揍你也团结！'],popcorn:['撒你一身盐，腌了你！'],
+  guantang:['先插吸管——再砸扁你！'],tieguodun:['铁锅炖自己？先炖了你！'],zongzi:['粽有一天，我会炸飞你！'],xianhuabing:['花是给你闻的，不是给你啃的！'],lemon:['柠檬精本精，酸你没商量！'],
+  coffee:['咖啡因上头，揍你更有劲！'],icecream:['冻成菌冰棍，卖了你！'],duck:['烤鸭要卷饼吃，先卷了你！'],yatui:['鸭腿抡起来，你别跑！'],hotpot:['涮你七上八下，捞都不捞！']};
 // 每波来之前的「恶魔低语」
 const WHISPER={open:['嘻嘻嘻……','沙沙…沙沙……','咕噜…咕噜……','嘘……嘘……','闻…到…了……'],mid:['我…来…了……','我们…来…了……','便当…在…哪…儿……','好香…好香……'],
   end:['好…饿…呀……','肚子…咕咕…叫……','好饿…好饿……','开…饭…啦……'],big:['好多…好多…同伴……','大家…一起…上……','这次…来…更多……'],last:['最后…一波……','全…都…是…我…的……'],
@@ -5226,10 +5233,10 @@ function germTalk(e,ev,o){
   const gT=pure?0:vip?.75:.55,dec=pure?0:.12+N*.05;
   G.talks.push(pure?{e,type:e.type,text:gib,gib,pure:1,gT:99,dec:0,t:0,life:1.3+[...gib].length*.06,x:e.x,y:0,boss}:{e,type:e.type,text,gib,gT,dec,t:0,life:gT+dec+1.7+N*.07,x:e.x,y:0,boss});e.talkN=(e.talkN||0)+1;G.talkCd=vip?1:1.8;
   Snd.play('babble',{t:e.type,n:gibN(gib),p:clamp((e.x-W/2)/(W/2),-1,1)*.6,q:ev==='low'||ev==='armor'||ev==='shield'||ev==='jumpno'||ev==='pop',boss});
-  if(ev==='eat'&&o&&o.type&&!o.dead&&Math.random()<.5) later(()=>foodTalk(o),gT+dec+.45);   // 美食回嘴（等它的话翻译完）
+  if(ev==='eat'&&o&&o.type&&!o.dead&&Math.random()<.65) later(()=>foodTalk(o),gT+dec+.45);   // 美食回嘴（等它的话翻译完）
   return true;}
 function foodTalk(d){if(!G||G.over||!d||d.dead||!G.talks) return;if(G.talks.some(b=>b.d===d&&b.t<b.life)) return;
-  const k=d.art||d.type,tg=[...ftags(k)].filter(x=>FREP[x]);const pool=FREPK[k]||(tg.length&&Math.random()<.7?FREP[pick(tg)]:FREP._);const text=pick(pool);
+  const k=d.art||d.type,tg=[...ftags(k)].filter(x=>FREP[x]);const pool=FREPK[k]&&Math.random()<.6?FREPK[k]:(tg.length&&Math.random()<.7?FREP[pick(tg)]:FREP._);const text=pick(pool);
   G.talks.push({d,text,t:0,life:1.7+text.length*.07,x:d.x,y:d.y-84,food:true});}
 function talkY(e){const fly=e.air?(e.type==='drone'?40:34):e.fallH>0?e.fallH:e.bubble?26:e.type==='ghost'?6:0;return rowY(e.row)+(e.yOff||0)-(e.jumpH||0)-fly-e.R*(BOSS[e.type]?2.5:2)-12;}
 function updMumbles(dt){if(!G.mumbles){G.mumbles=[];G.mumCd=3;}
@@ -5295,7 +5302,9 @@ function drawTalks(c,t){if(G.mumbles&&G.mumbles.length) drawMumbles(c,t);if(!G.t
     if(!b.w) b.w=Math.max(c.measureText(b.text).width,b.gib?c.measureText(b.gib).width:0)+20;
     const ph=!b.gib?2:b.t<b.gT?0:b.t<b.gT+b.dec?1:2,bm=b.gib&&!b.pure?Math.max(0,1-Math.abs(b.t-b.gT-b.dec)/.12)*.07:0;   // 0 细菌语 · 1 正在翻译 · 2 人话（翻译完轻轻一弹）
     const w=b.w,h=28;let x=clamp(b.x,GX+w/2+4,W-w/2-6),y=Math.max(h/2+4,b.y-h/2-6+Math.sin(t*3+b.x*.03)*1.2);
-    for(let n=0;n<4;n++){const hit=boxes.find(q=>Math.abs(q.x-x)<(q.w+w)/2+2&&Math.abs(q.y-y)<h+2);if(!hit) break;y=hit.y-h-4;}if(y<GY-8) x=Math.min(x,795-w/2);boxes.push({x,y,w});   // 飘到顶栏时别挡住右上角的按钮
+    const y0=y;for(let n=0;n<4;n++){const hit=boxes.find(q=>Math.abs(q.x-x)<(q.w+w)/2+2&&Math.abs(q.y-y)<h+2);if(!hit) break;y=hit.y-h-4;}
+    if(y<GY-6&&x-w/2<795){y=Math.max(y0,GY-6);for(let n=0;n<4;n++){const hit=boxes.find(q=>Math.abs(q.x-x)<(q.w+w)/2+2&&Math.abs(q.y-y)<h+2);if(!hit) break;y=hit.y+h+4;}}   // 往上挤会钻到卡片栏后面：改往下放
+    if(y<GY-8) x=Math.min(x,795-w/2);boxes.push({x,y,w});   // 飘到顶栏时别挡住右上角的按钮
     c.save();c.globalAlpha=al;c.translate(x,y+h/2);c.scale(pop+bm,pop+bm);c.translate(0,-h/2);
     const tx=clamp(b.x-x,-w/2+10,w/2-10);c.beginPath();rrect(c,-w/2,-h/2,w,h,13);c.moveTo(tx-5,h/2-1);c.lineTo(tx+1,h/2+8);c.lineTo(tx+6,h/2-1);
     c.fillStyle=ph<2?(b.boss?'#f1f3c2':'#e6f6d6'):b.boss?'#fff1c8':b.food?'#fff0dc':'#ffffff';c.strokeStyle=b.food?'#c8641e':INK;c.lineWidth=3.4;c.stroke();c.fill();

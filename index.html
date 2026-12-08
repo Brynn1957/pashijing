@@ -108,6 +108,7 @@ button:focus-visible{outline:3px solid var(--mustard);outline-offset:3px}
 .tab:disabled{opacity:.55;cursor:not-allowed}
 .lv .n{position:relative;font-family:var(--font-num);font-weight:800;font-size:max(14px,2.8cqw);line-height:1;color:#fff;-webkit-text-stroke:max(2px,.3cqw) var(--ink);paint-order:stroke fill;margin-top:-.4cqw}
 .lv img{width:6cqw;height:6cqw;position:relative}
+.lv .ky{position:absolute;left:.45cqw;bottom:.35cqw;font-size:max(10px,1.5cqw);line-height:1}.lv .ky img{width:2.4cqw;height:2.4cqw}
 .lv img.bd{position:absolute;width:3.3cqw;height:3.3cqw;right:.5cqw;top:.5cqw;background:#fffdf6;border-radius:50%;border:max(1.5px,.22cqw) solid var(--ink);box-sizing:border-box;padding:.15cqw}
 .lv .nm{font-size:max(10px,1.45cqw);position:relative;white-space:nowrap}
 .lv .ok{position:absolute;right:.5cqw;bottom:.4cqw;font-size:max(10px,1.2cqw);color:var(--mint)}
@@ -703,6 +704,56 @@ const GERMS={
 };
 const BOSS={king:1,queen:1,meiqi:1,mecha:1,quantum:1};
 // ---------- 趴食精台词：头顶冒小气泡说话（每关第一次出场的种类一定说一句，其他时候偶尔说） ----------
+// 特定趴食精 × 特定美食：专属台词（按真实的食品安全知识）。see 进场看见，eat 啃到，hit 被它打中
+const PAIR={
+  salmo:[['tamago danta pudding souffle danhonggao liusha',{see:['{f}！是鸡蛋的香味…我的最爱～','闻到蛋香啦！{f}是我的老家！'],eat:['有蛋！就是家的味道～','溏心的才好吃，嘿嘿～']}],
+    ['tiramisu',{see:['提拉米苏…里面是生蛋黄吧？嘿嘿！'],eat:['生鸡蛋打的奶油，太棒啦！']}],
+    ['pidan',{see:['皮蛋？…这蛋怎么是黑的？！'],eat:['呸呸！碱味！这不是我要的蛋！']}],
+    ['friedchicken jiaohua',{hit:['炸…炸透了…蛋都熟了…']}]],
+  campy:[['bobo jiaomaji fengzhua chongjijiao',{see:['{f}！凉拌的鸡…砧板洗了吗？','切完生鸡的刀，切了{f}吧？嘿嘿～'],eat:['凉凉的鸡肉，我的最爱～']}],
+    ['friedchicken',{see:['炸鸡！…可惜外面炸熟了～'],eat:['外面熟了，里面呢？嘿嘿～']}],
+    ['jiaohua gaoyaguo qiguoji xiaoji',{see:['{f}…炖得太透了，没我的份…'],eat:['呸！全熟的！']}]],
+  vibrio:[['sushi gunkan',{see:['生鱼片！我的海景房～','{f}！海水味！就是这个味！'],eat:['生的海鲜，咸咸的，好幸福～']}],
+    ['xiefen guantang',{see:['螃蟹！螃蟹是我的老家！'],eat:['蟹黄…蒸熟了…呜…']}],
+    ['xihu tangcu lemon',{see:['醋…{f}？！快绕开！'],hit:['醋！我最怕醋了！','酸…我在醋里活不了…']}]],
+  noro:[['ssam',{see:['生菜包肉…生菜没洗干净吧？我就在叶子上～'],eat:['生菜叶，我的滑梯～']}],
+    ['gunkan sushi',{see:['生的海鲜！冬天的生蚝更好～'],eat:['一口生的，嘿嘿，一个传一个～']}],
+    ['hotpot kaishui yuanyang',{hit:['烫…烫熟了…我也怕煮！']}]],
+  cereus:[['bibimbap boluofan zhutong zhuafan teriyaki',{see:['{f}…是隔夜的吗？是吗是吗？','米饭放凉了吗？放凉了吗？'],eat:['米饭放凉了，正合我意～','剩饭炒一炒，我还在哦～']}],
+    ['zongzi qingtuan yeerba',{see:['糯米的{f}…放了几天啦？'],eat:['放久了的糯米，香～']}]],
+  staph:[['shortcake crepe souffle macaron boluobao',{see:['{f}…奶油在外面放多久啦？','{f}！做的时候手上有伤口吗？嘿嘿～'],eat:['奶油点心，我下料啦～']}],
+    ['charsiu',{see:['叉烧…切的时候洗手了吗？'],eat:['熟肉凉了，我来加点料～']}]],
+  listeria:[['icecream madie bingfen shuangpi suannai',{see:['{f}…冰箱里拿出来的？我在里面住好久了～'],eat:['冰冰凉，跟我家一样～']}],
+    ['pizza rushan',{see:['芝士！软奶酪是我的别墅～','{f}…生奶做的吧？'],eat:['奶酪！冰箱里存了好久吧？']}],
+    ['hotpot kaishui yuanyang',{hit:['烫！冰箱没教过我这个！']}]],
+  botul:[['doenjang choudoufu maodoufu',{see:['自己酿的{f}？密不透风，我的家！','家里自制的发酵豆子…嘿嘿～'],eat:['不见光、不透气，舒服～']}],
+    ['yandu suancai',{see:['腌得严严实实的{f}…好地方～'],eat:['咸咸的，封得紧紧的，喜欢～']}]],
+  afla:[['baomihua',{see:['玉米！发了霉的玉米更香～'],eat:['受潮的玉米粒，我的最爱！']}],
+    ['huixiangdou marentang tangyuan dandanmian',{see:['{f}里有坚果！受潮了没？','闻到花生味…发霉了吗？'],eat:['受潮的坚果，嘎嘣香～']}]],
+  cocos:[['changfen liangpi liangfen xiaoguo guoqiao',{see:['{f}…发酵的米粉做的？放了几天？嘿嘿～'],eat:['泡太久的米粉，就是我的天下！']}],
+    ['xiaoji junpan',{see:['木耳在哪儿？泡一夜的木耳最好～']}]],
+  brucella:[['yangrouchuan kaoquanyang yangrou paomo nangkengrou',{see:['{f}！羊肉烤熟了吗？没熟就是我的～'],eat:['半生的羊肉，好吃～']}],
+    ['rushan suannai',{see:['{f}…生奶做的？我躲在里面～'],eat:['没煮开的奶，咕嘟咕嘟～']}]],
+  jianshou:[['niuganjun',{see:['牛肝菌兄弟！炒够十五分钟了吗？','{f}！大家都是菌子，别打我～'],eat:['没炒熟，大家一起看小人～']}],
+    ['junpan xiaoji',{see:['{f}！蘑菇兄弟！我是你表哥！'],eat:['自己人，别咬我…不对，我咬你！']}]],
+  giardia:[['bingfen liangfen',{see:['{f}…用生水冲的吗？我在里面游泳～'],eat:['凉水泡的，舒服～']}]],
+  spore:[['junpan niuganjun xiaoji',{see:['{f}！蘑菇兄弟！孢子分你一半～']}]],
+  frost:[['icecream madie bingfen dongli',{see:['{f}！冻冻家族的远房亲戚～'],eat:['冰冰的，像回家一样～']}],
+    ['hotpot yuanyang samgyeop fotiao',{see:['{f}…好热…离它远点…'],hit:['火锅！我要化成一滩水啦！']}]],
+  greasy:[['friedchicken ebiten chips',{see:['{f}！油上加油，绝配！'],eat:['滋滋冒油，香！']}],
+    ['longjing matcha',{see:['茶…{f}？！解腻的东西快走开！'],hit:['茶香…解腻…我在消失…']}]],
+  straw:[['hotpot yuanyang fotiao kaishui yandu suantangyu',{see:['{f}！一锅好汤，吸管准备！'],eat:['吸溜——一滴不剩！']}]],
+  thief:[['haiyan popcorn',{see:['{f}！今天进大货啦！','盐！都是盐！发财啦！'],eat:['盐晶装麻袋，嘿嘿～']}]],
+  fatty:[['kaoquanyang ruzhu shortcake zhouzi dongpo',{see:['{f}！终于有够我塞牙缝的了！'],eat:['一整只！一口！再来一只！']}]],
+  king:[['fotiao kaoquanyang ruzhu',{see:['{f}？献给本王！']}]],
+  queen:[['macaron shortcake tiramisu souffle',{see:['{f}！给本宫端上来！']}]]};
+const PAIRM={};for(const g in PAIR){PAIRM[g]={};for(const [ks,o] of PAIR[g]) for(const k of ks.split(' ')) PAIRM[g][k]=o;}
+// 专属台词：看见（同一行、在自己前面的美食）、啃到、被打中
+function pairLine(e,ev,o){const M=PAIRM[e.type];if(!M) return null;let k=null;
+  if(ev==='enter'){let best=null;for(const d of G.defs){if(d.dead||d.row!==e.row||d.x>e.x) continue;const kk=d.art||d.type;if(M[kk]&&M[kk].see&&(!best||d.x>best.x)) best=d;}if(best) k=best.art||best.type;}
+  else if(ev==='eat'&&o&&o.type) k=o.art||o.type;
+  else if(ev==='hit') k=G.curSrc;
+  const L=k&&M[k]&&M[k][ev==='enter'?'see':ev];if(!L) return null;return fillF(pick(L),FOODS[k]);}
 const TALK={
   _:{enter:['嘿嘿嘿，开饭咯～','闻到了…好多好吃的！','谁也别想拦我！','这一桌，我包了！','偷偷地…一口一口…','口水流下来啦～','小厨师，你的菜归我啦！','嘻嘻，没人看见吧？','干饭人，干饭魂！','在座的，都是我的菜！','来都来了，吃两口再走～','人是铁，饭是钢！'],
     eat:['嗷呜！','{f}真香～','吧唧吧唧～','{f}归我啦！','再来一口！','{f}，我开动啦！','咬一口，留个牙印～','嘿嘿，舔一舔，就是我的！','咔嚓咔嚓，好脆～','嚼嚼嚼…你哭也没用～','{f}？早就是我的啦！','先咬再说！','真香！','别打了别打了，在吃了！','偷吃？窃吃不能算偷！','这口算我的，下口也是！'],
@@ -1052,6 +1103,26 @@ for(const li in LV_PLAN){const L=LEVELS[li],[nm,t,k]=LV_PLAN[li];if(!L) continue
     if(!newFoodAt(+li)) L.tip='这一关<strong>'+GERMS[k].name+'</strong>特别多！'+GERMS[k].desc;}
   if(t==='c'){L.chef=1;L.tip='胡大厨亲自出题：所有趴食精轮番上阵，把你学到的本事全用上吧！';}}
 LEVELS[23].tip+='另外，<strong>烤鸭腿</strong>也一起加入了：贴脸抡起大鸭腿砸趴食精！';
+// ---------- 过关口味：很多关卡的趴食精特别怕某一种口味（或某一道菜）。用对了伙伴，打它就特别疼 ----------
+// 只是加成，不会让关卡更难。小关在提示里说；大关不说，关卡名字里藏着暗示；新细菌怕什么照真实知识写出来
+const KEYF={面:'paomian lamian guoqiao buldak dandanmian banmian youpomian xiaoguo kaolengmian xiaomian suanlafen liangpi liangfen changfen siwawa',豆:'juhua maodoufu choudoufu doenjang huixiangdou'};
+const KEYNM={面:'面条',豆:'豆腐和豆子',烫:'烫的',辣:'辣的',酸:'酸的',冰:'冰的',甜:'甜的',炸:'油炸的',咸:'咸的',鲜:'鱼虾海鲜',米:'米饭糯米',禽:'鸡鸭鹅',奶蛋:'奶和蛋',菌:'菌子蘑菇',坚果:'坚果',发酵:'发酵的',茶:'茶香的'};
+const keyHas=(key,src,TG)=>!!key&&!!src&&(KEYF[key]?KEYF[key].split(' ').includes(src):FTAGS[key]?TG.has(key):src===key);
+const keyLabel=key=>KEYNM[key]||(FOODS[key]?FOODS[key].name:key);
+const GKEY={giardia:['烫','它怕烫——生水烧开就没它的事了'],vibrio:['酸','它最怕醋，酸味伙伴打它特别疼'],pseudo:['烫','它怕烫——洗碗海绵用开水烫一烫就好'],campy:['烫','它怕烫——鸡肉烧熟煮透它就完了'],
+  cereus:['酸','酸能让它长不起来，酸味伙伴打它特别疼'],afla:['发酵','乳酸菌能抑制霉菌，发酵的伙伴打它特别疼'],jianshou:['烫','它怕烫——菌子要炒熟炒透'],spore:['烫','它怕烫——蘑菇要做熟'],
+  noro:['烫','它怕烫——贝类海鲜一定要煮熟'],staph:['酸','酸能让它长不起来，酸味伙伴打它特别疼'],frost:['烫','它怕烫——热乎乎的伙伴专治它'],listeria:['烫','它怕烫——冰箱里拿出来的熟食要热透'],
+  botul:['酸','它在酸的环境里长不起来'],fatty:['bobo','钵钵鸡专挑最胖的打'],salmo:['烫','它怕烫——鸡蛋要煮熟'],brucella:['烫','它怕烫——羊肉烤熟、奶要煮开'],greasy:['酸','酸和茶都能解腻，它最怕酸'],cocos:['烫','它的毒素不怕煮，可它本身怕烫']};
+const BIGK={59:['咸','咸鱼翻身'],69:['冰'],79:['酸','醋海翻波'],89:['烫','趁热打铁'],99:['炸','炸毛皇后'],109:['面'],119:['米'],129:['菌','菇注一掷'],139:['鲜','鱼跃龙门'],149:['辣','辣手摧霉'],159:['禽','半夜鸡叫'],169:['甜'],179:['豆'],189:['酸','百炼成酸'],175:['发酵','酿成大霉'],177:['bobo','钵大精深'],178:['酸','拈酸吃醋'],186:['烫','沸沸扬扬'],193:['烫','火锅英雄'],195:['烫','量子发烧']};
+const KORD=['辣','酸','烫','冰','甜','炸','咸','鲜','米','禽','奶蛋','菌','坚果','发酵','茶'];
+LEVELS.forEach((L,i)=>{if(i<10||L.chef) return;const nf=newFoodAt(i),g=L.newG||L.feat,big=!!L.boss||L.waves>=18;
+  if(BIGK[i]){L.key=BIGK[i][0];if(BIGK[i][1]) L.name=BIGK[i][1];return;}
+  if(L.boss) return;
+  if(nf){const tg=ftags(nf),gk=g&&GKEY[g];L.key=gk&&tg.has(gk[0])?gk[0]:KORD.find(x=>tg.has(x))||nf;
+    if(i<50&&!big) L.tip+='<br>🔑 这一关的趴食精特别怕<strong>'+keyLabel(L.key)+'</strong>'+(L.key===nf?'':'——新伙伴正好就是')+'！';
+    else if(gk&&!big&&L.key===gk[0]) L.tip+='<br>🔑 '+GERMS[g].name+'：'+gk[1]+'！';return;}
+  if(g&&GKEY[g]){L.key=GKEY[g][0];if(!big) L.tip+='<br>🔑 '+GKEY[g][1]+'！';}});
+
 // 关卡按钮上的图标：名字说的是谁，大图标就画谁；同一关还有别的新东西，就在右上角放个小角标
 function lvIcons(i){const L=LEVELS[i],nf=i>0?newFoodAt(i):null,B=L.boss;
   if(L.chef) return [['chef','chef'],null];
@@ -5180,6 +5251,9 @@ function drawHpMini(c,e){const a=Math.min(1,e.hpShow/.4);if(a<=0||BOSS[e.type]) 
 function hurtEnemy(e,dmg,o){
   if(e.dead) return;o=o||{};let EF=1;G.lastHit=null;
   const SRC=o.src||G.curSrc,TG=new Set(SRC?ftags(SRC):NOTAG);if(TG.has('烫')) o.hot=true;if(TG.has('酸')) o.acid=true;if(o.hot) TG.add('烫');if(o.acid) TG.add('酸');
+  {const K=G.L&&G.L.key;if(K&&!o.noRel&&!e.charmed&&keyHas(K,SRC,TG)){dmg*=1.45;EF*=1.45;
+    if(!G.keyFound){G.keyFound=1;Snd.play('charm');G.keyBanner={t0:G.t,text:'发现弱点！趴食精怕'+keyLabel(K)+'！'};addP({x:e.x,y:rowY(e.row)-e.R*2-10,vy:-30,g:0,life:.9,shape:'text',text:'弱点！',size:16,color:'#ffe27a'});}
+    else if(e.txtT<=0&&Math.random()<.35){e.txtT=1.1;addP({x:e.x,y:rowY(e.row)-e.R*2-10,vy:-30,g:0,life:.8,shape:'text',text:'弱点！',size:14,color:'#ffe27a'});}}}
   if(TG.size&&!o.noRel){const [m,tx]=relMul(e,TG);dmg*=m;EF*=m;if(tx&&e.txtT<=0){e.txtT=1.3;addP({x:e.x,y:rowY(e.row)-e.R*2-10,vy:-30,g:0,life:.8,shape:'text',text:tx,size:14,color:m>1?'#ffb070':'#c8d8e8'});}}
   if(o.hot&&(e.qSup>0||e.qEnt||e.qTun>0)) decohere(e);
   if(e.type==='quantum'&&o.hot){dmg*=1.6;EF*=1.6;if(e.txtT<=0){e.txtT=1.4;addP({x:e.x-130,y:rowY(e.row)-150,vy:-30,g:0,life:.9,shape:'text',text:'好烫！量子比特要乱啦',size:15,color:'#ffd0a0'});}}
@@ -5224,13 +5298,14 @@ function germTalk(e,ev,o){
   if(!G.talks){G.talks=[];G.talkSeen={};G.talkCd=0;}
   const boss=!!BOSS[e.type];
   const first=ev==='enter'&&!G.talkSeen[e.type];if(ev==='enter') G.talkSeen[e.type]=1;
-  const ch=boss&&ev==='enter'?1:first?1:({enter:.1,eat:.25,noodle:.45,taco:.55,press:.8,slab:.35,low:.3,die:.14,armor:.4,shield:.5,hit:.03,jumpok:.9,jumpno:1,pop:.8}[ev]||0);
+  const PL=(ev==='enter'||ev==='eat'||ev==='hit')&&(e.pairN||0)<2?pairLine(e,ev,o):null;   // 专属台词：很容易触发，每只最多说两次
+  const ch=PL?({enter:.8,eat:.9,hit:.45}[ev]):boss&&ev==='enter'?1:first?1:({enter:.1,eat:.25,noodle:.45,taco:.55,press:.8,slab:.35,low:.3,die:.14,armor:.4,shield:.5,hit:.03,jumpok:.9,jumpno:1,pop:.8}[ev]||0);
   if(Math.random()>=ch) return false;
-  const vip=first||boss,pri=vip||ev==='jumpok'||ev==='jumpno';if(!pri&&G.talkCd>0) return false;
+  const vip=first||boss,pri=vip||!!PL||ev==='jumpok'||ev==='jumpno';if(!pri&&G.talkCd>0) return false;
   if(G.talks.filter(b=>b.t<b.life).length>=(pri?3:2)) return false;
   if(!boss&&!pri&&(e.talkN||0)>=3) return false;
   if(G.talks.some(b=>b.e===e&&b.t<b.life-.3)) return false;
-  if(!G.talkLast) G.talkLast={};let text=null;for(let i=0;i<4&&!text;i++){const x=talkLine(e,ev,ev==='enter'?{vip}:o);if(x&&!(G.t-(G.talkLast[x]??-99)<25)) text=x;}   // 同一句话 25 秒内不重复
+  if(!G.talkLast) G.talkLast={};let text=null;if(PL&&!(G.t-(G.talkLast[PL]??-99)<25)){text=PL;TL_S=1;e.pairN=(e.pairN||0)+1;}for(let i=0;i<4&&!text;i++){const x=talkLine(e,ev,ev==='enter'?{vip}:o);if(x&&!(G.t-(G.talkLast[x]??-99)<25)) text=x;}   // 同一句话 25 秒内不重复
   if(!text) return false;G.talkLast[text]=G.t;
   const N=[...text].length,gib=gibber(e.type,ev,clamp(Math.round(N*.55)+1,3,7)),pure=!TL_S;   // 平时只有叽里咕噜；「有原因」的话先冒一串细菌语，再翻译成人话
   const gT=pure?0:vip?.75:.55,dec=pure?0:.12+N*.05;
@@ -6225,7 +6300,7 @@ function render(rt){
   drawParts(cx);drawTalks(cx,t);drawWhisper(cx,t);
   if(G.reward) drawReward(cx,G.reward,t);
   cx.restore();
-  if(G.over!=='lose'){drawHUD(cx,t);for(const p of G.projs) if(p.y<GY-6) drawProjA(cx,p,t);if(G.pop) drawPop(cx,t);}
+  if(G.over!=='lose'){drawHUD(cx,t);drawKeyBanner(cx);for(const p of G.projs) if(p.y<GY-6) drawProjA(cx,p,t);if(G.pop) drawPop(cx,t);}
   if(G.fork&&mouse.x>0) drawFork(cx,mouse.x+14,mouse.y-10,.8,-.5);
   if(G.over==='lose'||G.pop){}else if(G.sci) drawSci(cx,G.sci);else if(G.hint) drawHint(cx,G.hint);
   if(G.banner) drawBanner(cx,G.banner);
@@ -6538,6 +6613,12 @@ function bonk(e,p){if(!e||e.dead) return;const B=p.art&&FOODS[p.art].bit,soft=p.
 const PSZ={bean:[11,.69],grape:[11,.92],gunkan:[12,.75],'mix:gochu':[14,.56],corn:[15,.65],plum:[15,.62],petal:[16,.67],zhuafan:[16,1],ketchup:[20,.49],lj:[18,.86],haw:[18,.82],tangyouguozi:[18,1.12],'mix:carrot':[20,.77],sty:[20,.83],lychee:[20,.91],macaron:[20,.91],chips:[20,1],zhongshui:[20,.87],chaoshou:[20,.87],tako:[22,.73],crabm:[22,.81],shiitake:[22,.85],lamb:[22,1.16],xiefen:[22,.96],shaomai:[22,.96],wasabi:[24,.55],ice:[24,.92],glaze:[24,.96],'mix:spinach':[24,.75],disanxian:[24,.92],liangfen:[24,.92],siwawa:[30,1.05],bao:[26,1.13],bolete:[26,.93],danta:[26,.93],xiaoji:[26,1.18],sandapao:[26,1.04],bopibaozi:[26,1.13],hamigua:[15,.83],fengzhua:[26,.76],'mix:egg':[28,1.08],gbr:[28,1.17],ouhua:[28,1.27],chongjijiao:[28,.82],ring:[30,1],soup:[30,1.25],grapes:[30,1.11],jade:[30,.75],tripe:[30,.97],dpj:[30,1],liusha:[30,.97],posubao:[30,1.2],kaobaozi:[30,1.15],kaolengmian:[30,1.67],latiao:[30,.88],kimchi:[32,1],pudding:[32,1.45],crepe:[32,1.19],rjm:[34,1.31],enoki:[34,1],ssam:[34,1.31],changfen:[34,1.26],liangpi:[34,1.26],madie:[34,1.26],doenjang:[34,.94],yandu:[34,.92],paomo:[34,1],suanlafen:[34,.92],broth:[36,.82],combo:[36,1.2],yabo:[36,1.38],wrap:[38,1.46],bobo:[38,1.27],baoshao:[38,1.27],dongpo:[38,1.46],boluofan:[38,2.11],meatball:[40,1.25],rushan:[40,1.18],xiaoguo:[40,1.18],xiaomian:[40,1.18],dandanmian:[40,1],banmian:[40,1],ebiten:[42,1.14],youpomian:[42,1.24],yrc:[46,1.44],drum:[48,1.6],mixian:[48,1],skewer:[50,1.14],xihu:[54,1.59],guiyu:[56,1.6],carp:[56,2]};
 function psz(p){return PSZ[p.art]||PSZ[p.kind==='mix'?'mix:'+p.top:p.kind]||null;}
 function pzs(p){const Z=psz(p);return Z?Z[0]/26:1;}   // 相对「一般大小」(26px) 的倍数：砸中的水花、印子、影子、声音都跟着它
+// 「发现弱点」横幅：深色小牌子从棋盘上方弹出来，停两秒再淡出
+function drawKeyBanner(c){const B=G.keyBanner;if(!B) return;const a=G.t-B.t0;if(a>3){G.keyBanner=null;return;}
+  const al=Math.min(1,a/.15,(3-a)/.5),k=Math.min(1,a/.25),sc=k<1?.6+.55*k-.15*k*k:1;c.save();c.globalAlpha=al;c.font='700 22px '+CNF;
+  const w=c.measureText(B.text).width+70,h=44,x=GX+COLS*CW/2,y=GY+38;c.translate(x,y);c.scale(sc,sc);
+  c.fillStyle='rgba(58,36,24,.92)';rrect(c,-w/2,-h/2,w,h,22);c.fill();c.lineWidth=3;c.strokeStyle='#ffd23a';c.stroke();
+  c.textAlign='center';c.textBaseline='middle';c.font='22px sans-serif';c.fillText('🔑',-w/2+26,1);c.font='700 22px '+CNF;c.fillStyle='#ffe9a0';c.fillText(B.text,14,1);c.restore();}
 function drawProjA(c,p,t){if(p.maxX==null) return drawProj(c,p,t);const a=clamp((p.maxX-p.x)/(CW*.9),0,1);if(a<=0) return;c.save();c.globalAlpha*=a;drawProj(c,p,t);c.restore();}   // 快到射程尽头的子弹慢慢变淡
 function drawProj(c,p,t){
   if(p.kind==='qubit'){const k=Math.min(1,p.t/p.dur),bx=p.sx+(p.bx-p.sx)*k,by=p.sy+(p.by-p.sy)*k-Math.sin(k*Math.PI)*110;c.save();
@@ -7093,6 +7174,7 @@ document.addEventListener('wheel',e=>{
 },{passive:false});
 let lvChap=-1,funCat='classic';
 const FUN_CATS=[['classic','经典玩法'],['menu','限定菜单'],['horde','趴食精大军'],['rule','规则挑战'],['box','盲盒派对'],['boss','首领挑战']];
+function keyChip(k){const t=TICON[k]||(k==='面'?'🍜':null);return '<span class="ky" title="弱点：'+keyLabel(k)+'">'+(t?t:'<img alt="" src="'+iconURL('food',k==='豆'?'choudoufu':k)+'">')+'</span>';}
 function candyDots(m){m=m||0;const n=(m&1)+(m>>1&1)+(m>>2&1);return '<span class="cs'+(n===0?' z':n===3?' full':'')+'" title="糖果 '+n+' / 3" aria-label="糖果 '+n+' / 3"><i></i>'+n+'</span>';}
 function renderLevels(){
   const grid=$('levelGrid');grid.innerHTML='';
@@ -7122,7 +7204,7 @@ function renderLevels(){
   for(let i=CHAPTERS[lvChap].from;i<CHAPTERS[lvChap].to;i++){const L=LEVELS[i];
     const b=document.createElement('button');b.className='lv t'+L.theme;b.disabled=i>=save.unlocked;
     const [ic,bd]=lvIcons(i);
-    b.innerHTML='<span class="n">'+(i+1)+'</span><img alt="" src="'+iconURL(ic[0],ic[1])+'">'+(bd?'<img class="bd" alt="" src="'+iconURL(bd[0],bd[1])+'">':'')+'<span class="nm">'+L.name+'</span>'+(b.disabled?'':candyDots(save.cq[i]));
+    b.innerHTML='<span class="n">'+(i+1)+'</span><img alt="" src="'+iconURL(ic[0],ic[1])+'">'+(bd?'<img class="bd" alt="" src="'+iconURL(bd[0],bd[1])+'">':'')+'<span class="nm">'+L.name+'</span>'+(b.disabled?'':candyDots(save.cq[i]))+(L.key&&save.unlocked>i+1?keyChip(L.key):'');
     b.setAttribute('aria-label','第'+(i+1)+'关 '+L.name+(b.disabled?'（未解锁）':''));
     b.onclick=()=>openPick(i);grid.appendChild(b);
     const F=FEAST.find(x=>x.chap===lvChap&&x.after===i+1);if(F) feastBtn(F);}
@@ -7365,7 +7447,7 @@ window.__androidBack=()=>{try{
 window.__androidHide=()=>{try{if(state==='play'&&G&&!G.over) pauseGame();Snd.suspend();}catch(e){}};
 window.__androidShow=()=>{try{if(Snd.ctx&&Snd.warmed) Snd.ctx.resume();}catch(e){}};
 // test hook
-window.__fg={bindNoodle,newFoodAt,lvIcons,ICON,CHAPTERS,BOSS,drawProj,hurtEnemy,germTalk,gibber,startWhisper,talkY,talkLine,foodTalk,drawMeiqiPilot,Snd,FOODS,FUN,FEAST,FEAST_ORDER,ICON,FD,drawGerm,GERMS,LEVELS,render:(t)=>render(t),addBox,revealBox,foodsFor,get G(){return G;},startLevel,update,save:()=>save,spawnEnemy:(k,r,x)=>spawnEnemy(k,r,x),placeDef,drawChef,startQuest,questFor,get state(){return state;},openPick,get pick(){return {sel:pickSel.slice(),peek:pickPeek};}};
+window.__fg={bindNoodle,get PAIRM(){return PAIRM;},newFoodAt,lvIcons,ICON,CHAPTERS,BOSS,drawProj,hurtEnemy,germTalk,gibber,startWhisper,talkY,talkLine,foodTalk,drawMeiqiPilot,Snd,FOODS,FUN,FEAST,FEAST_ORDER,ICON,FD,drawGerm,GERMS,LEVELS,render:(t)=>render(t),addBox,revealBox,foodsFor,get G(){return G;},startLevel,update,save:()=>save,spawnEnemy:(k,r,x)=>spawnEnemy(k,r,x),placeDef,drawChef,startQuest,questFor,get state(){return state;},openPick,get pick(){return {sel:pickSel.slice(),peek:pickPeek};}};
 })();
 </script>
 <script>// 趴食精的配音：中文语音合成 → 压低嗓子 + 再叠一层更低的恶魔声 + 嘶哑气声 + 过载失真 + 低频颤动 + 地下大厅回声，听起来像邪恶的怪物；每句一段小 mp3

@@ -608,18 +608,18 @@ const MAXLV=917;
 function boss(lv){return lv>=20&&(lv%10===0||lv===MAXLV)}
 function cfg(lv){
  lv=Math.max(1,Math.min(MAXLV,lv));
- const t=Math.min(1,(lv-1)/200),u=Math.min(1,(lv-1)/400),x=(lv-1)/(MAXLV-1);
+ const t=Math.min(1,(lv-1)/120),u=Math.min(1,(lv-1)/260),x=(lv-1)/(MAXLV-1);
  let kinds=Math.round(6+34*(1-(1-t)*(1-t))+(lv>300?20*(lv-300)/(MAXLV-300):0));
  let layers=3+Math.round(15*(1-Math.pow(1-u,1.6)));
  let pOpen=.5+.4*Math.pow(x,.6);
  // some blocks lie face down: you only see a hint of colour until you flip them, so the stack cannot be read ahead
- let hid=lv<6?0:Math.min(.42,.12+.3*Math.pow(Math.min(1,(lv-6)/300),.7));
+ let hid=lv<4?0:Math.min(.5,.18+.32*Math.pow(Math.min(1,(lv-4)/240),.7));
  // how much the stack is staggered: rows offset like bricks, and layers shifted against the one below,
  // so one block rests on several below and the order of moves matters more as levels go up
  const brick=lv<4?0:Math.min(.9,.2+.75*Math.sqrt(x)),shift=Math.min(.95,.55+.45*Math.sqrt(x));
- let sim=lv<200?0:.6*(lv-200)/(MAXLV-200);
- if(boss(lv)){kinds+=4;layers=Math.min(20,layers+2);pOpen=Math.min(.92,pOpen+.04);sim=Math.min(.7,sim+.1);hid=Math.min(.5,hid+.08)}
- const aids=lv<=300?3:lv<=600?2:1;
+ let sim=lv<30?0:Math.min(.75,.25+.5*(lv-30)/(MAXLV-30));
+ if(boss(lv)){kinds+=4;layers=Math.min(20,layers+2);pOpen=Math.min(.92,pOpen+.04);sim=Math.min(.7,sim+.1);hid=Math.min(.58,hid+.08)}
+ const aids=lv<=20?3:lv<=100?2:1;
  return{kinds,n:kinds*4,layers,maxOpen:lv<=3?2:3,pOpen,sim,aids,brick,shift,hid}}
 function tryGen(cf,C,R,rng){
  const GW=C*2,GH=R*2,L=cf.layers,N=cf.n;const w=[];for(let l=0;l<L;l++)w.push(1-.45*l/Math.max(1,L-1));
@@ -653,7 +653,7 @@ function pickKinds(n,rng,sim=0){
  if(sel.length<n){const rest=ord.filter(k=>!sel.includes(k)).sort((a,b)=>CONF[a].filter(j=>sel.includes(j)).length-CONF[b].filter(j=>sel.includes(j)).length);sel.push(...rest.slice(0,n-sel.length))}
  return sel}
 // how often a player who looks one move ahead clears the deal: drives the difficulty curve
-function target(lv){const x=(lv-1)/(MAXLV-1);let r=lv<=3?1:lv<=6?.9:.82-.62*Math.pow(x,.6);if(boss(lv))r-=.12;return Math.max(.15,r)}
+function target(lv){const x=(lv-1)/(MAXLV-1);let r=lv<=3?1:lv<=6?.7:.6-.55*Math.pow(x,.5);if(boss(lv))r-=.15;return Math.max(.04,r)}
 function clearRate(T,K,rng,plays=16){const cap=4,n=T.length;let ok=0;
  for(let p=0;p<plays;p++){const rm=new Array(n).fill(false),cnt=T.map(t=>t.above.length),tray=[];let fail=false;
   for(let s=0;s<n&&!fail;s++){const fr=[],fk={};for(const t of T)if(!rm[t.id]&&cnt[t.id]===0){fr.push(t);fk[K[t.id]]=(fk[K[t.id]]||0)+1}
@@ -681,7 +681,7 @@ function genLevel(lv,aspect,maxC=14,maxR=12){
  // random top-down removal order, then lay pairs along it so the slots never need a 4th unmatched block.
  // several candidates are dealt and the one whose clear rate for a thoughtful player is closest to the level's target wins
  const ks=pickKinds(cf.kinds,rng,cf.sim),P=N/2,want=target(lv);let best=null,bd=9;
- for(let c=0;c<10;c++){
+ for(let c=0;c<(want<.5?16:10);c++){
   const rem=new Array(N).fill(false),cnt=T.map(t=>t.above.length),order=[];
   for(let s=0;s<N;s++){const fr=T.filter(t=>!rem[t.id]&&cnt[t.id]===0);const t=fr[Math.floor(rng()*fr.length)];rem[t.id]=true;t.below.forEach(b=>cnt[b]--);order.push(t)}
   let open=[],np=0;const pr=new Array(N);

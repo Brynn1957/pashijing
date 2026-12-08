@@ -506,7 +506,7 @@ const FOODS={
   chuanchuan:{name:'串串香',cost:150,cd:7.5,hp:300,block:1,rate:1.6,dmg:30,stat:'川味 · 穿透整行 · 无视饼干盾',desc:'红油锅里捞出来的竹签串，嗖地一下穿过一整排趴食精，饼干盾也挡不住。'},
   suancai:{name:'酸菜鱼',cost:175,cd:7.5,hp:300,block:1,rate:2.8,dmg:20,stat:'川味 · 酸汤水坑 减速 + 每秒 18',desc:'泼出一勺酸辣鱼汤，地上留下一滩酸汤 5 秒，踩进去的趴食精又慢又疼。热乎乎的，不怕冻。'},
   charsiu:{name:'叉烧包',cost:100,cd:20,hp:600,block:1,dmg:320,stat:'粤式 · 被吃掉时爆汁 320 · 掉盐晶',desc:'蜜汁叉烧馅满满。趴食精把它吃掉的一瞬间，滚烫的汤汁会炸开，还会掉出 50 盐晶。'},
-  duck:{name:'北京烤鸭',cost:150,cd:7.5,hp:300,block:1,rate:3,dmg:20,stat:'京味 · 薄饼卷住趴食精 定身 1.8 秒',desc:'甩出一张薄饼，把趴食精卷成鸭肉卷，动弹不得。首领太大了卷不住。'},
+  duck:{name:'北京烤鸭',cost:150,cd:7.5,hp:300,block:1,rate:3,dmg:20,stat:'京味 · 薄饼卷住趴食精 定身 1.8 秒',desc:'甩出一张薄饼，把趴食精竖着卷成一个鸭肉卷，葱丝黄瓜条一起裹进去，只露个脑袋动弹不得。首领太大了卷不住。'},
   friedchicken:{name:'韩式炸鸡',cost:175,cd:7.5,hp:300,block:1,rate:2.2,dmg:22,stat:'韩式 · 回旋鸡腿 去回各打一次',desc:'扔出的鸡腿像回旋镖一样会飞回来，一来一回打两次，路上的趴食精都跑不掉。射程 4 格半。'},
   yatui:{name:'烤鸭腿',cost:150,cd:7.5,hp:800,block:1,rate:1.5,dmg:65,stat:'京味 · 近战 · 抡起大鸭腿砸前方 1 格半 65 · 击退',desc:'挂炉烤得油亮亮的大鸭腿，脚上还套着一圈小纸花。趴食精一靠近，它就抡起自己“嘭！”地砸下去，前面的被砸得往后退，上下两行贴着的也会被扫到。皮厚肉多，比北京烤鸭耐啃。北京烤鸭在远处卷人，烤鸭腿在近处抡人，一远一近刚好搭档。'},
   buldak:{name:'火鸡面',cost:200,cd:7.5,hp:300,block:1,dmg:55,stat:'韩式 · 近距离喷火 每秒 55 · 不怕冻 · 每 3.5 秒甩出火辣面条捆住 1 只',desc:'辣到冒火！朝前方 2 格半喷出火焰，铁罐和饼干都挡不住。热乎乎的，冻冻菌冻不住它。'},
@@ -777,7 +777,7 @@ LEVELS.push(
   {name:'串串夜市',theme:6,waves:12,pool:NEWP3({shield:1.8}),newG:null,tip:'第三章开张！<strong>串串香</strong>的竹签能穿透一整排趴食精，饼干盾也挡不住。'},
   {name:'酸菜鱼馆',theme:3,waves:12,pool:NEWP3({frost:1.6}),newG:'frost',tip:'<strong>酸菜鱼</strong>泼出的酸汤会积在地上，踩进去又慢又疼。冻冻菌会冻住美食，火锅、火鸡面、酸菜鱼这些热乎的不怕冻。'},
   {name:'早茶点心',theme:3,waves:13,pool:NEWP3({frost:1.2}),newG:null,tip:'<strong>叉烧包</strong>被趴食精吃掉时会爆出滚烫的汤汁，还会掉盐晶。放在前排当诱饵吧！'},
-  {name:'京城烤鸭',theme:3,waves:13,pool:NEWP3({frost:1,greasy:1.6}),newG:'greasy',tip:'<strong>北京烤鸭</strong>的薄饼能把趴食精像塔可一样夹起来动弹不得，<strong>烤鸭腿</strong>贴身抡起来砸。油腻菌滑溜溜的，子弹常常打滑，用火锅、小笼包和酸汤对付它。'},
+  {name:'京城烤鸭',theme:3,waves:13,pool:NEWP3({frost:1,greasy:1.6}),newG:'greasy',tip:'<strong>北京烤鸭</strong>的薄饼能把趴食精竖着卷成一个鸭肉卷，只露个脑袋动弹不得，<strong>烤鸭腿</strong>贴身抡起来砸。油腻菌滑溜溜的，子弹常常打滑，用火锅、小笼包和酸汤对付它。'},
   {name:'炸鸡派对',theme:5,waves:13,pool:NEWP3({frost:1,greasy:1.2}),newG:null,tip:'<strong>韩式炸鸡</strong>扔出的鸡腿会飞回来，一来一回打两次，射程 4 格半。'},
   {name:'火辣挑战',theme:5,waves:14,pool:NEWP3({frost:1,greasy:1,straw:1.6}),newG:'straw',tip:'<strong>火鸡面</strong>近距离喷火，铁罐也挡不住。吸管菌隔着 2 格就能吸美食，墙挡不住它，要尽快打掉。'},
   {name:'水晶蒸笼',theme:6,waves:14,pool:NEWP3({frost:1,greasy:1,straw:1.2}),newG:null,tip:'<strong>水晶虾饺</strong>会给周围的伙伴套上水晶护盾，和大面包、年糕一起用更耐打。'},
@@ -5704,32 +5704,43 @@ function drawDef(c,d,t){
   c.restore();
   if(d.boost&&d.type!=='coffee'){const k=(t*1.5+d.seed)%1;c.fillStyle='rgba(255,201,60,'+(1-k).toFixed(2)+')';c.font='700 12px '+NUMF;c.textAlign='center';c.fillText('✦',d.x+22,d.y-60-k*10);}
 }
-// ---------- 卷饼像塔可一样把趴食精竖着夹起来 / 面条一圈圈捆住 ----------
-// 塔可：0~0.18 秒饼皮从地上翻起来合拢，最后 0.22 秒松开往下掉
+// ---------- 卷饼把趴食精竖着卷成一筒（只露脑袋）/ 面条一圈圈捆住 ----------
+// 卷饼：0~0.18 秒饼皮从地上卷起来裹住，最后 0.22 秒松开摊回地上
 function tacoK(e){const el=(e.tacoMax||1.8)-e.stunT;return Math.min(1,el/.18,e.stunT/.22);}
 const TACO={duck:{sh:'#f6e7c4',in:'#ead3a2',sp:'rgba(196,140,70,.55)',f:['#6cb84a','#e8f5d0','#5fae4a'],sauce:'#5a2a18'},
   crepe:{sh:'#f2d08a',in:'#f8e6b8',sp:'rgba(200,140,50,.45)',f:['#fffaf2','#ff9ab0','#ffffff'],sauce:'#8a4a2a'},
   leaf:{sh:'#6cc04a',in:'#b8ec8a',sp:'rgba(255,255,255,.35)',f:['#e8432f','#fff2d8','#c8642a'],sauce:'#8a3a1e'},
   bleaf:{sh:'#4a9a3a',in:'#8fd06a',sp:'rgba(30,80,20,.3)',f:['#ffd23a','#e8432f','#fff2d8'],sauce:'#c8641e'}};
+function tacoGeo(R){return{Wt:R*.98,Wb:R*.82,yR:-R*1.62,ry:R*.24,rot:.16};}   // 竖着卷的饼筒：上口宽、下面收窄，筒口斜着
 function tacoStyle(e){const B=e.tacoArt&&FOODS[e.tacoArt]&&FOODS[e.tacoArt].bit;if(!B) return TACO.duck;
   if(TACO[B.s]&&B.s!=='crepe') return TACO[B.s];const [a,b]=B.c;return{sh:a,in:b,sp:'rgba(200,150,80,.35)',f:[b,'#ffffff','#6cb84a'],sauce:b};}
 function drawWrapBack(c,e,t){const R=e.R;c.save();
-  if(e.stunK==='taco'){const k=tacoK(e),S=tacoStyle(e),Wd=R*1.42,yB=-R*1.42,dy=(1-k)*8;c.globalAlpha*=Math.min(1,k*1.5+.2);
-    c.translate(0,dy);c.scale(1,.18+.82*k);
-    c.beginPath();c.moveTo(-Wd,yB);c.ellipse(0,yB,Wd,3-yB,0,Math.PI,0,true);c.closePath();c.fillStyle=S.in;c.fill();c.lineWidth=2.2;c.strokeStyle=INK;c.stroke();   // 后面那半片饼皮（里面那一面）
-    c.lineCap='round';for(const [x,ang,col] of [[-.7,-.5,0],[-.5,-.25,2],[.55,.3,0],[.75,.55,2],[-.1,-.05,1]]){   // 夹在里面的葱丝、黄瓜条，从饼里冒出头
-      const L=R*.62;c.save();c.translate(x*Wd,yB+6);c.rotate(ang);c.strokeStyle=INK;c.lineWidth=6;c.beginPath();c.moveTo(0,0);c.lineTo(0,-L);c.stroke();c.strokeStyle=S.f[col];c.lineWidth=3.8;c.stroke();
-      if(col===0){c.strokeStyle='#ffffff';c.lineWidth=3.8;c.beginPath();c.moveTo(0,-L*.15);c.lineTo(0,0);c.stroke();}c.restore();}
+  if(e.stunK==='taco'){const k=tacoK(e),S=tacoStyle(e),G2=tacoGeo(R);c.globalAlpha*=Math.min(1,k*1.5+.2);
+    c.translate(0,(1-k)*6);c.scale(1.35-.35*k,.18+.82*k);   // 饼从地上卷起来：先摊开、再往上一裹
+    const B=new Path2D();B.ellipse(0,G2.yR,G2.Wt,G2.ry,G2.rot,Math.PI,TAU);B.quadraticCurveTo(G2.Wt*1.04,G2.yR*.45,G2.Wb,-2);B.quadraticCurveTo(0,10,-G2.Wb,-2);B.quadraticCurveTo(-G2.Wt*1.04,G2.yR*.45,-G2.Wt*Math.cos(G2.rot),G2.yR-G2.Wt*Math.sin(G2.rot));B.closePath();
+    c.fillStyle=S.in;c.fill(B);c.save();c.clip(B);c.fillStyle='rgba(110,60,20,.16)';ell(c,0,G2.yR+G2.ry*.6,G2.Wt*.8,G2.ry*1.3);c.fill();c.restore();   // 卷筒里面那一面，靠下有点阴影
+    c.lineWidth=2.2;c.strokeStyle=INK;c.stroke(B);
+    c.lineCap='round';for(const [x,ang,col,L] of [[-.78,-.42,0,.95],[-.5,-.2,1,.8],[.52,.22,2,.85],[.8,.45,0,.9]]){   // 卷在里面的葱丝、黄瓜条，从筒口冒出来
+      const y0=G2.yR+x*G2.Wt*Math.sin(G2.rot);c.save();c.translate(x*G2.Wt,y0+4);c.rotate(ang);c.strokeStyle=INK;c.lineWidth=6;c.beginPath();c.moveTo(0,0);c.lineTo(0,-R*L);c.stroke();c.strokeStyle=S.f[col];c.lineWidth=3.8;c.stroke();
+      if(col===0){c.strokeStyle='#ffffff';c.lineWidth=3.8;c.beginPath();c.moveTo(0,-R*L*.2);c.lineTo(0,0);c.stroke();}c.restore();}
   }else{const k=Math.min(1,(e.nMax-e.stunT)/.15),sc=1.5-.5*k;drawNoodleLoops(c,e,t,sc,true);}
   c.restore();}
 function drawWrapFront(c,e,t){const R=e.R;c.save();
-  if(e.stunK==='taco'){const k=tacoK(e),S=tacoStyle(e),Wd=R*1.48,yF=-R*1.0,dy=(1-k)*8;c.globalAlpha*=Math.min(1,k*1.5+.2);
-    c.translate(Math.sin(t*32+e.seed)*.6*k,dy);c.scale(1,.18+.82*k);
-    const P=new Path2D();P.moveTo(-Wd,yF);for(let i=0;i<=12;i++){const x=-Wd+i*Wd*2/12;P.lineTo(x,yF+(i%2?-2.2:1.2));}P.ellipse(0,yF,Wd,4-yF,0,0,Math.PI);P.closePath();   // 前面那半片饼皮，边缘有点波浪
-    c.fillStyle=S.sh;c.fill(P);c.save();c.clip(P);c.fillStyle=S.sp;for(const [x,y,r] of [[-.55,.35,3],[-.15,.7,2.4],[.3,.45,3.2],[.62,.2,2.2],[.05,.25,1.8],[-.75,.05,1.8]]){ell(c,x*Wd,yF+y*(4-yF),r,r*.7);c.fill();}   // 烙出来的焦斑
-    c.fillStyle='rgba(255,255,255,.4)';ell(c,-Wd*.45,yF+(4-yF)*.3,Wd*.22,3,-.25);c.fill();c.restore();
+  if(e.stunK==='taco'){const k=tacoK(e),S=tacoStyle(e),G2=tacoGeo(R),{Wt,Wb,yR,ry,rot}=G2;c.globalAlpha*=Math.min(1,k*1.5+.2);
+    c.translate(Math.sin(t*32+e.seed)*.6*k,(1-k)*6);c.scale(1.35-.35*k,.18+.82*k);
+    const lx=-Wt*Math.cos(rot),ly=yR-Wt*Math.sin(rot),rx=Wt*Math.cos(rot),ry2=yR+Wt*Math.sin(rot);   // 筒口两头（左高右低，斜着卷的）
+    const P=new Path2D();P.ellipse(0,yR,Wt,ry,rot,0,Math.PI);P.quadraticCurveTo(-Wt*1.04,yR*.45,-Wb,-2);P.quadraticCurveTo(0,10,Wb,-2);P.quadraticCurveTo(Wt*1.04,yR*.45,rx,ry2);P.closePath();   // 前面裹着的饼
+    c.fillStyle=S.sh;c.fill(P);c.save();c.clip(P);
+    const gr=c.createLinearGradient(-Wt,0,Wt,0);gr.addColorStop(0,'rgba(130,70,20,.28)');gr.addColorStop(.3,'rgba(130,70,20,0)');gr.addColorStop(.72,'rgba(130,70,20,0)');gr.addColorStop(1,'rgba(130,70,20,.32)');c.fillStyle=gr;c.fillRect(-Wt*1.2,yR-ry*2,Wt*2.4,-yR+ry*2+14);   // 圆筒两边暗一点
+    c.fillStyle=S.sp;for(const [x,y,r] of [[-.5,.3,3],[-.2,.62,2.4],[.32,.42,3.1],[.6,.75,2.2],[.1,.2,1.8],[-.62,.82,1.9],[.45,.12,1.6]]){ell(c,x*Wt,yR*(1-y),r,r*.7);c.fill();}   // 烙出来的焦斑
+    const sx0=lx+Wt*.35,sy0=ly+ry*.9;c.strokeStyle='rgba(120,60,20,.28)';c.lineWidth=4;c.beginPath();c.moveTo(sx0,sy0+3);c.bezierCurveTo(-Wt*.1,yR*.35+3,Wt*.5,yR*.55+3,Wb*1.05,-R*.32+3);c.stroke();   // 饼边斜着绕一圈：先画影子
+    c.fillStyle='rgba(255,255,255,.38)';ell(c,-Wt*.5,yR*.55,Wt*.12,-yR*.28,.12);c.fill();c.restore();
     c.lineWidth=2.4;c.strokeStyle=INK;c.stroke(P);
-    c.fillStyle=S.sauce;c.beginPath();c.moveTo(-Wd*.35,yF+1);c.quadraticCurveTo(-Wd*.1,yF+9,Wd*.05,yF+2);c.quadraticCurveTo(Wd*.2,yF+6,Wd*.3,yF+1);c.closePath();c.globalAlpha*=.85;c.fill();   // 一抹甜面酱
+    c.lineWidth=1.8;c.beginPath();c.moveTo(sx0,sy0);c.bezierCurveTo(-Wt*.1,yR*.35,Wt*.5,yR*.55,Wb*1.05,-R*.32);c.stroke();   // 饼的边：一道斜斜的卷边
+    c.strokeStyle='rgba(120,60,20,.35)';c.lineWidth=1.3;c.beginPath();c.moveTo(-Wt*1.0,yR*.62);c.bezierCurveTo(-Wt*.3,yR*.3,Wt*.3,yR*.22,Wb*1.02,-R*.08);c.stroke();   // 里面再一层：卷了两圈
+    c.strokeStyle='rgba(120,60,20,.45)';c.lineWidth=1.4;c.beginPath();c.moveTo(-Wb*.55,0);c.quadraticCurveTo(0,-R*.42,Wb*.55,0);c.stroke();   // 底下折上来的那一角
+    c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=1.4;c.beginPath();c.ellipse(0,yR+2.2,Wt*.92,ry,rot,.35,Math.PI-.35);c.stroke();   // 筒口边缘的亮边
+    c.fillStyle=S.sauce;c.globalAlpha*=.85;c.beginPath();const sy=yR+ry*.95;c.moveTo(Wt*.05,sy-1);c.quadraticCurveTo(Wt*.22,sy+2,Wt*.38,sy-1);c.quadraticCurveTo(Wt*.32,sy+7,Wt*.26,sy+8);c.quadraticCurveTo(Wt*.2,sy+5,Wt*.05,sy-1);c.fill();   // 一滴甜面酱挂在筒口
   }else{const k=Math.min(1,(e.nMax-e.stunT)/.15),sc=1.5-.5*k;drawNoodleLoops(c,e,t,sc,false);}
   c.restore();}
 // 面条一圈圈绕在身上：后半圈画在身体后面、前半圈画在前面，像真的缠住了；顶上再打个小结
@@ -5750,7 +5761,7 @@ function drawEnemy(c,e,t){
   if(e.state==='jump') c.rotate(-Math.sin(e.jumpT/.8*Math.PI)*.3);
   const tt=t*((e.slowT>0?.5:1)*(e.stickT>0?.6:1));
   const WK=e.stunT>0?e.stunK:null;if(WK==='taco'||WK==='noodle') drawWrapBack(c,e,t);
-  if(WK==='taco'){c.save();const tk=tacoK(e);c.translate(Math.sin(t*32+e.seed)*.9*tk,-3*tk);c.scale(1-.14*tk,1+.05*tk);}
+  if(WK==='taco'){c.save();const tk=tacoK(e);c.translate(Math.sin(t*32+e.seed)*.9*tk,-e.R*.5*tk);c.scale(1-.24*tk,1+.06*tk);}   // 被卷住：身子挤瘦一点、往上冒出脑袋
   if(e.qSup>0){for(const s2 of[-1,1]){c.save();c.globalAlpha*=.3;c.translate(s2*(9+Math.sin(t*6)*5),-2);drawGerm(c,e.type,tt,e);c.restore();}}
   if(e.type==='vibrio'){const R=e.R,dv=e.phased;c.save();c.translate(0,(e.jumpH||0)+fly);
     ell(c,0,-2,R*(dv?1.9:1.5),R*(dv?.48:.32));c.fillStyle='rgba(80,170,220,.55)';c.fill();c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=1.6;c.stroke();

@@ -800,7 +800,7 @@ function send(t){
  Water.ripple(from.left+from.width/2,from.top+from.height/2,.9);AU.send(G.tray.length);buzz(10);
  fly(el,from,{left:tr.left+p.left,top:tr.top+p.top,width:geo.sw,height:geo.sw*TR},300,40,()=>{
   el.style.cssText='';el.getAnimations().forEach(a=>a.cancel());trayT.appendChild(el);const q=slotPos(G.tray.indexOf(t));el.style.left=q.left+'px';el.style.top=q.top+'px';
-  AU.land();land(t,mi>=0?G.tray[mi]:null);
+  land(t,mi>=0?G.tray[mi]:null);
  });
  hud();
 }

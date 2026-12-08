@@ -541,7 +541,7 @@ const AU={ctx:null,on:store.get('snd',true),m:null,
   this.clink(at,vol*.35)},
  // two wine glasses touching: a bright tick, then two slightly detuned glasses ringing together (that slow shimmer is the beating)
  cheers(at=0,vol=.1){if(!this.ctx||!this.on)return;this.bus();const c=this.ctx,R=Math.random,t=c.currentTime+at,f=2050+R()*250;
-  [[f,1],[f*(1.012+R()*.01),.8]].forEach(([g0,gv])=>[[1,1,1.05],[2.71,.36,.5],[5.12,.16,.24],[8.3,.07,.12]].forEach(([r,a,d])=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=g0*r;
+  [[f,1],[f*(1.012+R()*.01),.8]].forEach(([g0,gv])=>[[1,1,1.6],[2.71,.36,.75],[5.12,.16,.34],[8.3,.07,.16]].forEach(([r,a,d])=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=g0*r;
    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*gv*a,t+.002);g.gain.exponentialRampToValueAtTime(vol*gv*a*.35,t+.06);g.gain.exponentialRampToValueAtTime(.0001,t+d);
    o.connect(g);g.connect(this.m);g.connect(this.rv);o.start(t);o.stop(t+d+.05)}));
   if(!this.tk2){const n=c.sampleRate*.004|0;this.tk2=c.createBuffer(1,n,c.sampleRate);const d=this.tk2.getChannelData(0);for(let i=0;i<n;i++)d[i]=(R()*2-1)*Math.pow(1-i/n,2)}
@@ -550,7 +550,7 @@ const AU={ctx:null,on:store.get('snd',true),m:null,
  pop(at=0,vol=.12){if(!this.ctx||!this.on)return;const c=this.ctx,t=c.currentTime+at,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(260,t);o.frequency.exponentialRampToValueAtTime(70,t+.07);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+.09);o.connect(g);g.connect(this.m);o.start(t);o.stop(t+.12)},
  // crystal crumbs scattering after the hit
- shards(at=0,vol=.05,n=8){const R=Math.random;for(let i=0;i<n;i++)this.ping(at+.025+i*.024+R()*.018,vol*(1-i/n*.6),1.15+R()*.7)},
+ shards(at=0,vol=.05,n=7){const R=Math.random;for(let i=0;i<n;i++)this.ping(at+.05+i*.068+R()*.03,vol*(1-i/n*.65),1.15+R()*.7)},
  deal(times){if(!this.ctx||!this.on)return;const ts=times.slice().sort((a,b)=>a-b),pick=[];for(const x of ts)if(!pick.length||x-pick[pick.length-1]>.045)pick.push(x);
   const n=Math.min(pick.length,36),step=pick.length/n,v=.085/Math.sqrt(Math.max(1,n/8));
   for(let i=0;i<n;i++){const at=pick[Math.floor(i*step)];this.ping(at,v*(.8+Math.random()*.4),.9+Math.random()*.25)}},
@@ -567,7 +567,7 @@ const AU={ctx:null,on:store.get('snd',true),m:null,
    q.gain.setValueAtTime(0,t);q.gain.linearRampToValueAtTime(vol*a,t+.0008);q.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(q);q.connect(this.m);o.start(t);o.stop(t+d+.02)})},
  flip(){this.ping(0,.09,1.15);this.ping(.15,.12,1);[2637,3136,3951].forEach((f,i)=>this.bell(f,{at:.16+i*.035,vol:.026,dec:.38,wet:0}))},
  match(n=1){this.cheers(0,.11);this.pop(0,.13);this.shards(0,.055,8);const P=[1046.5,1174.7,1318.5,1568,1760,2093,2349,2637,3136],k=Math.min(5,Math.max(0,n-1));
-  if(n>=2)[0,1,2].forEach(i=>this.bell(P[k+i]*2,{at:.16+i*.06,vol:.026-i*.004,dec:.9}))},
+  if(n>=2)[0,1,2].forEach(i=>this.bell(P[k+i]*2,{at:.3+i*.12,vol:.026-i*.004,dec:1.1}))},
  clearSnd(big){const P=[784,880,1046.5,1174.7,1318.5,1568,1760,2093,2349,2637];this.glass(0,.13,1.2);this.glass(.02,.08,1.5);
   const m=big?10:6;for(let i=0;i<m;i++)this.bell(P[i+(big?0:3)],{at:.04+i*.045,vol:.045,dec:1.1});
   const ch=big?[1046.5,1318.5,1568,2093,2637]:[1318.5,1568,2093];ch.forEach(f=>this.bell(f,{at:.04+m*.045,vol:.04,dec:big?2.6:1.8}));

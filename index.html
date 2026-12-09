@@ -498,7 +498,7 @@ const FOODS={
   coffee:{name:'浓缩咖啡',cost:75,cd:15,hp:300,block:1,stat:'周围 8 格加速 60%',desc:'香气提神！周围 8 格里的伙伴攻击更快，爆米花也蹦得更勤快。'},
   tanghulu:{name:'糖葫芦',cost:150,cd:7.5,hp:300,block:1,rate:2.1,dmg:16,stat:'中华 · 三连发 · 每颗 16',desc:'裹着亮晶晶糖衣的山楂串，一口气连射三颗酸甜山楂。'},
   hotpot:{name:'铜炉涮锅',cost:175,cd:7.5,hp:400,block:1,dmg:26,stat:'中华 · 周围 3×3 每秒 26',desc:'老北京铜炉，炭火烧得咕嘟咕嘟，涮羊肉的热气烫伤周围一圈的趴食精，隐身菌也躲不过。热乎乎的，冻冻菌冻不住它。'},
-  sushi:{name:'三文鱼寿司',cost:125,cd:7.5,hp:300,block:1,rate:1.6,dmg:24,stat:'日式 · 伤害 24 · 击退',desc:'发射呛鼻的芥末球，打中的趴食精会被呛得往后退。'},
+  sushi:{name:'三文鱼寿司',cost:125,cd:7.5,hp:300,block:1,rate:1.6,dmg:24,stat:'日式 · 伤害 24 · 呛得变慢',desc:'发射呛鼻的芥末球，打中的趴食精会被呛得眼泪汪汪，走路慢下来一会儿。'},
   takoyaki:{name:'章鱼烧',cost:275,cd:7.5,hp:300,block:1,rate:1.6,dmg:20,stat:'日式 · 同时打 3 行',desc:'一盒三颗，同时朝自己这行和上下两行发射章鱼丸子。'},
   dango:{name:'三色团子',cost:100,cd:15,hp:400,block:1,stat:'日式 · 周围 8 格每秒回血 20',desc:'软糯的赏樱团子，会给周围 3×3 的伙伴慢慢回血。和大面包是好搭档。'},
   kimchi:{name:'泡菜坛子',cost:150,cd:7.5,hp:300,block:1,rate:1.8,dmg:10,stat:'韩式 · 辣到持续掉血',desc:'掀开坛盖甩出辣白菜，被辣到的趴食精会持续掉血，铁罐和饼干都挡不住辣味。'},
@@ -529,7 +529,7 @@ const FOODS={
   duojiao:{name:'剁椒鱼头',cost:200,cd:7.5,hp:300,block:1,rate:4.5,dmg:60,stat:'湘菜 · 辣椒雨 3 行 · 持续辣',desc:'铺满红红剁辣椒的大鱼头，湘菜招牌！每隔一会儿就往最胖的趴食精头上下一场辣椒雨，上下三行都会被辣到。'},
   maodoufu:{name:'毛豆腐',cost:125,cd:15,hp:800,block:1,stat:'徽菜 · 好霉菌地盘 · 趴食精掉血、不能回血',desc:'长着白白长毛的徽州毛豆腐。那层毛是“好霉菌”毛霉，让豆腐又鲜又香——不是所有微生物都是坏蛋！它周围 3×3 是好菌的地盘：趴食精会慢慢掉血、不能被回血，孢子也长不出来。'},
   kaishui:{name:'开水白菜',cost:225,cd:7.5,hp:300,block:1,rate:5,dmg:200,stat:'川菜 · 清汤一击 200 · 无视铁罐和饼干',desc:'看起来像一碗清水泡白菜，其实是吊了很久的顶级高汤。它很少出手，但一出手就是 200 点，铁罐和饼干都挡不住。'},
-  guobaorou:{name:'锅包肉',cost:150,cd:7.5,hp:300,block:1,rate:1.6,dmg:28,stat:'东北菜 · 每第 4 发是大块“咔嚓” 90',desc:'外酥里嫩、酸甜挂汁的锅包肉，咬一口“咔嚓”响。每打出三片小肉，第四片就是一大块，伤害 90 还能把趴食精撞退。'},
+  guobaorou:{name:'锅包肉',cost:150,cd:7.5,hp:300,block:1,rate:1.6,dmg:28,stat:'东北菜 · 每第 4 发是大块“咔嚓” 90',desc:'外酥里嫩、酸甜挂汁的锅包肉，咬一口“咔嚓”响。每打出三片小肉，第四片就是一大块，伤害 90，砸得趴食精一哆嗦。'},
   tieguodun:{name:'铁锅炖',cost:150,cd:7.5,hp:400,block:1,stat:'东北菜 · 每 8 秒给周围伙伴回 150 血',desc:'大铁锅里咕嘟咕嘟炖着大鹅、土豆和玉米，锅边还贴着金黄的饼子。热乎乎的香气每 8 秒给周围 3×3 的伙伴补一大口血。'},
   dongli:{name:'冻梨',cost:100,cd:20,hp:1200,block:1,stat:'东北 · 耐久 1200 · 咬它会崩牙冻住',desc:'冻得硬邦邦、黑乎乎的冻梨。趴食精一口咬上去“崩牙”，被冻住 1.6 秒动不了。（真冻梨要在凉水里“缓”一缓才好吃哦）'},
   roujiamo:{name:'肉夹馍',cost:150,cd:7.5,hp:300,block:1,rate:1.8,dmg:26,stat:'西北 · 伤害 26 · 夹住趴食精 0.7 秒',desc:'白吉馍夹着满满的腊汁肉，陕西人的快乐！扔出去的馍会把趴食精“夹”住一下。'},
@@ -1211,12 +1211,12 @@ FEAST.push(
    pool:NEWP5({jianshou:1.4,brucella:.8}),tip:'云南菌子宴！<strong>炒牛肝菌</strong>炒得透透的才安全，<strong>汽锅鸡</strong>的蒸汽烫伤周围趴食精，<strong>丝娃娃</strong>把趴食精卷成小娃娃，<strong>小锅米线</strong>穿透整排。'}
 );
 FEAST.push(
-  {id:'chuanyu',name:'川渝小吃街',theme:23,chap:3,after:38,waves:9,diff:3.6,bud:2.2,hpm:1.3,mood:'night',icon:'dandanmian',menu:['dandanmian','zhongshui','chaoshou','sandapao','liangfen','bingfen','tangyouguozi','xiaomian','suanlafen','yeerba','guokui','danhonggao','chuanchuan','bobo'],wt:{dandanmian:1.6,zhongshui:1.4,chaoshou:1.4,sandapao:1.4,liangfen:1.2,bingfen:.4,tangyouguozi:1.4,xiaomian:1,suanlafen:1.1,yeerba:.7,guokui:1.3,danhonggao:1.1,chuanchuan:1,bobo:.7},open:['dandanmian','guokui','sandapao'],
+  {id:'chuanyu',name:'川渝小吃街',theme:23,chap:3,after:38,waves:9,diff:3.6,bud:2.2,hpm:2.5,mood:'night',icon:'dandanmian',menu:['dandanmian','zhongshui','chaoshou','sandapao','liangfen','bingfen','tangyouguozi','xiaomian','suanlafen','yeerba','guokui','danhonggao','chuanchuan','bobo'],wt:{dandanmian:1.6,zhongshui:1.4,chaoshou:1.4,sandapao:1.4,liangfen:1.2,bingfen:.4,tangyouguozi:1.4,xiaomian:1,suanlafen:1.1,yeerba:.7,guokui:1.3,danhonggao:1.1,chuanchuan:1,bobo:.7},open:['dandanmian','guokui','sandapao'],
    belt:{track:'#3a2a30',line:'rgba(255,200,120,.22)',plate:'#e8342a',inner:'#fff8ea',style:'basket'},
    pool:NEWP4({staph:1,cereus:1,noro:1,botul:.8}),tip:'川渝小吃街，夜宵走起！<strong>担担面</strong>穿透整排，<strong>三大炮</strong>砰砰砰打三行，<strong>红油抄手</strong>辣到掉血，<strong>伤心凉粉</strong>辣哭趴食精，<strong>军屯锅盔</strong>烫手地挡在前面。<strong>冰粉</strong>一放全场冰镇！'}
 );
 FEAST.push(
-  {id:'xinjiang',name:'新疆美食宴',theme:24,chap:4,after:45,waves:9,diff:4.3,hpm:1.4,bud:1.2,mood:'asia',icon:'zhuafan',menu:['zhuafan','nangkengrou','banmian','bopibaozi','jiaomaji','kaoquanyang','putao','hamigua','suannai','marentang','dapanji','yangrouchuan','nang'],wt:{zhuafan:1.4,nangkengrou:.9,banmian:1.5,bopibaozi:1.5,jiaomaji:1.4,kaoquanyang:1.1,putao:1.4,hamigua:1.5,suannai:.4,marentang:.9,dapanji:1,yangrouchuan:1.1,nang:.8},open:['banmian','putao','kaoquanyang'],
+  {id:'xinjiang',name:'新疆美食宴',theme:24,chap:4,after:45,waves:9,diff:4.3,hpm:2.6,bud:1.2,mood:'asia',icon:'zhuafan',menu:['zhuafan','nangkengrou','banmian','bopibaozi','jiaomaji','kaoquanyang','putao','hamigua','suannai','marentang','dapanji','yangrouchuan','nang'],wt:{zhuafan:1.4,nangkengrou:.9,banmian:1.5,bopibaozi:1.5,jiaomaji:1.4,kaoquanyang:1.1,putao:1.4,hamigua:1.5,suannai:.4,marentang:.9,dapanji:1,yangrouchuan:1.1,nang:.8},open:['banmian','putao','kaoquanyang'],
    belt:{track:'#7a2228',line:'rgba(255,220,140,.25)',plate:'#ffffff',inner:'#fbfbff',rim:'#2a6ab0',style:'xj'},
    pool:NEWP5({brucella:1.4,cocos:.8}),tip:'新疆美食宴，葡萄架下开席！<strong>拌面</strong>穿透整排，<strong>吐鲁番葡萄</strong>一次打三行，<strong>椒麻鸡</strong>把趴食精麻住，<strong>烤全羊</strong>又大又结实挡在前面。小心<strong>布鲁氏菌</strong>：羊肉要烤熟，奶要消毒再喝！'}
 );
@@ -5271,15 +5271,15 @@ function startLevel(li,cards,boost){sndBub(false);
 
 const BOXW=c=>c<=1?.3:c===2?.6:c===3?1.2:2.2;
 // 机器人试玩后按关微调的出怪量：太难的关少一点，中后期太轻松的关多一点，让难度曲线更平滑
-const FEAST_BUD={dessert:1.12,kbbq:1.12,mala:1.12,kaiten:1.05,chuanyu:.7,xinjiang:.8};   // 宴席：太轻松的多上点菌，全军覆没的少一点
-const BUDFIX={"4":0.91,"5":0.88,"6":0.8,"7":0.84,"8":0.81,"9":0.6,"52":1.05,"60":1.07,"67":0.95,"69":1.05,"70":1.05,"72":1.06,"78":1.05,"83":0.92,"85":0.93,"87":0.92,"95":0.95,"96":1.05,"97":0.94,"101":1.05,"103":0.92,"111":1.05,"114":1.06,"117":0.95,"120":1.06,"122":1.06,"123":0.89,"128":1.06,"131":0.87,"136":1.06,"137":0.93,"141":0.94,"142":0.93,"143":0.86,"146":1.05,"148":1.05,"155":0.92,"156":0.92,"157":0.89,"158":0.92,"159":0.93,"161":1.05,"162":1.07,"164":1.08,"168":1.07,"171":1.08,"173":1.05,"174":1.05,"175":1.08,"176":0.95,"178":1.09,"180":1.09,"181":1.09,"183":1.09,"184":1.09,"186":1.08,"191":0.75,"193":0.93,"194":1.06,"195":1.05,"113":0.85};
+const FEAST_BUD={dessert:1.12,kbbq:1.12,mala:1.12,kaiten:1.05};   // 宴席：太轻松的多上点菌，全军覆没的少一点
+const BUDFIX={"52":1.05,"60":1.07,"69":1.05,"70":1.05,"72":1.06,"78":1.05,"96":1.05,"101":1.05,"111":1.05,"114":1.06,"120":1.06,"122":1.06,"128":1.06,"136":1.06,"146":1.05,"148":1.05,"161":1.05,"162":1.07,"164":1.08,"168":1.07,"171":1.08,"173":1.05,"174":1.05,"175":1.08,"178":1.09,"180":1.09,"181":1.09,"183":1.09,"184":1.09,"186":1.08,"194":1.06,"195":1.05};
 function buildWave(w,big){
   if(w===0) return['germ'];
   const li=G.endless?9:G.fun?G.L.diff:G.li>=50?6.3+Math.min(G.li-50,146)*.022:G.li>=40?5.6+Math.min(G.li-40,6)*.22-(G.li===49?.6:0):G.li>=30?4.3+(G.li-30)*.17:G.li>=20?4.2+(G.li-20)*.4:G.li>=10?4+(G.li-10)*.5:G.li;
   const fin=w>=G.totalWaves-1;
   const wv=w/(G.ext||1);
   const bfx=G.feast?(FEAST_BUD[G.L.id]||1):!G.fun&&!G.endless&&!G.box?(BUDFIX[G.li]||1):1;
-  let budget=Math.round((1+wv*(G.endless?1.0:G.fun?0.68:G.li>=40?0.56:G.li>=30?0.53:G.li>=20?0.58:G.li>=10?0.62:0.72)+li*.2)*(G.L.bud||1)*bfx*(G.night&&!G.box?.7:1)*(G.fun?1.3:1)*(G.feast?3.6:G.box?1.3:1)*(big?((G.L.boss==='meiqi'||G.L.boss==='mecha'||G.L.boss==='quantum')&&fin?0.8:G.L.boss==='queen'&&fin?1.5:G.L.boss==='both'&&fin?0.9:2.0):1));
+  let budget=Math.round(2*(1+wv*(G.endless?1.0:G.fun?0.68:G.li>=40?0.56:G.li>=30?0.53:G.li>=20?0.58:G.li>=10?0.62:0.72)+li*.2)*(G.L.bud||1)*bfx*(G.night&&!G.box?.7:1)*(G.fun?1.3:1)*(G.feast?3.6:G.box?1.3:1)*(big?((G.L.boss==='meiqi'||G.L.boss==='mecha'||G.L.boss==='quantum')&&fin?0.8:G.L.boss==='queen'&&fin?1.5:G.L.boss==='both'&&fin?0.9:2.0):1));
   const pool=G.L.pool,keys=Object.keys(pool),list=[];
   let guard=0;
   while(budget>0&&guard++<200){
@@ -5290,7 +5290,7 @@ function buildWave(w,big){
     list.push(ch);budget-=GERMS[ch].cost;
   }
   // 主打细菌的关：每一波至少三成换成它；它比小兵贵多少，就从别的小兵里扣掉多少，总难度不变
-  const ft=G.L.feat;if(ft&&w>=1&&GERMS[ft]&&!BOSS[ft]&&list.length){const fc=GERMS[ft].cost*(ft==='noro'?1.8:1),need=Math.max(1,Math.round(list.length*.32));let have=list.filter(k=>k===ft).length;
+  const ft=G.L.feat;if(ft&&w>=1&&GERMS[ft]&&!BOSS[ft]&&list.length){const fc=GERMS[ft].cost,need=Math.max(1,Math.round(list.length*.32));let have=list.filter(k=>k===ft).length;
     for(let i=0;i<list.length&&have<need;i++){if(list[i]===ft) continue;let debt=fc-GERMS[list[i]].cost;list[i]=ft;have++;
       for(let j=list.length-1;j>=0&&debt>0;j--){if(list[j]===ft) continue;debt-=GERMS[list[j]].cost;list.splice(j,1);if(j<i) i--;}}}
   const ng=G.L.newG;
@@ -5363,7 +5363,7 @@ function startWave(){
     if(BOSS[k]) row=G.L.boss==='both'&&G.rows.length>=5?(k==='king'?1:3):(G.rows.includes(2)?2:G.rows[0]);
     else{row=pick(G.rows);if(row===G.lastRow&&G.rows.length>1) row=pick(G.rows);}
     G.lastRow=row;
-    if(i>0) delay+=big?rand(.25,.8):rand(.9,2.3);
+    if(i>0) delay+=big?rand(.25,.8):rand(.55,1.4);   // 数量翻倍后间隔也收紧，免得一波拖太长
     return {k,row,at:delay};
   });
   for(const q of Q){G.spawnQ.push(q);const d=GERMS[q.k];hp+=(d.hp+(d.armor||0)+(d.shield||0))*(q.hpX||1)*(G.easy?.75:1);}
@@ -5380,7 +5380,7 @@ function spawnEnemy(type,row,x){
   if(type==='meiqi'){e.laserT=5;e.dropT=7;e.laser=null;e.angry=false;}
   if(type==='mecha'){e.stompT=6;e.punchT=9;e.tankT=11;e.fist=null;e.stomp=0;e.angry=false;}
   if(type==='vibrio') e.diveT=rand(1.5,3);
-  if(type==='pseudo'){e.filmT=rand(1,2);e.film=e.filmMax=70*m;}
+  if(type==='pseudo'){e.filmT=rand(1,2);e.film=e.filmMax=90*m;}
   if(type==='cyst') e.hatchT=5;
   if(type==='quantum'){e.calc=.35;e.mode=0;e.shotT=6;e.beams=[];e.angry=false;}
   G.enemies.push(e);
@@ -5814,10 +5814,10 @@ function fire(d){
   else if(d.type==='duck'){G.projs.push({kind:'wrap',row:d.row,x,y:d.y-34,vx:360,dmg:f.dmg,rot:0,stun:1.8});Snd.play('whoosh');}
   else if(d.type==='friedchicken'){G.projs.push({kind:'drum',row:d.row,x,y:d.y-44,vx:380,x0:d.x,xm:d.x+CW*4.5,dmg:f.dmg,rot:0,hit:new Set(),pierce:1});Snd.play('whoosh');}
   else if(d.type==='teriyaki'){G.projs.push({kind:'glaze',row:d.row,x,y:d.y-38,vx:420,dmg:f.dmg,rot:0,glaze:4});Snd.play('shoot');}
-  else if(d.type==='sushi'){G.projs.push({kind:'wasabi',row:d.row,x,y:d.y-28,vx:420,dmg:f.dmg,rot:0,knock:18});Snd.play('shoot');}
+  else if(d.type==='sushi'){G.projs.push({kind:'wasabi',row:d.row,x,y:d.y-28,vx:420,dmg:f.dmg,rot:0,slow:1.2});Snd.play('shoot');}
   else if(d.type==='kimchi'){G.projs.push({kind:'kimchi',row:d.row,x,y:d.y-44,vx:380,dmg:f.dmg,rot:0,burn:4});Snd.play('lob');}
   else if(d.type==='bibimbap'){const tp=pick(['egg','spinach','carrot','gochu']);G.projs.push({kind:'mix',top:tp,row:d.row,x,y:d.y-38,vx:400,dmg:tp==='egg'?32:f.dmg,rot:0,slow:tp==='spinach'?2.5:0,burn:tp==='carrot'?3:0,knock:tp==='gochu'?26:0});Snd.play('shoot');}
-  else if(d.type==='guobaorou'){d.shots=(d.shots||0)+1;const big=d.shots%4===0;G.projs.push({kind:'gbr',row:d.row,x,y:d.y-40,vx:big?380:430,dmg:big?90:f.dmg,rot:0,big,knock:big?40:0});Snd.play(big?'splat':'shoot');}
+  else if(d.type==='guobaorou'){d.shots=(d.shots||0)+1;const big=d.shots%4===0;G.projs.push({kind:'gbr',row:d.row,x,y:d.y-40,vx:big?380:430,dmg:big?90:f.dmg,rot:0,big});Snd.play(big?'splat':'shoot');}
   else if(d.type==='roujiamo'){G.projs.push({kind:'rjm',row:d.row,x,y:d.y-40,vx:400,dmg:f.dmg,rot:0,stun:.7});Snd.play('shoot');}
   else if(d.type==='yangrouchuan'){for(let i=0;i<3;i++) G.projs.push({kind:'yrc',row:d.row,x:x-i*24,y:d.y-40-(i-1)*5,vx:460,dmg:f.dmg,rot:0,burn:3});Snd.play('whoosh');}
   else if(d.type==='guoqiao'){G.projs.push({kind:'mixian',row:d.row,x,y:d.y-40,vx:440,dmg:f.dmg,rot:0,hit:new Set(),pierce:1,stick:2,bind:.8,bindC:['#fbf6e4','#e8dcc0']});Snd.play('whoosh');}
@@ -6280,7 +6280,7 @@ function updateEnemy(e,dt){
     if(tg.length){e.toxT=6;for(const d of tg){dmgDef(d,90);d.hurt=.3;if(d.hp<=0) killDef(d);}Snd.play('spore');
       for(let i=0;i<14;i++) addP({x:e.x-10,y:rowY(e.row)-e.R*1.6,vx:rand(-CW*2.6,-60),vy:rand(-30,20),g:0,life:rand(.5,.8),size:rand(6,11),color:pick(['rgba(216,200,74,.6)','rgba(240,220,90,.55)','rgba(180,170,40,.5)']),shape:'puff'});}
     else e.toxT=.5;}}
-  if(e.type==='noro'&&e.gen<2&&e.x<W-30){e.cloneT-=dt;if(e.cloneT<=0){e.cloneT=6.5;if(G.enemies.filter(o=>o.type==='noro'&&!o.dead).length<11){e.gen++;
+  if(e.type==='noro'&&e.gen<2&&e.x<W-30){e.cloneT-=dt;if(e.cloneT<=0){e.cloneT=5;if(G.enemies.filter(o=>o.type==='noro'&&!o.dead).length<16){e.gen++;
     const opts=[e.row,e.row-1,e.row+1].filter(r=>G.rows.includes(r)),nr=pick(opts),m=spawnEnemy('noro',nr,Math.min(W-20,e.x+rand(14,34)));m.gen=2;m.yOff=rowY(e.row)-rowY(nr);m.flash=.3;
     Snd.play('pop');addP({x:e.x,y:rowY(e.row)-e.R*2-10,vy:-30,g:0,life:.8,shape:'text',text:'复制！',size:14,color:'#e4e0ff'});}}}
   if(e.type==='botul'&&e.x<GRID_R){e.paraT-=dt;if(e.paraT<=0){const tg=G.defs.filter(d=>!d.dead&&d.row===e.row&&d.x<e.x+10&&e.x-d.x<CW*2&&!d.inv).sort((a,b)=>b.x-a.x).slice(0,2);
@@ -6300,8 +6300,8 @@ function updateEnemy(e,dt){
       if(e.phased&&e.txtT<=0){e.txtT=2;addP({x:e.x,y:rowY(e.row)-e.R*2-6,vy:-30,g:0,life:.7,shape:'text',text:'咕咚～',size:14,color:'#bfefff'});}}}
     if(!e.phased&&e.x<W-20) for(const p of G.pickups){if(p.state!=='rest'||p.dead) continue;if(Math.abs(p.x-e.x)<e.R+12&&Math.abs(p.y-(rowY(e.row)-20))<CH*.5){p.dead=true;e.hp=Math.min(e.maxHp,e.hp+40);Snd.play('slurp');
       addP({x:e.x,y:rowY(e.row)-e.R*2-10,vy:-30,g:0,life:1,shape:'text',text:'舔！咸咸的好吃～',size:14,color:'#bfefff'});break;}}}
-  if(e.type==='pseudo'&&e.x<W-20){e.filmT-=dt;if(e.filmT<=0){e.filmT=6;let n=0;const fm=e.filmMax;
-    for(const o of G.enemies){if(n>=2) break;if(o.dead||BOSS[o.type]||o.type==='cyst'||o.air||Math.abs(o.row-e.row)>1||Math.abs(o.x-e.x)>CW*1.7||(o.film||0)>fm*.6) continue;o.film=fm;o.filmMax=fm;n++;burst(o.x,rowY(o.row)-o.R,6,['#7fe0c0','#c8fff0','#3fae8e'],70,3);}
+  if(e.type==='pseudo'&&e.x<W-20){e.filmT-=dt;if(e.filmT<=0){e.filmT=5;let n=0;const fm=e.filmMax;
+    for(const o of G.enemies){if(n>=3) break;if(o.dead||BOSS[o.type]||o.type==='cyst'||o.air||Math.abs(o.row-e.row)>1||Math.abs(o.x-e.x)>CW*1.7||(o.film||0)>fm*.6) continue;o.film=fm;o.filmMax=fm;n++;burst(o.x,rowY(o.row)-o.R,6,['#7fe0c0','#c8fff0','#3fae8e'],70,3);}
     if(n){Snd.play('heal');addP({x:e.x,y:rowY(e.row)-e.R*2-10,vy:-30,g:0,life:.8,shape:'text',text:'抹上生物膜～',size:14,color:'#c8fff0'});}else e.filmT=1;}}
   if(e.type==='ghost'){e.phaseT-=dt;if(e.phaseT<=0){e.phased=!e.phased;e.phaseT=e.phased?2:rand(3.5,5);if(e.phased) Snd.play('phase');}}
   if(e.type==='nurse'){e.healT-=dt;if(e.healT<=0){e.healT=3;let any=0;
@@ -6437,7 +6437,6 @@ function updateProj(p,dt){
         else{const zs=clamp(pzs(p),.45,2.1);burst(p.x,p.y,Math.round(3+3.5*zs),p.art?FOODS[p.art].bit.c:KCOL[p.kind]||KCOL.ketchup,80+35*zs,2+1.6*zs);}
         if(p.slow&&!shielded) e.slowT=Math.max(e.slowT,p.slow);
         if(p.burn&&!e.dead){e.burnT=Math.max(e.burnT,p.burn);e.burnDps=12*(p.pw||1);}
-        if(p.knock&&!shielded) knock(e,p.knock);
         if(p.stun&&!shielded&&!BOSS[e.type]&&e.type!=='cyst'&&!e.dead){e.stunT=Math.max(e.stunT,p.stun);e.stunK=p.stunK||null;e.state=e.state==='drink'?'walk':e.state;
           if(p.kind==='wrap'){e.stunK='taco';e.tacoMax=e.stunT;e.tacoArt=p.art||null;Snd.play('fold');germTalk(e,'taco');}}
         if(p.bind&&!e.dead) bindNoodle(e,p.bind,p.bindC);

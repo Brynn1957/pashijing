@@ -5293,8 +5293,55 @@ function buildWave(w,big){
   for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]];}
   return list;
 }
+const isTank=k=>{const d=GERMS[k];return !BOSS[k]&&(d.armor>=500||d.shield>=500||d.hp>=1000);};
+const PATS={
+  wall:{sub:'排成一排，齐步走！'},pincer:{sub:'上下两路包抄！'},conga:{sub:''},escort:{sub:'大块头打头，小兵跟在后面！'},
+  surge:{sub:'一阵一阵冲过来！'},elite:{sub:'数量少，但个个都是硬茬！'}};
+function pickPattern(list){
+  const mob=list.filter(k=>!BOSS[k]),R=G.rows.length;if(mob.length<4) return null;
+  const ok=['wall','surge','elite'];
+  if(R>=3) ok.push('pincer');
+  if(R>=2&&mob.length>=5) ok.push('conga');
+  if(mob.filter(isTank).length>=2) ok.push('escort','escort');
+  const c=ok.filter(n=>n!==G.lastPat&&n!==G.lastPat2);
+  const n=window.__forcePat&&ok.includes(window.__forcePat)?window.__forcePat:pick(c.length?c:ok);G.lastPat2=G.lastPat;G.lastPat=n;
+  const pt={n,sub:PATS[n].sub};
+  if(n==='conga'){pt.lane=pick(G.rows);pt.sub='排成长龙，专攻第 '+(pt.lane+1)+' 行！';}
+  return pt;
+}
+function layPattern(pt,list,t0){
+  const bosses=list.filter(k=>BOSS[k]);let mob=list.filter(k=>!BOSS[k]);const R=G.rows.slice(),Q=[];let t=t0;
+  for(const k of bosses) Q.push({k,row:G.L.boss==='both'&&R.length>=5?(k==='king'?1:3):(R.includes(2)?2:R[0]),at:t});
+  if(bosses.length) t+=2.5;
+  const rr=()=>{let r=pick(R);if(r===G.lastRow&&R.length>1) r=pick(R);G.lastRow=r;return r;};
+  if(pt.n==='wall'){            // 每一排同时冒出来，一排一排地压过来
+    for(let i=0;i<mob.length;i+=R.length){const g=mob.slice(i,i+R.length),rs=R.slice().sort(()=>Math.random()-.5);
+      g.forEach((k,j)=>Q.push({k,row:rs[j],at:t+rand(0,.18)}));t+=2.4;}
+  }else if(pt.n==='pincer'){    // 先从最上、最下两行同时夹过来，中间的随后跟上
+    const a=R[0],b=R[R.length-1],n=Math.ceil(mob.length*.6);
+    mob.slice(0,n).forEach((k,i)=>{Q.push({k,row:i%2?b:a,at:t});if(i%2) t+=.55;});
+    t+=3.5;const mid=R.slice(1,-1);mob.slice(n).forEach(k=>{Q.push({k,row:mid.length?pick(mid):rr(),at:t});t+=rand(.4,.8);});
+  }else if(pt.n==='conga'){     // 七成排成长龙冲同一行（总数少两成，不然太狠）
+    mob=mob.slice(0,Math.max(4,Math.round(mob.length*.8)));const n=Math.round(mob.length*.7);
+    for(let i=0;i<3;i++) later(()=>{if(G&&!G.over) addP({x:W-70,y:rowY(pt.lane)-32,vx:-60,vy:0,g:0,life:1.1,shape:'text',text:'⬅ ⬅',size:30,color:'#ff6a4a'});},i*.9);
+    mob.slice(0,n).forEach(k=>{Q.push({k,row:pt.lane,at:t});t+=rand(.5,.7);});
+    t+=2;mob.slice(n).forEach(k=>{Q.push({k,row:rr(),at:t});t+=rand(.5,.9);});
+  }else if(pt.n==='escort'){    // 坦克在前开路，两三个小兵贴在它身后同一行
+    const tk=mob.filter(isTank),sm=mob.filter(k=>!isTank(k));let ri=Math.floor(Math.random()*R.length);
+    for(const k of tk){const row=R[ri++%R.length];Q.push({k,row,at:t});let tt=t+1.1;
+      for(let m=0;m<3&&sm.length;m++){Q.push({k:sm.shift(),row,at:tt});tt+=.55;}t+=1.5;}
+    sm.forEach(k=>{Q.push({k,row:rr(),at:t});t+=rand(.4,.8);});
+  }else if(pt.n==='surge'){     // 分三拨，每拨挤在一起冲，中间留口气
+    const n=Math.ceil(mob.length/3);
+    for(let g=0;g<3;g++){mob.slice(g*n,(g+1)*n).forEach(k=>{Q.push({k,row:rr(),at:t});t+=rand(.15,.35);});t+=6;}
+  }else if(pt.n==='elite'){     // 只来一半多一点，但每只血更厚、个头更大
+    mob=mob.slice(0,Math.max(3,Math.round(mob.length*.55)));
+    mob.forEach(k=>{Q.push({k,row:rr(),at:t,hpX:1.75,elite:1});t+=rand(.9,1.5);});
+  }
+  return Q;
+}
 function startWave(){
-  G.waveIdx++;const w=G.waveIdx,last=!G.endless&&w===G.totalWaves-1,big=last||(w+1)%5===0;
+  G.waveIdx++;const w=G.waveIdx,last=!G.endless&&w===G.totalWaves-1,big=last||((w+1)%5===0&&(G.endless||w<G.totalWaves-2));   // 紧挨着最后一波的那波不再是大波，免得连着两波都在堆数量
   const list=buildWave(w,big);
   if(G.L.boss==='both'&&last) list.unshift('king','queen');
   else if(G.L.boss&&last) list.unshift(BOSS[G.L.boss]?G.L.boss:'king');
@@ -5303,16 +5350,18 @@ function startWave(){
   const wl=w===0?[G.L.newG&&WHISPER.g[G.L.newG]||pick(WHISPER.open),pick(WHISPER.mid),pick(WHISPER.end)]:big?[pick(last?WHISPER.last:WHISPER.big),pick(WHISPER.end)]:null;
   const wd=wl?startWhisper(wl):0;if(wl&&G.whisper){G.whisper.big=big&&w>0;G.whisper.last=last;}
   else if(!wl){Snd.choPrepAll();later(()=>{if(G&&!G.over&&!G.whisper) germChorus(2+(Math.random()<.5?1:0),{v:.7});},1.4);}   // 平常每一波来的时候，也有两三个细菌一起嚷嚷
-  if(big){G.banner={text:last?'最后一波！':'一大波趴食精正在接近！',sub:last?'守住就赢啦':'',t:-Math.min(wd*.8,2.6),dur:3.2,snd:'wave'};}
-  list.forEach((k,i)=>{
+  // 大波不再只是“更多”：每次换一种阵型（横排齐步、上下包抄、长龙专攻一路、坦克护送、三连冲、精英小队）
+  const pat=big?pickPattern(list):null;
+  if(big){G.banner={text:last?'最后一波！':'一大波趴食精正在接近！',sub:(last?'守住就赢啦':'')+(pat?(last?' · ':'')+pat.sub:''),t:-Math.min(wd*.8,2.6),dur:3.2,snd:'wave'};}
+  const Q=pat?layPattern(pat,list,delay):list.map((k,i)=>{
     let row;
     if(BOSS[k]) row=G.L.boss==='both'&&G.rows.length>=5?(k==='king'?1:3):(G.rows.includes(2)?2:G.rows[0]);
     else{row=pick(G.rows);if(row===G.lastRow&&G.rows.length>1) row=pick(G.rows);}
     G.lastRow=row;
     if(i>0) delay+=big?rand(.25,.8):rand(.9,2.3);
-    G.spawnQ.push({k,row,at:delay});
-    const d=GERMS[k];hp+=(d.hp+(d.armor||0)+(d.shield||0))*(G.easy?.75:1);
+    return {k,row,at:delay};
   });
+  for(const q of Q){G.spawnQ.push(q);const d=GERMS[q.k];hp+=(d.hp+(d.armor||0)+(d.shield||0))*(q.hpX||1)*(G.easy?.75:1);}
   G.waveHp=hp;G.sinceWave=0;G.nextWaveT=G.feast?(big?27:19):big?36:28;
 }
 function spawnEnemy(type,row,x){
@@ -5935,7 +5984,7 @@ function update(dt){
     if(G.waveIdx>=0&&G.sinceWave>12&&G.spawnQ.length===0){let left=0;for(const e of G.enemies) left+=e.hp+e.armor+e.shield;if(left<G.waveHp*.3) G.nextWaveT=Math.min(G.nextWaveT,2.5);}
     if(G.nextWaveT<=0) startWave();
   }
-  for(const q of G.spawnQ){q.at-=dt;if(q.at<=0){spawnEnemy(q.k,q.row);q.done=1;if(BOSS[q.k]){G.banner={text:q.k==='quantum'?'量子电脑启动！':q.k==='mecha'?'霉奇机甲出动！':q.k==='meiqi'?'霉奇博士驾到！':G.L.boss==='both'?'双王驾到！':q.k==='queen'?'霉菌皇后驾到！':'霉菌大王驾到！',sub:q.k==='quantum'?'趴食精要被量子加强啦，烫的能破解！':q.k==='mecha'?'小心跺脚和火箭拳！':q.k==='meiqi'?'看到红色准星就要小心！':'',t:0,dur:2.6};Snd.play('roar');}}}
+  for(const q of G.spawnQ){q.at-=dt;if(q.at<=0){const e0=spawnEnemy(q.k,q.row);if(q.hpX){e0.hp*=q.hpX;e0.maxHp*=q.hpX;e0.armor*=q.hpX;e0.maxArmor*=q.hpX;e0.shield*=q.hpX;e0.maxShield*=q.hpX;}if(q.elite){e0.elite=1;if(e0.type!=='cocos'){e0.swell=1.18;e0.R*=1.15;}}q.done=1;if(BOSS[q.k]){G.banner={text:q.k==='quantum'?'量子电脑启动！':q.k==='mecha'?'霉奇机甲出动！':q.k==='meiqi'?'霉奇博士驾到！':G.L.boss==='both'?'双王驾到！':q.k==='queen'?'霉菌皇后驾到！':'霉菌大王驾到！',sub:q.k==='quantum'?'趴食精要被量子加强啦，烫的能破解！':q.k==='mecha'?'小心跺脚和火箭拳！':q.k==='meiqi'?'看到红色准星就要小心！':'',t:0,dur:2.6};Snd.play('roar');}}}
   G.spawnQ=G.spawnQ.filter(q=>!q.done);
   if(G.banner){G.banner.t+=dt;if(G.banner.snd&&G.banner.t>=0){Snd.play(G.banner.snd);G.banner.snd=null;}if(G.banner.t>G.banner.dur) G.banner=null;}
   // sky popcorn
@@ -6644,6 +6693,7 @@ function drawEnemy(c,e,t){
   else if(e.swell>1){c.save();c.scale(e.swell,e.swell);drawGerm(c,e.type,tt,e);c.restore();}else drawGerm(c,e.type,tt,e);
   if(WK==='taco'||WK==='press') c.restore();
   if(e.marks&&e.marks.length&&WK!=='taco') drawMarks(c,e,t);
+  if(e.elite){c.font='22px '+CNF;otext(c,'★',0,-e.R*2.5*(e.swell||1)+Math.sin(t*3+e.seed)*2,'#ffd23a',INK,5);}
   if(e.starT>0) drawStars(c,e,t);
   if(e.qSup>0){c.font='bold 11px '+NUMF;c.textAlign='center';otext(c,'|0⟩+|1⟩',0,-e.R*2-14,'#bfefff',INK,3);}
   if(e.qTun>0){const R=e.R;c.save();c.translate(0,(e.jumpH||0)+fly);c.setLineDash([5,4]);c.lineDashOffset=-t*24;c.strokeStyle='#7ff0ff';c.lineWidth=2.4;ell(c,0,-2,R*1.35,R*.42);c.stroke();c.setLineDash([]);
@@ -7062,7 +7112,7 @@ function drawHUD(c,t){
   else if(G.tbox){const prog=clamp(1-G.tbox.length/G.tboxN,0,1);rrect(c,px+2,py+2,Math.max(12,(pw-4)*prog),12,6);c.fillStyle='#ff9ab8';c.fill();
     c.save();c.translate(px+2+(pw-4)*prog,py+12);c.scale(.36,.36);drawGift(c,t,'n',0);c.restore();}
   else{const tot=G.totalWaves;const prog=clamp((G.waveIdx+1)/tot,0,1);rrect(c,px+2,py+2,Math.max(12,(pw-4)*prog),12,6);c.fillStyle='#8fd14f';c.fill();
-    for(let w=0;w<tot;w++){if(!((w+1)%5===0||w===tot-1)) continue;const fx=px+2+(pw-4)*((w+1)/tot)-6;c.fillStyle='#e8432f';c.fillRect(fx,py-8,8,6);c.fillStyle=INK;c.fillRect(fx-1,py-8,2,12);}
+    for(let w=0;w<tot;w++){if(!(((w+1)%5===0&&w<tot-2)||w===tot-1)) continue;const fx=px+2+(pw-4)*((w+1)/tot)-6;c.fillStyle='#e8432f';c.fillRect(fx,py-8,8,6);c.fillStyle=INK;c.fillRect(fx-1,py-8,2,12);}
     c.save();c.translate(px+2+(pw-4)*prog,py+8);c.scale(.32,.32);drawGerm(c,'germ',t,null);c.restore();}
   // tooltip
   const hc=hudCardAt(mouse.x,mouse.y);

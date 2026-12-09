@@ -509,7 +509,7 @@ const FOODS={
   charsiu:{name:'叉烧包',cost:100,cd:20,hp:600,block:1,dmg:320,stat:'粤式 · 被吃掉时爆汁 320 · 掉爆米花',desc:'蜜汁叉烧馅满满。趴食精把它吃掉的一瞬间，滚烫的汤汁会炸开，还会掉出 50 爆米花。'},
   duck:{name:'北京烤鸭',cost:150,cd:7.5,hp:300,block:1,rate:3,dmg:20,stat:'京味 · 薄饼卷住趴食精 定身 1.8 秒 · 贴脸就掰下鸭腿砸 60',desc:'甩出一张薄饼，把趴食精竖着卷成一个鸭肉卷，葱丝黄瓜条一起裹进去，只露个脑袋动弹不得。首领太大了卷不住。趴食精要是冲到跟前，它就掰下自己油亮亮的大鸭腿，抡圆了砸过去！'},
   friedchicken:{name:'韩式炸鸡',cost:175,cd:7.5,hp:300,block:1,rate:2.2,dmg:22,stat:'韩式 · 回旋鸡腿 去回各打一次',desc:'扔出的鸡腿像回旋镖一样会飞回来，一来一回打两次，路上的趴食精都跑不掉。射程 4 格半。'},
-  yatui:{name:'烤鸭腿',cost:150,cd:7.5,hp:800,block:1,rate:1.5,dmg:65,stat:'京味 · 近战 · 抡起大鸭腿砸前方 1 格半 65 · 击退',desc:'挂炉烤得油亮亮的大鸭腿，脚上还套着一圈小纸花。趴食精一靠近，它就抡起自己“嘭！”地砸下去，前面的被砸得往后退，上下两行贴着的也会被扫到。皮厚肉多，比北京烤鸭耐啃。北京烤鸭在远处卷人，烤鸭腿在近处抡人，一远一近刚好搭档。'},
+  yatui:{name:'烤鸭腿',cost:150,cd:7.5,hp:800,block:1,rate:1.5,dmg:65,stat:'京味 · 近战 · 单体 · 抡起大鸭腿砸贴到跟前的趴食精 65 · 击退并砸晕 0.75 秒',desc:'挂炉烤得油亮亮的大鸭腿，脚上还套着一圈小纸花。趴食精一靠近，它就抡起自己“嘭！”地砸下去，鸭腿够得着才砸，一次只砸一只，砸中的被拍扁、往后退，还会晕一下停在原地。皮厚肉多，比北京烤鸭耐啃。北京烤鸭在远处卷人，烤鸭腿在近处抡人，一远一近刚好搭档。'},
   buldak:{name:'火鸡面',cost:200,cd:7.5,hp:300,block:1,dmg:55,stat:'韩式 · 近距离喷火 每秒 55 · 不怕冻 · 每 3.5 秒甩出火辣面条捆住 1 只',desc:'辣到冒火！朝前方 2 格半喷出火焰，铁罐和饼干都挡不住。热乎乎的，冻冻菌冻不住它。'},
   hargow:{name:'水晶虾饺',cost:125,cd:15,hp:300,block:1,stat:'粤式 · 每 10 秒给周围伙伴 120 护盾',desc:'晶莹剔透的蒸饺，会给周围 3×3 的伙伴（包括自己）套上一层水晶护盾，先替它们挨咬。'},
   bobo:{name:'钵钵鸡',cost:200,cd:7.5,hp:300,block:1,rate:3.2,dmg:60,stat:'川味 · 全场狙击最胖的趴食精',desc:'从红油钵里抽出一串，扔向全场血最厚的趴食精，不管它在哪一行。'},
@@ -1846,9 +1846,10 @@ FD.charsiu=(c,t,d)=>{
 };
 // 烤鸭腿：下面是骨头和一圈小纸花，上面是油亮亮的鸭腿肉；抡的时候整根绕着脚往前砸
 FD.yatui=(c,t,d)=>{const sw=d&&d.sw!=null?d.sw:-1;let r=0;
-  if(sw>=0) r=sw<.13?-.5*(sw/.13):sw<.2?-.5+1.75*((sw-.13)/.07):1.25*Math.max(0,1-(sw-.2)/.38);
-  if(sw>=.13&&sw<.45){c.save();c.globalAlpha=Math.max(0,1-(sw-.13)/.32);c.lineCap='round';c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=6;c.beginPath();c.arc(0,0,72,-Math.PI/2-.45,-Math.PI/2+Math.min(1.25,(sw-.13)/.07*1.25));c.stroke();
-    c.strokeStyle='rgba(255,220,150,.7)';c.lineWidth=3;c.beginPath();c.arc(0,0,60,-Math.PI/2-.3,-Math.PI/2+Math.min(1.2,(sw-.13)/.07*1.2));c.stroke();c.restore();}
+  const rT=d&&d.rT!=null?d.rT:1.25;
+  if(sw>=0) r=sw<.13?-.5*(sw/.13):sw<.2?-.5+(rT+.5)*Math.pow((sw-.13)/.07,1.6):sw<.3?rT+Math.sin((sw-.2)/.1*Math.PI)*.06:rT*Math.max(0,1-(sw-.3)/.28);   // 往后一抡 → 砸到它头上、顿一下 → 收回来
+  if(sw>=.13&&sw<.45){c.save();c.globalAlpha=Math.max(0,1-(sw-.13)/.32);c.lineCap='round';c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=6;c.beginPath();c.arc(0,0,72,-Math.PI/2-.45,-Math.PI/2+Math.min(rT,(sw-.13)/.07*rT));c.stroke();
+    c.strokeStyle='rgba(255,220,150,.7)';c.lineWidth=3;c.beginPath();c.arc(0,0,60,-Math.PI/2-.3,-Math.PI/2+Math.min(rT,(sw-.13)/.07*rT));c.stroke();c.restore();}
   c.save();c.rotate(r);
   rrect(c,-4.5,-30,9,28,4.5);c.fillStyle='#fbf6ea';c.fill();c.lineWidth=2;c.strokeStyle=INK;c.stroke();
   for(const q of[-1,1]){circ(c,q*5,-3,5);c.fillStyle='#fbf6ea';c.fill();c.stroke();}
@@ -1873,10 +1874,10 @@ FD.duck=(c,t,d)=>{
   else{c.fillStyle='#e8a060';ell(c,20,-16,6,4,.5);c.fill();}   // 鸭腿被掰下来的地方
   face(c,-5,-20,.85,{color:'#2b1a10',blink:d&&blinkOf(t,d.seed)&&swg<0,eyes:swg>.12&&swg<.32?'happy':'normal',mouth:a>.05||(swg>=0&&swg<.4)?'open':'smile'});
   c.restore();
-  if(swg>=0){const r=swg<.13?-.3-1.9*(swg/.13):swg<.2?-2.2+2.9*((swg-.13)/.07):.7-1.0*Math.min(1,(swg-.2)/.4);   // 往后一抡……再狠狠砸到前面
+  if(swg>=0){const rT=d.rT!=null?d.rT:.7,r=swg<.13?-.3-1.9*(swg/.13):swg<.2?-2.2+(rT+2.2)*Math.pow((swg-.13)/.07,1.6):swg<.3?rT+Math.sin((swg-.2)/.1*Math.PI)*.06:rT+(-.3-rT)*Math.min(1,(swg-.3)/.32);   // 往后一抡……再狠狠砸到前面
     c.save();c.translate(14,-30);
-    if(swg>=.13&&swg<.45){c.save();c.globalAlpha=Math.max(0,1-(swg-.13)/.32);c.lineCap='round';c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=6;c.beginPath();c.arc(0,0,58,-2.2,-2.2+Math.min(2.9,(swg-.13)/.07*2.9));c.stroke();
-      c.strokeStyle='rgba(255,220,150,.7)';c.lineWidth=3;c.beginPath();c.arc(0,0,44,-2.0,-2.0+Math.min(2.6,(swg-.13)/.07*2.6));c.stroke();c.restore();}
+    if(swg>=.13&&swg<.45){c.save();c.globalAlpha=Math.max(0,1-(swg-.13)/.32);c.lineCap='round';c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=6;c.beginPath();c.arc(0,0,58,-2.2,-2.2+Math.min(rT+2.2,(swg-.13)/.07*(rT+2.2)));c.stroke();
+      c.strokeStyle='rgba(255,220,150,.7)';c.lineWidth=3;c.beginPath();c.arc(0,0,44,-2.0,-2.0+Math.min(rT+2.0,(swg-.13)/.07*(rT+2.0)));c.stroke();c.restore();}
     c.rotate(r);c.scale(1.6,1.6);
     rrect(c,-2,-2.5,15,5,2.5);c.fillStyle='#fffaf0';c.fill();c.lineWidth=1.8;c.strokeStyle=INK;c.stroke();circ(c,-2,-3,2.8);c.fill();c.stroke();circ(c,-2,3,2.8);c.fill();c.stroke();   // 骨头当把手
     ell(c,24,0,13,9);c.fillStyle='#a8461a';c.fill();c.lineWidth=2;c.stroke();c.fillStyle='rgba(255,220,160,.55)';ell(c,21,-3.5,6,2.2,-.2);c.fill();   // 油亮亮的鸭腿肉
@@ -6058,29 +6059,48 @@ function updateDef(d,dt){
   if(d.art&&G.projs.length>n0&&FOODS[d.art].bit) for(let i=n0;i<G.projs.length;i++) G.projs[i].art=d.art;
   {const FA=d.art?FOODS[d.art]:f;for(let i=n0;i<G.projs.length;i++) if(!G.projs[i].src) G.projs[i].src=d.art||d.type;if(FA.bind&&G.projs.length>n0) for(let i=n0;i<G.projs.length;i++){const q=G.projs[i];if(q.bind==null){q.bind=FA.bind;q.bindC=FA.bindC||(FA.bit&&FA.bit.c)||null;}}}  // 面条类：打中就捆住
 }
+// 鸭腿瞄准：算出鸭腿要转多少度，肉的那一头才正好落在趴食精的头顶偏左（朝着鸭腿的那一面）
+function germHit(e){return {x:e.x-e.R*.5,y:rowY(e.row)-e.R*1.35};}
+function legAimV(d,e){const h=germHit(e),vx=h.x-d.x,vy=d.y-h.y,r=Math.hypot(vx,vy);   // 烤鸭腿：脚是支点，朝上立着，往前转
+  return {ok:r>=34&&r<=80&&vx>-6,a:Math.max(.2,Math.min(1.5,Math.atan2(vx,vy))),r:Math.max(40,Math.min(76,r))};}
+function legAimH(d,e){const h=germHit(e),px=d.x+14,py=d.y-30,vx=h.x-px,vy=h.y-py,r=Math.hypot(vx,vy);   // 北京烤鸭：骨头是把手，鸭腿朝右伸
+  return {ok:r>=20&&r<=58&&vx>-4,a:Math.max(-.9,Math.min(1.3,Math.atan2(vy,vx))),r:Math.max(24,Math.min(54,r))};}
+// 砸中的那一下：只伤落点附近真的被砸到的趴食精，被砸的会被压扁一下、冒星星
+function legImpact(d,dm,kb,ox,oy,txt){const X=d.x+ox,Y=d.y+oy;let hit=0,best=null,bd=1e9;
+  for(const e of G.enemies){if(!inPlay(e)||e.row!==d.row||e.state==='jump'||e.air||e.bubble) continue;   // 单体攻击：只砸落点下面最近的那一只
+    if(Math.abs(e.x-X)>e.R+16||Y<rowY(e.row)-e.R*2.4-10) continue;
+    const dd=Math.abs(e.x-e.R*.5-X)-(e===d.tgt?8:0);if(dd<bd){bd=dd;best=e;}}
+  if(best){const e=best;hit=1;hurtEnemy(e,dm,{bypassShield:true});if(!e.dead){knock(e,kb);e.bonkT=BOSS[e.type]?.3:.5;   // 砸中就晕一下、原地停住，不会马上接着往前走
+    if(BOSS[e.type]) e.slowT=Math.max(e.slowT,1.2);else if(!(e.stunT>0)){e.stunT=.75;e.stunK='daze';e.starT=Math.max(e.starT||0,1.05);if(e.state==='eat'){e.state='walk';e.target=null;}}}}
+  if(hit){Snd.play('bonk');G.shake=Math.max(G.shake,2.5);burst(X,Y,11,['#c8642a','#f2c860','#ffffff'],150,4,300);addP({x:X,y:Y,shape:'ring',size:8,life:.35,color:'rgba(255,230,180,.9)'});
+    if(Math.random()<.4) addP({x:X,y:Y-40,vy:-36,g:0,life:.7,shape:'text',text:txt,size:16,color:'#ffe0b0'});}
+  else Snd.play('swing');
+  return hit;}
 // 北京烤鸭的肉搏：趴食精冲到跟前（自己这一格到前面一格多），就掰下鸭腿往后一抡、再狠狠砸下去，砸中的都往后飞一点
 function duckMelee(d,dt,f,b){
-  if(d.sw!=null){d.sw+=dt;if(d.sw>.62) d.sw=null;else return true;}
+  const ok=e=>inPlay(e)&&e.state!=='jump'&&!e.air&&!e.bubble&&e.row===d.row&&e.x>d.x-CW*.3&&legAimH(d,e).ok;
+  if(d.sw!=null){const s0=d.sw;d.sw+=dt;
+    if(d.sw<.2&&d.tgt&&!d.tgt.dead&&ok(d.tgt)){const A=legAimH(d,d.tgt);d.rT=A.a;d.rho=A.r;}
+    if(s0<.2&&d.sw>=.2&&!d.dead) legImpact(d,f.dmg*3*(d.gold?1.6:1),26,14+Math.cos(d.rT)*d.rho,-30+Math.sin(d.rT)*d.rho,pick(['看腿！','鸭腿伺候！','嘭！']));
+    if(d.sw>.62) d.sw=null;else return true;}
   d.mT=(d.mT||0)-dt*b;
-  const inR=e=>inPlay(e)&&e.state!=='jump'&&!e.air&&!e.bubble&&e.row===d.row&&e.x>d.x-CW*.3&&e.x<d.x+CW*1.25;
-  if(d.mT>0||!G.enemies.some(inR)) return false;
-  d.mT=1.6;d.sw=0;Snd.play('swing');
-  later(()=>{if(d.dead) return;let hit=0;const dm=f.dmg*3*(d.gold?1.6:1);for(const e of G.enemies){if(!inR(e)) continue;hit++;hurtEnemy(e,dm,{bypassShield:true});if(!e.dead) knock(e,26);}
-    if(hit){Snd.play('bonk');G.shake=Math.max(G.shake,3);burst(d.x+48,d.y-12,12,['#b5501f','#f2c860','#ffffff'],160,4,300);addP({x:d.x+48,y:d.y-6,shape:'ring',size:9,life:.35,color:'rgba(255,230,180,.9)'});
-      if(Math.random()<.5) addP({x:d.x+52,y:d.y-80,vy:-36,g:0,life:.75,shape:'text',text:pick(['看腿！','鸭腿伺候！','嘭！']),size:16,color:'#ffe0b0'});}},.19);
+  if(d.mT>0) return false;
+  const tg=G.enemies.filter(ok).sort((a,b)=>a.x-b.x)[0];if(!tg) return false;
+  const A=legAimH(d,tg);d.mT=1.6;d.sw=0;d.tgt=tg;d.rT=A.a;d.rho=A.r;Snd.play('swing');
   return true;}
 function updateDefB(d,dt,f,b){
   switch(d.type){
     case 'haiyan':d.timer-=dt*b;if(d.timer<=0){d.timer=rand(14.5,15.5);d.anim=.4;for(let i=0;i<2;i++) dropPopcorn(d.x+rand(-8,8),d.y-80,d.y-rand(0,14),25,true);for(let i=0;i<6;i++) addP({x:d.x+rand(-14,14),y:d.y-78,vx:rand(-70,70),vy:rand(-230,-150),g:560,life:.55,size:rand(.8,1.1),rot:rand(0,6),vr:rand(-8,8),shape:'corn'});Snd.play('pop');later(()=>Snd.play('pop'),.13);}break;
     case 'popcorn':d.timer-=dt*b;if(d.timer<=0){d.timer=rand(22,25);d.anim=.4;dropPopcorn(d.x+rand(-8,8),d.y-62,d.y-rand(0,14),25,true);for(let i=0;i<4;i++) addP({x:d.x+rand(-14,14),y:d.y-62,vx:rand(-70,70),vy:rand(-230,-150),g:560,life:.55,size:rand(.8,1.1),rot:rand(0,6),vr:rand(-8,8),shape:'corn'});Snd.play('pop');}break;
-    case 'yatui':{ // 烤鸭腿：近战，抡起来砸前面 1 格半（上下两行贴着的也扫到）
-      if(d.sw!=null){d.sw+=dt;if(d.sw>.6) d.sw=null;}
-      const inR=e=>inPlay(e)&&e.state!=='jump'&&!e.air&&!e.bubble&&((e.row===d.row&&e.x>d.x-CW*.4&&e.x<d.x+CW*1.55)||(Math.abs(e.row-d.row)===1&&e.x>d.x-CW*.3&&e.x<d.x+CW*1.0));
-      d.timer-=dt*b;if(d.timer<=0){if(G.enemies.some(inR)){d.timer=f.rate;d.sw=0;Snd.play('swing');
-          later(()=>{if(d.dead) return;let hit=0;const dm=f.dmg*(d.gold?1.6:1);for(const e of G.enemies){if(!inR(e)) continue;hit++;hurtEnemy(e,e.row===d.row?dm:dm*.6,{bypassShield:true});if(!e.dead) knock(e,e.row===d.row?22:12);}
-            if(hit){Snd.play('bonk');G.shake=Math.max(G.shake,2.5);burst(d.x+64,d.y-12,10,['#c8642a','#f2c860','#ffffff'],150,4,300);addP({x:d.x+64,y:d.y-6,shape:'ring',size:8,life:.35,color:'rgba(255,230,180,.9)'});
-              if(Math.random()<.35) addP({x:d.x+64,y:d.y-70,vy:-36,g:0,life:.7,shape:'text',text:'嘭！',size:16,color:'#ffe0b0'});}},.17);}
-        else d.timer=0;}
+    case 'yatui':{ // 烤鸭腿：近战，只砸腿够得着的那一只——鸭腿真的落在它脑袋上
+      const aim=e=>legAimV(d,e);
+      const ok=e=>inPlay(e)&&e.state!=='jump'&&!e.air&&!e.bubble&&e.row===d.row&&e.x>d.x-CW*.3&&aim(e).ok;
+      if(d.sw!=null){const s0=d.sw;d.sw+=dt;
+        if(d.sw<.2&&d.tgt&&!d.tgt.dead&&ok(d.tgt)) d.rT=aim(d.tgt).a;                 // 抡起来的时候一直盯着它
+        if(s0<.2&&d.sw>=.2&&!d.dead) legImpact(d,f.dmg*(d.gold?1.6:1),22,Math.sin(d.rT)*d.rho,-Math.cos(d.rT)*d.rho,'嘭！');
+        if(d.sw>.6) d.sw=null;}
+      d.timer-=dt*b;if(d.timer<=0){const tg=G.enemies.filter(ok).sort((a,b)=>a.x-b.x)[0];
+        if(tg&&d.sw==null){const A=aim(tg);d.timer=f.rate;d.sw=0;d.tgt=tg;d.rT=A.a;d.rho=A.r;Snd.play('swing');}else d.timer=0;}
       break;}
     case 'paomian':d.timer-=dt*b;if(d.timer<=0){const tg=nearestAhead(d.row,d.x);if(tg){d.timer=f.rate;d.anim=.35;lobK(d,tg,'nest',f.dmg,1.05);}else d.timer=0;}break; // 抛面投手
     case 'tanghulu':
@@ -6710,7 +6730,7 @@ function drawEnemy(c,e,t){
   else if(e.stunT>0&&e.stunK==='stink'){const R=e.R;c.save();c.translate(0,-R*1.9);for(let i=0;i<3;i++){const an=t*4+i*2.1;c.save();c.translate(Math.cos(an)*R*.7,Math.sin(an)*R*.22);c.rotate(an);c.strokeStyle='#8fb84a';c.lineWidth=2.4;c.lineCap='round';c.beginPath();for(let q=0;q<=10;q++){const a=q*.6,r=q*.7;c.lineTo(Math.cos(a)*r,Math.sin(a)*r);}c.stroke();c.restore();}
     c.font='700 '+Math.round(R*.55)+'px '+CNF;c.textAlign='center';c.fillStyle='#d6f0a8';c.fillText('臭',0,-R*.35+Math.sin(t*6)*2);c.restore();}
   else if(e.stunT>0&&(e.stunK==='taco'||e.stunK==='noodle')) drawWrapFront(c,e,t);
-  else if(e.stunT>0){const R=e.R;c.save();c.translate(0,-R-4);rrect(c,-R*1.08,-R*.38,R*2.16,R*.76,R*.3);c.fillStyle='rgba(246,231,196,.96)';c.fill();c.strokeStyle=INK;c.lineWidth=2;c.stroke();c.fillStyle='#6cb84a';c.fillRect(-R*.6,-R*.5,3,R*.35);c.fillRect(R*.3,-R*.55,3,R*.4);c.restore();}
+  else if(e.stunT>0&&e.stunK!=='daze'){const R=e.R;c.save();c.translate(0,-R-4);rrect(c,-R*1.08,-R*.38,R*2.16,R*.76,R*.3);c.fillStyle='rgba(246,231,196,.96)';c.fill();c.strokeStyle=INK;c.lineWidth=2;c.stroke();c.fillStyle='#6cb84a';c.fillRect(-R*.6,-R*.5,3,R*.35);c.fillRect(R*.3,-R*.55,3,R*.4);c.restore();}
   if(e.confT>0){const R=e.R;c.save();c.translate(0,-R*2.2-8);for(let i=0;i<3;i++){const an=t*3+i*TAU/3;c.save();c.translate(Math.cos(an)*R*.8,Math.sin(an)*5);c.scale(.55,.55);
     c.fillStyle='#ffd8f0';c.strokeStyle=INK;c.lineWidth=1.6;circ(c,0,-8,4);c.fill();c.stroke();rrect(c,-3.5,-4,7,8,2);c.fillStyle=['#a07ad8','#5fae4a','#e8432f'][i];c.fill();c.stroke();c.beginPath();c.moveTo(-2,4);c.lineTo(-3,10);c.moveTo(2,4);c.lineTo(3,10);c.stroke();c.restore();}c.restore();}
   if(e.sugarT>0){for(let i=0;i<3;i++){const a=t*2+i*2.1+e.seed;c.fillStyle=i%2?'#ffd0e4':'#ffffff';c.globalAlpha=.85;circ(c,Math.cos(a)*e.R*.7,-e.R+Math.sin(a*1.3)*e.R*.6,1.8);c.fill();}c.globalAlpha=1;}

@@ -261,7 +261,7 @@ button:focus-visible{outline:2px solid var(--rose2);outline-offset:3px}
 /* opening splash: the poster under moving water, light, glints, a shine across the title, drifting petals, then a ripple that opens onto the menu */
 (function(){
  const box=document.getElementById('sp'),cg=document.getElementById('spg'),cp=document.getElementById('spp');
- const MIN=2700,SD=2000,HD=1800;let t0=0,frozen=0,started=false,shown=false,loaded=document.readyState==='complete',exitAt=0,done=false,raf=0,gl=null,u={},tex=null,IW=1080,IH=2640;
+ const SG=.3,SD=2.2,FZ=4.6,HD=1800;let t0=0,frozen=0,started=false,shown=false,loaded=document.readyState==='complete',done=false,raf=0,gl=null,u={},tex=null,IW=1080,IH=2640;
  const dpr=Math.min(devicePixelRatio||1,2);let W=0,H=0;
  function size(){W=innerWidth;H=innerHeight;for(const c of[cg,cp]){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}if(gl)gl.viewport(0,0,cg.width,cg.height)}
  size();addEventListener('resize',size);
@@ -294,9 +294,9 @@ void main(){
  float ray=pow(.5+.5*sin(an*31.+sin(T*.7)*2.2),7.)*.55+pow(.5+.5*sin(an*12.-T*.45),9.)*.45;
  col+=vec3(1.,.96,.84)*ray*.11*smoothstep(1.35,.05,length(rp))*(1.-Q);
  float tm=smoothstep(.405,.425,uv.y)*smoothstep(.512,.492,uv.y)*smoothstep(.06,.12,uv.x)*smoothstep(.95,.88,uv.x);
- float sx=uv.x+(uv.y-.46)*.9-(-.25+(T-.55)*.85);
+ float sx=uv.x+(uv.y-.46)*.9-(-.25+(T-2.5)*1.25);
  float band=exp(-sx*sx*90.)+.35*exp(-sx*sx*12.);
- col+=vec3(1.,.93,.74)*band*tm*.55*step(.55,T)*(1.-E);
+ col+=vec3(1.,.93,.74)*band*tm*.6*step(2.5,T)+vec3(1.,.95,.82)*tm*.12*exp(-pow((T-3.1)*2.,2.));
  vec2 g=uv*vec2(24.,44.);vec2 id=floor(g),f=fract(g)-.5;float h=hs(id);
  if(h>.9){vec2 o=(vec2(fract(h*13.1),fract(h*7.7))-.5)*.5;vec2 p=(f-o)*vec2(1.,44./24.)*.5;
   float tw=pow(max(0.,sin(T*(1.6+h*2.6)+h*40.)),12.);
@@ -321,32 +321,32 @@ void main(){
  const cx=cp.getContext('2d'),R=Math.random,pet=[],spk=[];let burst=false;
  for(let i=0;i<16;i++)pet.push({x:R()*1.2-.1,y:-R()*.9-.05,s:.016+R()*.016,vy:.07+R()*.07,vx:.025+R()*.04,a:R()*6.3,va:(R()-.5)*3,ph:R()*6.3,hue:R()<.7?340+R()*15:45,l:R()<.7?86+R()*6:96});
  function draw(t,E){cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
-  const k=Math.max(W,H*.56),fade=1-Math.min(1,E/.9);
+  const k=Math.max(W,H*.56),fade=1-Math.min(1,Math.max(0,(t-2.3)/1.1));
   for(const p of pet){const y=(p.y+p.vy*t)*H,x=(p.x+p.vx*t+Math.sin(t*1.6+p.ph)*.025)*W,a=p.a+p.va*t,s=p.s*k,fl=Math.abs(Math.cos(t*2.2+p.ph));
    if(y<-40||y>H+40)continue;cx.save();cx.translate(x,y);cx.rotate(a);cx.scale(1,.35+.65*fl);cx.globalAlpha=.88*fade;
    const g=cx.createRadialGradient(-s*.2,-s*.1,s*.05,0,0,s);g.addColorStop(0,`hsla(${p.hue},100%,98%,1)`);g.addColorStop(.6,`hsla(${p.hue},90%,${p.l}%,.95)`);g.addColorStop(1,`hsla(${p.hue},80%,${p.l-8}%,.0)`);
    cx.fillStyle=g;cx.beginPath();cx.moveTo(0,-s);cx.bezierCurveTo(s*.9,-s*.6,s*.7,s*.7,0,s);cx.bezierCurveTo(-s*.7,s*.7,-s*.9,-s*.6,0,-s);cx.fill();cx.restore()}
-  if(t>1.15&&!burst){burst=true;const c=cover(),tx=c.x+IW*c.s*.5,ty=c.y+IH*c.s*.455,tw=IW*c.s*.7;
+  if(t>3.05&&!burst){burst=true;const c=cover(),tx=c.x+IW*c.s*.5,ty=c.y+IH*c.s*.455,tw=IW*c.s*.7;
    for(let i=0;i<34;i++){const an=R()*6.283,v=30+R()*120;spk.push({x:tx+(R()-.5)*tw,y:ty+(R()-.5)*IH*c.s*.05,vx:Math.cos(an)*v,vy:Math.sin(an)*v-30,s:3+R()*6,b:t,life:.7+R()*.7,h:R()<.5?48:330})}}
   for(const p of spk){const age=t-p.b;if(age>p.life)continue;const k2=age/p.life,x=p.x+p.vx*age,y=p.y+p.vy*age+40*age*age,s=p.s*(1-k2*.6);
-   cx.globalAlpha=(1-k2)*fade;cx.fillStyle=`hsl(${p.h},100%,92%)`;cx.beginPath();cx.moveTo(x,y-s*2);cx.lineTo(x+s*.3,y-s*.3);cx.lineTo(x+s*2,y);cx.lineTo(x+s*.3,y+s*.3);cx.lineTo(x,y+s*2);cx.lineTo(x-s*.3,y+s*.3);cx.lineTo(x-s*2,y);cx.lineTo(x-s*.3,y-s*.3);cx.closePath();cx.fill()}
+   cx.globalAlpha=1-k2;cx.fillStyle=`hsl(${p.h},100%,92%)`;cx.beginPath();cx.moveTo(x,y-s*2);cx.lineTo(x+s*.3,y-s*.3);cx.lineTo(x+s*2,y);cx.lineTo(x+s*.3,y+s*.3);cx.lineTo(x,y+s*2);cx.lineTo(x-s*.3,y+s*.3);cx.lineTo(x-s*2,y);cx.lineTo(x-s*.3,y-s*.3);cx.closePath();cx.fill()}
   cx.globalAlpha=1}
- /* ---- opening music: dawn chord, crystal arpeggio, sparkles on the title shine, a water-drop bloom as it opens ---- */
- window.SJH_spSnd=function(c,out){
-  const T0=c.currentTime,R=Math.random,sr=c.sampleRate;
+ /* ---- opening music, on the same clock as the picture: water drops with the surge, sparkles on the title, a chord on the freeze ---- */
+ window.SJH_spSnd=function(c,out,off=0){
+  const T0=c.currentTime-off,R=Math.random,sr=c.sampleRate;
   const ir=c.createBuffer(2,Math.floor(sr*3.2),sr);
   for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<d.length;i++){const x=i/sr;d[i]=(R()*2-1)*Math.exp(-x*2.1)*(x<.012?x/.012:1)}}
   const rv=c.createConvolver();rv.buffer=ir;const wet=c.createGain();wet.gain.value=.5;rv.connect(wet);wet.connect(out);
   const pan=(p,dst)=>{if(c.createStereoPanner){const s=c.createStereoPanner();s.pan.value=p;s.connect(dst);return s}return dst};
   // bell-like crystal note
   function cel(f,at,{vol=.04,dec=1.4,p=0,w=.7,parts=[[1,1,1],[2,.32,.5],[3,.1,.3],[4.16,.05,.18]]}={}){
-   const t=T0+at,g0=c.createGain(),o0=pan(p,out);g0.gain.value=1;g0.connect(o0);
+   const t=T0+at;if(t<c.currentTime-.02)return;const g0=c.createGain(),o0=pan(p,out);g0.gain.value=1;g0.connect(o0);
    const ws=c.createGain();ws.gain.value=w;g0.connect(ws);ws.connect(rv);
    for(const[m,a,dm]of parts){if(f*m>16000)continue;const o=c.createOscillator(),g=c.createGain();o.frequency.value=f*m;
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*a,t+.004);g.gain.exponentialRampToValueAtTime(1e-4,t+dec*dm);
     o.connect(g);g.connect(g0);o.start(t);o.stop(t+dec*dm+.05)}}
   let nz=null;function noise(){if(nz)return nz;nz=c.createBuffer(1,sr*2,sr);const d=nz.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=R()*2-1;return nz}
-  function swish(at,dur,f0,f1,vol,type='bandpass',q=1.2,p=0){const t=T0+at,s=c.createBufferSource();s.buffer=noise();s.loop=true;
+  function swish(at,dur,f0,f1,vol,type='bandpass',q=1.2,p=0){const t=T0+at;if(t<c.currentTime-.02)return;const s=c.createBufferSource();s.buffer=noise();s.loop=true;
    const fl=c.createBiquadFilter();fl.type=type;fl.Q.value=q;fl.frequency.setValueAtTime(f0,t);fl.frequency.exponentialRampToValueAtTime(f1,t+dur*.7);
    const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+dur*.4);g.gain.linearRampToValueAtTime(0,t+dur);
    s.connect(fl);fl.connect(g);const o=pan(p,out);g.connect(o);g.connect(rv);s.start(t);s.stop(t+dur+.05)}
@@ -356,38 +356,33 @@ void main(){
   pad.gain.setValueAtTime(0,T0);pad.gain.linearRampToValueAtTime(1,T0+.9);lp.connect(pad);pad.connect(out);const pw=c.createGain();pw.gain.value=.6;pad.connect(pw);pw.connect(rv);
   const pads=[];[146.83,220,329.63,369.99,554.37,659.26].forEach((f,i)=>{for(const[d,ty]of[[-5,'sine'],[5,'triangle']]){const o=c.createOscillator(),g=c.createGain();o.type=ty;o.frequency.value=f;o.detune.value=d;
    g.gain.value=(ty==='sine'?.016:.007)*(i>3?.7:1);o.connect(g);g.connect(pan((i%2?.35:-.35)*(d>0?1:-1),lp));o.start(T0);pads.push(o)}});
-  // 2. light on the water
+  function drop(at,f0,f1,vol){const t=T0+at;if(t<c.currentTime-.02)return;const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+.17);
+   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(1e-4,t+.34);o.connect(g);g.connect(out);g.connect(rv);o.start(t);o.stop(t+.4)}
+  // 2. the surge: light on the water, two drops for the two waves, a crystal arpeggio rising through it
   swish(0,2.4,1600,5600,.022,'bandpass',1.4,-.2);
-  // 3. crystal arpeggio rising with the petals
-  [587.33,739.99,880,1108.73,1318.51,1479.98,1760,2217.46].forEach((f,i)=>cel(f,.24+i*.1+i*i*.004,{vol:.05-i*.003,dec:1.6,p:-.6+i*.17}));
-  // 4. the gold shine sweeps the title: a shimmering sparkle and a high bell chord
-  swish(1.02,.55,5000,9500,.026,'highpass',.7,.1);
-  [1760,2349.32,2959.96].forEach((f,i)=>cel(f,1.15+i*.03,{vol:.03,dec:1.8,p:(i-1)*.4}));
+  drop(.3,620,230,.06);drop(.82,520,190,.045);swish(.3,1.6,500,2800,.022,'bandpass',1,0);
+  [587.33,739.99,880,1108.73,1318.51,1479.98,1760,2217.46].forEach((f,i)=>cel(f,.45+i*.11+i*i*.004,{vol:.05-i*.003,dec:1.6,p:-.6+i*.17}));
+  // 3. the gold shine sweeps the title: a shimmer, then a high bell chord and a fall of crystal sparkles as the gold dust bursts
+  swish(2.45,.6,5000,9500,.026,'highpass',.7,.1);
+  [1760,2349.32,2959.96].forEach((f,i)=>cel(f,3.05+i*.03,{vol:.03,dec:1.8,p:(i-1)*.4}));
   const hi=[2349.32,2637.02,2959.96,3520,3951.07,4698.64,5274.04];
-  for(let i=0;i<15;i++)cel(hi[Math.floor(R()*hi.length)],1.17+i*.034+R()*.02,{vol:.022*(1-i/15*.6),dec:.5+R()*.3,p:R()*1.6-.8,w:.9,parts:[[1,1,1],[2.7,.25,.4]]});
-  // 5. a soft answering phrase while the poster glows
-  [[1479.98,1.78],[1318.51,1.98],[1108.73,2.2]].forEach(([f,a],i)=>cel(f,a,{vol:.03-i*.004,dec:1.8,p:.3-i*.3}));
-  let gone=false,settled=false;
-  return{ripple(){if(gone)return;gone=true;const at=c.currentTime-T0;
-    // the water drop that opens the ripple
-    const o=c.createOscillator(),g=c.createGain(),t=T0+at;o.frequency.setValueAtTime(620,t);o.frequency.exponentialRampToValueAtTime(230,t+.16);
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.06,t+.008);g.gain.exponentialRampToValueAtTime(1e-4,t+.32);o.connect(g);g.connect(out);g.connect(rv);o.start(t);o.stop(t+.4);
-    swish(at,1.4,500,2800,.022,'bandpass',1,0);
-    {const o=c.createOscillator(),g=c.createGain(),t2=t+.5;o.frequency.setValueAtTime(520,t2);o.frequency.exponentialRampToValueAtTime(190,t2+.2);
-     g.gain.setValueAtTime(0,t2);g.gain.linearRampToValueAtTime(.045,t2+.01);g.gain.exponentialRampToValueAtTime(1e-4,t2+.4);o.connect(g);g.connect(out);g.connect(rv);o.start(t2);o.stop(t2+.45)}
-    pad.gain.cancelScheduledValues(t);pad.gain.setValueAtTime(pad.gain.value,t);pad.gain.linearRampToValueAtTime(0,t+3.6);pads.forEach(o=>o.stop(t+3.7))},
-   settle(){if(!gone||settled)return;settled=true;const at=c.currentTime-T0-.03;
-    // crystal bowl and the resolving chord that rings on into the menu
-    cel(293.66,at+.03,{vol:.05,dec:3,w:.8,parts:[[1,1,1],[2.76,.32,.55],[5.4,.12,.3],[8.9,.05,.18]]});
-    [587.33,880,1174.66,1479.98,1760].forEach((f,i)=>cel(f,at+.08+i*.07,{vol:.032-i*.003,dec:3,p:-.4+i*.2}));
-   },
+  for(let i=0;i<15;i++)cel(hi[Math.floor(R()*hi.length)],3.07+i*.034+R()*.02,{vol:.022*(1-i/15*.6),dec:.5+R()*.3,p:R()*1.6-.8,w:.9,parts:[[1,1,1],[2.7,.25,.4]]});
+  // 4. a soft answering phrase leading into the freeze
+  [[1479.98,3.75],[1318.51,3.95],[1108.73,4.17]].forEach(([f,a],i)=>cel(f,a,{vol:.03-i*.004,dec:1.8,p:.3-i*.3}));
+  let settled=false;
+  return{
+   settle(){if(settled)return;settled=true;const at=c.currentTime-T0,t=c.currentTime;
+    // the freeze: crystal bowl and the resolving chord that rings on into the menu
+    cel(293.66,at,{vol:.05,dec:3,w:.8,parts:[[1,1,1],[2.76,.32,.55],[5.4,.12,.3],[8.9,.05,.18]]});
+    [587.33,880,1174.66,1479.98,1760].forEach((f,i)=>cel(f,at+.05+i*.07,{vol:.032-i*.003,dec:3,p:-.4+i*.2}));
+    pad.gain.cancelScheduledValues(t);pad.gain.setValueAtTime(pad.gain.value,t);pad.gain.linearRampToValueAtTime(0,t+3.2);pads.forEach(o=>o.stop(t+3.3))},
    stop(){pad.gain.cancelScheduledValues(c.currentTime);pad.gain.value=0;pads.forEach(o=>{try{o.stop()}catch(e){}})}};
  };
  let sc=null,snd=null,sndGo=null;
  try{(function(){let on=true;try{on=localStorage.getItem('sjh.snd')!=='false'}catch(e){}if(!on)return;
   try{const C=window.AudioContext||window.webkitAudioContext;sc=new C()}catch(e){return}
   const m=sc.createGain();m.gain.value=2;m.connect(sc.destination);
-  const go=()=>{if(snd||done||!started||sc.state!=='running')return;snd=SJH_spSnd(sc,m);if(exitAt)snd.ripple();if(frozen)snd.settle()};
+  const go=()=>{if(snd||done||!started||sc.state!=='running')return;snd=SJH_spSnd(sc,m,((frozen||performance.now())-t0)/1000);if(frozen)snd.settle()};
   sndGo=()=>{if(sc.state==='running')go();else sc.resume().then(go).catch(()=>{})};
   if(sc.state!=='running'){sc.resume().then(go).catch(()=>{});
    // browsers keep sound off until the first touch: a tap on the splash starts it
@@ -399,11 +394,9 @@ void main(){
  function ready(){if(shown)return;shown=true;let nat=false;try{if(window.SJHNative){SJHNative.ready();nat=true}}catch(e){}setTimeout(start,nat?320:0)}
  setTimeout(()=>{ready();start()},4000);
  function frame(n){if(done)return;raf=requestAnimationFrame(frame);
-  if(started&&!exitAt&&loaded&&n-t0>MIN){exitAt=n;snd&&snd.ripple()}
-  // the surge spreads, then the picture settles and holds still for a beat before the menu comes up
-  const sx=exitAt?n-exitAt:0,E=exitAt?Math.min(1,sx/SD):0;
-  if(exitAt&&sx>=SD&&!frozen){frozen=n;snd&&snd.settle();setTimeout(()=>{window.SJH_intro&&SJH_intro();box.classList.add('out')},HD);setTimeout(finish,HD+1750)}
-  const t=started?((frozen||n)-t0)/1000:0,F=frozen?Math.exp(-(n-frozen)/260):0;
+  // the water surges and settles, the title lights up, then the picture holds still before the menu comes up
+  const t=started?((frozen||n)-t0)/1000:0,E=Math.min(1,Math.max(0,(t-SG)/SD)),F=frozen?Math.exp(-(n-frozen)/260):0;
+  if(started&&!frozen&&t>=FZ&&loaded){frozen=n;snd&&snd.settle();setTimeout(()=>{window.SJH_intro&&SJH_intro();box.classList.add('out')},HD);setTimeout(finish,HD+1750)}
   if(gl&&tex){if(cg.style.opacity!=='1')cg.style.opacity=1;gl.uniform2f(u.R,cg.width,cg.height);gl.uniform2f(u.S,IW,IH);gl.uniform1f(u.T,t);gl.uniform1f(u.E,E);gl.uniform1f(u.F,F);gl.drawArrays(gl.TRIANGLES,0,3)}
   if(!shown&&((gl&&tex)||(!gl&&img.complete&&img.naturalWidth)))ready();
   if(started)draw(t,E)}

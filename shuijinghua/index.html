@@ -263,13 +263,13 @@ button:focus-visible{outline:2px solid var(--rose2);outline-offset:3px}
 </style>
 </head>
 <body>
-<div id="sp"><canvas id="spg"></canvas><canvas id="spp"></canvas><button id="spMu" aria-label="静音" aria-pressed="false"><svg viewBox="0 0 48 48"><defs><linearGradient id="spGd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4cf"/><stop offset=".45" stop-color="#f3d27c"/><stop offset="1" stop-color="#c9952f"/></linearGradient></defs><circle cx="24" cy="24" r="21" fill="none" stroke="url(#spGd)" stroke-width="2.4"/><g fill="url(#spGd)"><ellipse cx="17.4" cy="32" rx="4.7" ry="3.6" transform="rotate(-22 17.4 32)"/><ellipse cx="30.4" cy="29" rx="4.7" ry="3.6" transform="rotate(-22 30.4 29)"/><rect x="20.3" y="15.6" width="2.5" height="16.4" rx="1"/><rect x="33.3" y="12.6" width="2.5" height="16.4" rx="1"/><path d="M20.3 15.4L35.8 11.8V16.4L20.3 20z"/></g><path id="spMx" d="M13.5 13.5l21 21" stroke="url(#spGd)" stroke-width="2.8" stroke-linecap="round" style="display:none"/></svg></button></div>
+<div id="sp"><canvas id="spg"></canvas><canvas id="spp"></canvas><button id="spMu" aria-label="静音" aria-pressed="false"><svg viewBox="0 0 48 48"><defs><linearGradient id="spGd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset=".5" stop-color="#f7e6b8"/><stop offset="1" stop-color="#e2c486"/></linearGradient></defs><circle cx="24" cy="24" r="21.6" fill="none" stroke="url(#spGd)" stroke-width="1.2"/><g fill="url(#spGd)"><ellipse cx="20.6" cy="31.6" rx="4" ry="2.85" transform="rotate(-24 20.6 31.6)"/><rect x="23.55" y="12.4" width="1.15" height="19.2" rx=".55"/><path d="M23.6 12.4h1.1c.45 2.6 2.4 3.8 4.3 5.2c2.1 1.55 3.3 3.65 2.45 6.85c-.1.35-.55.3-.5-.05c.35-2.55-.75-4.15-2.6-5.4c-1.65-1.1-3.35-2.1-4.75-3.6z"/></g><path id="spMx" d="M14.5 14.5l19 19" stroke="url(#spGd)" stroke-width="1.3" stroke-linecap="round" style="display:none"/></svg></button></div>
 <style>
 #sp{position:fixed;inset:0;z-index:999999;background:#7fd8e6 url(splash.webp) center/cover no-repeat;transition:opacity 1.6s ease}
 #sp canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #sp.out{opacity:0;pointer-events:none}
-#spMu{position:absolute;z-index:3;top:calc(env(safe-area-inset-top,0px) + 16px);right:16px;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:radial-gradient(circle at 50% 40%,rgba(10,70,86,.38),rgba(6,46,60,.5));box-shadow:0 0 14px rgba(255,214,120,.45),0 3px 10px rgba(0,40,55,.35);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;animation:spMuIn .6s .4s ease forwards;-webkit-tap-highlight-color:transparent;cursor:pointer}
-#spMu svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 3px rgba(255,220,140,.6))}
+#spMu{position:absolute;z-index:3;top:calc(env(safe-area-inset-top,0px) + 16px);right:16px;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:radial-gradient(circle at 50% 40%,rgba(10,70,86,.22),rgba(6,46,60,.36));box-shadow:0 0 10px rgba(255,236,190,.3),0 2px 8px rgba(0,40,55,.25);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;animation:spMuIn .6s .4s ease forwards;-webkit-tap-highlight-color:transparent;cursor:pointer}
+#spMu svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 2px rgba(255,240,200,.55))}
 #spMu[aria-pressed=true]{box-shadow:0 0 6px rgba(255,214,120,.25),0 3px 10px rgba(0,40,55,.35)}
 #spMu[aria-pressed=true] svg{opacity:.75}
 #spMu:active{transform:scale(.92)}
@@ -1232,7 +1232,11 @@ document.addEventListener('contextmenu',e=>e.preventDefault());
 $('#bGo').onclick=()=>{AU.init();const lv=Math.min(store.get('cur',1),unlocked);
  if(inGame()){closeOv();enterPlay()}
  else if(G&&G.state==='play'&&!G.hist.length&&G.lv===lv){closeOv();enterPlay();toast(`第 ${G.lv} 关 · ${G.cf.kinds} 种水晶花 · ${G.N} 块`)}
- else start(lv)};
+ else startSoon(lv)};
+// a big level takes a moment to build on a phone: answer the tap at once (menu closes, a note shows), then build it on the next frame
+let soon=false;
+function startSoon(lv){if(soon)return;soon=true;closeOv();if(ATLAS.ok)$('#ld').classList.add('on');
+ requestAnimationFrame(()=>setTimeout(()=>{try{start(lv)}finally{soon=false;if(ATLAS.ok)$('#ld').classList.remove('on')}},20))}
 let lvPage=0;
 function drawLv(cur){const P=Math.ceil(MAXLV/100),ST=store.get('st',{});
  $('#lvPages').innerHTML=Array.from({length:P},(_,p)=>`<button data-p="${p}" class="${p===lvPage?'on':''}" ${p*100+1>unlocked?'data-lock="1"':''}>${p*100+1}–${Math.min(MAXLV,p*100+100)}</button>`).join('');
@@ -1242,11 +1246,11 @@ function drawLv(cur){const P=Math.ceil(MAXLV/100),ST=store.get('st',{});
  const cb=$('#lvGrid .cur');if(cb)requestAnimationFrame(()=>cb.scrollIntoView({block:'center'}))}
 $('#lvPages').onclick=e=>{const b=e.target.closest('button');if(b){lvPage=+b.dataset.p;drawLv(G?G.lv:store.get('cur',1));$('#lvGrid').scrollIntoView({block:'start'})}};
 $('#bLv').onclick=()=>showOv('pLv');$('#bLvBack').onclick=()=>showOv('pHome');
-$('#lvGrid').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){AU.init();start(+b.dataset.l)}};
-$('#bNext').onclick=()=>start(G.lv>=MAXLV?1:G.lv+1);$('#bWinHome').onclick=()=>showOv('pHome');
-$('#bRevive').onclick=undo;$('#bRetry').onclick=()=>start(G.lv);$('#bFailHome').onclick=()=>showOv('pHome');
+$('#lvGrid').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){AU.init();b.classList.add('cur');startSoon(+b.dataset.l)}};
+$('#bNext').onclick=()=>startSoon(G.lv>=MAXLV?1:G.lv+1);$('#bWinHome').onclick=()=>showOv('pHome');
+$('#bRevive').onclick=undo;$('#bRetry').onclick=()=>startSoon(G.lv);$('#bFailHome').onclick=()=>showOv('pHome');
 $('#bHome').onclick=()=>showOv('pHome');
-$('#bUndo').onclick=undo;$('#bHint').onclick=hint;$('#bShuf').onclick=shuffleBoard;$('#bSlot').onclick=addSlot;$('#bFSlot').onclick=addSlot;$('#bRe').onclick=()=>{if(G)start(G.lv)};
+$('#bUndo').onclick=undo;$('#bHint').onclick=hint;$('#bShuf').onclick=shuffleBoard;$('#bSlot').onclick=addSlot;$('#bFSlot').onclick=addSlot;$('#bRe').onclick=()=>{if(G)startSoon(G.lv)};
 function sndIcon(){$('#sw1').style.display=AU.on?'':'none';$('#sw0').style.display=AU.on?'none':'';setUI()}
 $('#bSnd').onclick=()=>{AU.init();AU.set(!AU.on);sndIcon()};
 // settings: music and effect volume, vibration, mute everything

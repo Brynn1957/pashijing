@@ -1264,7 +1264,7 @@ testerFill();
 
 // ================= drawing helpers =================
 // ---------- 立体光影：用 circ / ell / rrect 画出来的圆、椭圆、圆角块，填色时自动加一层「左上亮、右下暗」的体积光，像软乎乎的小玩偶 ----------
-const SHP={c:null,x:0,y:0,r:0,k:1,rot:0};let SHADE=true;
+const SHP={c:null,x:0,y:0,r:0,k:1,rot:0};let SHADE=false;
 function shpSet(c,x,y,r,k,rot){SHP.c=c;SHP.x=x;SHP.y=y;SHP.r=r;SHP.k=k;SHP.rot=rot||0;}
 function rrect(c,x,y,w,h,r){r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();if(w>0) shpSet(c,x+w/2,y+h/2,w/2*1.12,h/w,0);}
 function rrP(p,x,y,w,h,r){p.moveTo(x+r,y);p.arcTo(x+w,y,x+w,y+h,r);p.arcTo(x+w,y+h,x,y+h,r);p.arcTo(x,y+h,x,y,r);p.arcTo(x,y,x+w,y,r);p.closePath();}

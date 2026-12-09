@@ -1303,15 +1303,22 @@ function steam(c,t,x,y,n){
 
 // ================= food art =================
 const FD={};
-// 一朵爆米花：几瓣胖胖的“花瓣”挤在一起（先描一圈粗边再填色，拼成一整朵），右下有点奶油色阴影，偶尔露出一点金黄的玉米壳
-function cornPuff(c,x,y,r,sd,car){
-  const L=[[0,0,1],[-.62,.22,.72],[.6,.28,.7],[-.18,-.6,.66],[.38,-.5,.6]],rot=sd*2.3;
-  const P=L.map(([px,py,k])=>{const cs=Math.cos(rot),sn=Math.sin(rot);return [x+(px*cs-py*sn)*r,y+(px*sn+py*cs)*r,k*r*.72];});
-  c.lineWidth=Math.min(2.4,Math.max(1.6,r*.24));c.strokeStyle=INK;for(const [px,py,pr] of P){circ(c,px,py,pr);c.stroke();}
-  for(const [px,py,pr] of P){circ(c,px,py,pr);c.fillStyle='#f6e4bd';c.fill();circ(c,px-pr*.16,py-pr*.2,pr*.84);c.fillStyle='#fffbef';c.fill();}
-  if(car){c.fillStyle='rgba(214,130,40,.78)';ell(c,x+r*.15,y-r*.42,r*.62,r*.3,-.25);c.fill();c.fillStyle='rgba(255,230,170,.9)';ell(c,x-r*.05,y-r*.5,r*.22,r*.09,-.25);c.fill();}
-  else{c.fillStyle='#e9a23b';ell(c,x+r*.3,y+r*.62,r*.24,r*.13,.35);c.fill();c.fillStyle='#f6c560';ell(c,x-r*.42,y+r*.5,r*.14,r*.08,-.4);c.fill();}
-  c.fillStyle='rgba(255,255,255,.95)';ell(c,P[3][0]-P[3][2]*.3,P[3][1]-P[3][2]*.3,P[3][2]*.3,P[3][2]*.18,-.6);c.fill();
+// 一朵爆米花：圆滚滚的小云朵——中间一个胖胖的圆，周围鼓出 5 个一样圆的小包（先描一圈边再填色，拼成一整朵）；
+// 奶油白，底下一点暖暖的影子，底部露出一小片金黄玉米壳；face=1 时画上豆豆眼、小嘴和腮红
+function cornPuff(c,x,y,r,sd,car,face){
+  const rot=sd*2.3+.3,P=[[x,y+r*.04,r*.62]];
+  for(let i=0;i<5;i++){const a=rot+i*TAU/5,k=i%2?.98:1.04;P.push([x+Math.cos(a)*r*.52,y+Math.sin(a)*r*.48,r*.43*k]);}
+  c.lineWidth=Math.min(2.2,Math.max(1.4,r*.2));c.strokeStyle=INK;c.lineJoin='round';for(const [px,py,pr] of P){circ(c,px,py,pr);c.stroke();}
+  c.fillStyle='#f8e2b0';for(const [px,py,pr] of P){circ(c,px,py,pr);c.fill();}
+  c.fillStyle='#fffaf0';for(const [px,py,pr] of P){circ(c,px-pr*.1,py-pr*.14,pr*.86);c.fill();}
+  c.fillStyle='#fffefa';circ(c,x-r*.12,y-r*.12,r*.42);c.fill();
+  if(car){c.fillStyle='rgba(214,130,40,.8)';ell(c,x+r*.1,y-r*.38,r*.58,r*.24,-.2);c.fill();c.fillStyle='rgba(255,232,175,.9)';ell(c,x-r*.1,y-r*.44,r*.2,r*.08,-.2);c.fill();}
+  else{c.fillStyle='#f0a93a';c.beginPath();c.moveTo(x-r*.34,y+r*.66);c.quadraticCurveTo(x,y+r*.98,x+r*.34,y+r*.66);c.quadraticCurveTo(x,y+r*.78,x-r*.34,y+r*.66);c.fill();}
+  c.fillStyle='rgba(255,255,255,.95)';ell(c,x-r*.5,y-r*.5,r*.17,r*.1,-.7);c.fill();circ(c,x-r*.27,y-r*.66,r*.05);c.fill();
+  if(face){const e=r*.11;c.fillStyle=INK;circ(c,x-r*.27,y+r*.02,e);c.fill();circ(c,x+r*.27,y+r*.02,e);c.fill();
+    c.fillStyle='#fff';circ(c,x-r*.3,y-r*.02,e*.38);c.fill();circ(c,x+r*.24,y-r*.02,e*.38);c.fill();
+    c.strokeStyle=INK;c.lineWidth=Math.max(1,r*.07);c.lineCap='round';c.beginPath();c.moveTo(x-r*.09,y+r*.18);c.quadraticCurveTo(x,y+r*.28,x+r*.09,y+r*.18);c.stroke();
+    c.fillStyle='rgba(255,140,160,.7)';ell(c,x-r*.47,y+r*.2,r*.13,r*.075);c.fill();ell(c,x+r*.47,y+r*.2,r*.13,r*.075);c.fill();}
 }
 FD.popcorn=(c,t,d)=>{ // 小桶爆米花：红白条纹小纸桶，爆米花堆得冒尖；攒满了一抖一抖，“嘭”一下蹦出一份
   const a=d?d.anim:0,ready=d&&d.timer<1.5,j=ready?Math.sin(t*28)*1.6:0,sd=d?d.seed:0;
@@ -3812,7 +3819,7 @@ function makeIcons(){
 function iconURL(kind,k){const key=kind+k;if(!ICON.url[key]) ICON.url[key]=ICON[kind][k].toDataURL();return ICON.url[key];}
 function drawKernel(c,x,y,s,t){ // 爆米花（我们世界里的钱）：一朵胖乎乎的奶白爆米花，带一点金黄的玉米壳，闪一闪
   c.save();c.translate(x,y);c.scale(s,s);c.rotate(Math.sin(t*2.2)*.12);
-  cornPuff(c,0,0,11.5,.35,false);
+  cornPuff(c,0,0,12.5,.35,false,1);
   const tw=(Math.sin(t*4.3)+1)/2,star=(sx,sy,r)=>{c.save();c.translate(sx,sy);c.fillStyle='#fffbe0';c.strokeStyle='rgba(230,160,40,.85)';c.lineWidth=.7;c.beginPath();c.moveTo(0,-r);c.quadraticCurveTo(0,0,r,0);c.quadraticCurveTo(0,0,0,r);c.quadraticCurveTo(0,0,-r,0);c.quadraticCurveTo(0,0,0,-r);c.fill();c.stroke();c.restore();};
   if(tw>.2) star(11,-8,2.3+tw*3.6);
   if(tw<.6) star(-9,-11,1.5+(1-tw)*2.2);
@@ -4072,6 +4079,31 @@ const Snd={ctx:null,sfx:save.sfx!==false,music:save.music!==false,musVol:save.mu
       case 'place':{ // 把美食放到格子上：落地那一下（时间对上落地动画），放在什么上面就是什么声音
         const R=Math.random,w=O.w||0,t0=t+.09,j=.95+R()*.1,sf=O.surf||'ground';
         const out=O.p?this.pan(this.sfxBus,O.p):this.sfxBus,brt=O.p?this.pan(this.brightBus,O.p):this.brightBus;
+        if(O.mat==='corn'){ // 爆米花纸桶：很轻的硬纸桶底「扑」一下 → 桶里的爆米花一晃「沙啦啦」好多颗轻轻的脆响 → 震出一两颗蹦起来又落下
+          const big=O.big?1:0;this.soft=false;
+          if(sf==='cloth'||sf==='leaf'){ // 软布 / 荷叶：几乎没有底声，只有纸桶压下去的「噗」和布面 / 叶面轻轻一蹭
+            this.tone(250*j,t0,.06,.08+.04*big,'sine',105*j,out,.002);this.nz(t0+.002,.035,.045+.02*big,'bandpass',1250*j,.9,600,.002,out);
+            this.rub(t0,.09+.03*big,.06+.03*big,(sf==='leaf'?3400:2700)*j,.9,brt,1+R()*.15,.01);
+          } else if(sf==='wood'||sf==='tray'){ // 木桌 / 托盘：空心纸桶磕在木头上，一声轻轻的「哒」，比碗碟薄、比瓷罐轻
+            this.tone(165*j,t0,.05,.07+.04*big,'sine',90,out,.002);this.wood(t0,(560-70*big)*j,.045+.02*big,.045,out);
+            this.nz(t0,.018,.045,'bandpass',2300*j,1.1,0,.001,brt);
+            if(sf==='tray'){this.nz(t0+.03,.16,.022+.01*big,'bandpass',820,1.1,400,.05,out);const bf=320+R()*220;this.tone(bf,t0+.07+R()*.05,.04,.016,'sine',bf*1.8,out,.003);}
+          } else if(sf==='stone'||sf==='tile'){ // 石板 / 瓷砖：纸桶底碰硬地面「嗒」，很短，不会像玻璃瓷器那样叮叮弹
+            this.tone(185,t0,.04,.06+.03*big,'sine',100,out,.002);
+            this.knock(t0,(sf==='stone'?880:1250)*j,.03+.01*big,.022,brt,[[1,1,1],[2.1,.3,.5]]);this.nz(t0,.01,.05,'bandpass',3200*j,1.2,0,.0006,brt);
+          } else { // 其它地面：软软一下
+            this.tone(200*j,t0,.07,.09+.04*big,'sine',80*j,out,.002);this.nz(t0,.03,.05,'bandpass',1500*j,.9,700,.002,out);}
+          this.nz(t0+.004,.04,.04+.02*big,'bandpass',1750*j,1.2,900,.002,out);                    // 硬纸桶被压一下的纸声「扑」
+          this.rub(t0+.02,.16+.08*big,.045+.03*big,4300*j,1.1,brt,1.2+R()*.2,.02);               // 满满一桶爆米花晃了一下「沙啦——」
+          const nc=7+(R()*4|0)+big*6;let ct=t0+.02+R()*.01;
+          for(let k=0;k<nc;k++){const v=(.022+R()*.028)*(1-k/nc*.55);this.nz(ct,.002+R()*.004,v,'bandpass',2600+R()*3200,1.6,0,.0004,brt);ct+=.008+R()*.022;} // 一颗颗轻轻的「咔哧」
+          const nh=1+(R()<.5+big*.3?1:0);
+          for(let k=0;k<nh;k++){const ht=t0+.05+k*.06+R()*.03,hf=780+R()*420;this.tone(hf,ht,.03,.028,'sine',hf*1.7,brt,.002); // 震出一颗「啵」
+            const lt=ht+.14+R()*.08;                                                                    // 掉回地上
+            if(sf==='cloth'||sf==='leaf') this.nz(lt,.02,.018,'bandpass',1800,1,0,.002,out);
+            else if(sf==='stone'||sf==='tile') this.nz(lt,.004,.035,'bandpass',4200,1.4,0,.0004,brt);
+            else this.nz(lt,.008,.03,'bandpass',2600,1.2,0,.0006,brt);}
+          break;}
         if(sf==='tray'||sf==='wood'){ // 红木托盘 / 木桌：「笃」一声实木闷响
           const f0=(330-70*w)*j;
           this.tone(sf==='wood'?140-30*w:120-25*w,t0,.08+.05*w,sf==='wood'?.17+.1*w:.14+.1*w,'sine',62,out,.002); // 压下去的那点重量
@@ -5662,7 +5694,7 @@ function update(dt){
 // 每个场景的地面是什么材质：布（野餐布、东北花布炕、云贵蜡染桌布、新疆花毯）、木头桌面、石板青砖、瓷砖大理石、荷塘里的荷叶
 const SURF={0:'cloth',20:'cloth',22:'cloth',24:'cloth',2:'wood',3:'wood',5:'wood',10:'wood',12:'wood',11:'stone',14:'stone',15:'stone',16:'stone',17:'stone',23:'stone',1:'tile',7:'tile',8:'tile',9:'tile',25:'tile',19:'leaf'};
 function placeSnd(k,r,col){const f=FOODS[k]||{},hp=Math.min(f.hp||300,4000);
-  return{surf:G.stream&&G.plates&&G.plates[r]&&G.plates[r][col]?'tray':SURF[G.theme]||'ground',w:clamp(Math.log(hp/300)/Math.log(4000/300),0,1),p:(col/(COLS-1)-.5)*.6};}
+  return{mat:k==='popcorn'||k==='haiyan'?'corn':null,big:k==='haiyan',surf:G.stream&&G.plates&&G.plates[r]&&G.plates[r][col]?'tray':SURF[G.theme]||'ground',w:clamp(Math.log(hp/300)/Math.log(4000/300),0,1),p:(col/(COLS-1)-.5)*.6};}
 function placeFx(r,col,cost){const x=cellX(col),y=rowY(r);
   addP({x,y:y+2,t:-.1,life:.5,shape:'shock',size:78,color:'rgba(255,255,255,.95)'});
   addP({x,y:y+2,t:-.1,life:.65,shape:'shock',size:50,color:'rgba(255,210,60,.9)'});

@@ -1085,7 +1085,7 @@ const rngOf=k=>k&&RNG[k]!=null&&RNG[k]<9?RNG[k]:null;
 let RLIM=1e9;   // 正在出手的伙伴能打到的最远处（enemyAhead / nearestAhead 会看它）
 for(const k in RNG){const f=FOODS[k];if(!f) continue;const r=rngOf(k);f.rng=r;if(r){f.stat=f.stat.replace(/穿透(整行|一整排)/,'一路穿透')+' · 射程 '+r+' 格';}else if(RNG[k]>=9) f.stat+=' · 射程整行';}
 // 面条捆人不是每次都成：越贵越强的面，捆住的几率越高（旁边被溅到的再打六折）
-const BINDP={buldak:.7,lamian:.5,banmian:.45,guoqiao:.4,paomian:.35,dandanmian:.35,suanlafen:.3,youpomian:.25,xiaoguo:.25,kaolengmian:.2,xiaomian:.2};
+const BINDP={buldak:.35,lamian:.5,banmian:.45,guoqiao:.4,paomian:.35,dandanmian:.35,suanlafen:.3,youpomian:.25,xiaoguo:.25,kaolengmian:.2,xiaomian:.2};
 for(const k in BINDP){const f=FOODS[k];if(f) f.stat=f.stat.replace(/ ?捆住/,' '+Math.round(BINDP[k]*100)+'% 几率捆住');}
 const newFoodAt=li=>FOOD_ORDER.find(k=>FOOD_UNLOCK[k]===li)||FEAST_ORDER.find(k=>FEAST_UNLOCK[k]===li)||null;
 NEWCH.forEach((C,ci)=>{const from=LEVELS.length;CHAPTERS.push({name:C.name,from});
@@ -7353,7 +7353,7 @@ function renderAlm(){
     b.innerHTML='<img alt="'+(kn?DEF[k].name:'未解锁')+'" src="'+iconURL(kind,k)+'">';b.onclick=()=>{almSel=k;renderAlm();};g.appendChild(b);}
   const d=$('almDetail'),kn=known(almSel),o=DEF[almSel];
   const fz=fe?FEAST.find(F=>F.menu.includes(almSel)):null;
-  d.innerHTML=kn?'<img alt="" src="'+iconURL(kind,almSel)+'"><div class="nm">'+o.name+'</div><div class="st">'+(fe?(FEAST_UNLOCK[almSel]<save.unlocked?'宴席菜 · '+fz.name+' · 主线可带 · 花费 '+o.cost+' 爆米花 · ':'宴席限定 · '+fz.name+' · '):almTab==='food'?'花费 '+o.cost+' 爆米花 · ':'')+o.stat+'</div><p>'+o.desc+'</p>'+(almTab!=='germ'&&o.yuan?'<p class="yuan">🏷️ 真实价格参考：'+o.yuanOf+' 约 ¥'+o.yuan+(o.pbal?' · 别看它便宜，威力太大，按本事加价到 '+o.cost+' 爆米花':' · 越贵的美食本事越大')+'</p>':'')+(almTab==='germ'?germRelHTML(almSel):foodTraitHTML(almSel))+(almTab==='germ'&&TALK[almSel]&&TALK[almSel].enter?'<p>💬 它常说：「'+TALK[almSel].enter.join('」「')+'」<br><span style="color:#3f8f22">🦠 细菌语原话：「'+gibber(almSel,'enter',5)+'」</span></p>':'')+(o.sci?'<p class="sci">🔬 <b>病原体小课堂</b><br>'+o.sci+'</p>':'')
+  d.innerHTML=kn?'<img alt="" src="'+iconURL(kind,almSel)+'"><div class="nm">'+o.name+'</div><div class="st">'+(fe?(FEAST_UNLOCK[almSel]<save.unlocked?'宴席菜 · '+fz.name+' · 主线可带 · 花费 '+o.cost+' 爆米花 · ':'宴席限定 · '+fz.name+' · '):almTab==='food'?'花费 '+o.cost+' 爆米花 · ':'')+o.stat+'</div><p>'+o.desc+'</p>'+(almTab!=='germ'&&o.yuan?'<p class="yuan">🏷️ 真实价格参考：'+o.yuanOf+' 约 ¥'+o.yuan+(o.pbal?' · 本事太大，按威力加价到 '+o.cost+' 爆米花':' · 越贵的美食本事越大')+'</p>':'')+(almTab==='germ'?germRelHTML(almSel):foodTraitHTML(almSel))+(almTab==='germ'&&TALK[almSel]&&TALK[almSel].enter?'<p>💬 它常说：「'+TALK[almSel].enter.join('」「')+'」<br><span style="color:#3f8f22">🦠 细菌语原话：「'+gibber(almSel,'enter',5)+'」</span></p>':'')+(o.sci?'<p class="sci">🔬 <b>病原体小课堂</b><br>'+o.sci+'</p>':'')
     :'<img alt="" style="filter:brightness(0) opacity(.3)" src="'+iconURL(kind,almSel)+'"><div class="nm">？？？</div><p>'+(fe?'品尝宴席「'+fz.name+'」，或者闯到主线第 '+(FEAST_UNLOCK[almSel]+1)+' 关，就能收进图鉴。':almTab==='food'&&typeof FOOD_UNLOCK[almSel]==='string'?'通关趣味关卡「甜品下午茶」就能解锁它。':'继续闯关就能解锁它。')+'</p>';
   if(almTab==='germ') d.innerHTML+='<p class="pdef">「趴食精」是英文 <b>Pathogen</b>（病原体，读作 /ˈpæθədʒən/）的音译——专门趴在食物上捣乱的小精怪。</p>';
 }

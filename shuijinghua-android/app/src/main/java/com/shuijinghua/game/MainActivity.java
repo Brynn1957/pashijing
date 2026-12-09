@@ -29,9 +29,35 @@ public class MainActivity extends Activity {
     private WebView web;
     private ImageView splash;
 
+    private FrameLayout root;
+
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        root = new FrameLayout(this);
+        root.setBackgroundColor(Color.rgb(0x5a, 0xb8, 0xbe));
+        if (state == null) {
+            splash = new ImageView(this);
+            splash.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            splash.setImageResource(R.drawable.splash_art);
+            root.addView(splash, new FrameLayout.LayoutParams(-1, -1));
+        }
+        setContentView(root);
+        immersive();
+        if (Build.VERSION.SDK_INT >= 31) {
+            // the system launch screen (plain colour, no icon) melts into the poster instead of cutting
+            getSplashScreen().setOnExitAnimationListener(v -> v.animate().alpha(0f).setDuration(350).withEndAction(v::remove).start());
+        }
+        if (state != null) {
+            makeWeb(state);
+        } else {
+            // put the poster on screen first, so the system launch screen ends as early as possible; build the (slow) WebView after that frame
+            android.view.Choreographer.getInstance().postFrameCallback(t -> root.post(() -> makeWeb(null)));
+        }
+    }
+
+    private void makeWeb(Bundle state) {
+        if (web != null || isFinishing() || isDestroyed()) return;
         web = new WebView(this);
         web.setBackgroundColor(Color.TRANSPARENT); // let the splash art show until the page paints
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
@@ -80,16 +106,7 @@ public class MainActivity extends Activity {
             @android.webkit.JavascriptInterface
             public void ready() { runOnUiThread(MainActivity.this::liftSplash); }
         }, "SJHNative");
-        FrameLayout root = new FrameLayout(this);
-        root.addView(web, new FrameLayout.LayoutParams(-1, -1));
-        if (state == null) {
-            splash = new ImageView(this);
-            splash.setScaleType(ImageView.ScaleType.CENTER_CROP);
-            splash.setImageResource(R.drawable.splash_art);
-            root.addView(splash, new FrameLayout.LayoutParams(-1, -1));
-        }
-        setContentView(root);
-        immersive();
+        root.addView(web, 0, new FrameLayout.LayoutParams(-1, -1));
         if (state != null) web.restoreState(state);
         if (web.getUrl() == null) web.loadUrl(START);
     }
@@ -139,6 +156,7 @@ public class MainActivity extends Activity {
     @SuppressWarnings("deprecation")
     @Override
     public void onBackPressed() {
+        if (web == null) return;
         web.evaluateJavascript("window.SJH_back?String(SJH_back()):'false'", r -> {
             if (!"\"true\"".equals(r)) moveTaskToBack(true);
         });
@@ -146,27 +164,31 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onPause() {
-        web.evaluateJavascript("window.SJH_pause&&SJH_pause(true)", null);
-        web.onPause();
+        if (web != null) {
+            web.evaluateJavascript("window.SJH_pause&&SJH_pause(true)", null);
+            web.onPause();
+        }
         super.onPause();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        web.onResume();
-        web.evaluateJavascript("window.SJH_pause&&SJH_pause(false)", null);
+        if (web != null) {
+            web.onResume();
+            web.evaluateJavascript("window.SJH_pause&&SJH_pause(false)", null);
+        }
     }
 
     @Override
     protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
-        web.saveState(out);
+        if (web != null) web.saveState(out);
     }
 
     @Override
     protected void onDestroy() {
-        web.destroy();
+        if (web != null) web.destroy();
         super.onDestroy();
     }
 }

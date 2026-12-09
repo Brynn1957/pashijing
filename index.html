@@ -570,13 +570,13 @@ feastFood('samgyeop','hotpot','烤五花肉','韩式 · 周围 3×3 每秒 26 ·
 feastFood('ssam','duck','生菜包肉','韩式 · 包住趴食精 定身 1.8 秒','一片大生菜叶甩出去，把趴食精连肉带酱包成一团。',{s:'leaf',c:['#6cc04a','#b8ec8a']});
 feastFood('doenjang','suancai','大酱汤','韩式 · 酱汤水坑 减速 + 每秒 18','咕嘟咕嘟的大酱汤泼出去，地上留下一滩热汤，踩进去又慢又烫。',{s:'blob',in:'tofu',c:['#a8682a','#e8c07a']});
 feastFood('bananamilk','dango','香蕉牛奶','韩式 · 周围 8 格每秒回血 20','圆滚滚的香蕉牛奶，咕噜咕噜，周围的伙伴喝了慢慢回血。');
-feastFood('maodu','ketchup','毛肚','川味 · 七上八下 · 一片毛肚连弹 3 只','七上八下涮出来的毛肚又脆又弹！甩出去“啪”地拍在趴食精脸上，再弹到旁边的趴食精身上，一片能连拍三只（上下两行也能弹到）。',null,{own:1,rate:1.7,dmg:26});
-feastFood('yachang','duck','鸭肠','川味 · 甩出长鸭肠 · 一串缠住 3 只','又长又韧的鸭肠一甩老远，把前方 3 格内最多 3 只趴食精一串缠起来，2.5 秒动弹不得，还被勒得每秒掉 18 血。',null,{own:1,rate:5.5,dmg:18});
+feastFood('maodu','ketchup','毛肚','川味 · 七上八下 · 一片毛肚连弹 3 只','七上八下涮出来的毛肚又脆又弹！甩出去“啪”地拍在趴食精脸上，再弹到旁边的趴食精身上，一片能连拍三只（上下两行也能弹到）。',null,{own:1,rate:1.7,dmg:26,hp:220});
+feastFood('yachang','duck','鸭肠','川味 · 甩出鸭肠 · 缠住前方 2 格内 2 只','又长又韧的鸭肠甩出去，把前方 2 格内最多 2 只趴食精缠起来，1.5 秒动弹不得，还被勒得每秒掉 18 血。刚挣脱的趴食精滑溜溜的，一小会儿内缠不住。皮薄，容易被啃断。',null,{own:1,rate:7,dmg:18,hp:220});
 feastFood('huanghou','mochi','黄喉','川味 · 脆弹蹦床 · 踩上去被弹回 2 格','黄喉又脆又有弹性！它不挡路，趴食精一脚踩上去——“嘣”地被弹回两格，还被脆得掉 30 血。最多连弹 6 次，弹软了要歇一会儿才能回弹。',null,{own:1,block:0,hp:300,dmg:30});
-feastFood('yangrou','tanghulu','羊肉卷','川味 · 越涮越嫩 · 连打同一只越打越疼','薄薄的羊肉卷一卷接一卷甩出去。盯着同一只趴食精打，每打一下多 10 点伤害（最多 +50）；换了目标就重新涮。',null,{own:1,rate:1.1,dmg:18});
+feastFood('yangrou','tanghulu','羊肉卷','川味 · 越涮越嫩 · 连打同一只越打越疼','薄薄的羊肉卷一卷接一卷甩出去。盯着同一只趴食精打，每打一下多 10 点伤害（最多 +50）；换了目标就重新涮。',null,{own:1,rate:1.1,dmg:18,hp:240});
 feastFood('yaxue','mochi','鸭血','川味 · 墙 900 · 被咬碎会裂成小块继续挡','嫩滑的鸭血块。被咬碎时“啵”地裂成小一号的鸭血，还能再挡两次（450、250 耐久），每次裂开都把啃它的趴食精滑开。',null,{own:1,hp:900});
-feastFood('junpan','takoyaki','菌菇拼盘','川味 · 四菇轮流出手 · 第 5 下四菇合体','金针菇、香菇、白玉菇、蟹味菇轮流上阵：金针菇一把扎穿整排，香菇抛过去溅一圈，白玉菇冻得趴食精慢吞吞，蟹味菇“咔”地夹住趴食精。四种都出过手，就来一发「四菇合体」，三行一起扫！',null,{own:1,rate:1.3,dmg:20});
-feastFood('yuanyang','hotpot','鸳鸯锅','川味 · 红汤烫人 / 清汤回血 · 每 5 秒换边','一锅两味！红汤那边翻滚时，周围 3×3 的趴食精每秒被烫 26；转到清汤那边，周围伙伴每秒回 25 血，冻住、没力气、头晕的伙伴也会被清汤暖醒。',null,{own:1,dmg:26});
+feastFood('junpan','takoyaki','菌菇拼盘','川味 · 四菇轮流出手 · 第 5 下四菇合体','金针菇、香菇、白玉菇、蟹味菇轮流上阵：金针菇一把扎穿整排，香菇抛过去溅一圈，白玉菇冻得趴食精慢吞吞，蟹味菇“咔”地夹住趴食精。四种都出过手，就来一发「四菇合体」：自己这行一路扫穿，上下两行只扫前面 3 格。',null,{own:1,rate:1.3,dmg:20,hp:220});
+feastFood('yuanyang','hotpot','鸳鸯锅','川味 · 红汤烫人 / 清汤回血 · 每 5 秒换边','一锅两味！红汤那边翻滚时，自己这行前后一格、上下两行贴身的趴食精每秒被烫 26；转到清汤那边，周围伙伴每秒回 25 血，冻住、没力气、头晕的伙伴也会被清汤暖醒。',null,{own:1,dmg:26,hp:280});
 feastFood('boluofan','bao','菠萝饭','傣味 · 投掷 45 · 溅射 15','菠萝壳里装满紫米饭，抛出去越过饼干盾，酸甜的汁水溅一圈。',{s:'pine',c:['#7a3a8a','#ffd84d']});
 feastFood('xiangmao','lemon','香茅草烤鱼','傣味 · 前方 3 格群体伤害 30','香茅草捆着的烤鱼，香气喷出前方 3 格，熏得一群趴食精直流泪，饼干盾也挡不住。');
 feastFood('zhutong','bread','竹筒饭','傣味 · 超高耐久 4000','粗粗的竹筒里塞满香糯米，又高又硬，趴食精啃得牙都酸了。');
@@ -6185,9 +6185,9 @@ function updateDefB(d,dt,f,b){
       else{for(const e of G.enemies){if(!e.dead&&e.row===d.row&&!e.bubble&&!e.air&&e.state!=='jump'&&Math.abs(e.x-d.x)<CW*.42){(d.type==='pidan'?pidanBoom:tangyuanBoom)(d);break;}}}break;
     // ======= 宴席菜的独门本事 =======
     case 'maodu':d.timer-=dt*b;if(d.timer<=0){const tg=nearestAhead(d.row,d.x);if(tg){d.timer=f.rate;d.anim=.25;G.projs.push({kind:'tripe',row:d.row,x:d.x+20,y:d.y-44,vx:0,tg,hops:3,dmg:f.dmg,rot:0,hit:new Set(),home:1});Snd.play('whoosh');}else d.timer=0;}break;
-    case 'yachang':d.timer-=dt*b;if(d.timer<=0){const tg=G.enemies.filter(e=>e.row===d.row&&inPlay(e)&&e.x>d.x-10&&e.x<d.x+CW*3.3&&e.state!=='jump'&&!e.air).sort((a,c2)=>a.x-c2.x).slice(0,3);
+    case 'yachang':d.timer-=dt*b;if(d.timer<=0){const tg=G.enemies.filter(e=>e.row===d.row&&inPlay(e)&&e.x>d.x-10&&e.x<d.x+CW*2.2&&e.state!=='jump'&&!e.air&&!(e.bindImm>0)&&!(e.stunT>0)).sort((a,c2)=>a.x-c2.x).slice(0,2);
       if(tg.length){d.timer=f.rate;d.anim=.5;Snd.play('whoosh');let far=d.x+40;
-        for(const e of tg){far=Math.max(far,e.x);if(BOSS[e.type]){hurtEnemy(e,40*(d.pw||1),{bypassShield:true});continue;}e.stunT=Math.max(e.stunT,2.5);e.stunK='bind';e.bindDps=f.dmg*(d.gold?1.6:1);if(e.state==='drink'){e.state='walk';e.dTarget=null;}}
+        for(const e of tg){far=Math.max(far,e.x);if(BOSS[e.type]){hurtEnemy(e,40*(d.pw||1),{bypassShield:true});continue;}e.stunT=Math.max(e.stunT,1.5);e.stunK='bind';e.bindImm=3.5;e.bindDps=f.dmg*(d.gold?1.6:1);if(e.state==='drink'){e.state='walk';e.dTarget=null;}}
         addP({x:d.x+16,y:d.y-40,g:0,life:.5,shape:'gut',size:far-d.x-16,rot:0});addP({x:tg[0].x,y:rowY(d.row)-tg[0].R*2-14,vy:-30,g:0,life:.9,shape:'text',text:'缠住啦！',size:15,color:'#ffc8d0'});}
       else d.timer=0;}break;
     case 'huanghou':{if(d.spring==null) d.spring=d.springMax=Math.round(6*(d.pw||1));d.timer-=dt*b;if(d.timer<=0){d.timer=2.5;if(d.spring<(d.springMax||6)) d.spring++;}
@@ -6204,13 +6204,13 @@ function updateDefB(d,dt,f,b){
         else if(sq===1) lobK(d,tg,'shiitake',45,1);
         else if(sq===2){G.projs.push({kind:'jade',row:d.row,x,y,vx:420,dmg:f.dmg,rot:0,slow:3});Snd.play('ice');}
         else if(sq===3){G.projs.push({kind:'crabm',row:d.row,x,y,vx:400,dmg:f.dmg,rot:0,stun:1.2,stunK:'pinch'});Snd.play('shoot');}
-        else{for(const dr of[-1,0,1]){const r=d.row+dr;if(!G.rows.includes(r)) continue;G.projs.push({kind:'combo',row:r,x,y:d.y-30,ty:rowY(r)-40,vx:470,dmg:40,rot:0,hit:new Set(),pierce:1,bs:1});}
+        else{for(const dr of[-1,0,1]){const r=d.row+dr;if(!G.rows.includes(r)) continue;G.projs.push({kind:'combo',row:r,x,y:d.y-30,ty:rowY(r)-40,vx:470,dmg:dr?24:40,rot:0,hit:new Set(),pierce:dr?0:1,bs:1,maxX:dr?d.x+CW*3:null});}
           addP({x:d.x,y:d.y-84,vy:-34,g:0,life:1,shape:'text',text:'四菇合体！',size:18,color:'#fff3d0'});burst(d.x,d.y-40,14,['#fff4d8','#8a5a2e','#ffffff','#c8a06a'],160,4);Snd.play('bloom');}}
       else d.timer=0;}break;
     case 'yuanyang':{if(d.modeT==null){d.modeT=5;d.mode=0;}d.modeT-=dt;if(d.modeT<=0){d.modeT=5;d.mode=d.mode?0:1;d.anim=.4;Snd.play(d.mode?'heal':'sizzle');
         addP({x:d.x,y:d.y-82,vy:-30,g:0,life:.9,shape:'text',text:d.mode?'转到清汤～':'转到红汤！',size:15,color:d.mode?'#ffffff':'#ffb0a0'});}
       d.timer-=dt*b;if(d.timer<=0){d.timer=1;
-        if(!d.mode){let hit=false;for(const e of G.enemies){if(e.dead||Math.abs(e.row-d.row)>1||Math.abs(e.x-d.x)>CW*1.5||e.state==='jump'||e.x>W-12) continue;hurtEnemy(e,f.dmg*(d.gold?1.6:1),{bypassShield:true,hot:true});hit=true;}
+        if(!d.mode){let hit=false;for(const e of G.enemies){if(e.dead||Math.abs(e.row-d.row)>1||Math.abs(e.x-d.x)>(e.row===d.row?CW*1.2:CW*.7)||e.state==='jump'||e.x>W-12) continue;hurtEnemy(e,f.dmg*(d.gold?1.6:1),{bypassShield:true,hot:true});hit=true;}
           if(hit){d.anim=.3;Snd.play('sizzle');for(let i=0;i<6;i++) addP({x:d.x+rand(-24,24),y:d.y-40,vx:rand(-30,30),vy:rand(-80,-40),g:0,life:rand(.5,.9),size:rand(5,9),color:'rgba(255,120,90,.5)',shape:'puff'});}}
         else{let any=false;for(const o of G.defs){if(o.dead||Math.abs(o.row-d.row)>1||Math.abs(o.col-d.col)>1||o.inv) continue;
             if(o.frozenT>0||o.paraT>0||o.dizzyT>0||o.shockT>0){o.frozenT=0;o.paraT=0;o.dizzyT=0;o.shockT=0;any=true;}

@@ -112,6 +112,18 @@ button:focus-visible{outline:2px solid var(--rose2);outline-offset:3px}
 #ov.on .pn.on{display:block;transform:none}
 .pn h1{font-size:44px;line-height:1.05;margin:4px 0 8px;text-wrap:balance;color:#0a4654;text-shadow:0 2px 0 #fff}
 .pn h2{font-size:32px;line-height:1.1;margin:4px 0 8px;color:#0a4654}
+.srow{display:flex;align-items:center;gap:14px;height:60px;padding:0 18px;margin-top:10px;border-radius:30px;background:rgba(255,255,255,.7);border:1px solid #fff;box-shadow:0 4px 12px rgba(0,90,110,.1);font-size:17px;font-weight:500}
+.srow span{flex:none;min-width:4.2em;text-align:left}
+.srow b{flex:none;width:2.4em;text-align:right;font-size:15px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.srow input[type=range]{flex:1;min-width:0;height:28px;background:none;-webkit-appearance:none;appearance:none;--p:100%}
+.srow input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--rose2) 0,var(--rose1) var(--p),rgba(11,67,80,.14) var(--p))}
+.srow input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--rose2) 0,var(--rose1) var(--p),rgba(11,67,80,.14) var(--p))}
+.srow input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px rgba(0,70,90,.3),inset 0 0 0 2px rgba(255,95,144,.5)}
+.srow input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px rgba(0,70,90,.3)}
+.sw{position:relative;flex:none;margin-left:auto;width:54px;height:32px;border-radius:16px;background:rgba(11,67,80,.18);transition:background .2s}
+.sw i{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,60,80,.3);transition:transform .2s cubic-bezier(.3,1.4,.5,1)}
+.sw[aria-checked=true]{background:linear-gradient(180deg,var(--rose1),var(--rose2))}
+.sw[aria-checked=true] i{transform:translateX(22px)}
 .pn p{margin:0 0 12px;color:var(--ink2);font-size:15px;text-wrap:pretty}
 .btn{display:block;width:100%;height:52px;margin-top:10px;border-radius:26px;font-size:17px;font-weight:500;background:rgba(255,255,255,.7);border:1px solid #fff;box-shadow:0 4px 12px rgba(0,90,110,.1)}
 .btn.pr{background:linear-gradient(180deg,var(--rose1),var(--rose2));color:#fff;border:0;font-weight:700;box-shadow:0 10px 22px rgba(255,80,130,.35),inset 0 1px 0 rgba(255,255,255,.6)}
@@ -251,11 +263,17 @@ button:focus-visible{outline:2px solid var(--rose2);outline-offset:3px}
 </style>
 </head>
 <body>
-<div id="sp"><canvas id="spg"></canvas><canvas id="spp"></canvas></div>
+<div id="sp"><canvas id="spg"></canvas><canvas id="spp"></canvas><button id="spMu" aria-label="静音" aria-pressed="false"><svg viewBox="0 0 48 48"><defs><linearGradient id="spGd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4cf"/><stop offset=".45" stop-color="#f3d27c"/><stop offset="1" stop-color="#c9952f"/></linearGradient></defs><circle cx="24" cy="24" r="21" fill="none" stroke="url(#spGd)" stroke-width="2.4"/><g fill="url(#spGd)" stroke="url(#spGd)" stroke-linecap="round"><path d="M27.5 12.5v19" fill="none" stroke-width="2.8"/><ellipse cx="22.6" cy="32" rx="5.4" ry="4.1" transform="rotate(-22 22.6 32)" stroke="none"/><path d="M27.5 12.5c2.6 3.4 7.8 4 7.8 9.6" fill="none" stroke-width="2.6"/></g><path id="spMx" d="M13.5 13.5l21 21" stroke="url(#spGd)" stroke-width="2.8" stroke-linecap="round" style="display:none"/></svg></button></div>
 <style>
 #sp{position:fixed;inset:0;z-index:999999;background:#7fd8e6 url(splash.webp) center/cover no-repeat;transition:opacity 1.6s ease}
 #sp canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #sp.out{opacity:0;pointer-events:none}
+#spMu{position:absolute;z-index:3;top:calc(env(safe-area-inset-top,0px) + 16px);right:16px;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:radial-gradient(circle at 50% 40%,rgba(10,70,86,.38),rgba(6,46,60,.5));box-shadow:0 0 14px rgba(255,214,120,.45),0 3px 10px rgba(0,40,55,.35);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;animation:spMuIn .6s .4s ease forwards;-webkit-tap-highlight-color:transparent;cursor:pointer}
+#spMu svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 3px rgba(255,220,140,.6))}
+#spMu[aria-pressed=true]{box-shadow:0 0 6px rgba(255,214,120,.25),0 3px 10px rgba(0,40,55,.35)}
+#spMu[aria-pressed=true] svg{opacity:.75}
+#spMu:active{transform:scale(.92)}
+@keyframes spMuIn{to{opacity:1}}
 </style>
 <script>
 /* opening splash: the poster under moving water, light, glints, a shine across the title, drifting petals, then a ripple that opens onto the menu */
@@ -379,9 +397,17 @@ void main(){
    stop(){pad.gain.cancelScheduledValues(c.currentTime);pad.gain.value=0;pads.forEach(o=>{try{o.stop()}catch(e){}})}};
  };
  let sc=null,snd=null,sndGo=null;
- try{(function(){let on=true;try{on=localStorage.getItem('sjh.snd')!=='false'}catch(e){}if(!on)return;
+ // gold music note, top right: one tap mutes everything (the splash and the game), another brings it back
+ const mb=document.getElementById('spMu');let on=true,vm=1;
+ try{on=localStorage.getItem('sjh.snd')!=='false';const v=JSON.parse(localStorage.getItem('sjh.vMus'));if(typeof v==='number')vm=v}catch(e){}
+ let spM=null;const lvl=()=>on?2*vm:0;
+ function muteUI(){mb.setAttribute('aria-pressed',String(!on));mb.setAttribute('aria-label',on?'静音':'打开声音');document.getElementById('spMx').style.display=on?'none':''}
+ muteUI();
+ mb.addEventListener('click',e=>{e.stopPropagation();on=!on;try{localStorage.setItem('sjh.snd',JSON.stringify(on))}catch(_){}muteUI();
+  if(spM)spM.gain.setTargetAtTime(lvl(),sc.currentTime,.06);window.SJH_setSnd&&SJH_setSnd(on);if(on&&sc)sc.resume().catch(()=>{});try{if(localStorage.getItem('sjh.vib')!=='false'){if(window.SJHNative&&SJHNative.vibrate)SJHNative.vibrate('[12]');else navigator.vibrate&&navigator.vibrate(12)}}catch(_){}});
+ try{(function(){
   try{const C=window.AudioContext||window.webkitAudioContext;sc=new C()}catch(e){return}
-  const m=sc.createGain();m.gain.value=2;m.connect(sc.destination);
+  const m=spM=sc.createGain();m.gain.value=lvl();m.connect(sc.destination);
   const go=()=>{if(snd||done||!started||sc.state!=='running')return;snd=SJH_spSnd(sc,m,((frozen||performance.now())-t0)/1000);if(frozen)snd.settle()};
   sndGo=()=>{if(sc.state==='running')go();else sc.resume().then(go).catch(()=>{})};
   if(sc.state!=='running'){sc.resume().then(go).catch(()=>{});
@@ -441,6 +467,7 @@ void main(){
   <button class="btn" id="bLv">选择关卡</button>
   <button class="btn" id="bShop">积分商店</button>
   <button class="btn" id="bDex">花卉图鉴</button>
+  <button class="btn" id="bSet">设置</button>
   <ul class="rules">
    <li>点最上层（亮着的）水晶块，它会飞进上方的卡槽</li>
    <li>卡槽里出现两朵相同的花，就一起消掉</li>
@@ -476,6 +503,14 @@ void main(){
   <button class="btn" id="bFSlot">加一个卡槽继续</button>
   <button class="btn" id="bRetry">重新开始这一关</button>
   <button class="btn" id="bFailHome">回到首页</button>
+ </section>
+ <section class="pn" id="pSet">
+  <h2 class="tt">设置</h2>
+  <div class="srow"><span>音乐</span><input type="range" id="rMus" min="0" max="100" step="10" aria-label="音乐音量"><b id="nMus"></b></div>
+  <div class="srow"><span>音效</span><input type="range" id="rSfx" min="0" max="100" step="10" aria-label="音效音量"><b id="nSfx"></b></div>
+  <div class="srow"><span>震动</span><button class="sw" id="swVib" role="switch" aria-label="震动"><i></i></button></div>
+  <div class="srow"><span>全部静音</span><button class="sw" id="swMute" role="switch" aria-label="全部静音"><i></i></button></div>
+  <button class="btn" id="bSetBack">返回</button>
  </section>
  <section class="pn" id="pShop">
   <h2 class="tt">积分商店</h2>
@@ -515,7 +550,7 @@ function shuffle(a,r){for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1)
 const BB=[[13,0,170,230],[8,1,176,230],[3,1,181,230],[3,1,180,229],[1,9,183,221],[1,9,183,220],[1,18,183,212],[1,2,183,228],[2,6,183,225],[15,2,170,229]],BBI='011111111122222233333333333333333334444444445555444444555555555555544444445555555556666666666666666677777777788888888888888888888888888888888899999999999999999999999999999999999';
 function face(k){const b=BB[BBI.charCodeAt(k)-48],bw=b[2]-b[0],bh=b[3]-b[1],x=(k%AC)*184+b[0],y=Math.floor(k/AC)*230+b[1];
  return `background-size:${AC*184/bw*100}% ${AR*230/bh*100}%;background-position:${x/(AC*184-bw)*100}% ${y/(AR*230-bh)*100}%`}
-const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+let VIB=store.get('vib',true);const buzz=p=>{if(!VIB||!p)return;try{if(window.SJHNative&&SJHNative.vibrate){SJHNative.vibrate(JSON.stringify([].concat(p)));return}navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 
 /* ---------- clear water: lagoon floor, prism caustics, ripples (WebGL) ---------- */
 const Water=(()=>{
@@ -662,10 +697,14 @@ function brookGen(sr){const R=Math.random,L=Math.floor(sr*24),X=Math.floor(sr*1.
  const k=.09/Math.sqrt(ss/L),out=[new Float32Array(L),new Float32Array(L)];
  for(let ch=0;ch<2;ch++){const s=tmp[ch],o=out[ch];for(let i=0;i<L;i++)o[i]=(i<X?s[i]*(i/X)+s[L+i]*(1-i/X):s[i])*k}
  return out}
-const AU={ctx:null,on:store.get('snd',true),m:null,
+const AU={ctx:null,on:store.get('snd',true),vM:store.get('vMus',1),vS:store.get('vSfx',1),m:null,mu:null,
  init(){if(this.ctx){if(this.ctx.state==='suspended')this.ctx.resume();return}
-  try{const C=window.AudioContext||window.webkitAudioContext;this.ctx=new C();this.m=this.ctx.createGain();this.m.gain.value=this.on?.7:0;this.m.connect(this.ctx.destination);this.ambient()}catch(e){this.ctx=null}},
- set(v){this.on=v;store.set('snd',v);if(this.m)this.m.gain.setTargetAtTime(v?.7:0,this.ctx.currentTime,.05)},
+  // two channels: m carries the effects, mu the background music, so each has its own volume
+  try{const C=window.AudioContext||window.webkitAudioContext;this.ctx=new C();this.m=this.ctx.createGain();this.mu=this.ctx.createGain();this.m.connect(this.ctx.destination);this.mu.connect(this.ctx.destination);this.apply(true);this.ambient()}catch(e){this.ctx=null}},
+ apply(now){if(!this.ctx)return;const t=this.ctx.currentTime,a=this.on?.7*this.vS:0,b=this.on?.7*this.vM:0;
+  if(now){this.m.gain.value=a;this.mu.gain.value=b}else{this.m.gain.setTargetAtTime(a,t,.05);this.mu.gain.setTargetAtTime(b,t,.05)}},
+ set(v){this.on=v;store.set('snd',v);this.apply()},
+ vol(k,v){if(k==='m'){this.vM=v;store.set('vMus',v)}else{this.vS=v;store.set('vSfx',v)}this.apply()},
  tone(f,dur,{type='sine',vol=.2,f2=0,at=0,att=.005}={}){if(!this.ctx||!this.on)return;const c=this.ctx,t=c.currentTime+at,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur*.8);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(this.m);o.start(t);o.stop(t+dur+.05)},
  // every effect is a small crystal bell: a few soft sine partials, a short glassy ring, a touch of room
  bus(){if(this.rv||!this.ctx)return;const c=this.ctx,ir=c.createBuffer(2,c.sampleRate*1.8,c.sampleRate);
@@ -741,7 +780,7 @@ const AU={ctx:null,on:store.get('snd',true),m:null,
   fetch('water.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(ab=>new Promise((ok,no)=>c.decodeAudioData(ab,ok,no))).then(buf=>{
    const s=c.createBufferSource();s.buffer=buf;s.loop=true;s.loopStart=M;s.loopEnd=M+L;
    const g=c.createGain();g.gain.setValueAtTime(0,c.currentTime);g.gain.linearRampToValueAtTime(.6,c.currentTime+2.5);
-   s.connect(g);g.connect(this.m);s.start(0,M)}).catch(()=>this.synthSpring())},
+   s.connect(g);g.connect(this.mu);s.start(0,M)}).catch(()=>this.synthSpring())},
  synthSpring(){const c=this.ctx,sr=c.sampleRate;
   const play=d=>{const buf=c.createBuffer(2,d[0].length,sr);buf.copyToChannel(d[0],0);buf.copyToChannel(d[1],1);
    const s=c.createBufferSource();s.buffer=buf;s.loop=true;
@@ -749,7 +788,7 @@ const AU={ctx:null,on:store.get('snd',true),m:null,
    const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=320;hp.Q.value=.5;
    const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=6500;lp.Q.value=.3;
    const g=c.createGain();g.gain.setValueAtTime(0,c.currentTime);g.gain.linearRampToValueAtTime(.24,c.currentTime+3);
-   s.connect(hp);hp.connect(lp);lp.connect(g);g.connect(this.m);this.bus();const w=c.createGain();w.gain.value=.3;g.connect(w);w.connect(this.rv);s.start()};
+   s.connect(hp);hp.connect(lp);lp.connect(g);g.connect(this.mu);s.start()};
   // rendering takes a moment, so it runs off the main thread and never stutters the deal animation
   try{const src='const brook='+brookGen.toString()+';onmessage=e=>{const o=brook(e.data);postMessage(o,[o[0].buffer,o[1].buffer])}';
    const wk=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));wk.onmessage=e=>{play(e.data);wk.terminate()};wk.onerror=()=>setTimeout(()=>play(brookGen(sr)),400);wk.postMessage(sr)}
@@ -764,18 +803,18 @@ const MAXLV=917;
 function boss(lv){return lv>=20&&(lv%10===0||lv===MAXLV)}
 function cfg(lv){
  lv=Math.max(1,Math.min(MAXLV,lv));
- const t=Math.min(1,(lv-1)/120),u=Math.min(1,(lv-1)/260),x=(lv-1)/(MAXLV-1);
+ const t=Math.min(1,(lv-1)/80),u=Math.min(1,(lv-1)/180),x=(lv-1)/(MAXLV-1);
  let kinds=Math.round(6+34*(1-(1-t)*(1-t))+(lv>300?20*(lv-300)/(MAXLV-300):0));
  let layers=3+Math.round(15*(1-Math.pow(1-u,1.6)));
  let pOpen=.5+.4*Math.pow(x,.6);
  // some blocks lie face down: you only see a hint of colour until you flip them, so the stack cannot be read ahead
- let hid=lv<4?0:Math.min(.5,.18+.32*Math.pow(Math.min(1,(lv-4)/240),.7));
+ let hid=lv<3?0:Math.min(.55,.22+.33*Math.pow(Math.min(1,(lv-3)/180),.7));
  // how much the stack is staggered: rows offset like bricks, and layers shifted against the one below,
  // so one block rests on several below and the order of moves matters more as levels go up
  const brick=lv<4?0:Math.min(.9,.2+.75*Math.sqrt(x)),shift=Math.min(.95,.55+.45*Math.sqrt(x));
- let sim=lv<30?0:Math.min(.75,.25+.5*(lv-30)/(MAXLV-30));
+ let sim=lv<20?0:Math.min(.75,.3+.45*(lv-20)/(MAXLV-20));
  if(boss(lv)){kinds+=4;layers=Math.min(20,layers+2);pOpen=Math.min(.92,pOpen+.04);sim=Math.min(.7,sim+.1);hid=Math.min(.58,hid+.08)}
- const aids=lv<=20?3:lv<=100?2:1;
+ const aids=lv<=10?3:lv<=60?2:1;
  return{kinds,n:kinds*4,layers,maxOpen:lv<=3?2:3,pOpen,sim,aids,brick,shift,hid}}
 function tryGen(cf,C,R,rng){
  const GW=C*2,GH=R*2,L=cf.layers,N=cf.n;const w=[];for(let l=0;l<L;l++)w.push(1-.45*l/Math.max(1,L-1));
@@ -809,7 +848,7 @@ function pickKinds(n,rng,sim=0){
  if(sel.length<n){const rest=ord.filter(k=>!sel.includes(k)).sort((a,b)=>CONF[a].filter(j=>sel.includes(j)).length-CONF[b].filter(j=>sel.includes(j)).length);sel.push(...rest.slice(0,n-sel.length))}
  return sel}
 // how often a player who looks one move ahead clears the deal: drives the difficulty curve
-function target(lv){const x=(lv-1)/(MAXLV-1);let r=lv<=3?1:lv<=6?.7:.6-.55*Math.pow(x,.5);if(boss(lv))r-=.15;return Math.max(.04,r)}
+function target(lv){const x=(lv-1)/(MAXLV-1);let r=lv<=2?1:lv<=5?.55:.42-.4*Math.pow(x,.45);if(boss(lv))r-=.12;return Math.max(.02,r)}
 function clearRate(T,K,rng,plays=16){const cap=4,n=T.length;let ok=0;
  for(let p=0;p<plays;p++){const rm=new Array(n).fill(false),cnt=T.map(t=>t.above.length),tray=[];let fail=false;
   for(let s=0;s<n&&!fail;s++){const fr=[],fk={};for(const t of T)if(!rm[t.id]&&cnt[t.id]===0){fr.push(t);fk[K[t.id]]=(fk[K[t.id]]||0)+1}
@@ -837,7 +876,7 @@ function genLevel(lv,aspect,maxC=14,maxR=12){
  // random top-down removal order, then lay pairs along it so the slots never need a 4th unmatched block.
  // several candidates are dealt and the one whose clear rate for a thoughtful player is closest to the level's target wins
  const ks=pickKinds(cf.kinds,rng,cf.sim),P=N/2,want=target(lv);let best=null,bd=9;
- for(let c=0;c<(want<.5?16:10);c++){
+ for(let c=0;c<(want<.3?24:want<.5?16:10);c++){
   const rem=new Array(N).fill(false),cnt=T.map(t=>t.above.length),order=[];
   for(let s=0;s<N;s++){const fr=T.filter(t=>!rem[t.id]&&cnt[t.id]===0);const t=fr[Math.floor(rng()*fr.length)];rem[t.id]=true;t.below.forEach(b=>cnt[b]--);order.push(t)}
   let open=[],np=0;const pr=new Array(N);
@@ -1208,8 +1247,19 @@ $('#bNext').onclick=()=>start(G.lv>=MAXLV?1:G.lv+1);$('#bWinHome').onclick=()=>s
 $('#bRevive').onclick=undo;$('#bRetry').onclick=()=>start(G.lv);$('#bFailHome').onclick=()=>showOv('pHome');
 $('#bHome').onclick=()=>showOv('pHome');
 $('#bUndo').onclick=undo;$('#bHint').onclick=hint;$('#bShuf').onclick=shuffleBoard;$('#bSlot').onclick=addSlot;$('#bFSlot').onclick=addSlot;$('#bRe').onclick=()=>{if(G)start(G.lv)};
-function sndIcon(){$('#sw1').style.display=AU.on?'':'none';$('#sw0').style.display=AU.on?'none':''}
-$('#bSnd').onclick=()=>{AU.init();AU.set(!AU.on);sndIcon()};sndIcon();
+function sndIcon(){$('#sw1').style.display=AU.on?'':'none';$('#sw0').style.display=AU.on?'none':'';setUI()}
+$('#bSnd').onclick=()=>{AU.init();AU.set(!AU.on);sndIcon()};
+// settings: music and effect volume, vibration, mute everything
+function setUI(){for(const[r,n,v]of[['#rMus','#nMus',AU.vM],['#rSfx','#nSfx',AU.vS]]){const x=Math.round(v*100);$(r).value=x;$(r).style.setProperty('--p',x+'%');$(n).textContent=x}
+ $('#swVib').setAttribute('aria-checked',String(VIB));$('#swMute').setAttribute('aria-checked',String(!AU.on))}
+let sfxT=0;
+$('#rMus').oninput=e=>{AU.init();if(!AU.on)AU.set(true);AU.vol('m',e.target.value/100);sndIcon()};
+$('#rSfx').oninput=e=>{AU.init();if(!AU.on)AU.set(true);AU.vol('s',e.target.value/100);sndIcon();const n=performance.now();if(n-sfxT>140){sfxT=n;AU.ping(0,.1,1)}};
+$('#swVib').onclick=()=>{VIB=!VIB;store.set('vib',VIB);setUI();buzz(30)};
+$('#swMute').onclick=()=>{AU.init();AU.set(!AU.on);sndIcon()};
+$('#bSet').onclick=()=>{AU.init();setUI();showOv('pSet')};$('#bSetBack').onclick=()=>showOv('pHome');
+window.SJH_setSnd=v=>{AU.set(v);sndIcon()};
+sndIcon();
 addEventListener('pointerdown',()=>AU.init(),{once:true});
 let rt,wide=innerWidth/innerHeight>=1.25;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{Water.resize();FX.resize();const w=innerWidth/innerHeight>=1.25;
  // turned the phone before the first move: lay the same level out again for the new shape

@@ -105,10 +105,34 @@ public class MainActivity extends Activity {
         web.addJavascriptInterface(new Object() {
             @android.webkit.JavascriptInterface
             public void ready() { runOnUiThread(MainActivity.this::liftSplash); }
+
+            // the WebView's own navigator.vibrate is unreliable, so the page asks the app; pattern is a JSON list of on/off milliseconds
+            @android.webkit.JavascriptInterface
+            public void vibrate(String json) { buzz(json); }
         }, "SJHNative");
         root.addView(web, 0, new FrameLayout.LayoutParams(-1, -1));
         if (state != null) web.restoreState(state);
         if (web.getUrl() == null) web.loadUrl(START);
+    }
+
+    @SuppressWarnings("deprecation")
+    private void buzz(String json) {
+        try {
+            org.json.JSONArray a = new org.json.JSONArray(json);
+            if (a.length() == 0) return;
+            android.os.Vibrator v = (android.os.Vibrator) getSystemService(VIBRATOR_SERVICE);
+            if (v == null || !v.hasVibrator()) return;
+            if (a.length() == 1) {
+                long ms = Math.max(1, Math.min(1000, a.getLong(0)));
+                if (Build.VERSION.SDK_INT >= 26) v.vibrate(android.os.VibrationEffect.createOneShot(ms, android.os.VibrationEffect.DEFAULT_AMPLITUDE));
+                else v.vibrate(ms);
+            } else {
+                long[] p = new long[a.length() + 1];
+                for (int i = 0; i < a.length(); i++) p[i + 1] = Math.max(0, Math.min(1000, a.getLong(i)));
+                if (Build.VERSION.SDK_INT >= 26) v.vibrate(android.os.VibrationEffect.createWaveform(p, -1));
+                else v.vibrate(p, -1);
+            }
+        } catch (Exception ignored) { }
     }
 
     private void liftSplash() {

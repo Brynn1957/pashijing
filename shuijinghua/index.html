@@ -253,7 +253,7 @@ button:focus-visible{outline:2px solid var(--rose2);outline-offset:3px}
 <body>
 <div id="sp"><canvas id="spg"></canvas><canvas id="spp"></canvas></div>
 <style>
-#sp{position:fixed;inset:0;z-index:999999;background:#7fd8e6 url(splash.webp) center/cover no-repeat;transition:opacity 1.3s ease}
+#sp{position:fixed;inset:0;z-index:999999;background:#7fd8e6 url(splash.webp) center/cover no-repeat;transition:opacity 1.6s ease}
 #sp canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #sp.out{opacity:0;pointer-events:none}
 </style>
@@ -261,7 +261,7 @@ button:focus-visible{outline:2px solid var(--rose2);outline-offset:3px}
 /* opening splash: the poster under moving water, light, glints, a shine across the title, drifting petals, then a ripple that opens onto the menu */
 (function(){
  const box=document.getElementById('sp'),cg=document.getElementById('spg'),cp=document.getElementById('spp');
- const MIN=2700,SD=2000,HD=900;let t0=0,frozen=0,started=false,shown=false,loaded=document.readyState==='complete',exitAt=0,done=false,raf=0,gl=null,u={},tex=null,IW=1080,IH=2640;
+ const MIN=2700,SD=2000,HD=1800;let t0=0,frozen=0,started=false,shown=false,loaded=document.readyState==='complete',exitAt=0,done=false,raf=0,gl=null,u={},tex=null,IW=1080,IH=2640;
  const dpr=Math.min(devicePixelRatio||1,2);let W=0,H=0;
  function size(){W=innerWidth;H=innerHeight;for(const c of[cg,cp]){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}if(gl)gl.viewport(0,0,cg.width,cg.height)}
  size();addEventListener('resize',size);
@@ -279,19 +279,20 @@ void main(){
  float sa=R.x/R.y,ia=S.x/S.y;vec2 uv=fc;
  if(sa>ia)uv.y=(fc.y-.5)*ia/sa+.5;else uv.x=(fc.x-.5)*sa/ia+.5;
  vec2 C=vec2(.5,.46);
- float z=1.+.045*smoothstep(0.,3.2,T)+.10*E*E;uv=(uv-C)/z+C;
+ float Q=smoothstep(.45,.95,E);
+ float z=1.+.045*smoothstep(0.,3.2,T)*(1.-Q)+.09*sin(E*3.1416);uv=(uv-C)/z+C;
  vec2 w=vec2(sin(uv.y*36.+T*2.1)+sin((uv.x+uv.y)*25.-T*1.6),cos(uv.x*31.-T*1.8)+sin((uv.x-uv.y)*19.+T*2.3))*.0017;
- vec2 cp=(fc-C)*vec2(sa,1.);float d=length(cp);w*=1.+2.5*sin(E*3.1416);
+ vec2 cp=(fc-C)*vec2(sa,1.);float d=length(cp);w*=(1.+2.5*sin(E*3.1416))*(1.-Q);
  float ring=exp(-pow((d-E*1.7)*7.,2.))*sin(clamp(E/.85,0.,1.)*3.1416)+.8*exp(-pow((d-(E-.22)*1.7)*7.,2.))*sin(clamp((E-.22)/.78,0.,1.)*3.1416);
  w+=normalize(cp+1e-5)*ring*.05;
  vec3 col=texture2D(I,clamp(uv+w,0.,1.)).rgb;
  vec2 q=uv*vec2(6.5,12.5)+vec2(T*.17,T*.11);
  float c1=sin(q.x+sin(q.y*1.31+T*1.1))*sin(q.y+sin(q.x*1.73-T*.8));
  float c2=sin(q.x*1.7-T*.6+sin(q.y*2.1))*sin(q.y*1.9+T*.5);
- col+=vec3(.8,1.,.96)*(pow(1.-abs(c1),9.)+.6*pow(1.-abs(c2),10.))*.11;
+ col+=vec3(.8,1.,.96)*(pow(1.-abs(c1),9.)+.6*pow(1.-abs(c2),10.))*.11*(1.-Q);
  vec2 rp=fc-vec2(-.15,-.12);float an=atan(rp.y,rp.x);
  float ray=pow(.5+.5*sin(an*31.+sin(T*.7)*2.2),7.)*.55+pow(.5+.5*sin(an*12.-T*.45),9.)*.45;
- col+=vec3(1.,.96,.84)*ray*.11*smoothstep(1.35,.05,length(rp));
+ col+=vec3(1.,.96,.84)*ray*.11*smoothstep(1.35,.05,length(rp))*(1.-Q);
  float tm=smoothstep(.405,.425,uv.y)*smoothstep(.512,.492,uv.y)*smoothstep(.06,.12,uv.x)*smoothstep(.95,.88,uv.x);
  float sx=uv.x+(uv.y-.46)*.9-(-.25+(T-.55)*.85);
  float band=exp(-sx*sx*90.)+.35*exp(-sx*sx*12.);
@@ -301,8 +302,8 @@ void main(){
   float tw=pow(max(0.,sin(T*(1.6+h*2.6)+h*40.)),12.);
   vec3 bc=texture2D(I,(id+.5+o)/vec2(24.,44.)).rgb;float lum=dot(bc,vec3(.3,.55,.15));
   float st=exp(-abs(p.x)*70.)*exp(-p.y*p.y*2600.)+exp(-abs(p.y)*70.)*exp(-p.x*p.x*2600.)+exp(-dot(p,p)*1400.)*1.4;
-  col+=vec3(1.,.98,.9)*st*tw*smoothstep(.55,.9,lum)*1.3;}
- col+=vec3(1.)*ring*.5+vec3(1.,.98,.92)*F*.16;
+  col+=vec3(1.,.98,.9)*st*tw*smoothstep(.55,.9,lum)*1.3*(1.-Q);}
+ col+=vec3(1.)*ring*.5+vec3(1.,.98,.92)*F*.08;
  gl_FragColor=vec4(col,1.);}`;
   const sh=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(s);return s};
   try{const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
@@ -320,7 +321,7 @@ void main(){
  const cx=cp.getContext('2d'),R=Math.random,pet=[],spk=[];let burst=false;
  for(let i=0;i<16;i++)pet.push({x:R()*1.2-.1,y:-R()*.9-.05,s:.016+R()*.016,vy:.07+R()*.07,vx:.025+R()*.04,a:R()*6.3,va:(R()-.5)*3,ph:R()*6.3,hue:R()<.7?340+R()*15:45,l:R()<.7?86+R()*6:96});
  function draw(t,E){cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
-  const k=Math.max(W,H*.56),fade=1-.5*E;
+  const k=Math.max(W,H*.56),fade=1-Math.min(1,E/.9);
   for(const p of pet){const y=(p.y+p.vy*t)*H,x=(p.x+p.vx*t+Math.sin(t*1.6+p.ph)*.025)*W,a=p.a+p.va*t,s=p.s*k,fl=Math.abs(Math.cos(t*2.2+p.ph));
    if(y<-40||y>H+40)continue;cx.save();cx.translate(x,y);cx.rotate(a);cx.scale(1,.35+.65*fl);cx.globalAlpha=.88*fade;
    const g=cx.createRadialGradient(-s*.2,-s*.1,s*.05,0,0,s);g.addColorStop(0,`hsla(${p.hue},100%,98%,1)`);g.addColorStop(.6,`hsla(${p.hue},90%,${p.l}%,.95)`);g.addColorStop(1,`hsla(${p.hue},80%,${p.l-8}%,.0)`);
@@ -401,7 +402,7 @@ void main(){
   if(started&&!exitAt&&loaded&&n-t0>MIN){exitAt=n;snd&&snd.ripple()}
   // the surge spreads, then the picture settles and holds still for a beat before the menu comes up
   const sx=exitAt?n-exitAt:0,E=exitAt?Math.min(1,sx/SD):0;
-  if(exitAt&&sx>=SD&&!frozen){frozen=n;snd&&snd.settle();setTimeout(()=>{window.SJH_intro&&SJH_intro();box.classList.add('out')},HD);setTimeout(finish,HD+1450)}
+  if(exitAt&&sx>=SD&&!frozen){frozen=n;snd&&snd.settle();setTimeout(()=>{window.SJH_intro&&SJH_intro();box.classList.add('out')},HD);setTimeout(finish,HD+1750)}
   const t=started?((frozen||n)-t0)/1000:0,F=frozen?Math.exp(-(n-frozen)/260):0;
   if(gl&&tex){if(cg.style.opacity!=='1')cg.style.opacity=1;gl.uniform2f(u.R,cg.width,cg.height);gl.uniform2f(u.S,IW,IH);gl.uniform1f(u.T,t);gl.uniform1f(u.E,E);gl.uniform1f(u.F,F);gl.drawArrays(gl.TRIANGLES,0,3)}
   if(!shown&&((gl&&tex)||(!gl&&img.complete&&img.naturalWidth)))ready();

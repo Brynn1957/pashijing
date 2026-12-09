@@ -1264,7 +1264,7 @@ testerFill();
 
 // ================= drawing helpers =================
 // ---------- 立体光影：用 circ / ell / rrect 画出来的圆、椭圆、圆角块，填色时自动加一层「左上亮、右下暗」的体积光，像软乎乎的小玩偶 ----------
-const SHP={c:null,x:0,y:0,r:0,k:1,rot:0};let SHADE=true;
+const SHP={c:null,x:0,y:0,r:0,k:1,rot:0};let SHADE=true,FSTY=false;   // FSTY：正在画美食——软软的同色描边、亮晶晶的高光（像捏出来的小黏土）
 function shpSet(c,x,y,r,k,rot){SHP.c=c;SHP.x=x;SHP.y=y;SHP.r=r;SHP.k=k;SHP.rot=rot||0;}
 function rrect(c,x,y,w,h,r){r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();if(w>0) shpSet(c,x+w/2,y+h/2,w/2*1.12,h/w,0);}
 function rrP(p,x,y,w,h,r){p.moveTo(x+r,y);p.arcTo(x+w,y,x+w,y+h,r);p.arcTo(x+w,y+h,x,y+h,r);p.arcTo(x,y+h,x,y,r);p.arcTo(x,y,x+w,y,r);p.closePath();}
@@ -1275,8 +1275,8 @@ function shadeCols(s){let v=SHC[s];if(v!==undefined) return v;let r,g,b,a=1;
   if(s[0]==='#'&&s.length===7){r=parseInt(s.slice(1,3),16);g=parseInt(s.slice(3,5),16);b=parseInt(s.slice(5,7),16);}
   else{const m=/rgba?\(([^)]+)\)/.exec(s);if(!m) return SHC[s]=null;const q=m[1].split(',').map(Number);r=q[0];g=q[1];b=q[2];if(q.length>3) a=q[3];}
   if(a<.9) return SHC[s]=null;
-  const L=x=>Math.round(x+(255-x)*.42),D=x=>Math.round(x*.7);
-  return SHC[s]=['rgb('+L(r)+','+L(g)+','+L(b)+')',s,'rgb('+D(r)+','+D(g)+','+D(b)+')'];}
+  const L=x=>Math.round(x+(255-x)*.42),D=x=>Math.round(x*.7),H=x=>Math.round(x+(255-x)*.72),D2=x=>Math.round(x*.46),O=(x,k)=>Math.round(x*k);
+  return SHC[s]=['rgb('+L(r)+','+L(g)+','+L(b)+')',s,'rgb('+D(r)+','+D(g)+','+D(b)+')','rgb('+H(r)+','+H(g)+','+H(b)+')','rgb('+O(r,.66)+','+O(g,.53)+','+O(b,.48)+')','rgba('+O(r,.55)+','+O(g,.42)+','+O(b,.36)+',.38)'];}
 // 自己勾的形状（瓶子、面包、甜甜圈……，包括 Path2D）也记下外框，按外框大小打光
 const BB={c:null,x0:0,y0:0,x1:0,y1:0};
 function bbx(o,x,y){if(x<o.x0) o.x0=x;if(x>o.x1) o.x1=x;if(y<o.y0) o.y0=y;if(y>o.y1) o.y1=y;}
@@ -1296,30 +1296,46 @@ function pbb(p){let o=p._b;if(!o) o=p._b={x0:1e9,y0:1e9,x1:-1e9,y1:-1e9};return 
   CP.fill=function(a){const S=SHP;let o=null;
     if(SHADE){if(a===undefined){if(S.c!==this&&BB.c===this) o=BB;}else if(typeof a==='object'&&a._b&&!a._ns) o=a._b;
       if(o&&o.x1>o.x0){const w=o.x1-o.x0,h=o.y1-o.y0;S.c=this;S.x=(o.x0+o.x1)/2;S.y=(o.y0+o.y1)/2;S.r=w/2*1.1;S.k=h/w;S.rot=0;}}
+    if(FSTY&&SHADE&&S.c===this&&a===undefined&&S.r>7&&S.r<52&&S.k>.22&&S.k<4.5&&typeof this.fillStyle!=='string'){fl.call(this);   // 自己带渐变的部分（布丁、可乐瓶……）也罩一层光影
+      this.save();this.translate(S.x,S.y);if(S.rot) this.rotate(S.rot);this.scale(1,S.k);const g=this.createRadialGradient(-S.r*.36,-S.r*.42,0,0,0,S.r*1.06);
+      g.addColorStop(0,'rgba(255,255,255,.55)');g.addColorStop(.3,'rgba(255,255,255,.12)');g.addColorStop(.62,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(40,20,10,.3)');this.fillStyle=g;fl.call(this);glint(this,S.r);this.restore();return;}
     if(SHADE&&S.c===this&&(a===undefined||o)&&S.r>5.5&&S.r<52&&S.k>.22&&S.k<4.5){const fs=this.fillStyle;
       if(typeof fs==='string'){const C=shadeCols(fs);if(C){
         if(o&&a){const w=S.r/1.1,h=w*S.k,R2=Math.max(w,h)*1.06;const g=this.createRadialGradient(S.x-w*.36,S.y-h*.42,0,S.x,S.y,R2);   // Path2D 跟着填色时的变换走，不能挪坐标，直接用圆形光
-          g.addColorStop(0,C[0]);g.addColorStop(.52,C[1]);g.addColorStop(1,C[2]);this.fillStyle=g;fl.apply(this,arguments);this.fillStyle=fs;S.c=null;return;}
+          if(FSTY){g.addColorStop(0,C[3]);g.addColorStop(.2,C[0]);g.addColorStop(.5,C[1]);g.addColorStop(1,C[4]);}else{g.addColorStop(0,C[0]);g.addColorStop(.52,C[1]);g.addColorStop(1,C[2]);}this.fillStyle=g;fl.apply(this,arguments);this.fillStyle=fs;S.c=null;return;}
         this.save();this.translate(S.x,S.y);if(S.rot) this.rotate(S.rot);this.scale(1,S.k);
-        const g=this.createRadialGradient(-S.r*.36,-S.r*.42,0,0,0,S.r*1.06);g.addColorStop(0,C[0]);g.addColorStop(.52,C[1]);g.addColorStop(1,C[2]);this.fillStyle=g;fl.call(this);this.restore();return;}}}
+        const g=this.createRadialGradient(-S.r*.36,-S.r*.42,0,0,0,S.r*1.06);if(FSTY){g.addColorStop(0,C[3]);g.addColorStop(.2,C[0]);g.addColorStop(.5,C[1]);g.addColorStop(1,C[4]);}else{g.addColorStop(0,C[0]);g.addColorStop(.52,C[1]);g.addColorStop(1,C[2]);}this.fillStyle=g;fl.call(this);
+        if(FSTY&&S.r>7) glint(this,S.r);   // 一点亮晶晶的高光
+        this.restore();this.fillStyle=fs;return;}}}
     if(o&&a) S.c=null;
-    return fl.apply(this,arguments);};}
+    return fl.apply(this,arguments);};
+  const sk=CP.stroke;CP.stroke=function(){   // 画美食时：粗黑描边换成跟身子同色系的深色细边
+    if(FSTY&&this.lineWidth>=1.6&&this.strokeStyle==='#3a2418'){const lw=this.lineWidth,fs=this.fillStyle,C=typeof fs==='string'?shadeCols(fs):null;
+      this.strokeStyle=C?C[5]:'rgba(96,58,36,.3)';this.lineWidth=Math.max(1,lw*.5);const r=sk.apply(this,arguments);this.strokeStyle=INK;this.lineWidth=lw;return r;}
+    return sk.apply(this,arguments);};}
+function glint(c,r){const gp=new Path2D();gp.ellipse(-r*.4,-r*.52,r*.27,r*.14,-.6,0,TAU);gp.moveTo(-r*.08+r*.07,-r*.7);gp.arc(-r*.08,-r*.7,r*.07,0,TAU);gp._ns=1;const f=c.fillStyle;c.fillStyle='rgba(255,255,255,.78)';CanvasRenderingContext2D.prototype.fill.call(c,gp);c.fillStyle=f;}
+let FSTY_ON=true;function drawFood(c,k,t,d){const sv=FSTY;FSTY=FSTY_ON;try{FD[k](c,t,d);}finally{FSTY=sv;}}
 function otext(c,s,x,y,fill,stroke,lw){c.lineJoin='round';c.lineWidth=lw;c.strokeStyle=stroke;c.strokeText(s,x,y);c.fillStyle=fill;c.fillText(s,x,y);}
 const blinkOf=(t,seed)=>((t*0.9+seed*3.1)%4.3)<0.13;
 function srand(seed){let s=seed>>>0||1;return()=>{s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;return s/4294967296;};}
 
 function face(c,x,y,s,o){
+  if(FSTY) s*=1.28;   // 新画风：脸大一点、更萌
   o=o||{}; const col=o.color||'#2b1a10', ex=7.5*s, eyes=o.blink?'closed':(o.eyes||'normal'), mouth=o.mouth||'smile';
-  if(!o.noBlush){c.fillStyle='rgba(255,110,130,.45)';ell(c,x-ex-4.5*s,y+5*s,3.8*s,2.3*s);c.fill();ell(c,x+ex+4.5*s,y+5*s,3.8*s,2.3*s);c.fill();}
+  if(!o.noBlush){if(FSTY){for(const sx of[-1,1]){const bx=x+sx*(ex+4.5*s),by=y+5*s,g=c.createRadialGradient(bx,by,0,bx,by,4.6*s);g.addColorStop(0,'rgba(255,105,125,.62)');g.addColorStop(1,'rgba(255,105,125,0)');c.fillStyle=g;c.fillRect(bx-5*s,by-5*s,10*s,10*s);}}   // 软软的腮红
+    else{c.fillStyle='rgba(255,110,130,.45)';ell(c,x-ex-4.5*s,y+5*s,3.8*s,2.3*s);c.fill();ell(c,x+ex+4.5*s,y+5*s,3.8*s,2.3*s);c.fill();}}
   c.fillStyle=col;c.strokeStyle=col;c.lineCap='round';c.lineJoin='round';c.lineWidth=1.9*s;
   for(const sx of[-1,1]){
     const cx=x+sx*ex;
     if(eyes==='closed'||eyes==='happy'){c.beginPath();c.arc(cx,y+1.5*s,3*s,Math.PI*1.15,Math.PI*1.85);c.stroke();}
     else if(eyes==='sour'){const k=-sx;c.beginPath();c.moveTo(cx-2.6*k*s,y-3*s);c.lineTo(cx+2.6*k*s,y);c.lineTo(cx-2.6*k*s,y+3*s);c.stroke();}
+    else if(FSTY){ell(c,cx,y,3.6*s,4.3*s);c.fillStyle='#3a1e12';c.fill();const g=c.createLinearGradient(cx,y-4*s,cx,y+4.3*s);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(150,80,50,.55)');c.fillStyle=g;c.fill();   // 亮晶晶的大眼睛
+      c.fillStyle='#fff';circ(c,cx-1.2*s,y-1.6*s,1.5*s);c.fill();circ(c,cx+1.3*s,y+1.7*s,.7*s);c.fill();c.fillStyle=col;}
     else{ell(c,cx,y,3.2*s,3.9*s);c.fill();c.fillStyle='#fff';circ(c,cx-1*s,y-1.5*s,1.3*s);c.fill();c.fillStyle=col;}
   }
   const my=y+5*s;
-  if(mouth==='smile'){c.beginPath();c.arc(x,my-2*s,3.6*s,Math.PI*0.18,Math.PI*0.82);c.stroke();}
+  if(mouth==='smile'&&FSTY){c.beginPath();c.moveTo(x-3*s,my-.6*s);c.quadraticCurveTo(x,my-.1*s,x+3*s,my-.6*s);c.quadraticCurveTo(x,my+4*s,x-3*s,my-.6*s);c.fillStyle='#6a2018';c.fill();c.save();c.clip();c.fillStyle='#ff7a8a';ell(c,x,my+2.6*s,2.2*s,1.4*s);c.fill();c.restore();c.fillStyle=col;}   // 张开的小笑嘴，露一点舌头
+  else if(mouth==='smile'){c.beginPath();c.arc(x,my-2*s,3.6*s,Math.PI*0.18,Math.PI*0.82);c.stroke();}
   else if(mouth==='open'){c.fillStyle='#8a2a22';ell(c,x,my+0.5*s,3.6*s,3*s);c.fill();c.fillStyle='#ff8a8a';ell(c,x,my+1.8*s,2*s,1.2*s);c.fill();}
   else if(mouth==='o'){c.beginPath();c.arc(x,my+.5*s,2.2*s,0,TAU);c.stroke();}
   else if(mouth==='wavy'){c.beginPath();c.moveTo(x-4*s,my);c.quadraticCurveTo(x-2*s,my-2*s,x,my);c.quadraticCurveTo(x+2*s,my+2*s,x+4*s,my);c.stroke();}
@@ -1327,6 +1343,7 @@ function face(c,x,y,s,o){
 }
 // 侧面的动物（鱼、鹅、乳猪）只露一只眼睛：dir=-1 朝左，1 朝右
 function sideFace(c,x,y,s,o,dir){
+  if(FSTY) s*=1.2;
   o=o||{};dir=dir||-1;const col=o.color||'#2b1a10',eyes=o.blink?'closed':(o.eyes||'normal'),mouth=o.mouth||'smile';
   if(!o.noBlush){c.fillStyle='rgba(255,110,130,.5)';ell(c,x-dir*6*s,y+5.5*s,4*s,2.4*s);c.fill();}
   c.fillStyle=col;c.strokeStyle=col;c.lineCap='round';c.lineJoin='round';c.lineWidth=1.9*s;
@@ -4024,7 +4041,7 @@ const GFIT={quantum:.2,mecha:.27,vibrio:.74,giardia:.74,cyst:1,pseudo:.72,fly:.8
 const CHEF_IY=104,CHEF_IS=.3;
 function makeIcons(){
   for(const k of FOOD_ORDER.concat(FEAST_ORDER)){const cv=document.createElement('canvas');cv.width=cv.height=128;const c=cv.getContext('2d');c.scale(2,2);
-    const [s,by]=IFIT[k]||[.8,60];c.translate(32,by);c.scale(s,s);FD[k](c,0,null);ICON.food[k]=cv;}
+    const [s,by]=IFIT[k]||[.8,60];c.translate(32,by);c.scale(s,s);drawFood(c,k,0,null);ICON.food[k]=cv;}
   {const cv=document.createElement('canvas');cv.width=cv.height=128;const c=cv.getContext('2d');c.scale(2,2);c.translate(32,56);c.scale(1.05,1.05);drawGift(c,0,'n',0);ICON.food.giftbox=cv;}
   for(const k of GERM_ORDER){const cv=document.createElement('canvas');cv.width=cv.height=128;const c=cv.getContext('2d');c.scale(2,2);
     c.translate(k==='shield'?35:32,60);const s=GFIT[k];c.scale(s,s);drawGerm(c,k,0,null);ICON.germ[k]=cv;}
@@ -6529,7 +6546,7 @@ function render(rt){
   if(G.milkT>0){const k=1-G.milkT/1.2;cx.save();cx.globalAlpha=Math.min(1,G.milkT*1.5)*.55;cx.fillStyle='#fffdf4';cx.beginPath();const xe=GX-60+(GRID_R-GX+260)*Math.min(1,k*2.2);cx.moveTo(0,GY);
     for(let y=GY;y<=H;y+=20) cx.lineTo(xe+Math.sin(y*.05+t*8)*16,y);cx.lineTo(0,H);cx.closePath();cx.fill();cx.restore();}
   // ghost
-  if(hv&&G.sel!=null&&G.cards[G.sel]){const k=G.cards[G.sel].k;if(canPut(k,hv.row,hv.col)){cx.save();cx.globalAlpha=.58+.1*Math.sin(t*6);cx.translate(cellX(hv.col),rowY(hv.row)-6-4*Math.abs(Math.sin(t*4)));FD[k](cx,t,null);cx.restore();}}
+  if(hv&&G.sel!=null&&G.cards[G.sel]){const k=G.cards[G.sel].k;if(canPut(k,hv.row,hv.col)){cx.save();cx.globalAlpha=.58+.1*Math.sin(t*6);cx.translate(cellX(hv.col),rowY(hv.row)-6-4*Math.abs(Math.sin(t*4)));drawFood(cx,k,t,null);cx.restore();}}
   if(hv&&G.fork){const d=G.grid[hv.row][hv.col];if(d){cx.save();cx.globalAlpha=.35;cx.fillStyle='#e8432f';rrect(cx,GX+hv.col*CW+3,GY+hv.row*CH+3,CW-6,CH-6,10);cx.fill();cx.restore();}}
   // 点到不能放的格子：红色叉叉晃一下
   if(G.badCell){const b=G.badCell,a=b.t/.45,x=cellX(b.col)+Math.sin(b.t*60)*4*a,y=GY+b.row*CH+CH/2;cx.save();cx.globalAlpha=a;
@@ -6548,7 +6565,7 @@ function render(rt){
 }
 function drawShadow(c,x,y,rx){c.fillStyle='rgba(0,0,0,.18)';ell(c,x,y+2,rx,rx*.25);c.fill();}
 function drawDef(c,d,t){
-  if(d.type!=='pizza') drawShadow(c,d.x,d.y,24);
+  if(d.type!=='pizza'){const g=c.createRadialGradient(d.x,d.y+2,0,d.x,d.y+2,26);g.addColorStop(0,'rgba(60,30,10,.3)');g.addColorStop(.6,'rgba(60,30,10,.14)');g.addColorStop(1,'rgba(60,30,10,0)');c.save();c.translate(0,d.y+2);c.scale(1,.3);c.translate(0,-(d.y+2));c.fillStyle=g;c.fillRect(d.x-27,d.y-25,54,54);c.restore();}   // 软软的影子
   if(d.gold){const g=c.createRadialGradient(d.x,d.y-34,6,d.x,d.y-34,52);g.addColorStop(0,'rgba(255,215,80,.55)');g.addColorStop(1,'rgba(255,215,80,0)');c.fillStyle=g;circ(c,d.x,d.y-34,52);c.fill();}
   c.save();c.translate(d.x,d.y);
   if(d.born<.6){const b=d.born;   // 从上面掉下来 → 落地压扁 → 弹回原样
@@ -6558,7 +6575,7 @@ function drawDef(c,d,t){
   if(d.paraT>0) c.rotate(Math.sin(t*2)*.05);
   if(d.shockT>0) c.rotate(Math.sin(t*28)*.05);
   if(d.dizzyT>0) c.rotate(Math.sin(t*5)*.09);
-  FD[d.art||d.type](c,t,d);
+  drawFood(c,d.art||d.type,t,d);
   if(d.sh>0){c.save();c.globalAlpha=.3+.45*Math.min(1,d.sh/120);ell(c,0,-36,36,44);c.fillStyle='rgba(205,238,255,.3)';c.fill();c.strokeStyle='rgba(150,215,255,.95)';c.lineWidth=2.2;c.stroke();c.fillStyle='rgba(255,255,255,.8)';ell(c,-18,-62,6,3,-.6);c.fill();c.restore();}
   if(d.dizzyT>0){c.save();for(let i=0;i<3;i++){const g=t*2.4+i*TAU/3,x=Math.cos(g)*26,y=-78+Math.sin(g)*7,col=['#ff6fa8','#3fc1d0','#ffd23a'][i];c.save();c.translate(x,y);c.rotate(Math.sin(t*8+i)*.35);
       c.strokeStyle=col;c.lineWidth=2;c.lineCap='round';circ(c,0,-7,3.2);c.fillStyle=col;c.fill();c.beginPath();c.moveTo(0,-4);c.lineTo(0,3);c.moveTo(-4,-2+Math.sin(t*10+i)*2);c.lineTo(4,-2-Math.sin(t*10+i)*2);c.moveTo(0,3);c.lineTo(-3,8);c.moveTo(0,3);c.lineTo(3,8);c.stroke();c.restore();}
@@ -7239,7 +7256,7 @@ function renderMenu(rt){
   cx.drawImage(menuBG,0,0,W,H);
   drawLunchbox(cx,rt,false);
   for(const r of [0,1,2,3,4]) drawPin(cx,GX-42,rowY(r)-14,0);
-  for(const [k,col,r] of DEMO_F){drawShadow(cx,cellX(col),rowY(r),24);cx.save();cx.translate(cellX(col),rowY(r));FD[k](cx,rt,{anim:0,timer:9,hp:1,maxHp:1,seed:col*3+r});cx.restore();}
+  for(const [k,col,r] of DEMO_F){drawShadow(cx,cellX(col),rowY(r),24);cx.save();cx.translate(cellX(col),rowY(r));drawFood(cx,k,rt,{anim:0,timer:9,hp:1,maxHp:1,seed:col*3+r});cx.restore();}
   for(const [k,r,off] of DEMO_G){const x=1010-((rt*18+off)%380);drawShadow(cx,x,rowY(r),GS[k].R*.9);cx.save();cx.translate(x,rowY(r));drawGerm(cx,k,rt,{seed:off,state:'walk',slowT:0,stickT:0,flash:0,armor:1,maxArmor:1,shield:1,maxShield:1});cx.restore();}
 }
 
@@ -7690,7 +7707,7 @@ window.__androidBack=()=>{try{
 window.__androidHide=()=>{try{if(state==='play'&&G&&!G.over) pauseGame();Snd.suspend();}catch(e){}};
 window.__androidShow=()=>{try{if(Snd.ctx&&Snd.warmed) Snd.ctx.resume();}catch(e){}};
 // test hook
-window.__fg={drawKernel,germAt,pokeGerm,onTap:(x,y)=>onTap(x,y),bindNoodle,get PAIRM(){return PAIRM;},newFoodAt,lvIcons,ICON,CHAPTERS,BOSS,drawProj,hurtEnemy,germTalk,gibber,startWhisper,talkY,talkLine,foodTalk,drawMeiqiPilot,Snd,FOODS,FUN,FEAST,FEAST_ORDER,ICON,FD,drawGerm,GERMS,LEVELS,render:(t)=>render(t),addBox,revealBox,foodsFor,get G(){return G;},startLevel,update,save:()=>save,spawnEnemy:(k,r,x)=>spawnEnemy(k,r,x),placeDef,drawChef,startQuest,questFor,get state(){return state;},openPick,get pick(){return {sel:pickSel.slice(),peek:pickPeek};}};
+window.__fg={drawFood,setFsty:v=>{FSTY_ON=v;},drawKernel,germAt,pokeGerm,onTap:(x,y)=>onTap(x,y),bindNoodle,get PAIRM(){return PAIRM;},newFoodAt,lvIcons,ICON,CHAPTERS,BOSS,drawProj,hurtEnemy,germTalk,gibber,startWhisper,talkY,talkLine,foodTalk,drawMeiqiPilot,Snd,FOODS,FUN,FEAST,FEAST_ORDER,ICON,FD,drawGerm,GERMS,LEVELS,render:(t)=>render(t),addBox,revealBox,foodsFor,get G(){return G;},startLevel,update,save:()=>save,spawnEnemy:(k,r,x)=>spawnEnemy(k,r,x),placeDef,drawChef,startQuest,questFor,get state(){return state;},openPick,get pick(){return {sel:pickSel.slice(),peek:pickPeek};}};
 })();
 </script>
 <script>// 趴食精的配音：中文语音合成 → 压低嗓子 + 再叠一层更低的恶魔声 + 嘶哑气声 + 过载失真 + 低频颤动 + 地下大厅回声，听起来像邪恶的怪物；每句一段小 mp3

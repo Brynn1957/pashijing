@@ -2074,31 +2074,37 @@ FD.shortcake=(c,t,d)=>{const r=d?d.hp/d.maxHp:1;
   c.fillStyle='#ffffff';for(let i=0;i<7;i++){const x=-24+i*8;circ(c,x,-53,3.8);c.fill();}
   for(const [x,y] of [[-12,-60],[2,-63],[15,-59]]){const S=new Path2D();S.moveTo(x,y+7);S.bezierCurveTo(x-7,y+2,x-6,y-6,x,y-5);S.bezierCurveTo(x+6,y-6,x+7,y+2,x,y+7);c.fillStyle='#e8303f';c.fill(S);c.lineWidth=1.6;c.stroke(S);c.fillStyle='#5fae4a';ell(c,x,y-5,4,1.8);c.fill();c.fillStyle='#ffe6a0';circ(c,x-2,y,.8);c.fill();circ(c,x+2,y+2,.8);c.fill();}
   dish(c,0,30,'#ffffff','#f2a6b8');face(c,0,-18,.85,fopt(d,t));};
-// 焦糖布丁：照着 GPT 那张图——矮胖的金黄布丁，顶上一层亮晶晶的焦糖顺着边圆圆地流下来，坐在薄荷绿小碟上，张嘴笑
+// 焦糖布丁：照着参考图量的比例——上小下大的圆台，顶上一整个椭圆焦糖面，焦糖顺着前沿长长短短地流下来；坐在灰绿色小碟上
 FD.pudding=(c,t,d)=>{const a=d?d.anim:0,w=Math.sin(t*4.5+(d?d.seed:0))*.03+a*.25,o=fopt(d,t);
-  const P2=f=>{const p=new Path2D();f(p);p._ns=1;return p;};
-  {const pl=P2(p=>p.ellipse(0,1,29,7,0,0,TAU));c.fillStyle='#4e8a64';c.fill(pl);   // 薄荷绿小碟
-   const tp=P2(p=>p.ellipse(0,-.2,27.6,5.8,0,0,TAU)),g=c.createLinearGradient(0,-6,0,5);g.addColorStop(0,'#b8e6c6');g.addColorStop(.55,'#9bd6ae');g.addColorStop(1,'#7cbf94');c.fillStyle=g;c.fill(tp);
-   c.fillStyle='rgba(255,255,255,.55)';c.fill(P2(p=>p.ellipse(-14,-3.2,8,1.3,-.05,0,TAU)));}
-  c.save();c.translate(0,-1);c.scale(1+w,1-w);
-  const B=P2(p=>{p.moveTo(-25,-1);p.quadraticCurveTo(-23.4,-20,-21.2,-33);p.quadraticCurveTo(-20.2,-39,-14,-39.6);p.lineTo(14,-39.6);p.quadraticCurveTo(20.2,-39,21.2,-33);p.quadraticCurveTo(23.4,-20,25,-1);p.quadraticCurveTo(0,4.5,-25,-1);p.closePath();});
-  {const g=c.createLinearGradient(-25,0,25,0);g.addColorStop(0,'#eab850');g.addColorStop(.28,'#fbe08c');g.addColorStop(.55,'#f8d676');g.addColorStop(.85,'#ecb64e');g.addColorStop(1,'#d89a36');c.fillStyle=g;c.fill(B);}   // 金黄布丁身子：左边亮右边暗
+  const P2=f=>{const p=new Path2D();f(p);p._ns=1;return p;},OL='rgba(70,40,14,.85)';
+  {const pl=P2(p=>p.ellipse(0,1.2,28.8,6.8,0,0,TAU));c.fillStyle='#7aa56e';c.fill(pl);c.strokeStyle=OL;c.lineWidth=1;c.stroke(pl);   // 小碟：侧边
+   const tp=P2(p=>p.ellipse(0,-.2,28,6,0,0,TAU)),g=c.createLinearGradient(-28,0,28,0);g.addColorStop(0,'#d4efbc');g.addColorStop(.5,'#b2d69a');g.addColorStop(1,'#93bb80');c.fillStyle=g;c.fill(tp);
+   c.fillStyle='rgba(60,50,20,.22)';c.fill(P2(p=>p.ellipse(1.2,-1,25.5,4.4,0,0,TAU)));}   // 布丁压在碟子上的影子
+  c.save();c.translate(0,.4);c.scale(1+w,1-w);
+  const TY=-37.6,TR=18.8,TRY=5.4,BY=-5;
+  const B=P2(p=>{p.moveTo(-25,BY);p.bezierCurveTo(-24.2,-15,-21.8,-27,-TR-.3,TY+.6);p.bezierCurveTo(-TR-.5,TY-3.4,-TR*.6,TY-TRY,0,TY-TRY);p.bezierCurveTo(TR*.6,TY-TRY,TR+.5,TY-3.4,TR+.3,TY+.6);p.bezierCurveTo(21.8,-27,24.2,-15,25,BY);p.ellipse(0,BY,25,4.6,0,0,Math.PI);p.closePath();});   // 圆台身子
+  {const g=c.createLinearGradient(-25,0,25,0);g.addColorStop(0,'#eccb62');g.addColorStop(.16,'#fbe68a');g.addColorStop(.3,'#fff2b0');g.addColorStop(.48,'#f9d878');g.addColorStop(.72,'#eab452');g.addColorStop(.9,'#c99344');g.addColorStop(1,'#b3803e');c.fillStyle=g;c.fill(B);}
   c.save();c.clip(B);
-  {const g=c.createLinearGradient(0,-42,0,2);g.addColorStop(0,'rgba(255,240,190,0)');g.addColorStop(.7,'rgba(230,140,30,0)');g.addColorStop(1,'rgba(200,110,20,.35)');c.fillStyle=g;c.fillRect(-30,-45,60,50);}
-  c.fillStyle='rgba(255,255,240,.22)';c.fill(P2(p=>p.ellipse(-16,-17,3,9,.08,0,TAU)));   // 侧面一道柔柔的反光
-  const cb=-33.5;const C=P2(p=>{p.moveTo(-30,-50);p.lineTo(30,-50);p.lineTo(30,cb);   // 焦糖顺着边流下来，一滴一滴圆圆的
-    for(const [x,l] of[[19.5,5],[12.5,9.5],[5,5],[-2.5,10.5],[-10,6],[-17.5,8.5]]){p.lineTo(x+3.8,cb+1);p.bezierCurveTo(x+4.2,cb+l,x+2.8,cb+l+3.2,x,cb+l+3.2);p.bezierCurveTo(x-2.8,cb+l+3.2,x-4.2,cb+l,x-3.8,cb+1);p.quadraticCurveTo(x-3.8,cb-.4,x-4.6,cb-.6);}
-    p.lineTo(-30,cb);p.closePath();});
-  {const g=c.createLinearGradient(0,-44,0,-20);g.addColorStop(0,'#7a3a10');g.addColorStop(.45,'#9a4c16');g.addColorStop(1,'#b5621e');c.fillStyle=g;c.fill(C);}
-  c.fillStyle='rgba(255,230,200,.5)';for(const [x,l] of[[12.5,9.5],[-2.5,10.5]]){c.fill(P2(p=>p.ellipse(x-1.3,cb+l,1,1.8,0,0,TAU)));}
+  {const g=c.createLinearGradient(0,TY,0,1);g.addColorStop(0,'rgba(255,250,220,0)');g.addColorStop(.72,'rgba(220,150,50,0)');g.addColorStop(1,'rgba(190,120,40,.38)');c.fillStyle=g;c.fillRect(-30,TY-6,60,50);}   // 底下一点暗
+  {const g=c.createRadialGradient(-11,-24,0,-11,-24,14);g.addColorStop(0,'rgba(255,255,225,.5)');g.addColorStop(1,'rgba(255,255,225,0)');c.fillStyle=g;c.fillRect(-26,-40,30,34);}   // 左边一团柔光
+  const rim=x=>TY+TRY*Math.sqrt(Math.max(0,1-(x/TR)**2));   // 顶面前沿
+  const C=P2(p=>{p.moveTo(-30,TY-8);p.lineTo(30,TY-8);p.lineTo(30,rim(TR)+1);
+    const D=[[15.5,3.5,4.4],[6.5,7.5,4.6],[-2.5,3.8,4.2],[-10.5,7,4.8],[-18,3,3.6]];   // 每滴位置、长短、粗细都不一样
+    for(const [x,l,hw] of D){const y0=rim(x)+1.6;p.lineTo(x+hw,y0);p.bezierCurveTo(x+hw*1.05,y0+l,x+hw*.7,y0+l+hw,x,y0+l+hw*.95);p.bezierCurveTo(x-hw*.7,y0+l+hw,x-hw*1.05,y0+l,x-hw,y0);
+      const nx=x-hw-1.4;p.quadraticCurveTo(nx+.7,rim(nx)+2.4,nx,rim(nx)+1.8);}
+    p.lineTo(-30,rim(-TR)+1);p.closePath();});
+  {const g=c.createLinearGradient(0,TY,0,-20);g.addColorStop(0,'#7a3410');g.addColorStop(.35,'#9c4a1c');g.addColorStop(1,'#c46a30');c.fillStyle=g;c.fill(C);
+   const g2=c.createLinearGradient(-25,0,25,0);g2.addColorStop(0,'rgba(255,200,140,.25)');g2.addColorStop(.5,'rgba(0,0,0,0)');g2.addColorStop(1,'rgba(90,30,10,.35)');c.fillStyle=g2;c.fill(C);}   // 焦糖：透亮的橙棕色，右边暗
+  c.fillStyle='rgba(255,225,190,.55)';for(const [x,l] of[[6.5,7.5],[-10.5,7]]){c.fill(P2(p=>p.ellipse(x-1,rim(x)+l-.5,.8,1.8,0,0,TAU)));}   // 焦糖滴上的小亮光
   c.restore();
-  {const T=P2(p=>p.ellipse(0,-39.2,17.6,4,0,0,TAU)),g=c.createRadialGradient(-5,-41,1,0,-39.2,18);g.addColorStop(0,'#c06c26');g.addColorStop(.65,'#8e4614');g.addColorStop(1,'#6e3410');c.fillStyle=g;c.fill(T);   // 顶上的焦糖面
-   c.fillStyle='rgba(255,236,210,.6)';c.fill(P2(p=>p.ellipse(-7,-40.4,7,1,-.06,0,TAU)));c.fillStyle='rgba(255,236,210,.35)';c.fill(P2(p=>p.ellipse(9,-37.8,3.6,.6,.1,0,TAU)));}
-  c.strokeStyle='rgba(120,70,20,.4)';c.lineWidth=1;c.stroke(B);
-  for(const sx of[-1,1]){const bx=sx*12.5,by=-10,g=c.createRadialGradient(bx,by,0,bx,by,4.6);g.addColorStop(0,'rgba(240,110,90,.5)');g.addColorStop(1,'rgba(240,110,90,0)');c.fillStyle=g;c.fillRect(bx-5,by-5,10,10);}   // 腮红
-  if(o.blink||o.eyes==='closed'){c.strokeStyle='#3a1e12';c.lineWidth=1.6;c.lineCap='round';for(const sx of[-1,1]){c.beginPath();c.arc(sx*7,-14,2.6,Math.PI*1.15,Math.PI*1.85);c.stroke();}}
-  else for(const sx of[-1,1]){const ex=sx*7,ey=-14.5;c.fillStyle='#2e1a10';c.fill(P2(p=>p.ellipse(ex,ey,2.4,2.8,0,0,TAU)));c.fillStyle='#fff';c.fill(P2(p=>p.arc(ex-.9,ey-1.2,1.05,0,TAU)));c.fill(P2(p=>p.arc(ex+1,ey+1.2,.45,0,TAU)));}   // 黑豆豆眼 + 两个高光
-  {const M=P2(p=>{p.moveTo(-4,-10.2);p.quadraticCurveTo(0,-9.6,4,-10.2);p.quadraticCurveTo(3.6,-5.2,0,-5.2);p.quadraticCurveTo(-3.6,-5.2,-4,-10.2);p.closePath();});c.fillStyle='#5a1a12';c.fill(M);c.save();c.clip(M);c.fillStyle='#ff7a7a';c.fill(P2(p=>p.ellipse(0,-6,2.3,1.6,0,0,TAU)));c.restore();}   // 张开的小笑嘴
+  {const T=P2(p=>p.ellipse(0,TY,TR,TRY,0,0,TAU)),g=c.createRadialGradient(-6,TY-1.5,1,0,TY,TR+1);g.addColorStop(0,'#d07a40');g.addColorStop(.6,'#b05c26');g.addColorStop(1,'#8c4218');c.fillStyle=g;c.fill(T);   // 顶上的焦糖面
+   c.strokeStyle='rgba(255,215,175,.75)';c.lineWidth=1.1;c.lineCap='round';c.beginPath();c.ellipse(0,TY,TR-.6,TRY-.5,0,Math.PI*.55,Math.PI*.96);c.stroke();c.strokeStyle='rgba(90,36,10,.55)';c.lineWidth=.9;c.beginPath();c.ellipse(0,TY,TR-.2,TRY-.1,0,Math.PI*.1,Math.PI*.5);c.stroke();   // 前沿一道亮边
+   c.fillStyle='rgba(255,232,205,.5)';c.fill(P2(p=>p.ellipse(-7,TY-1.6,5.5,1.2,-.06,0,TAU)));}
+  c.strokeStyle=OL;c.lineWidth=1;c.stroke(B);
+  for(const sx of[-1,1]){const bx=sx*11,by=-11.5,g=c.createRadialGradient(bx,by,0,bx,by,3.6);g.addColorStop(0,'rgba(236,140,110,.42)');g.addColorStop(1,'rgba(236,140,110,0)');c.fillStyle=g;c.fillRect(bx-4,by-4,8,8);}   // 淡淡的腮红
+  if(o.blink||o.eyes==='closed'){c.strokeStyle='#36200e';c.lineWidth=1.3;c.lineCap='round';for(const sx of[-1,1]){c.beginPath();c.arc(sx*6.3,-15,2,Math.PI*1.15,Math.PI*1.85);c.stroke();}}
+  else for(const sx of[-1,1]){const ex=sx*6.4,ey=-15.2;c.fillStyle='#361c0a';c.fill(P2(p=>p.ellipse(ex,ey,2.3,2.7,0,0,TAU)));c.fillStyle='#fff';c.fill(P2(p=>p.arc(ex-.75,ey-.95,.95,0,TAU)));c.fill(P2(p=>p.arc(ex+.9,ey+1,.38,0,TAU)));}   // 小小的黑豆眼
+  {const M=P2(p=>{p.moveTo(-3.3,-11.2);p.quadraticCurveTo(0,-10.7,3.3,-11.2);p.quadraticCurveTo(3,-7.2,0,-7.2);p.quadraticCurveTo(-3,-7.2,-3.3,-11.2);p.closePath();});c.fillStyle='#4a1a0c';c.fill(M);c.save();c.clip(M);c.fillStyle='#d8604e';c.fill(P2(p=>p.ellipse(0,-7.5,1.9,1.2,0,0,TAU)));c.restore();}   // 浅浅的 D 形小嘴
   c.restore();};
 FD.souffle=(c,t,d)=>{const k=d?clamp(1-d.timer,0,1):0,puff=1+k*.35+(d?Math.sin(t*30)*k*.04:0);
   c.save();c.translate(0,-28);c.scale(puff,puff);

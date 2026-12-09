@@ -253,7 +253,7 @@ button:focus-visible{outline:2px solid var(--rose2);outline-offset:3px}
 <body>
 <div id="sp"><canvas id="spg"></canvas><canvas id="spp"></canvas></div>
 <style>
-#sp{position:fixed;inset:0;z-index:999999;background:#7fd8e6 url(splash.webp) center/cover no-repeat;transition:opacity .75s ease}
+#sp{position:fixed;inset:0;z-index:999999;background:#7fd8e6 url(splash.webp) center/cover no-repeat;transition:opacity 1.3s ease}
 #sp canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #sp.out{opacity:0;pointer-events:none}
 </style>
@@ -261,7 +261,7 @@ button:focus-visible{outline:2px solid var(--rose2);outline-offset:3px}
 /* opening splash: the poster under moving water, light, glints, a shine across the title, drifting petals, then a ripple that opens onto the menu */
 (function(){
  const box=document.getElementById('sp'),cg=document.getElementById('spg'),cp=document.getElementById('spp');
- const MIN=2700,t0=performance.now();let loaded=document.readyState==='complete',exitAt=0,done=false,raf=0,gl=null,u={},tex=null,IW=1080,IH=2640;
+ const MIN=2700,EXD=2750;let t0=0,started=false,shown=false,loaded=document.readyState==='complete',exitAt=0,done=false,raf=0,gl=null,u={},tex=null,IW=1080,IH=2640;
  const dpr=Math.min(devicePixelRatio||1,2);let W=0,H=0;
  function size(){W=innerWidth;H=innerHeight;for(const c of[cg,cp]){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}if(gl)gl.viewport(0,0,cg.width,cg.height)}
  size();addEventListener('resize',size);
@@ -281,9 +281,9 @@ void main(){
  vec2 C=vec2(.5,.46);
  float z=1.+.045*smoothstep(0.,3.2,T)+.10*E*E;uv=(uv-C)/z+C;
  vec2 w=vec2(sin(uv.y*36.+T*2.1)+sin((uv.x+uv.y)*25.-T*1.6),cos(uv.x*31.-T*1.8)+sin((uv.x-uv.y)*19.+T*2.3))*.0017;
- vec2 cp=(fc-C)*vec2(sa,1.);float d=length(cp),rr=E*1.5;
- float ring=exp(-pow((d-rr)*8.,2.))*sin(clamp(E,0.,1.)*3.1416);
- w+=normalize(cp+1e-5)*ring*.045;
+ vec2 cp=(fc-C)*vec2(sa,1.);float d=length(cp);w*=1.+2.5*E;
+ float ring=exp(-pow((d-E*1.7)*7.,2.))*sin(clamp(E/.85,0.,1.)*3.1416)+.8*exp(-pow((d-(E-.22)*1.7)*7.,2.))*sin(clamp((E-.22)/.78,0.,1.)*3.1416);
+ w+=normalize(cp+1e-5)*ring*.05;
  vec3 col=texture2D(I,clamp(uv+w,0.,1.)).rgb;
  vec2 q=uv*vec2(6.5,12.5)+vec2(T*.17,T*.11);
  float c1=sin(q.x+sin(q.y*1.31+T*1.1))*sin(q.y+sin(q.x*1.73-T*.8));
@@ -371,28 +371,36 @@ void main(){
     // the water drop that opens the ripple
     const o=c.createOscillator(),g=c.createGain(),t=T0+at;o.frequency.setValueAtTime(620,t);o.frequency.exponentialRampToValueAtTime(230,t+.16);
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.06,t+.008);g.gain.exponentialRampToValueAtTime(1e-4,t+.32);o.connect(g);g.connect(out);g.connect(rv);o.start(t);o.stop(t+.4);
-    swish(at,.75,500,2800,.02,'bandpass',1,0);
+    swish(at,1.4,500,2800,.022,'bandpass',1,0);
+    {const o=c.createOscillator(),g=c.createGain(),t2=t+.5;o.frequency.setValueAtTime(520,t2);o.frequency.exponentialRampToValueAtTime(190,t2+.2);
+     g.gain.setValueAtTime(0,t2);g.gain.linearRampToValueAtTime(.045,t2+.01);g.gain.exponentialRampToValueAtTime(1e-4,t2+.4);o.connect(g);g.connect(out);g.connect(rv);o.start(t2);o.stop(t2+.45)}
     // crystal bowl and the resolving chord that rings on into the menu
     cel(293.66,at+.03,{vol:.05,dec:3,w:.8,parts:[[1,1,1],[2.76,.32,.55],[5.4,.12,.3],[8.9,.05,.18]]});
-    [587.33,880,1174.66,1479.98,1760].forEach((f,i)=>cel(f,at+.08+i*.045,{vol:.032-i*.003,dec:2.4,p:-.4+i*.2}));
-    pad.gain.cancelScheduledValues(t);pad.gain.setValueAtTime(pad.gain.value,t);pad.gain.linearRampToValueAtTime(0,t+2);pads.forEach(o=>o.stop(t+2.1))},
+    [587.33,880,1174.66,1479.98,1760].forEach((f,i)=>cel(f,at+.08+i*.07,{vol:.032-i*.003,dec:3,p:-.4+i*.2}));
+    pad.gain.cancelScheduledValues(t);pad.gain.setValueAtTime(pad.gain.value,t);pad.gain.linearRampToValueAtTime(0,t+2.8);pads.forEach(o=>o.stop(t+2.9))},
    stop(){pad.gain.cancelScheduledValues(c.currentTime);pad.gain.value=0;pads.forEach(o=>{try{o.stop()}catch(e){}})}};
  };
- let sc=null,snd=null;
- (function(){let on=true;try{on=localStorage.getItem('sjh.snd')!=='false'}catch(e){}if(!on)return;
+ let sc=null,snd=null,sndGo=null;
+ try{(function(){let on=true;try{on=localStorage.getItem('sjh.snd')!=='false'}catch(e){}if(!on)return;
   try{const C=window.AudioContext||window.webkitAudioContext;sc=new C()}catch(e){return}
-  const m=sc.createGain();m.gain.value=1.5;m.connect(sc.destination);
-  const go=()=>{if(snd||done||sc.state!=='running')return;snd=SJH_spSnd(sc,m);if(exitAt)snd.ripple()};
-  if(sc.state==='running')go();else{sc.resume().then(go).catch(()=>{});
+  const m=sc.createGain();m.gain.value=2;m.connect(sc.destination);
+  const go=()=>{if(snd||done||!started||sc.state!=='running')return;snd=SJH_spSnd(sc,m);if(exitAt)snd.ripple()};
+  sndGo=()=>{if(sc.state==='running')go();else sc.resume().then(go).catch(()=>{})};
+  if(sc.state!=='running'){sc.resume().then(go).catch(()=>{});
    // browsers keep sound off until the first touch: a tap on the splash starts it
    const tap=()=>{sc.resume().then(go).catch(()=>{});removeEventListener('pointerdown',tap,true)};addEventListener('pointerdown',tap,true)}
- })();
+ })()}catch(e){}
  document.addEventListener('visibilitychange',()=>{if(sc&&sc.state!=='closed'){document.hidden?sc.suspend():sc.resume()}});
+ function start(){if(started||done)return;started=true;t0=performance.now();sndGo&&sndGo()}
+ // first drawn frame: tell the app to lift its static copy of the poster, then start the show once that is gone
+ function ready(){if(shown)return;shown=true;let nat=false;try{if(window.SJHNative){SJHNative.ready();nat=true}}catch(e){}setTimeout(start,nat?320:0)}
+ setTimeout(()=>{ready();start()},4000);
  function frame(n){if(done)return;raf=requestAnimationFrame(frame);
-  const t=(n-t0)/1000,E=exitAt?Math.min(1,(n-exitAt)/900):0;
-  if(!exitAt&&loaded&&n-t0>MIN){exitAt=n;snd&&snd.ripple();window.SJH_intro&&SJH_intro();setTimeout(()=>box.classList.add('out'),300);setTimeout(finish,1150)}
+  const t=started?(n-t0)/1000:0,E=exitAt?Math.min(1,(n-exitAt)/EXD):0;
+  if(started&&!exitAt&&loaded&&n-t0>MIN){exitAt=n;snd&&snd.ripple();setTimeout(()=>window.SJH_intro&&SJH_intro(),1150);setTimeout(()=>box.classList.add('out'),1450);setTimeout(finish,EXD+150)}
   if(gl&&tex){if(cg.style.opacity!=='1')cg.style.opacity=1;gl.uniform2f(u.R,cg.width,cg.height);gl.uniform2f(u.S,IW,IH);gl.uniform1f(u.T,t);gl.uniform1f(u.E,E);gl.drawArrays(gl.TRIANGLES,0,3)}
-  draw(t,E)}
+  if(!shown&&((gl&&tex)||(!gl&&img.complete&&img.naturalWidth)))ready();
+  if(started)draw(t,E)}
  function finish(){if(done)return;done=true;cancelAnimationFrame(raf);removeEventListener('resize',size);if(sc)setTimeout(()=>{try{sc.close()}catch(e){}},3200);
   try{const x=gl&&gl.getExtension('WEBGL_lose_context');x&&x.loseContext()}catch(e){}box.remove()}
  addEventListener('load',()=>{loaded=true});

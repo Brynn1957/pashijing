@@ -62,18 +62,9 @@ public class MainActivity extends Activity {
 
             @Override
             public void onPageFinished(WebView view, String url) {
-                // the page draws the same poster itself and animates it, so the native one only has to bridge the load
-                view.postDelayed(() -> {
-                    view.setBackgroundColor(Color.rgb(0x7f, 0xd8, 0xe6));
-                    if (splash != null) {
-                        final ImageView sp = splash;
-                        splash = null;
-                        sp.animate().alpha(0f).setDuration(250).withEndAction(() -> {
-                            ((FrameLayout) sp.getParent()).removeView(sp);
-                            sp.setImageDrawable(null);
-                        }).start();
-                    }
-                }, 120);
+                // normally the page has already asked for the splash to go (SJHNative.ready); this only covers a page that never does
+                view.setBackgroundColor(Color.rgb(0x7f, 0xd8, 0xe6));
+                view.postDelayed(MainActivity.this::liftSplash, 2500);
             }
 
             @Override
@@ -84,6 +75,11 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
+        // the page draws the same poster and animates it; once its first frame is up it asks for the static copy to be lifted
+        web.addJavascriptInterface(new Object() {
+            @android.webkit.JavascriptInterface
+            public void ready() { runOnUiThread(MainActivity.this::liftSplash); }
+        }, "SJHNative");
         FrameLayout root = new FrameLayout(this);
         root.addView(web, new FrameLayout.LayoutParams(-1, -1));
         if (state == null) {
@@ -96,6 +92,16 @@ public class MainActivity extends Activity {
         immersive();
         if (state != null) web.restoreState(state);
         if (web.getUrl() == null) web.loadUrl(START);
+    }
+
+    private void liftSplash() {
+        if (splash == null) return;
+        final ImageView sp = splash;
+        splash = null;
+        sp.animate().alpha(0f).setDuration(250).withEndAction(() -> {
+            ((FrameLayout) sp.getParent()).removeView(sp);
+            sp.setImageDrawable(null);
+        }).start();
     }
 
     private static String mime(String p) {

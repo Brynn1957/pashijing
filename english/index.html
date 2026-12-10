@@ -29,6 +29,8 @@
   --cloze:#d99a14;
   --read:#1f9d74;
   --write:#b0479b;
+  --talk:#d6336c;
+  --ai:#7048e8;
   --radius:16px;
   --shadow:0 1px 0 rgba(30,42,63,.04),0 4px 16px rgba(30,42,63,.06);
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;
@@ -226,6 +228,26 @@ summary{cursor:pointer;font-weight:600;color:var(--ink-2);font-size:14px}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;max-width:90vw;text-align:center;animation:up .18s}
 .center{text-align:center}
 .spacer{height:12px}
+/* AI */
+.btn.ai{background:linear-gradient(135deg,#7048e8,#d6336c)}
+.ai-box{margin-top:14px;border:1.5px solid color-mix(in srgb,var(--ai) 30%,transparent);background:color-mix(in srgb,var(--ai) 5%,#fff);border-radius:14px;padding:14px}
+.ai-box h4{margin:0;font-size:13px;color:var(--ai);letter-spacing:.05em}
+.ai-box .big{font-size:34px;font-weight:700;color:var(--ai);line-height:1.1}
+.ai-box p{margin-top:8px}
+.ai-box ul{margin:8px 0 0;padding-left:1.2em}
+.sbar{display:flex;align-items:center;gap:8px;font-size:13.5px;margin-top:6px}
+.sbar span:first-child{width:4.5em;color:var(--ink-2)}
+.sbar i{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.sbar i b{display:block;height:100%;background:var(--ai)}
+.corr{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:15px}
+.corr del{color:var(--bad);font-family:var(--font-en)}
+.corr ins{color:var(--good);text-decoration:none;font-family:var(--font-en);font-weight:600}
+.corr .ty{font-size:11px;font-weight:700;color:#fff;background:var(--ai);border-radius:5px;padding:1px 5px;margin-right:6px;vertical-align:2px}
+.corr .ex{color:var(--ink-2);font-size:13.5px;margin-top:2px}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.field{width:100%;margin-top:6px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:15px;outline:none}
+.field:focus{border-color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -252,6 +274,7 @@ const EX = [
   { id: 'listen', name: '听力理解', tag: '听', c: '--listen', desc: '听对话或讲座，回答问题' },
   { id: 'dictation', name: '听写', tag: '听 · 写', c: '--dict', desc: '听一句，把它写下来' },
   { id: 'shadow', name: '跟读', tag: '说', c: '--speak', desc: '听一句说一句，自动打分' },
+  { id: 'talk', name: '口语表达', tag: '说 · AI', c: '--talk', desc: '围绕话题自由说，AI 点评' },
   { id: 'cloze', name: '填空', tag: '读 · 写', c: '--cloze', desc: '短文填空，也能听音填' },
   { id: 'reading', name: '阅读', tag: '读', c: '--read', desc: '读文章，点任意词查义' },
   { id: 'writing', name: '写作', tag: '写', c: '--write', desc: '连词成句、翻译、短文' }
@@ -260,11 +283,11 @@ const LEVEL_COLORS = ['#2f9e6e', '#2f7de1', '#6a5ae0', '#d9671c', '#c2334d'];
 
 /* ------------------------------------------------------------ 存档 */
 const KEY = 'yyjt-v1';
-const DEFAULT_SETTINGS = { accent: 'en-US', rate: 0.95, speakMode: 'auto' };
+const DEFAULT_SETTINGS = { accent: 'en-US', rate: 0.95, speakMode: 'auto', aiKey: '', aiProxy: '' };
 const S = (() => {
   let s = {};
   try { s = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { }
-  return { prog: {}, log: {}, rec: null, drafts: {}, ...s, settings: { ...DEFAULT_SETTINGS, ...(s.settings || {}) } };
+  return { prog: {}, log: {}, rec: null, drafts: {}, aiCache: {}, ...s, settings: { ...DEFAULT_SETTINGS, ...(s.settings || {}) } };
 })();
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
 const fmtDay = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -375,6 +398,29 @@ function listenOnce(onInterim) {
     try { r.start(); } catch (e) { reject(e.message || 'start-failed'); }
   });
 }
+/* 长时间听写（口语表达用）：onText(已确定的文字, 正在识别的文字) */
+function listenLong(onText) {
+  return new Promise((resolve, reject) => {
+    const r = new SR(); recog = r;
+    r.lang = S.settings.accent; r.interimResults = true; r.continuous = true;
+    let fin = '', interim = '', err = null;
+    r.onresult = e => {
+      fin = ''; interim = '';
+      for (let k = 0; k < e.results.length; k++) {
+        const t = e.results[k][0].transcript.trim();
+        if (e.results[k].isFinal) fin += t + ' '; else interim += t + ' ';
+      }
+      onText(fin.trim(), interim.trim());
+    };
+    r.onerror = e => { err = e.error; };
+    r.onend = () => {
+      recog = null;
+      if (err && err !== 'no-speech' && err !== 'aborted') return reject(err);
+      resolve((fin + ' ' + interim).trim());
+    };
+    try { r.start(); } catch (e) { reject(e.message || 'start-failed'); }
+  });
+}
 async function recordAudio() {
   const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
   const mr = new MediaRecorder(stream); const chunks = [];
@@ -393,6 +439,53 @@ function stopAll() {
   if (recog) { try { recog.abort(); } catch (e) { } recog = null; }
   if (mediaRec && mediaRec.state === 'recording') { try { mediaRec.stop(); } catch (e) { } }
   closeSheet();
+}
+
+/* ------------------------------------------------------------ AI 批改（Claude） */
+let AIMod = null;
+const aiOn = () => !!(S.settings.aiKey || S.settings.aiProxy);
+const aiCfg = () => ({ apiKey: S.settings.aiKey.trim(), baseURL: S.settings.aiProxy.trim() });
+const hash = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0; return h.toString(36); };
+/* 调用 AI；同样的输入只请求一次（结果存在本机） */
+async function aiCall(fn, args) {
+  const key = fn + ':' + hash(JSON.stringify(args));
+  if (S.aiCache[key]) return S.aiCache[key];
+  if (!navigator.onLine) throw new Error('现在没有网络，AI 批改需要联网');
+  if (!AIMod) {
+    try { AIMod = await import('./ai.js'); } catch (e) { throw new Error('AI 模块加载失败，请检查网络后重试'); }
+  }
+  const r = await AIMod[fn](aiCfg(), args);
+  const keys = Object.keys(S.aiCache);
+  if (keys.length > 200) keys.slice(0, 50).forEach(k => delete S.aiCache[k]);
+  S.aiCache[key] = r; save();
+  return r;
+}
+const aiBtn = (id, label, busy) => `<button class="btn ai" id="${id}" ${busy ? 'disabled' : ''}>${busy ? '<span class="spin"></span> AI 正在批改…' : '✨ ' + label}</button>`;
+const aiOffHint = what => `<p class="hint">想让 AI ${what}？<a href="#/settings" style="color:var(--ai)">在设置里开启 AI 批改</a></p>`;
+const aiErrHtml = msg => `<p class="hint" style="color:var(--bad)">${esc(msg)}</p>`;
+function scoreBars(scores, names) {
+  return Object.entries(names).map(([k, n]) => `<div class="sbar"><span>${n}</span><i><b style="width:${scores[k] * 4}%"></b></i><span>${scores[k]}/25</span></div>`).join('');
+}
+function correctionsHtml(list) {
+  if (!list || !list.length) return '<p class="small" style="color:var(--good)">没有发现需要改的地方 👏</p>';
+  return list.map(c => `<div class="corr"><span class="ty">${esc(c.type)}</span><del>${esc(c.original)}</del> → <ins>${esc(c.corrected)}</ins><div class="ex">${esc(c.explanation_zh)}</div></div>`).join('');
+}
+function aiReportHtml(r, kind) {
+  const names = kind === 'talk' ? { task: '内容', vocabulary: '词汇', grammar: '语法', coherence: '连贯' } : { content: '内容', organization: '结构', vocabulary: '词汇', grammar: '语法' };
+  const better = kind === 'talk' ? r.better_version : r.improved_version;
+  return `<div class="ai-box">
+    <h4>✨ AI 点评</h4>
+    <div style="display:flex;align-items:flex-end;gap:14px;margin-top:6px"><span class="big">${r.total}</span><span class="small muted" style="padding-bottom:6px">/ 100</span></div>
+    ${scoreBars(r.scores, names)}
+    <p>${esc(r.summary_zh)}</p>
+    ${r.strengths_zh && r.strengths_zh.length ? `<p class="label">做得好的地方</p><ul>${r.strengths_zh.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+    <p class="label">修改建议</p>${correctionsHtml(r.corrections)}
+    <p class="label">${kind === 'talk' ? '可以这样说' : '润色后的版本'} <button class="pill" data-say="${esc(better)}" style="height:30px;padding:0 10px;margin-left:4px">🔊</button></p>
+    <p class="sample">${esc(better)}</p>
+    ${r.useful_phrases && r.useful_phrases.length ? `<p class="label">有用的表达</p><div class="gloss">${r.useful_phrases.map(x => `<button data-say="${esc(x.en)}"><em>${esc(x.en)}</em>${esc(x.zh)}</button>`).join('')}</div>` : ''}
+    ${r.next_step_zh ? `<p class="label">下一步练什么</p><p>${esc(r.next_step_zh)}</p>` : ''}
+    ${r.follow_up_question ? `<p class="label">追问（可以再练一次）</p><p class="en" style="font-size:17px">${esc(r.follow_up_question)} <button class="pill" data-say="${esc(r.follow_up_question)}" style="height:30px;padding:0 10px">🔊</button></p>` : ''}
+  </div>`;
 }
 
 /* ------------------------------------------------------------ 比对打分 */
@@ -705,6 +798,7 @@ function exDictation(ctx) {
 function exShadow(ctx) {
   const items = ctx.un.shadow;
   let i = 0, blind = false, state = 'idle', live = '', result = null, audioUrl = null;
+  let aiBusy = false, aiRes = null, aiErr = '';
   const bestSc = Array(items.length).fill(null);
   const mode = speakMode();
   const isAlive = alive();
@@ -719,7 +813,11 @@ function exShadow(ctx) {
       body = `<button class="mic ${state === 'rec' ? 'on' : ''}" id="mic" aria-label="开始跟读">${state === 'rec' ? '■' : '🎤'}</button>
         <p class="mic-cap">${state === 'rec' ? '正在听…说完点一下结束' : result ? '再试一次' : '听完原音后，点话筒跟读'}</p>
         <div class="live">${esc(live)}</div>
-        ${result ? `${verdict(result.score)}<p class="label">识别结果对照</p><p class="diff">${diffHtml(result)}</p><p class="said">你说的是：“${esc(result.said || '（没听到声音）')}”</p>` : ''}`;
+        ${result ? `${verdict(result.score)}<p class="label">识别结果对照</p><p class="diff">${diffHtml(result)}</p><p class="said">你说的是：“${esc(result.said || '（没听到声音）')}”</p>` : ''}
+        ${result && result.score < 100 && result.said ? (aiOn()
+          ? (aiRes ? `<div class="ai-box"><h4>✨ AI 推测（根据识别结果，仅供参考）</h4><p>${esc(aiRes.summary_zh)}</p>${aiRes.issues.map(x => `<div class="corr"><ins>${esc(x.word)}</ins>${x.heard_as ? ` <span class="small muted">被听成</span> <del>${esc(x.heard_as)}</del>` : ''} <button class="pill" data-say="${esc(x.word)}" style="height:28px;padding:0 8px">🔊</button><div class="ex">${esc(x.tip_zh)}</div></div>`).join('')}</div>`
+            : `<div class="row">${aiBtn('aiShadow', 'AI 分析哪里没读准', aiBusy)}</div>`) + (aiErr ? aiErrHtml(aiErr) : '')
+          : '') : ''}`;
     } else {
       body = `<button class="mic ${state === 'rec' ? 'on' : ''}" id="mic" aria-label="录音">${state === 'rec' ? '■' : '🎙'}</button>
         <p class="mic-cap">${state === 'rec' ? '录音中…说完点一下结束' : '录下你的跟读，和原音对比后给自己打分'}</p>
@@ -748,7 +846,7 @@ function exShadow(ctx) {
     <p class="hint center">${mode === 'sr' ? '评分来自浏览器的语音识别：识别出的词越接近原句，分数越高。' : ''}</p>`;
   }
   async function startSR() {
-    stopSpeak(); state = 'rec'; live = ''; result = null; draw();
+    stopSpeak(); state = 'rec'; live = ''; result = null; aiRes = null; aiErr = ''; aiBusy = false; draw();
     const my = ++attempt;
     try {
       const r = await listenOnce(t => { live = t; const el = $('.live'); if (el) el.textContent = t; });
@@ -756,7 +854,7 @@ function exShadow(ctx) {
       state = 'idle'; live = '';
       let bestC = null, said = r.text;
       for (const a of r.alts) { const c = compare(items[i].en, a); if (!bestC || c.score > bestC.score) { bestC = c; said = a; } }
-      result = { ...bestC, said };
+      result = { ...bestC, said, alts: r.alts.filter(Boolean) };
       bestSc[i] = Math.max(bestSc[i] ?? 0, bestC.score);
     } catch (err) {
       if (!isAlive() || my !== attempt) return;
@@ -775,13 +873,21 @@ function exShadow(ctx) {
       audioUrl = url; state = 'idle'; draw();
     } catch (err) { if (!isAlive() || my !== attempt) return; state = 'idle'; toast('无法使用麦克风：' + (err.message || err)); draw(); }
   }
-  function move(k) { attempt++; i += k; result = null; live = ''; audioUrl = null; state = 'idle'; draw(); speak(items[i].en); }
+  function move(k) { attempt++; i += k; aiRes = null; aiErr = ''; aiBusy = false; result = null; live = ''; audioUrl = null; state = 'idle'; draw(); speak(items[i].en); }
   handler = e => {
     const t = e.target;
     if (t.closest('#blind')) { blind = t.closest('#blind').checked; return draw(); }
     if (t.closest('#mic')) {
       if (state === 'rec') { if (recog) recog.stop(); if (mediaRec) mediaRec.stop(); return; }
       return mode === 'sr' ? startSR() : startRec();
+    }
+    if (t.closest('#aiShadow')) {
+      const my = attempt; aiBusy = true; aiErr = ''; draw();
+      aiCall('explainShadow', { target: items[i].en, heard: result.alts.length ? result.alts : [result.said] })
+        .then(r => { if (isAlive() && my === attempt) aiRes = r; })
+        .catch(err => { if (isAlive() && my === attempt) aiErr = err.message; })
+        .finally(() => { if (isAlive() && my === attempt) { aiBusy = false; draw(); } });
+      return;
     }
     const sf = t.closest('[data-self]');
     if (sf) { bestSc[i] = Math.max(bestSc[i] ?? 0, +sf.dataset.self); return draw(); }
@@ -792,6 +898,87 @@ function exShadow(ctx) {
       const done = bestSc.filter(x => x != null).length;
       if (done < items.length && !confirm(`还有 ${items.length - done} 句没跟读，没读的按 0 分算。确定完成吗？`)) return;
       finish(ctx, avg(bestSc.map(x => x ?? 0)), items.map((it, k) => `<div><span style="font-family:var(--font-en)">${esc(it.en)}</span><b>${bestSc[k] ?? '—'}</b></div>`).join(''));
+    }
+  };
+  draw();
+}
+
+/* ============================================================ 口语表达 */
+function exTalk(ctx) {
+  const d = ctx.un.talk;
+  const dk = 'talk:' + ctx.lv.id + '/' + ctx.un.id;
+  const isAlive = alive();
+  let text = S.drafts[dk] || '', recOn = false, spoken = false, submitted = false;
+  let aiBusy = false, aiRes = null, aiErr = '', seq = 0;
+  const wc = t => (t.match(/[A-Za-z']+/g) || []).length;
+  const localScore = () => Math.round(60 * Math.min(1, wc(text) / d.min));
+  const keep = () => { const el = $('#talk'); if (el) text = el.value; S.drafts[dk] = text; save(); };
+  function draw() {
+    const n = wc(text);
+    app.innerHTML = topbar(ctx.title, ctx.back) + `
+    <div class="card">
+      <p class="label" style="margin:0">🗣 话题</p>
+      <p class="en" style="font-weight:700;margin-top:4px">${esc(d.prompt)}</p>
+      <p class="zh">${esc(d.zh)}</p>
+      <div class="pills" style="margin-top:10px"><button class="pill" data-say="${esc(d.prompt)}">🔊 读题</button></div>
+      <p class="hint">建议说 ${d.min} 词以上（大约 ${Math.round(d.min / 2)} 秒）。先想 30 秒要说哪几点，再开始。</p>
+      ${!submitted && SR && S.settings.speakMode !== 'self' ? `
+        <button class="mic ${recOn ? 'on' : ''}" id="mic" style="background:${recOn ? '' : 'var(--talk)'}" aria-label="开始说">${recOn ? '■' : '🎤'}</button>
+        <p class="mic-cap">${recOn ? '正在听…说完点一下结束（中间停顿太久会自动停，再点一下继续）' : text ? '点话筒接着说' : '点话筒开始说'}</p>` : ''}
+      <textarea class="inp" id="talk" style="min-height:160px" placeholder="${SR ? '你说的话会出现在这里，也可以直接打字修改。' : '这个浏览器不能语音识别：可以用 iPhone 键盘上的 🎤 听写，或者直接打字。'}" autocapitalize="sentences" ${submitted || recOn ? 'readonly' : ''}>${esc(text)}</textarea>
+      <p class="wc" id="twc">${n} / ${d.min} 词</p>
+      ${submitted ? (aiRes ? aiReportHtml(aiRes, 'talk')
+        : `${aiOn()
+          ? `<div class="row">${aiBtn('aiTalk', 'AI 点评我的回答', aiBusy)}</div>${aiErr ? aiErrHtml(aiErr) : ''}`
+          : `${verdict(localScore(), '<br><span class="small">没有开启 AI，只按长度给分（最高 60）</span>', ['说得不少，对照参考回答看看', '再多说一些'])}${aiOffHint('点评内容、词汇和语法')}`}`) : ''}
+      ${submitted ? `<details ${aiOn() ? '' : 'open'}><summary>参考回答</summary><div class="pills" style="margin-top:8px"><button class="pill" data-say="${esc(d.sample)}">🔊 听参考回答</button></div><p class="sample">${esc(d.sample)}</p></details>` : ''}
+      <div class="row">${submitted
+        ? `<button class="btn ghost" id="again">重新说</button><button class="btn" id="done" ${aiBusy ? 'disabled' : ''}>查看成绩</button>`
+        : `<button class="btn ghost" id="clear" ${recOn ? 'disabled' : ''}>清空</button><button class="btn" id="submit" ${recOn ? 'disabled' : ''}>说完了，提交</button>`}</div>
+      ${aiOn() && !submitted ? '<p class="hint">AI 看到的是语音识别出来的文字，能点评内容、词汇、语法和连贯，但听不到你的发音和语调。</p>' : ''}
+    </div>`;
+    const ta = $('#talk');
+    if (ta) ta.addEventListener('input', () => { text = ta.value; S.drafts[dk] = text; save(); $('#twc').textContent = `${wc(text)} / ${d.min} 词`; });
+  }
+  async function startRec() {
+    keep(); stopSpeak();
+    const base = text ? text.replace(/\s*$/, ' ') : '';
+    recOn = true; spoken = true; draw();
+    const my = ++seq;
+    try {
+      await listenLong((fin, interim) => {
+        const ta = $('#talk'); if (!ta) return;
+        ta.value = (base + fin + (interim ? ' ' + interim : '')).trim();
+        $('#twc').textContent = `${wc(ta.value)} / ${d.min} 词`;
+      });
+    } catch (err) {
+      if (err === 'not-allowed' || err === 'service-not-allowed') toast('需要允许使用麦克风和语音识别，也可以直接打字', 4000);
+      else toast('语音识别出错了：' + err, 3500);
+    }
+    if (!isAlive() || my !== seq) return;
+    recOn = false; keep(); draw();
+  }
+  handler = e => {
+    const t = e.target;
+    if (t.closest('#mic')) { if (recOn) { if (recog) recog.stop(); return; } return startRec(); }
+    if (t.closest('#clear')) { if (text && !confirm('清空已经说的内容？')) return; text = ''; spoken = false; keep(); return draw(); }
+    if (t.closest('#submit')) {
+      keep();
+      if (wc(text) < 5) return toast('先说几句吧');
+      submitted = true; aiRes = null; aiErr = ''; return draw();
+    }
+    if (t.closest('#aiTalk')) {
+      const my = ++seq; aiBusy = true; aiErr = ''; draw();
+      aiCall('gradeTalk', { cefr: ctx.lv.cefr, prompt: d.prompt, zh: d.zh, transcript: text, spoken })
+        .then(r => { if (isAlive() && my === seq) aiRes = r; })
+        .catch(err => { if (isAlive() && my === seq) aiErr = err.message; })
+        .finally(() => { if (isAlive() && my === seq) { aiBusy = false; draw(); } });
+      return;
+    }
+    if (t.closest('#again')) { seq++; aiBusy = false; submitted = false; aiRes = null; text = ''; spoken = false; keep(); return draw(); }
+    if (t.closest('#done')) {
+      const score = aiRes ? aiRes.total : localScore();
+      finish(ctx, score, `<div><span>字数</span><b>${wc(text)} / ${d.min}</b></div><div><span>评分方式</span><b>${aiRes ? 'AI 点评' : '按长度'}</b></div>`);
     }
   };
   draw();
@@ -964,6 +1151,8 @@ function exWriting(ctx) {
   const STEPS = ['连词成句', '汉译英', '短文写作'];
   let step = 0, i = 0, checked = false;
   const sc = { reorder: [], translate: [], free: null };
+  const isAlive = alive();
+  let aiBusy = false, aiErr = '', trAi = null, essayAi = null, aiSeq = 0;
   // 连词成句
   let tokens, endPunct, pool, built;
   function setupReorder() {
@@ -1000,8 +1189,11 @@ function exWriting(ctx) {
       let res = '';
       if (checked) {
         const { c, ref } = bestMatch(it.en, answer);
-        const s = c.score >= 90 ? 100 : c.score; sc.translate[i] = s;
-        res = `${verdict(s, c.score >= 90 && c.score < 100 ? '<br><span class="small">意思和用词都对上了</span>' : '')}
+        const s = trAi ? trAi.score : c.score >= 90 ? 100 : c.score; sc.translate[i] = s;
+        const aiPart = trAi
+          ? `<div class="ai-box"><h4>✨ AI 判断：${trAi.acceptable ? '可以接受 ✓' : '需要修改'}</h4><p>${esc(trAi.feedback_zh)}</p>${trAi.corrected.trim() !== answer.trim() ? `<p class="label">改正后</p><p class="en" style="font-size:18px">${esc(trAi.corrected)}</p>` : ''}</div>`
+          : c.score < 90 ? (aiOn() ? `<div class="row">${aiBtn('aiTr', '让 AI 判断（换了说法也算对）', aiBusy)}</div>${aiErr ? aiErrHtml(aiErr) : ''}` : aiOffHint('判断换了说法的翻译')) : '';
+        res = `${verdict(s, trAi ? '<br><span class="small">按 AI 判断计分</span>' : c.score >= 90 && c.score < 100 ? '<br><span class="small">意思和用词都对上了</span>' : '')}${aiPart}
           <p class="label">最接近的参考译文（红色是你没写到的词）</p><p class="diff">${diffHtml(c)} <button class="pill" data-say="${esc(ref)}" style="height:32px;padding:0 10px">🔊</button></p>
           ${it.en.length > 1 ? `<details><summary>其他可以接受的说法</summary><p class="sample">${it.en.filter(x => x !== ref).map(esc).join('\n')}</p></details>` : ''}`;
       }
@@ -1011,7 +1203,7 @@ function exWriting(ctx) {
         <textarea class="inp" id="inp" placeholder="Write in English…" autocapitalize="sentences" autocomplete="off" autocorrect="off" spellcheck="false" ${checked ? 'disabled' : ''}>${esc(answer)}</textarea>
         ${res}
         <div class="row">${checked ? `<button class="btn" id="next">${i + 1 < d.translate.length ? '下一题 ›' : '进入：短文写作 ›'}</button>` : `<button class="btn" id="check">检查</button>`}</div>
-        <p class="hint">提示：这里按“和参考译文有多少词相同”打分，意思对但换了说法也可能扣分，参考着看就好。</p>
+        ${aiOn() ? '' : '<p class="hint">提示：这里按“和参考译文有多少词相同”打分，意思对但换了说法也可能扣分，参考着看就好。</p>'}
       </div>`;
     } else {
       const f = d.free; const text = S.drafts[draftKey] || '';
@@ -1023,9 +1215,10 @@ function exWriting(ctx) {
         <ul class="checks" id="checks">${f.keys.map((k, j) => `<li class="${r.hits[j] ? 'ok' : ''}">${esc(k.hint)}</li>`).join('')}</ul>
         <textarea class="inp" id="free" style="min-height:220px" placeholder="Start writing here…" autocapitalize="sentences" spellcheck="true" ${checked ? 'disabled' : ''}>${esc(text)}</textarea>
         <p class="wc" id="wc">${r.wc} / ${f.min} 词</p>
-        ${checked ? `${verdict(r.score, `<br><span class="small">字数 ${Math.round(40 * Math.min(1, r.wc / f.min))}/40 · 表达 ${Math.round(60 * r.hits.filter(Boolean).length / r.hits.length)}/60</span>`, ['不错，补上没打勾的表达会更好', '再多写一些，试着用上清单里的表达'])}
+        ${checked ? `${essayAi ? aiReportHtml(essayAi, 'essay') : `${verdict(r.score, `<br><span class="small">字数 ${Math.round(40 * Math.min(1, r.wc / f.min))}/40 · 表达 ${Math.round(60 * r.hits.filter(Boolean).length / r.hits.length)}/60</span>`, ['不错，补上没打勾的表达会更好', '再多写一些，试着用上清单里的表达'])}
+          ${aiOn() ? `<div class="row">${aiBtn('aiEssay', 'AI 批改（语法、用词、结构）', aiBusy)}</div>${aiErr ? aiErrHtml(aiErr) : ''}` : aiOffHint('批改语法和用词')}`}
           <details open><summary>参考范文</summary><div class="pills" style="margin-top:8px"><button class="pill" id="readSample">🔊 朗读范文</button><button class="pill" id="readMine">🔊 朗读我的作文</button></div><p class="sample">${esc(f.sample)}</p></details>
-          <p class="hint">这里只检查字数和指定表达，语法和内容请对照范文自己检查。</p>` : ''}
+          ${essayAi ? '<p class="hint">分数按 AI 批改计算。AI 也可能出错，有疑问的地方可以查词典或问老师。</p>' : '<p class="hint">这里只检查字数和指定表达，语法和内容请对照范文自己检查。</p>'}` : ''}
         <div class="row">${checked ? `<button class="btn ghost" id="edit">继续修改</button><button class="btn" id="done">查看成绩</button>` : `<button class="btn" id="check">提交</button>`}</div>
       </div>`;
     }
@@ -1051,26 +1244,42 @@ function exWriting(ctx) {
       if (t.closest('#next')) { checked = false; i++; if (i >= d.reorder.length) { step = 1; i = 0; answer = ''; } else setupReorder(); return draw(); }
     } else if (step === 1) {
       if (t.closest('#check')) { answer = $('#inp').value; if (!answer.trim()) return toast('先写下你的翻译'); checked = true; return draw(); }
-      if (t.closest('#next')) { checked = false; answer = ''; i++; if (i >= d.translate.length) { step = 2; i = 0; } return draw(); }
+      if (t.closest('#aiTr')) {
+        const my = ++aiSeq; const it = d.translate[i]; aiBusy = true; aiErr = ''; draw();
+        aiCall('checkTranslation', { cefr: ctx.lv.cefr, zh: it.zh, references: it.en, answer })
+          .then(r => { if (isAlive() && my === aiSeq) trAi = r; })
+          .catch(err => { if (isAlive() && my === aiSeq) aiErr = err.message; })
+          .finally(() => { if (isAlive() && my === aiSeq) { aiBusy = false; draw(); } });
+        return;
+      }
+      if (t.closest('#next')) { aiSeq++; trAi = null; aiErr = ''; aiBusy = false; checked = false; answer = ''; i++; if (i >= d.translate.length) { step = 2; i = 0; } return draw(); }
     } else {
       if (t.closest('#check')) {
         const text = $('#free').value; S.drafts[draftKey] = text; save();
         if (wordsOf(text) < 5) return toast('先写几句吧');
-        checked = true; sc.free = freeCheck(text).score; return draw();
+        checked = true; essayAi = null; aiErr = ''; sc.free = freeCheck(text).score; return draw();
       }
-      if (t.closest('#edit')) { checked = false; stopSpeak(); return draw(); }
+      if (t.closest('#aiEssay')) {
+        const my = ++aiSeq; const text = S.drafts[draftKey] || ''; aiBusy = true; aiErr = ''; draw();
+        aiCall('gradeEssay', { cefr: ctx.lv.cefr, prompt: d.free.prompt, zh: d.free.zh, minWords: d.free.min, text })
+          .then(r => { if (isAlive() && my === aiSeq) { essayAi = r; sc.free = r.total; } })
+          .catch(err => { if (isAlive() && my === aiSeq) aiErr = err.message; })
+          .finally(() => { if (isAlive() && my === aiSeq) { aiBusy = false; draw(); } });
+        return;
+      }
+      if (t.closest('#edit')) { aiSeq++; aiBusy = false; essayAi = null; checked = false; stopSpeak(); return draw(); }
       if (t.closest('#readSample')) return speakSeq(d.free.sample.split(/\n+/).map(text => ({ text })));
       if (t.closest('#readMine')) return speakSeq([{ text: S.drafts[draftKey] || '' }]);
       if (t.closest('#done')) {
         const a = avg(sc.reorder), b = avg(sc.translate), c = sc.free || 0;
-        finish(ctx, (a + b + c) / 3, `<div><span>连词成句</span><b>${Math.round(a)}</b></div><div><span>汉译英</span><b>${Math.round(b)}</b></div><div><span>短文写作</span><b>${c}</b></div>`);
+        finish(ctx, (a + b + c) / 3, `<div><span>连词成句</span><b>${Math.round(a)}</b></div><div><span>汉译英</span><b>${Math.round(b)}</b></div><div><span>短文写作${essayAi ? '（AI 评分）' : ''}</span><b>${c}</b></div>`);
       }
     }
   };
   draw();
 }
 
-const RUN = { listen: exListen, dictation: exDictation, shadow: exShadow, cloze: exCloze, reading: exReading, writing: exWriting };
+const RUN = { listen: exListen, dictation: exDictation, shadow: exShadow, talk: exTalk, cloze: exCloze, reading: exReading, writing: exWriting };
 
 /* ============================================================ 定级测试 */
 function viewPlacement() {
@@ -1129,6 +1338,17 @@ function viewSettings() {
         ${SR ? `<button class="pill ${st.speakMode !== 'self' ? 'on' : ''}" data-mode="auto">自动识别</button>` : ''}
         <button class="pill ${st.speakMode === 'self' || !SR ? 'on' : ''}" data-mode="self">录音自评</button></span></div>
     </div>
+    <div class="card">
+      <p style="font-weight:700">✨ AI 批改 <span class="small ${aiOn() ? 'ok-dot' : 'muted'}" style="font-weight:400">${aiOn() ? '已开启' : '未开启'}</span></p>
+      <p class="hint">开启后可以：批改作文、判断换了说法的翻译、点评口语表达、分析跟读哪里没读准。用的是 Claude（Anthropic）的 API，需要联网，按用量付费，批改一篇短文大约几毛钱。</p>
+      <label class="label" for="aiKey" style="display:block">API Key</label>
+      <input class="field" id="aiKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-ant-…" value="${esc(st.aiKey)}">
+      <details ${st.aiProxy ? 'open' : ''}><summary>高级：用代理（分享给别人用时，不用把 Key 给对方）</summary>
+        <input class="field" id="aiProxy" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://你的代理地址" value="${esc(st.aiProxy)}">
+        <p class="hint">填了代理地址时可以不填 Key，由代理补上。做法见 ai-proxy-worker.js。</p></details>
+      <div class="row"><button class="btn ghost" id="aiSave">保存</button><button class="btn ai" id="aiTest">测试一下</button></div>
+      <p class="hint">Key 只保存在这台设备上，请求直接发给 Anthropic（或你的代理）。提交批改时，你写的作文、说的内容会发送给 AI。不要把 Key 告诉别人。</p>
+    </div>
     <div class="card small">
       <div class="set"><span>朗读</span><span class="${TTS ? 'ok-dot' : 'no-dot'}">${TTS ? `可用 · ${voices.length} 个英语声音` : '不可用'}</span></div>
       <div class="set"><span>语音识别（跟读打分）</span><span class="${SR ? 'ok-dot' : 'no-dot'}">${SR ? '可用' : '不可用，将用录音自评'}</span></div>
@@ -1146,6 +1366,17 @@ function viewSettings() {
     const a = t.closest('[data-acc]'); if (a) { S.settings.accent = a.dataset.acc; save(); draw(); return speak('This is how I sound.'); }
     const r = t.closest('[data-rate]'); if (r) { S.settings.rate = +r.dataset.rate; save(); draw(); return speak('This is my speaking speed.'); }
     const m = t.closest('[data-mode]'); if (m) { S.settings.speakMode = m.dataset.mode; save(); return draw(); }
+    const saveAi = () => { S.settings.aiKey = $('#aiKey').value.trim(); S.settings.aiProxy = ($('#aiProxy') ? $('#aiProxy').value.trim() : S.settings.aiProxy); save(); };
+    if (t.closest('#aiSave')) { saveAi(); draw(); return toast(aiOn() ? '已保存，AI 批改已开启' : '已保存，AI 批改已关闭'); }
+    if (t.closest('#aiTest')) {
+      saveAi();
+      if (!aiOn()) { draw(); return toast('先填写 API Key'); }
+      const b = $('#aiTest'); b.disabled = true; b.innerHTML = '<span class="spin"></span> 测试中…';
+      const isAlive = alive();
+      aiCall('checkTranslation', { cefr: 'A1', zh: '我爱学习。（连接测试 ' + Date.now() + '）', references: ['I love learning.'], answer: 'I love studying.' })
+        .then(r => { if (isAlive()) { draw(); toast('连接成功 ✓  AI 说：' + r.feedback_zh, 5000); } })
+        .catch(err => { if (isAlive()) { draw(); toast(err.message, 5000); } });
+    }
     if (t.closest('#reset') && confirm('确定清除所有分数、星星和草稿吗？这一步不能撤销。')) {
       S.prog = {}; S.log = {}; S.rec = null; S.drafts = {}; save(); toast('已清除'); go('#/');
     }

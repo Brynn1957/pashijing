@@ -5,6 +5,7 @@
  *   listen     听力理解：lines 是对话（who 相同的人用同一种声音），questions 是选择题
  *   dictation  听写：一句一句听，写下来
  *   shadow     跟读：听一句、说一句，自动识别打分
+ *   talk       口语表达：回答一个话题（说或打字），开启 AI 后由 AI 点评；min 是建议词数，sample 是参考回答
  *   cloze      填空：text 里用 {{答案|也算对的写法}} 标出空格；bank:true 时给选词框，extra 是干扰词
  *   reading    阅读：gloss 是点词查义用的词表（可以写词组），questions 是选择题
  *   writing    写作：reorder 连词成句 / translate 汉译英（en 里写所有可接受的译法）/ free 短文
@@ -19,6 +20,10 @@ window.COURSE = {
       id: 'L1', cefr: 'A1', name: '入门', desc: '日常问候、简单句、现在时',
       units: [{
         id: 'u1', title: 'My Day', zh: '我的一天',
+        talk: {
+          prompt: 'Tell me about your family.', zh: '介绍你的家人：家里有几口人、他们是谁、做什么工作、喜欢做什么。', min: 25,
+          sample: 'There are four people in my family: my dad, my mum, my little brother and me. My dad is a teacher and my mum works in a hospital. My brother is six. He likes toy cars. I like drawing. On Sundays we often play games together.'
+        },
         listen: {
           title: 'At the Café', zh: '在咖啡馆',
           lines: [
@@ -101,6 +106,10 @@ window.COURSE = {
       id: 'L2', cefr: 'A2', name: '初级', desc: '出行购物、过去时、现在完成时',
       units: [{
         id: 'u1', title: 'Out and About', zh: '出门在外',
+        talk: {
+          prompt: 'Describe your favourite place in your city.', zh: '描述你所在城市里最喜欢的一个地方：在哪里、是什么样子、你常在那里做什么、为什么喜欢。', min: 50,
+          sample: "My favourite place in my city is a small park near my home. It has a lake, lots of trees and a little café. I usually go there after dinner with my mum. We walk around the lake, and sometimes we feed the ducks. Last weekend I sat under a tree and read a book for two hours. I like it because it's quiet and the air is fresh, so I always feel relaxed there."
+        },
         listen: {
           title: 'At the Train Station', zh: '在火车站',
           lines: [
@@ -184,6 +193,10 @@ window.COURSE = {
       id: 'L3', cefr: 'B1', name: '中级', desc: '工作学习、条件句、表达观点',
       units: [{
         id: 'u1', title: 'Work and Study', zh: '工作与学习',
+        talk: {
+          prompt: 'Talk about a skill you would like to learn, and why.', zh: '说说你想学的一项技能：是什么、为什么想学、打算怎么学、学会以后有什么用。', min: 80,
+          sample: "One skill I'd really like to learn is cooking. At the moment I can only make instant noodles and fried eggs, which is a bit embarrassing. I think cooking is important because it helps you eat more healthily and save money. Also, I'd love to be able to cook a proper meal for my family on special days. My plan is to start with simple dishes, like tomato and egg or fried rice, and follow videos online. I'll try to cook at least twice a week. If I keep practising, I hope that by next year I can make a whole dinner by myself."
+        },
         listen: {
           title: 'A Change of Plan', zh: '计划有变',
           lines: [
@@ -271,6 +284,10 @@ window.COURSE = {
       id: 'L4', cefr: 'B2', name: '中高级', desc: '社会科技、复杂句型、议论文',
       units: [{
         id: 'u1', title: 'Tech and Society', zh: '科技与社会',
+        talk: {
+          prompt: 'Some people say online learning is just as good as classroom learning. Do you agree?', zh: '有人说网课和线下课一样好。你同意吗？说出观点、理由和例子，并回应不同的看法。', min: 120,
+          sample: "I'd say I partly agree. Online learning has some obvious advantages. It's flexible, so you can study whenever and wherever you like, and you can replay a lecture if you missed something. For example, when I was preparing for an exam last year, being able to pause and rewatch difficult parts was really helpful. However, I don't think it's quite as good as being in a classroom. When you're at home, it's much easier to get distracted, and you miss out on the energy of discussing ideas face to face. Teachers can also tell straight away when students are confused, which is harder on a screen. So in my view, online learning works best as a supplement rather than a complete replacement. A mix of both is probably ideal for most people."
+        },
         listen: {
           title: 'Screens and Sleep', zh: '屏幕与睡眠（访谈）',
           lines: [
@@ -360,6 +377,10 @@ window.COURSE = {
       id: 'L5', cefr: 'C1', name: '高级', desc: '学术讲座、倒装强调、深度论证',
       units: [{
         id: 'u1', title: 'Mind and Science', zh: '心智与科学',
+        talk: {
+          prompt: 'To what extent should ordinary people trust experts?', zh: '普通人应该在多大程度上相信专家？观点要有层次，举例说明，并讨论例外情况。', min: 160,
+          sample: "I think the honest answer is that we should trust experts a great deal, but not blindly. Most of us simply don't have the time or training to evaluate complex evidence ourselves, whether it's about medicine, engineering or the economy, so relying on people who have spent decades studying these areas is perfectly rational. When a pilot tells you to fasten your seatbelt, you don't ask to see the data. That said, trust should depend on a few things. First, is the person actually speaking within their own field? A brilliant physicist isn't necessarily an authority on nutrition. Second, is there a broad consensus, or is it one person's view? A single striking claim deserves more caution than the settled opinion of a whole discipline. And third, do they have any obvious conflicts of interest? History also shows that experts can be wrong, and science corrects itself precisely because people question it. So I'd argue the healthiest attitude is informed trust: give real weight to expert consensus, while staying curious about how that conclusion was reached and open to the possibility that it might change."
+        },
         listen: {
           title: 'The Spacing Effect', zh: '间隔效应（讲座节选）',
           lines: [

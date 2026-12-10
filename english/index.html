@@ -324,14 +324,21 @@ function loadVoices() {
   voices = speechSynthesis.getVoices().filter(v => /^en[-_]/i.test(v.lang));
 }
 if (TTS) { loadVoices(); speechSynthesis.addEventListener ? speechSynthesis.addEventListener('voiceschanged', loadVoices) : (speechSynthesis.onvoiceschanged = loadVoices); }
-function voicePool() {
-  const acc = S.settings.accent;
-  const same = voices.filter(v => v.lang.replace('_', '-').toLowerCase().startsWith(acc.toLowerCase()));
-  const pool = (same.length ? same : voices).slice();
-  // 质量好的声音排前面；Novelty 声音（Bells、Bubbles 之类）排最后
-  const rank = v => (/premium|enhanced|natural|neural/i.test(v.name) ? -3 : 0) + (/google|samantha|daniel|karen|moira|serena|arthur|aaron|nicky/i.test(v.name) ? -1 : 0) +
-    (/bells|bubbles|boing|cellos|whisper|zarvox|trinoids|organ|bad news|good news|jester|superstar|wobble|albert|fred|junior|ralph|kathy|grandma|grandpa|rocko|shelley|flo|eddy|reed|sandy/i.test(v.name) ? 10 : 0);
-  return pool.sort((a, b) => rank(a) - rank(b));
+// 苹果系统自带一批“搞怪”声音（Bells、Bubbles、Zarvox…）和很机械的老声音，听力练习里一律不用
+const NOVELTY = /bells|bubbles|boing|cellos|whisper|zarvox|trinoids|organ|bad news|good news|jester|superstar|wobble|albert|fred|junior|ralph|kathy|grandma|grandpa|rocko|shelley|flo\b|eddy|reed|sandy|hysterical|deranged|pipe|bahh/i;
+const quality = v => (/premium|enhanced|natural|neural|siri/i.test(v.name) ? 3 : 0) + (/google|samantha|daniel|karen|moira|serena|arthur|aaron|nicky|tessa|alex|ava|evan|zoe|allison|susan|tom|oliver|kate/i.test(v.name) ? 1 : 0);
+const accentOf = v => v.lang.replace('_', '-').toLowerCase();
+/* 第 n 个说话人用的声音：先用所选口音里最好的，第二个人换一个不同的好声音（可以借用别的英语口音），绝不变调 */
+function voiceFor(n) {
+  const good = voices.filter(v => !NOVELTY.test(v.name)).sort((a, b) => quality(b) - quality(a));
+  if (!good.length) return null;
+  const acc = S.settings.accent.toLowerCase();
+  const mine = good.filter(v => accentOf(v).startsWith(acc));
+  const others = good.filter(v => !accentOf(v).startsWith(acc));
+  const order = [...mine, ...others];
+  // 同一个人名的不同版本（比如增强版和普通版）听起来一样，只留一个
+  const seen = new Set(), distinct = order.filter(v => { const k = v.name.split(/[\s(]/)[0]; if (seen.has(k)) return false; seen.add(k); return true; });
+  return distinct[n % distinct.length];
 }
 let speakToken = 0;
 function speak(text, opt = {}) {
@@ -339,13 +346,10 @@ function speak(text, opt = {}) {
     if (!TTS) { toast('这个浏览器不支持朗读，请用 Safari 或 Chrome'); return resolve(); }
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    const pool = voicePool(); const vi = opt.voice || 0;
-    const v = pool.length ? pool[vi % pool.length] : null;
+    const v = voiceFor(opt.voice || 0);
     if (v) u.voice = v;
     u.lang = v ? v.lang : S.settings.accent;
     u.rate = (opt.slow ? 0.7 : 1) * S.settings.rate;
-    // 只有一种声音时，用音高区分不同的说话人
-    if (vi && pool.length <= vi) u.pitch = vi % 2 ? 1.3 : 0.8;
     let done = false; const fin = () => { if (!done) { done = true; resolve(); } };
     u.onend = fin; u.onerror = fin;
     // 有些浏览器偶尔不触发 onend：按字数估一个兜底时间

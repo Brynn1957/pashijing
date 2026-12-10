@@ -1,5 +1,5 @@
 // 离线缓存：先用缓存秒开，同时在后台取最新版本，下次打开就是新的
-const CACHE = 'yyjt-v2';
+const CACHE = 'yyjt-v3';
 const FILES = ['./', 'index.html', 'data.js', 'ai.js', 'manifest.webmanifest', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));

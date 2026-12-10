@@ -1,0 +1,1162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>英语阶梯</title>
+<meta name="description" content="分级英语练习：听力、听写、跟读、填空、阅读、写作">
+<meta name="theme-color" content="#f6f2ea">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="英语阶梯">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<style>
+:root{
+  --paper:#f6f2ea;
+  --card:#fffdf8;
+  --ink:#1e2a3f;
+  --ink-2:#5b6576;
+  --line:#e6dfd2;
+  --accent:#e8603c;
+  --good:#1f9d74;
+  --bad:#d64545;
+  --listen:#2f7de1;
+  --dict:#6a5ae0;
+  --speak:#e8603c;
+  --cloze:#d99a14;
+  --read:#1f9d74;
+  --write:#b0479b;
+  --radius:16px;
+  --shadow:0 1px 0 rgba(30,42,63,.04),0 4px 16px rgba(30,42,63,.06);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;
+  --font-en:"Iowan Old Style","Palatino","Georgia",serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--font);min-height:100vh}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+button:disabled{cursor:default}
+textarea,input{font:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+#app{max-width:620px;margin:0 auto;padding:0 16px calc(32px + env(safe-area-inset-bottom));min-height:100vh}
+
+/* bars */
+.hero{display:flex;align-items:flex-start;justify-content:space-between;padding:calc(20px + env(safe-area-inset-top)) 4px 12px}
+.hero h1{font-size:30px;letter-spacing:.02em}
+.hero p{color:var(--ink-2);font-size:14px;margin-top:2px}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;margin:0 -16px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:rgba(246,242,234,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar-t{flex:1;font-weight:600;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-r{min-width:40px;text-align:right;font-size:14px;color:var(--ink-2)}
+.icon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:24px;line-height:1}
+.icon:active{background:var(--line)}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-top:14px}
+.sec{font-size:15px;color:var(--ink-2);font-weight:600;margin:24px 4px 4px}
+.muted{color:var(--ink-2)}
+.small{font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:center}
+.stats b{display:block;font-size:24px;line-height:1.2}
+.stats span{font-size:12px;color:var(--ink-2)}
+
+.promo{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--ink);color:#fff;border-radius:var(--radius);padding:16px;margin-top:14px}
+.promo .em{font-size:30px}
+.promo b{display:block}
+.promo small{opacity:.75}
+.promo .go{margin-left:auto;font-size:22px;opacity:.7}
+
+.level{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px;margin-top:10px}
+.level:active,.tile:active,.promo:active{transform:scale(.985)}
+.badge{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-weight:700;font-size:17px;color:#fff;background:var(--lc)}
+.level .mid{flex:1;min-width:0}
+.level .name,.level .desc,.level .prog{display:block}
+.level .name{font-weight:600}
+.level .name i{font-style:normal;font-size:12px;color:#fff;background:var(--accent);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.level .desc{font-size:13px;color:var(--ink-2)}
+.prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:8px}
+.prog>span{display:block;height:100%;background:var(--lc,var(--accent));border-radius:3px}
+
+.unit h3{font-size:18px;margin:22px 4px 2px}
+.unit h3 small{font-weight:400;color:var(--ink-2);font-size:14px;margin-left:6px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.tile{position:relative;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;min-height:118px;display:flex;flex-direction:column;gap:2px;overflow:hidden}
+.tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.tag{align-self:flex-start;font-size:12px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);border-radius:6px;padding:1px 7px;margin-bottom:4px}
+.tile b{font-size:17px}
+.tile small{color:var(--ink-2);font-size:12.5px;line-height:1.4}
+.tile .st{margin-top:auto;padding-top:6px;color:var(--cloze);letter-spacing:2px;font-size:15px}
+.st .off{color:var(--line)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 20px;border-radius:14px;background:var(--ink);color:#fff;font-weight:600}
+.btn:active{opacity:.85}
+.btn:disabled{opacity:.35}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.accent{background:var(--accent)}
+.btn.wide{width:100%}
+.row{display:flex;gap:10px;margin-top:16px}
+.row>.btn{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;border-radius:20px;background:var(--card);border:1.5px solid var(--line);font-weight:600;font-size:15px}
+.pill:active{background:var(--line)}
+.pill.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+
+/* exercise bits */
+.hint{font-size:13px;color:var(--ink-2);margin-top:6px}
+.en{font-family:var(--font-en);font-size:20px;line-height:1.5}
+.zh{color:var(--ink-2);font-size:15px;margin-top:4px}
+.progress{height:4px;background:var(--line);border-radius:2px;margin-top:14px;overflow:hidden}
+.progress span{display:block;height:100%;background:var(--accent);transition:width .3s}
+.big-play{display:flex;gap:10px;justify-content:center;margin:8px 0 4px}
+.play{width:84px;height:84px;border-radius:50%;background:var(--listen);color:#fff;font-size:34px;display:grid;place-items:center;box-shadow:0 6px 18px color-mix(in srgb,var(--listen) 35%,transparent)}
+.play.slow{width:60px;height:60px;font-size:22px;align-self:center;background:var(--card);color:var(--listen);border:2px solid var(--listen);box-shadow:none}
+.play.playing{animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+textarea.inp{width:100%;min-height:96px;margin-top:12px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-family:var(--font-en);font-size:18px;line-height:1.5;resize:vertical;outline:none}
+textarea.inp:focus{border-color:var(--ink)}
+textarea.inp:disabled{background:var(--paper)}
+.diff{font-family:var(--font-en);font-size:19px;line-height:1.7}
+.w{border-radius:4px;padding:0 1px}
+.w.ok{color:var(--good)}
+.w.miss{color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent);text-decoration:underline wavy color-mix(in srgb,var(--bad) 50%,transparent);text-underline-offset:4px}
+.verdict{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--paper)}
+.verdict b{font-size:28px;min-width:58px}
+.verdict.good b{color:var(--good)}
+.verdict.mid b{color:var(--cloze)}
+.verdict.bad b{color:var(--bad)}
+.said{font-family:var(--font-en);font-size:16px;color:var(--ink-2);margin-top:6px}
+.label{font-size:12px;font-weight:700;color:var(--ink-2);letter-spacing:.05em;margin-top:14px}
+
+.script{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.line{display:flex;gap:10px;padding:6px 4px;border-radius:10px;text-align:left;width:100%}
+.line:active{background:var(--paper)}
+.line.now{background:color-mix(in srgb,var(--listen) 12%,transparent)}
+.who{flex:none;font-size:12px;font-weight:700;color:var(--listen);min-width:64px;padding-top:4px}
+.line .en{font-size:17px}
+
+.q{margin-top:18px}
+.qt{font-weight:600}
+.qzh{font-size:13px;color:var(--ink-2)}
+.opts{display:grid;gap:8px;margin-top:8px}
+.opt{text-align:left;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:15.5px;line-height:1.4}
+.opt.sel{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,#fff)}
+.opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 10%,#fff)}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,#fff)}
+.opt:disabled{color:var(--ink)}
+
+.mic{width:96px;height:96px;border-radius:50%;background:var(--speak);color:#fff;font-size:38px;display:grid;place-items:center;margin:16px auto 0;box-shadow:0 6px 18px color-mix(in srgb,var(--speak) 35%,transparent)}
+.mic.on{background:var(--bad);animation:pulse 1s infinite}
+.mic-cap{text-align:center;font-size:13px;color:var(--ink-2);margin-top:8px}
+.live{min-height:28px;text-align:center;font-family:var(--font-en);color:var(--ink-2);margin-top:6px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.blurred{filter:blur(7px);user-select:none}
+.toggle{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--ink-2)}
+.toggle input{width:18px;height:18px;accent-color:var(--ink)}
+
+.passage{font-family:var(--font-en);font-size:18.5px;line-height:1.75}
+.passage p+p{margin-top:12px}
+.passage .tw{border-radius:4px;cursor:pointer}
+.passage .tw:active,.passage .tw.hl{background:color-mix(in srgb,var(--cloze) 28%,transparent)}
+.passage p.now{background:color-mix(in srgb,var(--read) 9%,transparent);border-radius:8px}
+.blank{display:inline-block;min-width:4.5em;padding:0 6px;margin:0 2px;border-bottom:2px solid var(--ink);font-family:var(--font-en);font-size:18px;line-height:1.35;text-align:center;color:var(--dict);vertical-align:baseline;border-radius:4px 4px 0 0}
+button.blank{min-height:1.4em}
+button.blank.active{background:color-mix(in srgb,var(--cloze) 22%,transparent)}
+input.blank{border-top:0;border-left:0;border-right:0;background:color-mix(in srgb,var(--cloze) 8%,transparent);outline:none;width:7em}
+input.blank:focus{background:color-mix(in srgb,var(--cloze) 22%,transparent)}
+.blank.right{color:var(--good);border-color:var(--good)}
+.blank.wrong{color:var(--bad);border-color:var(--bad)}
+.fix{font-family:var(--font);font-size:12px;color:var(--good);font-weight:700;vertical-align:super}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{padding:8px 14px;border-radius:12px;background:#fff;border:1.5px solid var(--line);font-family:var(--font-en);font-size:17px}
+.chip:active{background:var(--line)}
+.chip.used{opacity:.25}
+.build{min-height:56px;border:1.5px dashed var(--line);border-radius:14px;padding:6px;margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.build .chip{border-color:var(--ink)}
+
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;pointer-events:none}
+.sheet>div{pointer-events:auto;width:min(620px,100%);margin:0 8px calc(8px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:up .18s ease-out}
+@keyframes up{from{transform:translateY(20px);opacity:0}}
+.sheet b{font-family:var(--font-en);font-size:20px}
+.sheet .mean{flex:1;min-width:0}
+.sheet .mean span{display:block;opacity:.8;font-size:15px}
+.sheet .icon{color:#fff;background:rgba(255,255,255,.12)}
+
+.gloss{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.gloss button{font-size:13.5px;padding:5px 10px;border-radius:10px;background:var(--paper);border:1px solid var(--line)}
+.gloss button em{font-style:normal;font-family:var(--font-en);font-weight:600;margin-right:4px}
+
+.steps{display:flex;gap:6px;margin-top:14px}
+.steps span{flex:1;text-align:center;font-size:13px;padding:6px 0;border-radius:10px;background:var(--line);color:var(--ink-2)}
+.steps span.on{background:var(--write);color:#fff;font-weight:600}
+.steps span.done{background:color-mix(in srgb,var(--write) 25%,transparent);color:var(--ink)}
+.checks{list-style:none;padding:0;margin:10px 0 0}
+.checks li{padding:4px 0;font-size:14.5px;color:var(--ink-2)}
+.checks li::before{content:"○";display:inline-block;width:1.4em;color:var(--line);font-weight:700}
+.checks li.ok{color:var(--ink)}
+.checks li.ok::before{content:"✓";color:var(--good)}
+.wc{font-size:13px;color:var(--ink-2);text-align:right;margin-top:4px}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:600;color:var(--ink-2);font-size:14px}
+.sample{font-family:var(--font-en);font-size:16.5px;line-height:1.7;white-space:pre-line;margin-top:8px}
+
+.result{text-align:center;padding-top:24px}
+.ring{--p:0;width:150px;height:150px;border-radius:50%;margin:10px auto;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--line) 0)}
+.ring>div{width:124px;height:124px;border-radius:50%;background:var(--paper);display:grid;place-items:center;align-content:center}
+.ring b{font-size:44px;line-height:1}
+.ring span{font-size:13px;color:var(--ink-2)}
+.bigstars{font-size:34px;color:var(--cloze);letter-spacing:6px}
+.bigstars .off{color:var(--line)}
+.parts{text-align:left}
+.parts div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}
+
+.bars{margin-top:12px}
+.bars div{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:14px}
+.bars i{flex:1;height:10px;border-radius:5px;background:var(--line);overflow:hidden;font-style:normal}
+.bars i span{display:block;height:100%;background:var(--good)}
+
+.set{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.set:last-child{border:0}
+.ok-dot{color:var(--good)}
+.no-dot{color:var(--bad)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;max-width:90vw;text-align:center;animation:up .18s}
+.center{text-align:center}
+.spacer{height:12px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="data.js"></script>
+<script>
+'use strict';
+/* =====================================================================
+   英语阶梯 · 分级听说读写练习
+   - 朗读：浏览器自带的 speechSynthesis（不联网也能用，iPhone 自带英语语音）
+   - 跟读评分：浏览器自带的 SpeechRecognition；不支持时改为“录音回放 + 自评”
+   - 进度保存在本机 localStorage
+   ===================================================================== */
+const COURSE = window.COURSE;
+const app = document.getElementById('app');
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+
+const EX = [
+  { id: 'listen', name: '听力理解', tag: '听', c: '--listen', desc: '听对话或讲座，回答问题' },
+  { id: 'dictation', name: '听写', tag: '听 · 写', c: '--dict', desc: '听一句，把它写下来' },
+  { id: 'shadow', name: '跟读', tag: '说', c: '--speak', desc: '听一句说一句，自动打分' },
+  { id: 'cloze', name: '填空', tag: '读 · 写', c: '--cloze', desc: '短文填空，也能听音填' },
+  { id: 'reading', name: '阅读', tag: '读', c: '--read', desc: '读文章，点任意词查义' },
+  { id: 'writing', name: '写作', tag: '写', c: '--write', desc: '连词成句、翻译、短文' }
+];
+const LEVEL_COLORS = ['#2f9e6e', '#2f7de1', '#6a5ae0', '#d9671c', '#c2334d'];
+
+/* ------------------------------------------------------------ 存档 */
+const KEY = 'yyjt-v1';
+const DEFAULT_SETTINGS = { accent: 'en-US', rate: 0.95, speakMode: 'auto' };
+const S = (() => {
+  let s = {};
+  try { s = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { }
+  return { prog: {}, log: {}, rec: null, drafts: {}, ...s, settings: { ...DEFAULT_SETTINGS, ...(s.settings || {}) } };
+})();
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
+const fmtDay = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const today = () => fmtDay(new Date());
+function record(key, score) {
+  const p = S.prog[key] || { best: 0, times: 0 };
+  p.best = Math.max(p.best, score); p.last = score; p.times++;
+  S.prog[key] = p;
+  S.log[today()] = (S.log[today()] || 0) + 1;
+  save();
+}
+function streak() {
+  const d = new Date(); let n = 0;
+  if (!S.log[fmtDay(d)]) d.setDate(d.getDate() - 1);
+  while (S.log[fmtDay(d)]) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+const starsOf = s => s >= 95 ? 3 : s >= 80 ? 2 : s >= 60 ? 1 : 0;
+const best = key => (S.prog[key] || {}).best || 0;
+const starHtml = (n, cls = 'st') => `<span class="${cls}">${'★'.repeat(n)}<span class="off">${'★'.repeat(3 - n)}</span></span>`;
+function levelStars(lv) { let n = 0; lv.units.forEach(u => EX.forEach(e => n += starsOf(best(`${lv.id}/${u.id}:${e.id}`)))); return n; }
+const totalStars = () => COURSE.levels.reduce((n, lv) => n + levelStars(lv), 0);
+
+function toast(msg, ms = 2600) {
+  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
+  document.body.appendChild(t); setTimeout(() => t.remove(), ms);
+}
+
+/* ------------------------------------------------------------ 朗读 */
+const TTS = 'speechSynthesis' in window;
+let voices = [];
+function loadVoices() {
+  if (!TTS) return;
+  voices = speechSynthesis.getVoices().filter(v => /^en[-_]/i.test(v.lang));
+}
+if (TTS) { loadVoices(); speechSynthesis.addEventListener ? speechSynthesis.addEventListener('voiceschanged', loadVoices) : (speechSynthesis.onvoiceschanged = loadVoices); }
+function voicePool() {
+  const acc = S.settings.accent;
+  const same = voices.filter(v => v.lang.replace('_', '-').toLowerCase().startsWith(acc.toLowerCase()));
+  const pool = (same.length ? same : voices).slice();
+  // 质量好的声音排前面；Novelty 声音（Bells、Bubbles 之类）排最后
+  const rank = v => (/premium|enhanced|natural|neural/i.test(v.name) ? -3 : 0) + (/google|samantha|daniel|karen|moira|serena|arthur|aaron|nicky/i.test(v.name) ? -1 : 0) +
+    (/bells|bubbles|boing|cellos|whisper|zarvox|trinoids|organ|bad news|good news|jester|superstar|wobble|albert|fred|junior|ralph|kathy|grandma|grandpa|rocko|shelley|flo|eddy|reed|sandy/i.test(v.name) ? 10 : 0);
+  return pool.sort((a, b) => rank(a) - rank(b));
+}
+let speakToken = 0;
+function speak(text, opt = {}) {
+  return new Promise(resolve => {
+    if (!TTS) { toast('这个浏览器不支持朗读，请用 Safari 或 Chrome'); return resolve(); }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    const pool = voicePool(); const vi = opt.voice || 0;
+    const v = pool.length ? pool[vi % pool.length] : null;
+    if (v) u.voice = v;
+    u.lang = v ? v.lang : S.settings.accent;
+    u.rate = (opt.slow ? 0.7 : 1) * S.settings.rate;
+    // 只有一种声音时，用音高区分不同的说话人
+    if (vi && pool.length <= vi) u.pitch = vi % 2 ? 1.3 : 0.8;
+    let done = false; const fin = () => { if (!done) { done = true; resolve(); } };
+    u.onend = fin; u.onerror = fin;
+    // 有些浏览器偶尔不触发 onend：按字数估一个兜底时间
+    setTimeout(fin, 1500 + text.length * 120 / u.rate);
+    speechSynthesis.speak(u);
+  });
+}
+// 把长段落切成句子：Chrome 朗读超过约 15 秒的一段话会中途停掉
+const sentences = text => (text.match(/[^.!?]+[.!?]+["'’)\]]*\s*|[^.!?]+$/g) || [text]).map(x => x.trim()).filter(Boolean);
+async function speakSeq(items, onEach) {
+  const t = ++speakToken;
+  for (let i = 0; i < items.length; i++) {
+    if (t !== speakToken) return false;
+    onEach && onEach(i);
+    for (const part of sentences(items[i].text)) {
+      await speak(part, items[i]);
+      if (t !== speakToken) return false;
+    }
+    await new Promise(r => setTimeout(r, 250));
+  }
+  onEach && onEach(-1);
+  return true;
+}
+function stopSpeak() { speakToken++; if (TTS) speechSynthesis.cancel(); }
+
+/* ------------------------------------------------------------ 语音识别 / 录音 */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const CAN_REC = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+let recog = null, mediaRec = null;
+function speakMode() { return SR && S.settings.speakMode !== 'self' ? 'sr' : CAN_REC ? 'self' : 'none'; }
+function listenOnce(onInterim) {
+  return new Promise((resolve, reject) => {
+    const r = new SR(); recog = r;
+    r.lang = S.settings.accent; r.interimResults = true; r.maxAlternatives = 3; r.continuous = false;
+    let text = '', alts = [], err = null;
+    r.onresult = e => {
+      let t = '';
+      for (let k = 0; k < e.results.length; k++) t += e.results[k][0].transcript + ' ';
+      text = t.trim();
+      if (e.results.length === 1 && e.results[0].isFinal) alts = Array.from(e.results[0]).map(a => a.transcript);
+      onInterim && onInterim(text);
+    };
+    r.onerror = e => { err = e.error; };
+    r.onend = () => {
+      recog = null; clearTimeout(timer);
+      if (err && err !== 'no-speech' && err !== 'aborted') return reject(err);
+      resolve({ text, alts: alts.length ? alts : [text] });
+    };
+    const timer = setTimeout(() => { try { r.stop(); } catch (e) { } }, 20000);
+    try { r.start(); } catch (e) { reject(e.message || 'start-failed'); }
+  });
+}
+async function recordAudio() {
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  const mr = new MediaRecorder(stream); const chunks = [];
+  mediaRec = mr;
+  mr.ondataavailable = e => e.data.size && chunks.push(e.data);
+  return new Promise(res => {
+    mr.onstop = () => {
+      stream.getTracks().forEach(t => t.stop()); mediaRec = null;
+      res(URL.createObjectURL(new Blob(chunks, { type: mr.mimeType || 'audio/mp4' })));
+    };
+    mr.start();
+  });
+}
+function stopAll() {
+  stopSpeak();
+  if (recog) { try { recog.abort(); } catch (e) { } recog = null; }
+  if (mediaRec && mediaRec.state === 'recording') { try { mediaRec.stop(); } catch (e) { } }
+  closeSheet();
+}
+
+/* ------------------------------------------------------------ 比对打分 */
+const CONTR = { "won't": 'will not', "can't": 'can not', cannot: 'can not', "shan't": 'shall not', "i'm": 'i am', "let's": 'let us', "ain't": 'is not' };
+const SPELL = {
+  practise: 'practice', practising: 'practicing', practised: 'practiced', organised: 'organized', organisers: 'organizers',
+  generalised: 'generalized', realise: 'realize', realised: 'realized', recognise: 'recognize', analyse: 'analyze',
+  paralyse: 'paralyze', cancelled: 'canceled', travelled: 'traveled', travelling: 'traveling', centre: 'center', centres: 'centers',
+  favourite: 'favorite', colour: 'color', behaviour: 'behavior', neighbour: 'neighbor', defence: 'defense', programme: 'program',
+  theatre: 'theater', metre: 'meter', learnt: 'learned', okay: 'ok', mom: 'mum', mommy: 'mum', rumours: 'rumors', criticise: 'criticize'
+};
+const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+function numWords(n) {
+  if (n < 20) return [ONES[n]];
+  if (n < 100) return n % 10 ? [TENS[Math.floor(n / 10)], ONES[n % 10]] : [TENS[n / 10]];
+  if (n < 1000) return [ONES[Math.floor(n / 100)], 'hundred', ...(n % 100 ? numWords(n % 100) : [])];
+  if (n >= 1900 && n < 2100 && n % 100) return [...numWords(Math.floor(n / 100)), ...numWords(n % 100)]; // 1990 → nineteen ninety
+  if (n < 1000000) return [...numWords(Math.floor(n / 1000)), 'thousand', ...(n % 1000 ? numWords(n % 1000) : [])];
+  return [String(n)];
+}
+const S_IS = ['it', 'that', 'what', 'there', 'here', 'he', 'she', 'who', 'where', 'how', 'this', 'everything', 'nothing', 'something', 'everyone'];
+function normWord(raw) {
+  let w = raw.toLowerCase().replace(/[’‘`]/g, "'");
+  let m;
+  if ((m = w.match(/^\W*(\d{1,2}):(\d{2})\W*$/))) {
+    const mm = +m[2];
+    return [...numWords(+m[1]), ...(mm === 0 ? [] : mm < 10 ? ['oh', ...numWords(mm)] : numWords(mm))];
+  }
+  if ((m = w.match(/^\W*([$£€])(\d+)\W*$/))) return [...numWords(+m[2]), { $: 'dollars', '£': 'pounds', '€': 'euros' }[m[1]]];
+  if ((m = w.match(/^\W*(\d+)%\W*$/))) return [...numWords(+m[1]), 'percent'];
+  w = w.replace(/[^a-z0-9'\-]/g, '').replace(/^['\-]+|['\-]+$/g, '');
+  if (!w) return [];
+  const out = [];
+  for (const p of w.split('-').filter(Boolean)) {
+    if (CONTR[p]) { out.push(...CONTR[p].split(' ')); continue; }
+    if (/^\d+$/.test(p)) { out.push(...numWords(+p)); continue; }
+    if ((m = p.match(/^(.+)n't$/))) { out.push(m[1], 'not'); continue; }
+    if ((m = p.match(/^(.+)'(re|ve|ll|d|s|m)$/))) {
+      const base = SPELL[m[1]] || m[1];
+      if (m[2] === 's') { out.push(base); if (S_IS.includes(base)) out.push('is'); continue; } // 所有格只留词干
+      out.push(base, { re: 'are', ve: 'have', ll: 'will', d: 'would', m: 'am' }[m[2]]); continue;
+    }
+    const q = p.replace(/'/g, '');
+    out.push(SPELL[q] || q);
+  }
+  return out;
+}
+const normTokens = text => text.split(/\s+/).flatMap(normWord);
+/* 词级比对（最长公共子序列）。返回目标句每个词是否被说/写对，以及 F1 得分 */
+function compare(target, said) {
+  const disp = target.split(/\s+/).filter(Boolean);
+  const T = []; disp.forEach((w, i) => normWord(w).forEach(t => T.push({ t, i, ok: false })));
+  const R = normTokens(said || '');
+  const n = T.length, m = R.length;
+  const dp = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--)
+    dp[i][j] = T[i].t === R[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+  let i = 0, j = 0, hit = 0;
+  while (i < n && j < m) {
+    if (T[i].t === R[j]) { T[i].ok = true; hit++; i++; j++; }
+    else if (dp[i + 1][j] >= dp[i][j + 1]) i++; else j++;
+  }
+  const ok = disp.map((w, k) => { const ts = T.filter(x => x.i === k); return ts.length ? ts.every(x => x.ok) : null; });
+  const score = n + m ? Math.round(200 * hit / (n + m)) : 0;
+  return { disp, ok, score, recall: n ? hit / n : 0 };
+}
+const diffHtml = c => c.disp.map((w, k) => `<span class="w ${c.ok[k] === false ? 'miss' : 'ok'}">${esc(w)}</span>`).join(' ');
+const verdict = (score, extra = '', tips = ['不错，红色的词再注意一下', '再听一遍，多试几次']) => {
+  const cls = score >= 85 ? 'good' : score >= 60 ? 'mid' : 'bad';
+  const msg = score >= 95 ? '完美！' : score >= 85 ? '很棒，几乎全对' : score >= 60 ? tips[0] : tips[1];
+  return `<div class="verdict ${cls}"><b>${score}</b><div>${msg}${extra}</div></div>`;
+};
+function bestMatch(refs, answer) {
+  let bestC = null, bestRef = refs[0];
+  for (const r of refs) { const c = compare(r, answer); if (!bestC || c.score > bestC.score) { bestC = c; bestRef = r; } }
+  return { c: bestC, ref: bestRef };
+}
+
+/* ------------------------------------------------------------ 公共界面 */
+function topbar(title, back, right = '') {
+  return `<header class="bar"><button class="icon" data-go="${back}" aria-label="返回">‹</button><div class="bar-t">${esc(title)}</div><div class="bar-r">${right}</div></header>`;
+}
+function prepQs(qs) {
+  return qs.map(q => { const opts = shuffle(q.options.map((t, i) => ({ t, ok: i === 0 }))); return { ...q, opts, answer: opts.findIndex(o => o.ok) }; });
+}
+function mcHtml(qs, ans, submitted) {
+  return qs.map((q, i) => `<div class="q"><p class="qt">${i + 1}. ${esc(q.q)}</p>${q.zh ? `<p class="qzh">${esc(q.zh)}</p>` : ''}
+    <div class="opts">${q.opts.map((o, j) => {
+      let cls = 'opt';
+      if (ans[i] === j) cls += ' sel';
+      if (submitted) { if (j === q.answer) cls += ' right'; else if (ans[i] === j) cls += ' wrong'; }
+      return `<button class="${cls}" data-q="${i}" data-o="${j}" ${submitted ? 'disabled' : ''}>${esc(o.t)}</button>`;
+    }).join('')}</div></div>`).join('');
+}
+let sheetEl = null;
+function openSheet(html) {
+  closeSheet();
+  sheetEl = document.createElement('div'); sheetEl.className = 'sheet';
+  sheetEl.innerHTML = `<div>${html}<button class="icon" data-close aria-label="关闭">×</button></div>`;
+  sheetEl.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeSheet(); const s = e.target.closest('[data-say]'); if (s) speak(s.dataset.say); });
+  document.body.appendChild(sheetEl);
+}
+function closeSheet() { if (sheetEl) { sheetEl.remove(); sheetEl = null; } $$('.tw.hl').forEach(x => x.classList.remove('hl')); }
+
+/* 每个页面设置 handler，统一的点击分发 */
+let handler = null;
+app.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]');
+  if (g) { e.preventDefault(); go(g.dataset.go); return; }
+  const s = e.target.closest('[data-say]');
+  if (s) { speak(s.dataset.say, { slow: s.dataset.slow === '1' }); return; }
+  handler && handler(e);
+});
+
+/* ------------------------------------------------------------ 路由 */
+function go(h) { if (location.hash === h) route(); else location.hash = h; }
+window.addEventListener('hashchange', route);
+function findUnit(lid, uid) {
+  const lv = COURSE.levels.find(l => l.id === lid); if (!lv) return {};
+  return { lv, un: lv.units.find(u => u.id === uid) };
+}
+let viewId = 0;
+const alive = () => { const v = viewId; return () => v === viewId; };
+function route() {
+  viewId++; stopAll(); handler = null;
+  const p = location.hash.replace(/^#\/?/, '').split('/');
+  window.scrollTo(0, 0);
+  if (p[0] === 'level') { const lv = COURSE.levels.find(l => l.id === p[1]); if (lv) return viewLevel(lv); }
+  if (p[0] === 'ex') {
+    const { lv, un } = findUnit(p[1], p[2]); const ex = EX.find(e => e.id === p[3]);
+    if (lv && un && ex) {
+      const ctx = { lv, un, ex, key: `${lv.id}/${un.id}:${ex.id}`, back: `#/level/${lv.id}`, title: `${ex.name} · ${lv.cefr}` };
+      return RUN[ex.id](ctx);
+    }
+  }
+  if (p[0] === 'placement') return viewPlacement();
+  if (p[0] === 'settings') return viewSettings();
+  viewHome();
+}
+
+/* ------------------------------------------------------------ 首页 */
+function viewHome() {
+  const recLv = S.rec && COURSE.levels.find(l => l.id === S.rec);
+  app.innerHTML = `
+  <header class="hero">
+    <div><h1>英语阶梯</h1><p>听 · 说 · 读 · 写 · 分级练习</p></div>
+    <button class="icon" data-go="#/settings" aria-label="设置"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+  </header>
+  <section class="stats">
+    <div><b>${streak()}</b><span>连续天数</span></div>
+    <div><b>${S.log[today()] || 0}</b><span>今日完成</span></div>
+    <div><b>${totalStars()}</b><span>获得星星</span></div>
+  </section>
+  ${recLv ? `<button class="promo" data-go="#/level/${recLv.id}"><span class="em">🎯</span><span><b>继续 ${recLv.cefr} ${recLv.name}</b><small>定级测试推荐的级别 · 重新测试在设置里</small></span><span class="go">›</span></button>`
+      : `<button class="promo" data-go="#/placement"><span class="em">🧭</span><span><b>不知道从哪一级开始？</b><small>做 2 分钟定级测试，帮你推荐级别</small></span><span class="go">›</span></button>`}
+  <h2 class="sec">选择级别</h2>
+  ${COURSE.levels.map((lv, i) => {
+    const max = lv.units.length * EX.length * 3, got = levelStars(lv);
+    return `<button class="level" data-go="#/level/${lv.id}" style="--lc:${LEVEL_COLORS[i % LEVEL_COLORS.length]}">
+      <span class="badge">${lv.cefr}</span>
+      <span class="mid"><span class="name">${esc(lv.name)}${S.rec === lv.id ? '<i>推荐</i>' : ''}</span>
+      <span class="desc">${esc(lv.desc)}</span>
+      <span class="prog"><span style="width:${Math.round(100 * got / max)}%"></span></span></span>
+      <span class="muted small">${got}/${max}★</span></button>`;
+  }).join('')}
+  <p class="hint center" style="margin-top:20px">每个单元有 6 项练习，得分 60 / 80 / 95 分分别得 1 / 2 / 3 颗星</p>`;
+}
+
+/* ------------------------------------------------------------ 级别页 */
+function viewLevel(lv) {
+  app.innerHTML = topbar(`${lv.cefr} · ${lv.name}`, '#/') + `<p class="hint" style="margin:14px 4px 0">${esc(lv.desc)}</p>` +
+    lv.units.map((un, ui) => `<section class="unit"><h3>Unit ${ui + 1} · ${esc(un.title)}<small>${esc(un.zh)}</small></h3>
+    <div class="tiles">${EX.map(e => {
+      const b = best(`${lv.id}/${un.id}:${e.id}`);
+      return `<button class="tile" style="--c:var(${e.c})" data-go="#/ex/${lv.id}/${un.id}/${e.id}">
+        <span class="tag">${e.tag}</span><b>${e.name}</b><small>${e.desc}</small>
+        <span class="st">${starHtml(starsOf(b), '')}${b ? `<span class="muted small" style="letter-spacing:0;margin-left:6px">最高 ${b}</span>` : ''}</span></button>`;
+    }).join('')}</div></section>`).join('');
+}
+
+/* ------------------------------------------------------------ 结果页 */
+function finish(ctx, score, partsHtml = '') {
+  score = Math.max(0, Math.min(100, Math.round(score)));
+  const prev = best(ctx.key);
+  record(ctx.key, score);
+  const st = starsOf(score);
+  const idx = EX.findIndex(e => e.id === ctx.ex.id); const next = EX[idx + 1];
+  const msg = score >= 95 ? '太厉害了！可以挑战更高级别。' : score >= 80 ? '很棒！再练一次冲三星。' : score >= 60 ? '过关了！错的地方再看看。' : '别灰心，多练几次就会进步。';
+  app.innerHTML = topbar(ctx.title, ctx.back) + `<main class="result">
+    <div class="ring" style="--p:${score}"><div><b>${score}</b><span>分</span></div></div>
+    <div class="bigstars">${starHtml(st, '')}</div>
+    <p style="margin-top:8px">${msg}</p>
+    ${prev && score > prev ? `<p class="small" style="color:var(--good);font-weight:700;margin-top:4px">新纪录！之前最高 ${prev}</p>` : ''}
+    ${partsHtml ? `<div class="card parts">${partsHtml}</div>` : ''}
+    <div class="row"><button class="btn ghost" data-go="${location.hash}">再练一次</button><button class="btn ghost" data-go="${ctx.back}">返回单元</button></div>
+    ${next ? `<div class="row"><button class="btn" data-go="#/ex/${ctx.lv.id}/${ctx.un.id}/${next.id}">下一项：${next.name} ›</button></div>` : ''}
+  </main>`;
+}
+
+/* ============================================================ 听力理解 */
+function exListen(ctx) {
+  const d = ctx.un.listen;
+  const whos = [...new Set(d.lines.map(l => l.who))];
+  const lines = d.lines.map(l => ({ ...l, voice: whos.indexOf(l.who) }));
+  const qs = prepQs(d.questions);
+  const ans = Array(qs.length).fill(null);
+  let submitted = false, showScript = false, playing = false, plays = 0, playId = 0;
+  const isAlive = alive();
+  function draw() {
+    const all = ans.every(a => a !== null);
+    const right = qs.filter((q, i) => ans[i] === q.answer).length;
+    app.innerHTML = topbar(ctx.title, ctx.back) + `
+    <div class="card">
+      <p class="label" style="margin:0">🎧 ${esc(d.zh)}</p>
+      <p class="en" style="margin-top:2px">${esc(d.title)}</p>
+      <p class="hint">先听，再答题。可以反复听${plays ? `（已听 ${plays} 遍）` : ''}。${whos.length > 1 ? `说话人：${whos.map(esc).join(' / ')}` : ''}</p>
+      <div class="big-play">
+        <button class="play ${playing ? 'playing' : ''}" id="play" aria-label="播放">${playing ? '■' : '▶'}</button>
+        <button class="play slow" id="slow" aria-label="慢速播放">🐢</button>
+      </div>
+      <div class="center"><button class="pill" id="script" style="margin-top:8px">${showScript ? '隐藏原文' : (submitted ? '看原文' : '看原文（建议答完再看）')}</button></div>
+      ${showScript ? `<div class="script">${lines.map((l, i) => `<button class="line" data-line="${i}"><span class="who">${esc(l.who)}</span><span class="en">${esc(l.text)}</span></button>`).join('')}</div>` : ''}
+    </div>
+    <div class="card">${mcHtml(qs, ans, submitted)}
+      ${submitted ? `<div class="verdict ${right === qs.length ? 'good' : right / qs.length >= .6 ? 'mid' : 'bad'}"><b>${right}/${qs.length}</b><div>${right === qs.length ? '全部答对！' : '绿色是正确答案。可以打开原文再听一遍。'}</div></div>
+        <div class="row"><button class="btn" id="done">查看成绩</button></div>`
+      : `<div class="row"><button class="btn" id="submit" ${all ? '' : 'disabled'}>提交答案</button></div>`}
+    </div>`;
+  }
+  function stopPlay() { playId++; stopSpeak(); playing = false; }
+  async function play(slow) {
+    if (playing && !slow) { stopPlay(); return draw(); }
+    stopPlay();
+    const my = ++playId;
+    playing = true; plays++; draw();
+    await speakSeq(lines.map(l => ({ text: l.text, voice: l.voice, slow })), i => {
+      $$('.line').forEach((el, k) => el.classList.toggle('now', k === i));
+    });
+    if (!isAlive() || my !== playId) return;
+    playing = false; draw();
+  }
+  handler = e => {
+    const t = e.target;
+    if (t.closest('#play')) return play(false);
+    if (t.closest('#slow')) return play(true);
+    if (t.closest('#script')) { showScript = !showScript; return draw(); }
+    const ln = t.closest('[data-line]');
+    if (ln) { stopPlay(); const l = lines[+ln.dataset.line]; return speak(l.text, { voice: l.voice }); }
+    const o = t.closest('[data-o]');
+    if (o && !submitted) { ans[+o.dataset.q] = +o.dataset.o; return draw(); }
+    if (t.closest('#submit')) { submitted = true; stopPlay(); return draw(); }
+    if (t.closest('#done')) {
+      const right = qs.filter((q, i) => ans[i] === q.answer).length;
+      finish(ctx, 100 * right / qs.length, `<div><span>答对</span><b>${right} / ${qs.length}</b></div><div><span>听了几遍</span><b>${plays}</b></div>`);
+    }
+  };
+  draw();
+}
+
+/* ============================================================ 听写 */
+function exDictation(ctx) {
+  const items = ctx.un.dictation;
+  let i = 0, checked = false, showZh = false, answer = '';
+  const scores = [];
+  function draw() {
+    const it = items[i];
+    let res = '';
+    if (checked) {
+      const c = compare(it.en, answer); scores[i] = c.score;
+      res = `${verdict(c.score)}
+        <p class="label">正确句子</p><p class="diff">${diffHtml(c)} <button class="pill" data-say="${esc(it.en)}" style="height:32px;padding:0 10px">🔊</button></p>
+        <p class="zh">${esc(it.zh)}</p>`;
+    }
+    app.innerHTML = topbar(ctx.title, ctx.back, `${i + 1}/${items.length}`) + `
+    <div class="progress"><span style="width:${100 * (i + (checked ? 1 : 0)) / items.length}%"></span></div>
+    <div class="card">
+      <p class="hint" style="margin:0 0 6px">听句子，把听到的英文写下来。大小写和标点不计分。</p>
+      <div class="big-play">
+        <button class="play" id="play" aria-label="播放">▶</button>
+        <button class="play slow" id="slow" aria-label="慢速播放">🐢</button>
+      </div>
+      <div class="center"><button class="pill" id="zh" style="margin-top:6px">${showZh || checked ? esc(it.zh) : '提示：看中文意思'}</button></div>
+      <textarea class="inp" id="inp" placeholder="Type what you hear…" autocapitalize="sentences" autocomplete="off" autocorrect="off" spellcheck="false" ${checked ? 'disabled' : ''}>${esc(answer)}</textarea>
+      ${res}
+      <div class="row">${checked
+        ? `<button class="btn" id="next">${i + 1 < items.length ? '下一句 ›' : '完成'}</button>`
+        : `<button class="btn" id="check">检查</button>`}</div>
+    </div>`;
+  }
+  handler = e => {
+    const t = e.target;
+    if (t.closest('#play')) return speak(items[i].en);
+    if (t.closest('#slow')) return speak(items[i].en, { slow: true });
+    if (t.closest('#zh')) { answer = $('#inp').value; showZh = true; return draw(); }
+    if (t.closest('#check')) {
+      answer = $('#inp').value;
+      if (!answer.trim()) { toast('先写下你听到的内容'); return; }
+      checked = true; stopSpeak(); return draw();
+    }
+    if (t.closest('#next')) {
+      if (i + 1 >= items.length) return finish(ctx, avg(scores), items.map((it, k) => `<div><span>${k + 1}. ${esc(it.zh)}</span><b>${scores[k] ?? 0}</b></div>`).join(''));
+      i++; checked = false; showZh = false; answer = ''; draw(); speak(items[i].en);
+    }
+  };
+  draw();
+}
+
+/* ============================================================ 跟读 */
+function exShadow(ctx) {
+  const items = ctx.un.shadow;
+  let i = 0, blind = false, state = 'idle', live = '', result = null, audioUrl = null;
+  const bestSc = Array(items.length).fill(null);
+  const mode = speakMode();
+  const isAlive = alive();
+  let attempt = 0;
+  function draw() {
+    const it = items[i];
+    const hide = blind && !result;
+    let body = '';
+    if (mode === 'none') {
+      body = `<p class="hint center" style="margin-top:16px">这个浏览器不能录音。请用 iPhone 的 Safari 或电脑上的 Chrome 打开。</p>`;
+    } else if (mode === 'sr') {
+      body = `<button class="mic ${state === 'rec' ? 'on' : ''}" id="mic" aria-label="开始跟读">${state === 'rec' ? '■' : '🎤'}</button>
+        <p class="mic-cap">${state === 'rec' ? '正在听…说完点一下结束' : result ? '再试一次' : '听完原音后，点话筒跟读'}</p>
+        <div class="live">${esc(live)}</div>
+        ${result ? `${verdict(result.score)}<p class="label">识别结果对照</p><p class="diff">${diffHtml(result)}</p><p class="said">你说的是：“${esc(result.said || '（没听到声音）')}”</p>` : ''}`;
+    } else {
+      body = `<button class="mic ${state === 'rec' ? 'on' : ''}" id="mic" aria-label="录音">${state === 'rec' ? '■' : '🎙'}</button>
+        <p class="mic-cap">${state === 'rec' ? '录音中…说完点一下结束' : '录下你的跟读，和原音对比后给自己打分'}</p>
+        ${audioUrl ? `<div class="center" style="margin-top:12px"><audio id="mine" src="${audioUrl}" controls style="width:100%"></audio></div>
+          <p class="label center">和原音比，你觉得自己读得：</p>
+          <div class="pills" style="justify-content:center;margin-top:8px">
+            <button class="pill" data-self="100">😄 很像</button><button class="pill" data-self="75">🙂 还行</button><button class="pill" data-self="45">😕 差不少</button></div>` : ''}
+        ${bestSc[i] != null ? `<p class="hint center">这句自评：${bestSc[i]} 分</p>` : ''}`;
+    }
+    app.innerHTML = topbar(ctx.title, ctx.back, `${i + 1}/${items.length}`) + `
+    <div class="progress"><span style="width:${100 * bestSc.filter(x => x != null).length / items.length}%"></span></div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <label class="toggle"><input type="checkbox" id="blind" ${blind ? 'checked' : ''}> 盲听模式（先不看原句）</label>
+        ${bestSc[i] != null ? `<span class="small muted">本句最高 ${bestSc[i]}</span>` : ''}
+      </div>
+      <p class="en ${hide ? 'blurred' : ''}" style="margin-top:14px;font-size:22px">${esc(it.en)}</p>
+      <p class="zh">${esc(it.zh)}</p>
+      <div class="pills" style="margin-top:12px"><button class="pill" data-say="${esc(it.en)}">🔊 原音</button><button class="pill" data-say="${esc(it.en)}" data-slow="1">🐢 慢速</button></div>
+      ${body}
+      <div class="nav">
+        <button class="btn ghost" id="prev" ${i === 0 ? 'disabled' : ''}>‹ 上一句</button>
+        ${i + 1 < items.length ? `<button class="btn" id="next">下一句 ›</button>` : `<button class="btn accent" id="end">完成跟读</button>`}
+      </div>
+    </div>
+    <p class="hint center">${mode === 'sr' ? '评分来自浏览器的语音识别：识别出的词越接近原句，分数越高。' : ''}</p>`;
+  }
+  async function startSR() {
+    stopSpeak(); state = 'rec'; live = ''; result = null; draw();
+    const my = ++attempt;
+    try {
+      const r = await listenOnce(t => { live = t; const el = $('.live'); if (el) el.textContent = t; });
+      if (!isAlive() || my !== attempt) return;
+      state = 'idle'; live = '';
+      let bestC = null, said = r.text;
+      for (const a of r.alts) { const c = compare(items[i].en, a); if (!bestC || c.score > bestC.score) { bestC = c; said = a; } }
+      result = { ...bestC, said };
+      bestSc[i] = Math.max(bestSc[i] ?? 0, bestC.score);
+    } catch (err) {
+      if (!isAlive() || my !== attempt) return;
+      state = 'idle';
+      if (err === 'not-allowed' || err === 'service-not-allowed') toast('需要允许使用麦克风和语音识别（在系统设置里打开），也可以在设置里改成“录音自评”', 4500);
+      else toast('语音识别出错了：' + err, 3500);
+    }
+    draw();
+  }
+  async function startRec() {
+    stopSpeak(); state = 'rec'; audioUrl = null; draw();
+    const my = ++attempt;
+    try {
+      const url = await recordAudio();
+      if (!isAlive() || my !== attempt) return;
+      audioUrl = url; state = 'idle'; draw();
+    } catch (err) { if (!isAlive() || my !== attempt) return; state = 'idle'; toast('无法使用麦克风：' + (err.message || err)); draw(); }
+  }
+  function move(k) { attempt++; i += k; result = null; live = ''; audioUrl = null; state = 'idle'; draw(); speak(items[i].en); }
+  handler = e => {
+    const t = e.target;
+    if (t.closest('#blind')) { blind = t.closest('#blind').checked; return draw(); }
+    if (t.closest('#mic')) {
+      if (state === 'rec') { if (recog) recog.stop(); if (mediaRec) mediaRec.stop(); return; }
+      return mode === 'sr' ? startSR() : startRec();
+    }
+    const sf = t.closest('[data-self]');
+    if (sf) { bestSc[i] = Math.max(bestSc[i] ?? 0, +sf.dataset.self); return draw(); }
+    if (t.closest('#prev')) { stopAll(); return move(-1); }
+    if (t.closest('#next')) { stopAll(); return move(1); }
+    if (t.closest('#end')) {
+      attempt++; stopAll();
+      const done = bestSc.filter(x => x != null).length;
+      if (done < items.length && !confirm(`还有 ${items.length - done} 句没跟读，没读的按 0 分算。确定完成吗？`)) return;
+      finish(ctx, avg(bestSc.map(x => x ?? 0)), items.map((it, k) => `<div><span style="font-family:var(--font-en)">${esc(it.en)}</span><b>${bestSc[k] ?? '—'}</b></div>`).join(''));
+    }
+  };
+  draw();
+}
+
+/* ============================================================ 填空 */
+function parseCloze(text) {
+  const parts = text.split(/\{\{(.+?)\}\}/);
+  const segs = [], blanks = [];
+  parts.forEach((p, k) => {
+    if (k % 2) { const alts = p.split('|'); segs.push({ b: blanks.length }); blanks.push(alts); }
+    else segs.push({ t: p });
+  });
+  return { segs, blanks, full: parts.map((p, k) => k % 2 ? p.split('|')[0] : p).join('') };
+}
+const normAns = s => normTokens(s).join(' ');
+function exCloze(ctx) {
+  const d = ctx.un.cloze;
+  const { segs, blanks, full } = parseCloze(d.text);
+  const bank = d.bank;
+  const chips = bank ? shuffle(blanks.map(a => a[0]).concat(d.extra || [])).map((w, id) => ({ w, id })) : [];
+  const fill = Array(blanks.length).fill(null); // bank: chip id；typed: 文本
+  let active = 0, checked = false, playing = false;
+  const isAlive = alive();
+  const isRight = k => {
+    const v = bank ? (fill[k] != null ? chips[fill[k]].w : '') : (fill[k] || '');
+    return blanks[k].some(a => normAns(a) === normAns(v));
+  };
+  function draw() {
+    const body = segs.map(s => {
+      if (s.t != null) return esc(s.t);
+      const k = s.b; const st = checked ? (isRight(k) ? 'right' : 'wrong') : '';
+      const fix = checked && !isRight(k) ? ` <span class="fix">${esc(blanks[k][0])}</span>` : '';
+      if (bank) {
+        const w = fill[k] != null ? chips[fill[k]].w : '';
+        return `<button class="blank ${st} ${!checked && active === k ? 'active' : ''}" data-b="${k}" ${checked ? 'disabled' : ''}>${esc(w) || '&nbsp;'}</button>${fix}`;
+      }
+      return `<input class="blank ${st}" data-b="${k}" value="${esc(fill[k] || '')}" placeholder="${esc(blanks[k][0][0])}…" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" ${checked ? 'disabled' : ''} style="width:${Math.max(5, blanks[k][0].length + 2)}ch">${fix}`;
+    }).join('');
+    const right = blanks.filter((_, k) => isRight(k)).length;
+    app.innerHTML = topbar(ctx.title, ctx.back) + `
+    <div class="card">
+      <p class="en" style="font-weight:600">${esc(d.title)}</p>
+      <p class="hint">${bank ? '点一个空格，再点下面的词填进去；点已填的空格可以清除。' : '根据上下文在空格里写出合适的单词（提示了首字母）。'}</p>
+      <div class="pills" style="margin-top:10px"><button class="pill" id="play">${playing ? '■ 停止' : '🔊 听音填空（播放原文）'}</button></div>
+      <div class="passage" style="margin-top:14px">${body}</div>
+      ${bank && !checked ? `<div class="chips">${chips.map(c => `<button class="chip ${fill.includes(c.id) ? 'used' : ''}" data-chip="${c.id}" ${fill.includes(c.id) ? 'disabled' : ''}>${esc(c.w)}</button>`).join('')}</div>` : ''}
+      ${checked ? verdict(Math.round(100 * right / blanks.length), `<br><span class="small">答对 ${right} / ${blanks.length} 空，绿色小字是答案</span>`, ['不错，红色的空再看看', '再读一遍上下文，或者听原文找答案']) : ''}
+      <div class="row">${checked ? `<button class="btn" id="done">查看成绩</button>` : `<button class="btn" id="check">检查答案</button>`}</div>
+    </div>`;
+  }
+  const readTyped = () => { if (!bank) $$('input.blank').forEach(el => fill[+el.dataset.b] = el.value); };
+  handler = async e => {
+    const t = e.target;
+    if (t.closest('#play')) {
+      readTyped();
+      if (playing) { stopSpeak(); playing = false; return draw(); }
+      playing = true; draw();
+      const ok = await speakSeq([{ text: full }]);
+      if (!isAlive() || (!ok && !playing)) return;
+      playing = false; readTyped(); return draw();
+    }
+    const b = t.closest('button.blank');
+    if (b && bank && !checked) { const k = +b.dataset.b; if (fill[k] != null) fill[k] = null; active = k; return draw(); }
+    const c = t.closest('[data-chip]');
+    if (c && !checked) {
+      fill[active] = +c.dataset.chip;
+      const nextEmpty = fill.findIndex(f => f == null); if (nextEmpty >= 0) active = nextEmpty;
+      return draw();
+    }
+    if (t.closest('#check')) {
+      readTyped();
+      if (fill.some(f => f == null || f === '') && !confirm('还有空没填，确定检查吗？')) return;
+      checked = true; stopSpeak(); playing = false; return draw();
+    }
+    if (t.closest('#done')) { const right = blanks.filter((_, k) => isRight(k)).length; finish(ctx, 100 * right / blanks.length); }
+  };
+  draw();
+}
+
+/* ============================================================ 阅读 */
+function stem(w) {
+  const c = [w];
+  if (w.endsWith('ies')) c.push(w.slice(0, -3) + 'y');
+  if (w.endsWith('es')) c.push(w.slice(0, -2));
+  if (w.endsWith('s')) c.push(w.slice(0, -1));
+  if (w.endsWith('ed')) c.push(w.slice(0, -2), w.slice(0, -1));
+  if (w.endsWith('ing')) c.push(w.slice(0, -3), w.slice(0, -3) + 'e');
+  if (w.endsWith('ly')) c.push(w.slice(0, -2));
+  return c;
+}
+function exReading(ctx) {
+  const d = ctx.un.reading;
+  const gloss = {}; Object.keys(d.gloss).forEach(k => gloss[k.toLowerCase()] = d.gloss[k]);
+  const paras = d.text.split(/\n\n+/);
+  const words = []; // 全文的词，按顺序
+  const parasHtml = paras.map(p => p.split(/(\s+)/).map(tok => {
+    if (/^\s*$/.test(tok)) return tok;
+    const m = tok.match(/^([^A-Za-z0-9']*)(.*?)([^A-Za-z0-9']*)$/);
+    if (!m[2]) return esc(tok);
+    const id = words.push(m[2]) - 1;
+    return `${esc(m[1])}<span class="tw" data-w="${id}">${esc(m[2])}</span>${esc(m[3])}`;
+  }).join(''));
+  const clean = w => w.toLowerCase().replace(/[’]/g, "'").replace(/'s$/, '');
+  function lookup(i) {
+    for (let len = 4; len >= 2; len--) for (let s = Math.max(0, i - len + 1); s <= i; s++) {
+      if (s + len > words.length) continue;
+      const ph = words.slice(s, s + len).map(clean).join(' ');
+      if (gloss[ph]) return { w: words.slice(s, s + len).join(' '), zh: gloss[ph], from: s, to: s + len - 1 };
+    }
+    const w = clean(words[i]);
+    for (const c of stem(w)) if (gloss[c]) return { w: words[i], zh: gloss[c], from: i, to: i };
+    return { w: words[i], zh: null, from: i, to: i };
+  }
+  const qs = prepQs(d.questions);
+  const ans = Array(qs.length).fill(null);
+  let submitted = false, playing = false, playId = 0;
+  const isAlive = alive();
+  function draw() {
+    const right = qs.filter((q, i) => ans[i] === q.answer).length;
+    app.innerHTML = topbar(ctx.title, ctx.back) + `
+    <div class="card">
+      <p class="en" style="font-weight:700;font-size:22px">${esc(d.title)}</p>
+      <p class="zh">${esc(d.zh)} · ${words.length} 词</p>
+      <div class="pills" style="margin-top:10px"><button class="pill" id="play">${playing ? '■ 停止' : '🔊 朗读全文'}</button></div>
+      <p class="hint">点任意单词听发音、看中文意思。</p>
+      <div class="passage" style="margin-top:12px">${parasHtml.map(h => `<p>${h}</p>`).join('')}</div>
+      <details><summary>本文生词（${Object.keys(d.gloss).length}）</summary>
+        <div class="gloss">${Object.entries(d.gloss).map(([k, v]) => `<button data-say="${esc(k)}"><em>${esc(k)}</em>${esc(v)}</button>`).join('')}</div></details>
+    </div>
+    <div class="card"><p class="label" style="margin:0">阅读理解</p>${mcHtml(qs, ans, submitted)}
+      ${submitted ? `<div class="verdict ${right === qs.length ? 'good' : right / qs.length >= .6 ? 'mid' : 'bad'}"><b>${right}/${qs.length}</b><div>${right === qs.length ? '全部答对！' : '绿色是正确答案，回到原文找找依据。'}</div></div>
+        <div class="row"><button class="btn" id="done">查看成绩</button></div>`
+      : `<div class="row"><button class="btn" id="submit" ${ans.every(a => a !== null) ? '' : 'disabled'}>提交答案</button></div>`}
+    </div>`;
+  }
+  handler = async e => {
+    const t = e.target;
+    const w = t.closest('[data-w]');
+    if (w) {
+      if (playing) { playId++; stopSpeak(); playing = false; $('#play').textContent = '🔊 朗读全文'; $$('.passage p').forEach(p => p.classList.remove('now')); }
+      const r = lookup(+w.dataset.w);
+      closeSheet();
+      for (let k = r.from; k <= r.to; k++) { const el = $(`[data-w="${k}"]`); el && el.classList.add('hl'); }
+      openSheet(`<button class="icon" data-say="${esc(r.w)}" aria-label="发音">🔊</button><div class="mean"><b>${esc(r.w)}</b><span>${r.zh ? esc(r.zh) : '（词表里没有收录，点 🔊 再听一遍）'}</span></div>`);
+      speak(r.w);
+      return;
+    }
+    if (t.closest('#play')) {
+      if (playing) { playId++; stopSpeak(); playing = false; return draw(); }
+      const my = ++playId;
+      playing = true; draw();
+      const ps = $$('.passage p');
+      await speakSeq(paras.map(text => ({ text })), k => ps.forEach((p, j) => p.classList.toggle('now', j === k)));
+      if (!isAlive() || my !== playId) return;
+      playing = false; return draw();
+    }
+    const o = t.closest('[data-o]');
+    if (o && !submitted) { ans[+o.dataset.q] = +o.dataset.o; return draw(); }
+    if (t.closest('#submit')) { submitted = true; return draw(); }
+    if (t.closest('#done')) { const right = qs.filter((q, i) => ans[i] === q.answer).length; finish(ctx, 100 * right / qs.length); }
+  };
+  draw();
+}
+
+/* ============================================================ 写作 */
+function exWriting(ctx) {
+  const d = ctx.un.writing;
+  const draftKey = `${ctx.lv.id}/${ctx.un.id}`;
+  const STEPS = ['连词成句', '汉译英', '短文写作'];
+  let step = 0, i = 0, checked = false;
+  const sc = { reorder: [], translate: [], free: null };
+  // 连词成句
+  let tokens, endPunct, pool, built;
+  function setupReorder() {
+    const s = d.reorder[i];
+    endPunct = (s.match(/[.!?]$/) || [''])[0];
+    tokens = s.replace(/[.!?]$/, '').split(/\s+/);
+    tokens = tokens.map((w, k) => k === 0 && w !== 'I' && !/^I'/.test(w) ? w[0].toLowerCase() + w.slice(1) : w);
+    let order;
+    do { order = shuffle(tokens.map((w, id) => ({ w, id }))); } while (tokens.length > 2 && order.every((o, k) => o.w === tokens[k]));
+    pool = order; built = [];
+  }
+  let answer = '';
+  const wordsOf = s => (s.match(/[A-Za-z']+/g) || []).length;
+  function freeCheck(text) {
+    const wc = wordsOf(text);
+    const hits = d.free.keys.map(k => new RegExp(k.re, 'i').test(text));
+    const score = Math.round(40 * Math.min(1, wc / d.free.min) + 60 * hits.filter(Boolean).length / hits.length);
+    return { wc, hits, score };
+  }
+  function stepsHtml() { return `<div class="steps">${STEPS.map((s, k) => `<span class="${k === step ? 'on' : k < step ? 'done' : ''}">${k + 1}. ${s}</span>`).join('')}</div>`; }
+  function draw() {
+    let h = topbar(ctx.title, ctx.back) + stepsHtml();
+    if (step === 0) {
+      const ok = checked && built.map(b => b.w).join(' ') === tokens.join(' ');
+      h += `<div class="card">
+        <p class="hint" style="margin:0">把下面的词排成一个正确的句子（${i + 1} / ${d.reorder.length}）。点词放入，点已放的词撤回。</p>
+        <div class="build">${built.map((b, k) => `<button class="chip" data-un="${k}" ${checked ? 'disabled' : ''}>${esc(b.w)}</button>`).join('')}${built.length && endPunct ? `<span class="en" style="align-self:center">${endPunct}</span>` : ''}</div>
+        <div class="chips">${pool.map(p => { const used = built.includes(p); return `<button class="chip ${used ? 'used' : ''}" data-pk="${p.id}" ${used || checked ? 'disabled' : ''}>${esc(p.w)}</button>`; }).join('')}</div>
+        ${checked ? `${verdict(ok ? 100 : 0, '', ['', '顺序不对，看看正确句子'])}<p class="label">正确句子</p><p class="en">${esc(d.reorder[i])} <button class="pill" data-say="${esc(d.reorder[i])}" style="height:32px;padding:0 10px">🔊</button></p>` : ''}
+        <div class="row">${checked ? `<button class="btn" id="next">${i + 1 < d.reorder.length ? '下一题 ›' : '进入：汉译英 ›'}</button>` : `<button class="btn ghost" id="clear">清空</button><button class="btn" id="check" ${built.length === tokens.length ? '' : 'disabled'}>检查</button>`}</div>
+      </div>`;
+    } else if (step === 1) {
+      const it = d.translate[i];
+      let res = '';
+      if (checked) {
+        const { c, ref } = bestMatch(it.en, answer);
+        const s = c.score >= 90 ? 100 : c.score; sc.translate[i] = s;
+        res = `${verdict(s, c.score >= 90 && c.score < 100 ? '<br><span class="small">意思和用词都对上了</span>' : '')}
+          <p class="label">最接近的参考译文（红色是你没写到的词）</p><p class="diff">${diffHtml(c)} <button class="pill" data-say="${esc(ref)}" style="height:32px;padding:0 10px">🔊</button></p>
+          ${it.en.length > 1 ? `<details><summary>其他可以接受的说法</summary><p class="sample">${it.en.filter(x => x !== ref).map(esc).join('\n')}</p></details>` : ''}`;
+      }
+      h += `<div class="card">
+        <p class="hint" style="margin:0">把中文翻译成英文（${i + 1} / ${d.translate.length}）</p>
+        <p style="font-size:20px;margin-top:10px">${esc(it.zh)}</p>
+        <textarea class="inp" id="inp" placeholder="Write in English…" autocapitalize="sentences" autocomplete="off" autocorrect="off" spellcheck="false" ${checked ? 'disabled' : ''}>${esc(answer)}</textarea>
+        ${res}
+        <div class="row">${checked ? `<button class="btn" id="next">${i + 1 < d.translate.length ? '下一题 ›' : '进入：短文写作 ›'}</button>` : `<button class="btn" id="check">检查</button>`}</div>
+        <p class="hint">提示：这里按“和参考译文有多少词相同”打分，意思对但换了说法也可能扣分，参考着看就好。</p>
+      </div>`;
+    } else {
+      const f = d.free; const text = S.drafts[draftKey] || '';
+      const r = freeCheck(text);
+      h += `<div class="card">
+        <p class="en" style="font-weight:700">${esc(f.prompt)}</p>
+        <p class="zh">${esc(f.zh)}</p>
+        <p class="label">试着用上这些表达</p>
+        <ul class="checks" id="checks">${f.keys.map((k, j) => `<li class="${r.hits[j] ? 'ok' : ''}">${esc(k.hint)}</li>`).join('')}</ul>
+        <textarea class="inp" id="free" style="min-height:220px" placeholder="Start writing here…" autocapitalize="sentences" spellcheck="true" ${checked ? 'disabled' : ''}>${esc(text)}</textarea>
+        <p class="wc" id="wc">${r.wc} / ${f.min} 词</p>
+        ${checked ? `${verdict(r.score, `<br><span class="small">字数 ${Math.round(40 * Math.min(1, r.wc / f.min))}/40 · 表达 ${Math.round(60 * r.hits.filter(Boolean).length / r.hits.length)}/60</span>`, ['不错，补上没打勾的表达会更好', '再多写一些，试着用上清单里的表达'])}
+          <details open><summary>参考范文</summary><div class="pills" style="margin-top:8px"><button class="pill" id="readSample">🔊 朗读范文</button><button class="pill" id="readMine">🔊 朗读我的作文</button></div><p class="sample">${esc(f.sample)}</p></details>
+          <p class="hint">这里只检查字数和指定表达，语法和内容请对照范文自己检查。</p>` : ''}
+        <div class="row">${checked ? `<button class="btn ghost" id="edit">继续修改</button><button class="btn" id="done">查看成绩</button>` : `<button class="btn" id="check">提交</button>`}</div>
+      </div>`;
+    }
+    app.innerHTML = h;
+    const fr = $('#free');
+    if (fr) fr.addEventListener('input', () => {
+      S.drafts[draftKey] = fr.value; save();
+      const r = freeCheck(fr.value);
+      $('#wc').textContent = `${r.wc} / ${d.free.min} 词`;
+      $$('#checks li').forEach((li, j) => li.classList.toggle('ok', r.hits[j]));
+    });
+  }
+  setupReorder();
+  handler = e => {
+    const t = e.target;
+    if (step === 0) {
+      const pk = t.closest('[data-pk]');
+      if (pk && !checked) { built.push(pool.find(p => p.id === +pk.dataset.pk)); return draw(); }
+      const un = t.closest('[data-un]');
+      if (un && !checked) { built.splice(+un.dataset.un, 1); return draw(); }
+      if (t.closest('#clear')) { built = []; return draw(); }
+      if (t.closest('#check')) { checked = true; sc.reorder[i] = built.map(b => b.w).join(' ') === tokens.join(' ') ? 100 : 0; speak(d.reorder[i]); return draw(); }
+      if (t.closest('#next')) { checked = false; i++; if (i >= d.reorder.length) { step = 1; i = 0; answer = ''; } else setupReorder(); return draw(); }
+    } else if (step === 1) {
+      if (t.closest('#check')) { answer = $('#inp').value; if (!answer.trim()) return toast('先写下你的翻译'); checked = true; return draw(); }
+      if (t.closest('#next')) { checked = false; answer = ''; i++; if (i >= d.translate.length) { step = 2; i = 0; } return draw(); }
+    } else {
+      if (t.closest('#check')) {
+        const text = $('#free').value; S.drafts[draftKey] = text; save();
+        if (wordsOf(text) < 5) return toast('先写几句吧');
+        checked = true; sc.free = freeCheck(text).score; return draw();
+      }
+      if (t.closest('#edit')) { checked = false; stopSpeak(); return draw(); }
+      if (t.closest('#readSample')) return speakSeq(d.free.sample.split(/\n+/).map(text => ({ text })));
+      if (t.closest('#readMine')) return speakSeq([{ text: S.drafts[draftKey] || '' }]);
+      if (t.closest('#done')) {
+        const a = avg(sc.reorder), b = avg(sc.translate), c = sc.free || 0;
+        finish(ctx, (a + b + c) / 3, `<div><span>连词成句</span><b>${Math.round(a)}</b></div><div><span>汉译英</span><b>${Math.round(b)}</b></div><div><span>短文写作</span><b>${c}</b></div>`);
+      }
+    }
+  };
+  draw();
+}
+
+const RUN = { listen: exListen, dictation: exDictation, shadow: exShadow, cloze: exCloze, reading: exReading, writing: exWriting };
+
+/* ============================================================ 定级测试 */
+function viewPlacement() {
+  const qs = prepQs(COURSE.placement);
+  const ans = [];
+  let i = 0;
+  function draw() {
+    if (i >= qs.length) return result();
+    const q = qs[i];
+    app.innerHTML = topbar('定级测试', '#/', `${i + 1}/${qs.length}`) + `
+    <div class="progress"><span style="width:${100 * i / qs.length}%"></span></div>
+    <div class="card">
+      <p class="hint" style="margin:0">选出最合适的一项填入空格。不会就选“跳过”，不要猜。</p>
+      <p class="en" style="margin-top:14px">${esc(q.q)}</p>
+      <div class="opts" style="margin-top:14px">${q.opts.map((o, j) => `<button class="opt" data-o="${j}">${esc(o.t)}</button>`).join('')}
+        <button class="opt" data-o="-1" style="color:var(--ink-2)">跳过（不确定）</button></div>
+    </div>`;
+  }
+  function result() {
+    const per = COURSE.levels.map(lv => {
+      const idx = qs.map((q, k) => q.level === lv.id ? k : -1).filter(k => k >= 0);
+      return { lv, right: idx.filter(k => ans[k] === qs[k].answer).length, total: idx.length };
+    });
+    let rec = per[0].lv;
+    for (let k = 0; k < per.length; k++) {
+      rec = per[k].lv;
+      if (per[k].right < Math.ceil(per[k].total * 2 / 3)) break;
+    }
+    S.rec = rec.id; save();
+    app.innerHTML = topbar('定级结果', '#/') + `<main class="result">
+      <p class="muted">推荐你从这里开始</p>
+      <div class="badge" style="--lc:${LEVEL_COLORS[COURSE.levels.indexOf(rec)]};width:96px;height:96px;font-size:30px;margin:14px auto;border-radius:24px">${rec.cefr}</div>
+      <h2>${esc(rec.name)}</h2><p class="muted small">${esc(rec.desc)}</p>
+      <div class="card bars">${per.map(p => `<div><span style="width:48px">${p.lv.cefr}</span><i><span style="width:${100 * p.right / p.total}%"></span></i><span>${p.right}/${p.total}</span></div>`).join('')}</div>
+      <p class="hint">定级只看语法和词汇，练习中觉得太简单就往上一级走。</p>
+      <div class="row"><button class="btn" data-go="#/level/${rec.id}">开始 ${rec.cefr} 练习 ›</button></div>
+    </main>`;
+  }
+  handler = e => { const o = e.target.closest('[data-o]'); if (o) { ans[i] = +o.dataset.o; i++; draw(); } };
+  draw();
+}
+
+/* ============================================================ 设置 */
+function viewSettings() {
+  function draw() {
+    const st = S.settings;
+    app.innerHTML = topbar('设置', '#/') + `
+    <div class="card">
+      <div class="set"><span>口音</span><span class="pills">
+        <button class="pill ${st.accent === 'en-US' ? 'on' : ''}" data-acc="en-US">美音</button>
+        <button class="pill ${st.accent === 'en-GB' ? 'on' : ''}" data-acc="en-GB">英音</button></span></div>
+      <div class="set"><span>语速</span><span class="pills">
+        ${[[0.8, '慢'], [0.95, '标准'], [1.1, '快']].map(([v, n]) => `<button class="pill ${st.rate === v ? 'on' : ''}" data-rate="${v}">${n}</button>`).join('')}</span></div>
+      <div class="set"><span>试听</span><button class="pill" data-say="Hello! Let's practise English together.">🔊 播放示例</button></div>
+      <div class="set"><span>跟读评分方式</span><span class="pills">
+        ${SR ? `<button class="pill ${st.speakMode !== 'self' ? 'on' : ''}" data-mode="auto">自动识别</button>` : ''}
+        <button class="pill ${st.speakMode === 'self' || !SR ? 'on' : ''}" data-mode="self">录音自评</button></span></div>
+    </div>
+    <div class="card small">
+      <div class="set"><span>朗读</span><span class="${TTS ? 'ok-dot' : 'no-dot'}">${TTS ? `可用 · ${voices.length} 个英语声音` : '不可用'}</span></div>
+      <div class="set"><span>语音识别（跟读打分）</span><span class="${SR ? 'ok-dot' : 'no-dot'}">${SR ? '可用' : '不可用，将用录音自评'}</span></div>
+      <div class="set"><span>录音</span><span class="${CAN_REC ? 'ok-dot' : 'no-dot'}">${CAN_REC ? '可用' : '不可用'}</span></div>
+      <p class="hint">iPhone：如果没有声音，先关掉手机侧面的静音开关；想要更自然的声音，可以在 设置 → 辅助功能 → 朗读内容 → 声音 → 英语 里下载“增强版/优化音质”的声音。</p>
+    </div>
+    <div class="card">
+      <button class="btn ghost wide" data-go="#/placement">重新做定级测试</button>
+      <div class="spacer"></div>
+      <button class="btn ghost wide" id="reset" style="color:var(--bad)">清除所有学习记录</button>
+    </div>`;
+  }
+  handler = e => {
+    const t = e.target;
+    const a = t.closest('[data-acc]'); if (a) { S.settings.accent = a.dataset.acc; save(); draw(); return speak('This is how I sound.'); }
+    const r = t.closest('[data-rate]'); if (r) { S.settings.rate = +r.dataset.rate; save(); draw(); return speak('This is my speaking speed.'); }
+    const m = t.closest('[data-mode]'); if (m) { S.settings.speakMode = m.dataset.mode; save(); return draw(); }
+    if (t.closest('#reset') && confirm('确定清除所有分数、星星和草稿吗？这一步不能撤销。')) {
+      S.prog = {}; S.log = {}; S.rec = null; S.drafts = {}; save(); toast('已清除'); go('#/');
+    }
+  };
+  draw();
+  // 声音列表可能稍后才加载好
+  if (TTS && !voices.length) setTimeout(() => { if (location.hash === '#/settings') draw(); }, 800);
+}
+
+route();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+ "name": "英语阶梯 · 分级听说读写",
+ "short_name": "英语阶梯",
+ "description": "分级英语练习：听力、听写、跟读、填空、阅读、写作。",
+ "lang": "zh-CN",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#f6f2ea",
+ "theme_color": "#f6f2ea",
+ "icons": [
+  { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+  { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+  { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+ ]
+}

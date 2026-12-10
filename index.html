@@ -4101,7 +4101,7 @@ for(const k in JMS){if(!FD[k]) continue;const orig=FD[k],mine0=FOODS[k]&&FOODS[k
     if(k==='yaxue'&&d&&d.split){const z=[1,.82,.66][d.split];c.scale(z,z);}   // 鸭血碎一次小一号
     let sp=1;if(k==='huanghou'&&d&&d.spring!=null) sp=Math.min(1,d.spring/(d.springMax||6));   // 黄喉弹簧用掉了就压矮一点
     if(d&&!(mine&&d.armed)){c.rotate(Math.sin(t*1.7+(d.seed||0))*.035);c.translate(a*6,-a*3);}   // 平时轻轻摇，出手时往前一探
-    c.scale(1+w+(1-sp)*.08,(1-w)*(.78+.22*sp));jmDraw(c,k);if(d&&!(mine&&d.armed)) jmFoodFace(c,k,t,d,a,mine);c.restore();
+    c.scale(1+w+(1-sp)*.08,(1-w)*(.78+.22*sp));jmDraw(c,k);if(!d) jmFoodFace(c,k,t,{},0,false);else if(!(mine&&d.armed)) jmFoodFace(c,k,t,d,a,mine);c.restore();   // 图标/卡片/图鉴里也要画上眼睛
     if(k==='yaxue'&&d&&d.split){c.fillStyle='#6a1a1e';c.strokeStyle=INK;c.lineWidth=1.5;for(const [x,y,r] of [[-30,-4,5],[28,-2,4],[-24,4,3.5]].slice(0,d.split+1)){rrect(c,x-r,y-r,r*2,r*2,1.5);c.fill();c.stroke();}}
     if(k==='huanghou'&&d&&d.spring!=null&&d.spring<(d.springMax||6)){c.fillStyle='rgba(58,36,24,.55)';for(let i=0;i<6;i++){circ(c,-12.5+i*5,10,1.8);c.fill();}c.fillStyle='#ffd25a';for(let i=0;i<d.spring;i++){circ(c,-12.5+i*5,10,1.6);c.fill();}}
     if(mine&&d&&!d.armed){c.font='700 12px '+NUMF;c.fillStyle='#ffffff';c.textAlign='center';const z=(t*.8)%1;c.globalAlpha*=1-z;c.fillText('z',S.cx+S.w*.4+z*6,S.by-S.h*.85-z*12);c.globalAlpha/=Math.max(.01,1-z);}

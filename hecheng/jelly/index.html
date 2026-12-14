@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#6a3a63}
+:root{--ink:#6a3a63;--pillb:#dcc6ff;--pillc:#9b5fe0}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{background:#ffd6ee;overflow:hidden;font:16px/1.5 "ZCOOL KuaiLe","Fredoka","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);
@@ -50,6 +50,11 @@ h2{margin:0 0 6px;font-size:34px;font-weight:400;color:#ff6fae;line-height:1.1}
   background:rgba(255,255,255,.92);border-radius:999px;padding:8px 20px 8px 10px;display:flex;align-items:center;gap:8px;
   box-shadow:0 8px 24px rgba(170,100,220,.3);border:2px solid #e6d6ff;transition:all .45s cubic-bezier(.25,1.9,.5,1);font-size:18px;color:#c2489a;white-space:nowrap}
 #toast.on{opacity:1;transform:translate(-50%,0) scale(1)}
+.nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.nav[hidden]{display:none}
+.pill{font-size:15px;text-decoration:none;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.8);border:2px solid var(--pillb);color:var(--pillc);min-height:40px;display:inline-flex;align-items:center}
+.pill:active{transform:scale(.95)}
+.pill:focus-visible{outline:3px solid #8fd8ff;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.card{animation:none}#toast{transition:none}}
 </style>
 </head>
@@ -62,6 +67,7 @@ h2{margin:0 0 6px;font-size:34px;font-weight:400;color:#ff6fae;line-height:1.1}
     <div class="evo" id="evo"></div>
     <button class="btn" id="startBtn">开吃！</button>
     <p class="tip">电脑：鼠标移动 + 点击，或 ← → 加空格</p>
+    <div class="nav" hidden><a class="pill" href="../index.html#hub">← 回入口</a><a class="pill" href="../fruit/index.html#hub">换成水果版 →</a></div>
   </div>
 </div>
 <div id="pause" class="ov hide">
@@ -69,6 +75,7 @@ h2{margin:0 0 6px;font-size:34px;font-weight:400;color:#ff6fae;line-height:1.1}
     <h2>休息一下</h2>
     <p class="sub">果冻们在杯子里轻轻晃呀晃</p>
     <div class="row"><button class="btn" id="resumeBtn">继续</button><button class="btn alt" id="restartBtn">重新开始</button></div>
+    <div class="nav" hidden><a class="pill" href="../index.html#hub">← 回入口</a><a class="pill" href="../fruit/index.html#hub">换成水果版 →</a></div>
   </div>
 </div>
 <div id="over" class="ov hide">
@@ -81,6 +88,7 @@ h2{margin:0 0 6px;font-size:34px;font-weight:400;color:#ff6fae;line-height:1.1}
     <div class="safe">零添加 · 零热量 · 放心吃</div>
     <div class="evo" id="overEvo"></div>
     <button class="btn" id="againBtn">再来一杯</button>
+    <div class="nav" hidden><a class="pill" href="../index.html#hub">← 回入口</a><a class="pill" href="../fruit/index.html#hub">去合水果 →</a></div>
   </div>
 </div>
 <div id="toast"><canvas id="toastIc" width="72" height="72" style="width:36px;height:36px"></canvas><span id="toastTx"></span></div>
@@ -826,6 +834,12 @@ $('startBtn').onclick=()=>{initAudio();SFX.click();start()};
 $('againBtn').onclick=()=>{initAudio();SFX.click();start()};
 $('resumeBtn').onclick=()=>{SFX.click();paused=false;hide('pause')};
 $('restartBtn').onclick=()=>{SFX.click();start()};
+window.hhBack=()=>{if(state==='play'&&!paused){btn('pause');return true}return false};
+const inHub=location.hash==='#hub'||/\/(fruit|jelly)\/(index\.html)?$/.test(location.pathname);
+if(inHub)document.querySelectorAll('.nav').forEach(n=>n.hidden=false);
+document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();SFX.click();const h=a.getAttribute('href');
+  let fromHub=false;try{fromHub=sessionStorage.getItem('hh-hub')==='1'}catch(_){}
+  setTimeout(()=>{if(h.startsWith('../index')&&fromHub&&history.length>1)history.back();else location.replace(h)},120)}));
 requestAnimationFrame(frame);
 }
 </script>

@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# 打包 萌果合合乐 APK。用法：
+# 打包 合合乐 APK（入口页 + 萌果合合乐 + 果冻合合乐）。用法：
 #   ANDROID_SDK=/path/to/sdk KEYSTORE=/path/to/key.jks KS_PASS=xxx ./build.sh
 # 需要：JDK 17+、Android SDK 的 platforms;android-35 和 build-tools;35.0.0。
-# 游戏本体取自上一级的 ../index.html，字体用 assets/fonts 里的离线子集。
+# 页面取自上一级的 ../index.html、../fruit/、../jelly/ 和 ../art/，字体用 assets/fonts 里的离线子集。
+# 改了页面里的文字后，如果出现新汉字，记得重新生成字体子集。
 set -euo pipefail
 cd "$(dirname "$0")"
 SDK=${ANDROID_SDK:?请设置 ANDROID_SDK}
@@ -11,16 +12,21 @@ JAR=$SDK/platforms/android-35/android.jar
 OUT=${OUT:-build}
 rm -rf "$OUT" && mkdir -p "$OUT"/{res,gen,classes,assets}
 
-# 1. 游戏页面：把在线 Google Fonts 换成内嵌的离线字体子集（file:// 下外链字体会被拦截，所以用 data URI）
-python3 - "$OUT/assets/index.html" <<'PY'
-import re,sys,base64
-s=open('../index.html',encoding='utf-8').read()
+# 1. 页面：入口页 + 水果版 + 果冻版。把在线 Google Fonts 换成内嵌的离线字体子集
+#    （file:// 下外链字体会被拦截，所以用 data URI），再带上入口页的插图。
+python3 - "$OUT/assets" <<'PY'
+import re,sys,base64,os,shutil
+out=sys.argv[1]
 css=open('assets/fonts/fonts.css',encoding='utf-8').read()
 css=re.sub(r"url\(fonts/([^)]+)\)",lambda m:"url(data:font/woff2;base64,"+base64.b64encode(open('assets/fonts/'+m.group(1),'rb').read()).decode()+")",css)
-s=re.sub(r'<link rel="preconnect"[^>]*>\n?','',s)
-s=re.sub(r'<link href="https://fonts.googleapis.com[^>]*>',lambda m:'<style>'+css+'</style>',s)
-assert 'fonts.googleapis' not in s
-open(sys.argv[1],'w',encoding='utf-8').write(s)
+for page in ['index.html','fruit/index.html','jelly/index.html']:
+    s=open('../'+page,encoding='utf-8').read()
+    s=re.sub(r'<link rel="preconnect"[^>]*>\n?','',s)
+    s=re.sub(r'<link href="https://fonts.googleapis.com[^>]*>',lambda m:'<style>'+css+'</style>',s)
+    assert 'fonts.googleapis' not in s,page
+    os.makedirs(os.path.dirname(os.path.join(out,page)) or out,exist_ok=True)
+    open(os.path.join(out,page),'w',encoding='utf-8').write(s)
+shutil.copytree('../art',os.path.join(out,'art'))
 PY
 
 # 2. 资源编译 + 链接

@@ -10,7 +10,7 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
-/** 全屏 WebView，加载打包在 assets 里的游戏页面（离线可玩）。 */
+/** 全屏 WebView，加载打包在 assets 里的合合乐入口页和两个游戏（离线可玩）。 */
 public class MainActivity extends Activity {
     private WebView web;
 
@@ -54,6 +54,17 @@ public class MainActivity extends Activity {
     public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
         if (hasFocus) hideBars();
+    }
+
+    /** 返回键：游戏进行中先暂停；再按回到入口页；在入口页再按才退出。 */
+    @Override
+    @SuppressWarnings("deprecation")
+    public void onBackPressed() {
+        web.evaluateJavascript("(window.hhBack&&window.hhBack())?1:0", v -> {
+            if ("1".equals(v)) return;
+            if (web.canGoBack()) web.goBack();
+            else finish();
+        });
     }
 
     @Override

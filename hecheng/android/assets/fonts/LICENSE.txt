@@ -1,0 +1,2 @@
+ZCOOL KuaiLe (站酷快乐体) 与 Fredoka 字体均以 SIL Open Font License 1.1 授权，
+这里只打包了游戏用到的字符子集（来自 Google Fonts）。https://openfontlicense.org

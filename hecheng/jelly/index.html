@@ -100,8 +100,20 @@ const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
 const W=440,H=860;
 const BOX={l:20,r:420,t:176,b:784};
 const DROP_Y=128,DANGER_Y=BOX.t+26;
-const NP=20,TH=[],CS=[],SN=[];for(let i=0;i<NP;i++){TH[i]=i*TAU/NP;CS[i]=Math.cos(TH[i]);SN[i]=Math.sin(TH[i])}
+const NP=32,TH=[],CS=[],SN=[];for(let i=0;i<NP;i++){TH[i]=i*TAU/NP;CS[i]=Math.cos(TH[i]);SN[i]=Math.sin(TH[i])}
 const VR=1.13;
+/* 喜之郎-style cup jelly: a short, slightly tapered tub (wide top, narrower base) with soft corners.
+   PROF(θ) is the outline radius at body-frame angle θ, normalised to the same area as a unit circle. */
+const CUP={wt:1.0,wb:.76,ht:.8,hb:.9,n:3.4},PROFN=720,PROFT=new Float32Array(PROFN);
+(()=>{const pts=[],M=4000;for(let k=0;k<M;k++){const t=k/M*TAU,c=Math.cos(t),s=Math.sin(t),e=2/CUP.n;
+    const cx=Math.sign(c)*Math.pow(Math.abs(c),e),cy=Math.sign(s)*Math.pow(Math.abs(s),e);
+    const y=cy*(cy<0?CUP.ht:CUP.hb),dome=cy<0?-.07*(1-cx*cx):0,w=CUP.wt+(CUP.wb-CUP.wt)*(y+CUP.ht)/(CUP.ht+CUP.hb);pts.push([cx*w,y+dome])}
+  let A=0;for(let k=0;k<M;k++){const p=pts[k],q=pts[(k+1)%M];A+=p[0]*q[1]-q[0]*p[1]}A=Math.abs(A)/2;const sc=Math.sqrt(Math.PI/A);
+  const best=new Float32Array(PROFN);for(const [x,y] of pts){const a=(Math.atan2(y,x)+TAU)%TAU,i=Math.round(a/TAU*PROFN)%PROFN,r=Math.hypot(x,y)*sc;if(r>best[i])best[i]=r}
+  for(let i=0;i<PROFN;i++){if(!best[i]){let j=1;while(!best[(i+j)%PROFN]&&!best[(i-j+PROFN)%PROFN])j++;best[i]=best[(i+j)%PROFN]||best[(i-j+PROFN)%PROFN]}PROFT[i]=best[i]}
+  CUP.sc=sc})();
+const PROF=a=>{const u=(((a%TAU)+TAU)%TAU)/TAU*PROFN,i=Math.floor(u),f=u-i;return PROFT[i%PROFN]*(1-f)+PROFT[(i+1)%PROFN]*f};
+const IX=deg=>Math.round(deg/360*NP)%NP;
 
 /* ---------- jelly book ---------- */
 const JL=[
@@ -236,26 +248,28 @@ function face(g,lv,ex,lx,ly){
 /* ---------- jelly body: soft outline of NP springy points ---------- */
 let BID=0;
 function mkBody(lv,x,y){const R=JL[lv].r,m=R*R;return{id:++BID,lv,x,y,vx:0,vy:0,a:0,w:0,r:R,R,m,I:.5*m*R*R,age:0,
-  off:new Float32Array(NP),ov:new Float32Array(NP),lim:new Float32Array(NP).fill(9),tg:new Float32Array(NP),acc:new Float32Array(NP),
+  off:new Float32Array(NP),ov:new Float32Array(NP),lim:new Float32Array(NP).fill(9),pf:Float32Array.from(TH,t=>PROF(t)),tg:new Float32Array(NP),acc:new Float32Array(NP),
   touch:new Map(),bt:1+Math.random()*4,blink:0,happy:0,squeeze:0,gt:1,vt:9,rest:0,dead:false,mq:false,contact:false,P:Array.from({length:NP},()=>[0,0])}}
 function kick(b,dv,nx,ny){
   if(dv<45)return;const f=Math.min(dv,950)*.0029,ph=Math.atan2(ny,nx);
   for(let i=0;i<NP;i++)b.ov[i]-=f*Math.cos(2*(TH[i]-ph))+(Math.random()-.5)*f*.5;
   if(dv>360)b.squeeze=.3;b.rest=0;b.trem=Math.min(1.2,(b.trem||0)+dv/700);
 }
-function planeLimit(b,ph,dist){const rv=b.r*VR;for(let i=0;i<NP;i++){const c=Math.cos(TH[i]-ph);if(c>.05){const l=dist/(c*rv);if(l<b.lim[i])b.lim[i]=l}}}
+function planeLimit(b,ph,dist){const rv=b.r*VR;for(let i=0;i<NP;i++){const c=Math.cos(TH[i]-ph);if(c>.05){const l=dist/(c*rv*b.pf[i]*1.035);if(l<b.lim[i])b.lim[i]=l}}}
+function setProf(b){for(let i=0;i<NP;i++)b.pf[i]=PROF(TH[i]-b.a)}
 function shapeLimits(list){
-  for(const b of list){b.lim.fill(9);b.contact=false}
+  for(const b of list){b.lim.fill(9);b.contact=false;setProf(b)}
   for(let i=0;i<list.length;i++){const A=list[i];for(let j=i+1;j<list.length;j++){const B=list[j];
     const dx=B.x-A.x,dy=B.y-A.y,RA=A.r*VR,RB=B.r*VR,d2=dx*dx+dy*dy;if(d2>=(RA+RB)**2)continue;
     const d=Math.sqrt(d2)||.01,ph=Math.atan2(dy,dx),dA=(d2+RA*RA-RB*RB)/(2*d);
     planeLimit(A,ph,dA);planeLimit(B,ph+Math.PI,d-dA);A.contact=B.contact=true}}
-  for(const b of list){const rv=b.r*VR;
+  for(const b of list){const rv=b.r*VR*1.1;
     if(b.x-rv<BOX.l){planeLimit(b,Math.PI,b.x-BOX.l);b.contact=true}
     if(b.x+rv>BOX.r){planeLimit(b,0,BOX.r-b.x);b.contact=true}
     if(b.y+rv>BOX.b){planeLimit(b,Math.PI/2,BOX.b-b.y);b.contact=true}}
 }
 function wobble(b,dt){
+  if(!b.contact)setProf(b);
   let def=0;for(let i=0;i<NP;i++){const l=Math.min(b.lim[i],1+b.off[i]);if(l<1)def+=1-l}
   const bulge=Math.min(.24,def/NP*1.2),sp=Math.hypot(b.vx,b.vy);
   const st=!b.contact&&sp>160?Math.min(.09,sp/11000):0,pv=Math.atan2(b.vy,b.vx),br=.007*Math.sin(time*2.3+b.id);
@@ -264,12 +278,12 @@ function wobble(b,dt){
   const n=Math.max(1,Math.ceil(dt/(1/160))),h=dt/n;
   for(let s=0;s<n;s++){
     for(let i=0;i<NP;i++){const o=b.off[i],l=b.off[(i+NP-1)%NP],r=b.off[(i+1)%NP];
-      let a=190*(b.tg[i]-o)+650*(l+r-2*o)-4.8*b.ov[i];
+      let a=190*(b.tg[i]-o)+1660*(l+r-2*o)-4.8*b.ov[i];
       if(1+o>b.lim[i])a+=2600*(b.lim[i]-1-o);b.acc[i]=a}
     for(let i=0;i<NP;i++){b.ov[i]+=b.acc[i]*h;b.off[i]=Math.max(-.5,Math.min(.5,b.off[i]+b.ov[i]*h))}
   }
 }
-function shapePts(b,x,y,rv){for(let i=0;i<NP;i++){const k=Math.min(1+b.off[i],b.lim[i]+.012)*rv*1.035;b.P[i][0]=x+CS[i]*k;b.P[i][1]=y+SN[i]*k}}
+function shapePts(b,x,y,rv){for(let i=0;i<NP;i++){const k=b.pf[i]*Math.min(1+b.off[i],b.lim[i]+.012)*rv*1.035;b.P[i][0]=x+CS[i]*k;b.P[i][1]=y+SN[i]*k}}
 function blobPath(g,Pt,k,cx,cy){
   const pt=i=>{const p=Pt[(i+NP)%NP];return k===1?p:[cx+(p[0]-cx)*k,cy+(p[1]-cy)*k]};
   g.beginPath();let a=pt(NP-1),b=pt(0);g.moveTo((a[0]+b[0])/2,(a[1]+b[1])/2);
@@ -281,8 +295,8 @@ function buildConts(){const k=S*dpr;CONTS=JL.map((f,i)=>{const rv=f.r*VR,size=rv
 function drawJelly(g,b,ex,lx,ly,cont){
   const J=JL[b.lv],vs=b.vt<1.4?1-.42*Math.exp(-b.vt*6)*Math.cos(b.vt*17):1,rv=b.r*VR*vs,x=b.x,y=b.y;
   shapePts(b,x,y,rv);const Pt=b.P;
-  const rad=i=>Math.hypot(Pt[i][0]-x,Pt[i][1]-y)/(rv*1.035);
-  const top=rad(15),bot=rad(5),rgt=rad(0),lft=rad(10),sx=(rgt+lft)/2,sy=(top+bot)/2,cyo=(bot-top)/2*rv;
+  const rad=i=>Math.min(1+b.off[i],b.lim[i]+.012);
+  const top=rad(IX(270)),bot=rad(IX(90)),rgt=rad(0),lft=rad(IX(180)),sx=(rgt+lft)/2,sy=(top+bot)/2,cyo=(bot-top)/2*rv;
   // body
   blobPath(g,Pt,1);
   const lite=mix(J.c,WHITE,.55);
@@ -293,23 +307,42 @@ function drawJelly(g,b,ex,lx,ly,cont){
   g.fillStyle=rg(g,x,y,rv*.62,x,y,rv*1.1,[[0,rgba(J.rim,0)],[1,rgba(J.rim,.38)]]);g.fillRect(x-rv*1.5,y-rv*1.5,rv*3,rv*3);
   g.fillStyle=rg(g,x+rv*.32,y+rv*.45,0,x+rv*.32,y+rv*.45,rv*.55,[[0,'rgba(255,255,255,.5)'],[1,'rgba(255,255,255,0)']]);g.fillRect(x-rv*1.5,y-rv*1.5,rv*3,rv*3);
   blobPath(g,Pt,1);g.lineWidth=rv*.16;g.strokeStyle='rgba(255,255,255,.2)';g.stroke();
+  cupDetails(g,b,J,lite,x,y,rv,sx,sy,Pt);
   g.restore();
   blobPath(g,Pt,1);g.lineWidth=Math.max(1.2,rv*.045);g.strokeStyle=rgba(J.rim,.9);g.lineJoin='round';g.stroke();
   // glossy highlight that follows the squished outline
   g.lineCap='round';
-  const hp=[12,13,14,15].map(i=>[x+(Pt[i][0]-x)*.76,y+(Pt[i][1]-y)*.76]);
+  const hp=[IX(196),IX(208),IX(220),IX(232)].map(i=>[x+(Pt[i][0]-x)*.8,y+(Pt[i][1]-y)*.8]);
   g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=Math.max(1.4,rv*.1);g.beginPath();g.moveTo(hp[0][0],hp[0][1]);
   g.quadraticCurveTo(hp[1][0],hp[1][1],(hp[1][0]+hp[2][0])/2,(hp[1][1]+hp[2][1])/2);g.quadraticCurveTo(hp[2][0],hp[2][1],hp[3][0],hp[3][1]);g.stroke();
-  const dp=[x+(Pt[11][0]-x)*.68,y+(Pt[11][1]-y)*.68];g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.arc(dp[0],dp[1],Math.max(.9,rv*.045),0,TAU);g.fill();
-  const sp2=[x+(Pt[17][0]-x)*.82,y+(Pt[17][1]-y)*.82];g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.arc(sp2[0],sp2[1],Math.max(.7,rv*.03),0,TAU);g.fill();
-  if(b.lv===TOP){g.save();g.translate(Pt[15][0]-rv*.05,Pt[15][1]+rv*.06);g.rotate(-.12);const w=rv*.42,hh=rv*.28,c=P();
+  const dp=[x+(Pt[IX(178)][0]-x)*.7,y+(Pt[IX(178)][1]-y)*.7];g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.arc(dp[0],dp[1],Math.max(.9,rv*.045),0,TAU);g.fill();
+  const sp2=[x+(Pt[IX(320)][0]-x)*.6,y+(Pt[IX(320)][1]-y)*.6];g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.arc(sp2[0],sp2[1],Math.max(.7,rv*.03),0,TAU);g.fill();
+  if(b.lv===TOP){g.save();g.translate(Pt[IX(270)][0]-rv*.05,Pt[IX(270)][1]+rv*.02);g.rotate(-.12);const w=rv*.42,hh=rv*.28,c=P();
     c.moveTo(-w/2,0);c.lineTo(-w/2,-hh*.62);c.lineTo(-w/4,-hh*.25);c.lineTo(0,-hh);c.lineTo(w/4,-hh*.25);c.lineTo(w/2,-hh*.62);c.lineTo(w/2,0);c.closePath();
     g.fillStyle=lg(g,0,-hh,0,0,[[0,'#fff3a8'],[.5,'#ffd23f'],[1,'#f5a10f']]);g.fill(c);g.strokeStyle='#c27a08';g.lineWidth=rv*.022;g.lineJoin='round';g.stroke(c);
     for(const [px,py,col] of[[-w/2,-hh*.62,'#ff7fae'],[0,-hh,'#7fd8ff'],[w/2,-hh*.62,'#ff7fae']]){g.fillStyle=col;g.beginPath();g.arc(px,py,rv*.035,0,TAU);g.fill()}g.restore()}
   // face squishes with the jelly
   g.save();g.translate(x,y+cyo*.6);g.rotate(b.a*.6);g.scale(Math.min(1.25,sx)*vs/VR*VR,Math.min(1.25,sy)*vs);face(g,b.lv,ex,lx,ly);g.restore();
 }
-function staticBody(lv){const b=mkBody(lv,0,0);b.vt=9;return b}
+function cupDetails(g,b,J,lite,x,y,rv,sx,sy,Pt){
+  // the flat top of the cup jelly, seen from a little above
+  const iT=IX(270),tl=Pt[IX(236)],tr=Pt[IX(304)],tp=Pt[iT],hw=Math.hypot(tr[0]-tl[0],tr[1]-tl[1])*.5*.92,ry=rv*.15*sy;
+  const cxT=(tl[0]+tr[0])/2*.5+tp[0]*.5,cyT=tp[1]+ry*1.05;
+  g.save();g.translate(cxT,cyT);g.rotate(b.a);
+  g.fillStyle=rgba(lite,.42);g.beginPath();g.ellipse(0,0,hw,ry,0,0,TAU);g.fill();
+  g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=Math.max(1,rv*.03);g.beginPath();g.ellipse(0,0,hw,ry,0,.15,Math.PI-.15);g.stroke();
+  g.strokeStyle=rgba(J.rim,.28);g.lineWidth=Math.max(.8,rv*.02);g.beginPath();g.ellipse(0,ry*.1,hw*.98,ry,0,.05,Math.PI-.05);g.stroke();
+  g.restore();
+  // fluted sides pressed by the cup: soft vertical ribs
+  g.save();g.translate(x,y);g.rotate(b.a);g.scale(sx,sy);
+  const s=CUP.sc*1.035,yt=-CUP.ht*s+.3,yb=CUP.hb*s-.1,wt=CUP.wt*s,wb=CUP.wb*s;
+  g.lineCap='round';
+  for(const u of[-.8,-.52,-.25,.25,.52,.8]){const x0=u*wt*.96*rv,x1=u*wb*.9*rv,y0=yt*rv,y1=yb*rv,xm=(x0+x1)/2*1.04;
+    g.strokeStyle='rgba(255,255,255,.2)';g.lineWidth=Math.max(1,rv*.06);g.beginPath();g.moveTo(x0,y0);g.quadraticCurveTo(xm,(y0+y1)/2,x1,y1);g.stroke();
+    g.strokeStyle=rgba(J.rim,.14);g.lineWidth=Math.max(.6,rv*.022);g.beginPath();g.moveTo(x0+rv*.055,y0);g.quadraticCurveTo(xm+rv*.055,(y0+y1)/2,x1+rv*.05,y1);g.stroke()}
+  g.restore();
+}
+function staticBody(lv){const b=mkBody(lv,0,0);b.vt=9;setProf(b);return b}
 function jellyCanvas(lv,px,withFace){
   const f=JL[lv],rv=f.r*VR,size=rv*2.5,k=px/size,c=document.createElement('canvas');c.width=c.height=Math.max(8,Math.ceil(px));
   const g=c.getContext('2d');g.scale(k,k);const b=staticBody(lv);b.x=b.y=size/2;
@@ -346,7 +379,8 @@ function setupBus(C){
   AU.musSend=C.createGain();AU.musSend.gain.value=.4;AU.mus.connect(AU.musSend);AU.musSend.connect(AU.verb);
   AU.fxSend=C.createGain();AU.fxSend.gain.value=.5;AU.fxSend.connect(AU.verb);
   const nb=C.createBuffer(1,C.sampleRate,C.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;AU.nb=nb;
-  AU.pluckF=C.createBiquadFilter();AU.pluckF.type='lowpass';AU.pluckF.frequency.value=2200;AU.pluckF.connect(AU.mus);
+  AU.padF=C.createBiquadFilter();AU.padF.type='lowpass';AU.padF.frequency.value=950;AU.padF.Q.value=.3;AU.padF.connect(AU.mus);
+  AU.keyF=C.createBiquadFilter();AU.keyF.type='lowpass';AU.keyF.frequency.value=2600;AU.keyF.connect(AU.mus);
   AU.bassF=C.createBiquadFilter();AU.bassF.type='lowpass';AU.bassF.frequency.value=900;AU.bassF.connect(AU.mus);
 }
 function osc(type,f,t,dur,vol,out,o={}){
@@ -394,50 +428,69 @@ const SFX={
   warn(){if(!okFx())return;const t=AU.C.currentTime;bell(1568,t,.04);bell(1318,t+.12,.035)}
 };
 
-/* background music: bouncy bubble-pop shuffle in G — rubber bass, ukulele chucks, whistle lead */
-const SX=60/112/4;let mStep=0,mNext=0,prevLead=0;
-const CHD={G:[55,59,62],Em:[52,55,59],C:[52,55,60],D:[50,54,57],B7:[51,54,57],Bm:[50,54,59],Am:[52,57,60],D7:[50,54,57]};
-const ROOT={G:43,Em:40,C:48,D:50,B7:47,Bm:47,Am:45,D7:50};
-const A_CH=['G','Em','C','D','G','B7','Em','D'],B_CH=['C','D','Bm','Em','Am','D','G','D7'];
+/* background music: "果冻下午茶" — a soft bossa-pop in F on the royal-road progression.
+   Kalimba melody, warm Rhodes, a sticky pad, round bass and brushed percussion. */
+const SX=60/96/4;let mStep=0,mNext=0;
+const CHD={Bbmaj7:[58,62,65,69],C7:[58,60,64,67],Am7:[57,60,64,67],Dm7:[57,60,62,65],Gm7:[58,62,65,67],Fmaj7:[53,57,60,64],C7sus:[58,60,65,67]};
+const ROOT={Bbmaj7:46,C7:48,Am7:45,Dm7:50,Gm7:43,Fmaj7:41,C7sus:48};
+const A_CH=[['Bbmaj7'],['C7'],['Am7'],['Dm7'],['Gm7'],['C7'],['Fmaj7'],['Gm7','C7']];
+const B_CH=[['Dm7'],['Am7'],['Bbmaj7'],['Fmaj7'],['Gm7'],['Am7'],['Bbmaj7'],['C7sus','C7']];
 const A_M=[
- [[0,74,2],[2,79,2],[4,78,2],[6,79,2],[8,74,4],[14,71,2]],
- [[0,71,2],[2,76,2],[4,74,2],[6,76,2],[8,71,4],[12,67,2],[14,69,2]],
- [[0,72,2],[2,76,2],[4,79,2],[6,76,2],[8,81,4],[12,79,2],[14,76,2]],
- [[0,78,4],[4,76,2],[6,74,2],[8,69,6]],
- [[0,74,2],[2,79,2],[4,78,2],[6,79,2],[8,83,4],[12,81,2],[14,79,2]],
- [[0,78,2],[2,75,2],[4,78,2],[6,81,2],[8,78,4],[12,75,2],[14,71,2]],
- [[0,76,2],[2,79,2],[4,83,2],[6,79,2],[8,76,4],[12,74,2],[14,72,2]],
- [[0,74,4],[4,76,2],[6,78,2],[8,81,6],[14,78,2]]];
+ [[0,74,2],[2,77,2],[4,81,6],[10,79,2],[12,77,4]],
+ [[0,79,6],[6,76,2],[8,72,6],[14,74,2]],
+ [[0,76,2],[2,79,2],[4,76,4],[8,72,2],[10,74,2],[12,76,4]],
+ [[0,77,6],[6,76,2],[8,74,8]],
+ [[0,74,2],[2,77,2],[4,82,6],[10,81,2],[12,79,4]],
+ [[0,79,4],[4,76,4],[8,72,4],[12,79,2],[14,82,2]],
+ [[0,81,6],[6,79,2],[8,77,2],[10,76,2],[12,77,4]],
+ [[0,79,6],[6,77,2],[8,76,8]]];
 const B_M=[
- [[0,76,4],[4,72,2],[6,76,2],[8,79,4],[12,76,4]],
- [[0,78,4],[4,74,2],[6,78,2],[8,81,4],[12,78,4]],
- [[0,83,4],[4,81,2],[6,78,2],[8,74,4],[12,78,4]],
- [[0,79,6],[6,76,2],[8,71,8]],
- [[0,72,2],[2,76,2],[4,81,2],[6,76,2],[8,72,2],[10,76,2],[12,81,2],[14,84,2]],
- [[0,83,4],[4,81,2],[6,78,2],[8,74,4],[12,76,2],[14,78,2]],
- [[0,79,4],[4,74,2],[6,71,2],[8,74,2],[10,79,2],[12,83,4]],
- [[0,79,8],[12,74,2],[14,78,2]]];
+ [[0,81,6],[6,79,2],[8,77,4],[12,74,4]],
+ [[0,76,6],[6,72,2],[8,69,8]],
+ [[0,70,2],[2,74,2],[4,77,2],[6,81,2],[8,79,4],[12,77,4]],
+ [[0,76,6],[6,77,2],[8,72,8]],
+ [[0,74,2],[2,77,2],[4,79,4],[8,82,4],[12,81,4]],
+ [[0,79,4],[4,76,4],[8,72,4],[12,76,4]],
+ [[0,77,2],[2,81,2],[4,84,6],[10,82,2],[12,81,4]],
+ [[0,79,8],[8,79,2],[10,77,2],[12,76,2],[14,74,2]]];
 const SONG=[];
-for(const [chs,mel,part] of[[A_CH,A_M,'a'],[B_CH,B_M,'b'],[A_CH,A_M,'a2'],[B_CH,B_M,'b2']])chs.forEach((c,i)=>SONG.push({c,m:mel[i],part,end:i===7}));
+for(const [chs,mel,part] of[[A_CH,A_M,'a'],[B_CH,B_M,'b'],[A_CH,A_M,'a2'],[B_CH,B_M,'b2']])chs.forEach((c,i)=>SONG.push({c,m:mel[i],part,i}));
+function kalimba(f,t,v,out){osc('sine',f,t,1.1,v,out,{a:.004,send:AU.musSend});osc('sine',f*2,t,.22,v*.12,out,{a:.002});osc('sine',f*5.4,t,.05,v*.07,out,{a:.001})}
+function rhodes(f,t,dur,v){const C=AU.C,c=C.createOscillator(),m=C.createOscillator(),mg=C.createGain(),g=C.createGain();
+  c.frequency.value=f;m.frequency.value=f;mg.gain.setValueAtTime(f*1.1,t);mg.gain.exponentialRampToValueAtTime(f*.06,t+.3);m.connect(mg);mg.connect(c.frequency);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(v*.35,t+.25);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  c.connect(g);g.connect(AU.keyF);m.start(t);c.start(t);m.stop(t+dur+.05);c.stop(t+dur+.05)}
 function musicStep(s,t){
-  const bar=SONG[(s>>4)%SONG.length],pos=s&15,ch=CHD[bar.c],root=ROOT[bar.c],rich=bar.part.length>1;
-  if(pos===0||pos===6||pos===10){const f=mtof(pos===6?root+7:root);osc('sine',f,t,.26,.24,AU.bassF,{glide:f*1.45,a:.004});osc('triangle',f,t,.18,.07,AU.bassF,{a:.004})}
-  if(pos%4===2){for(const m of ch){osc('triangle',mtof(m),t,.2,.035,AU.pluckF,{a:.002});osc('sawtooth',mtof(m),t,.09,.008,AU.pluckF,{a:.002})}}
-  for(const n of bar.m)if(n[0]===pos){const f=mtof(n[1]),d=n[2]*SX;
-    osc('sine',f,t,d+.12,.085,AU.mus,{a:.02,hold:Math.max(.03,d-.05),vib:5.5,glide:prevLead&&Math.abs(prevLead-f)<f*.5?prevLead:0,send:AU.musSend});
-    osc('triangle',f*2,t,d*.6+.05,.012,AU.mus,{a:.02});prevLead=f;
-    if(rich&&n[2]>=4)bell(mtof(n[1]+12),t+.01,.02,AU.mus)}
-  if(rich&&pos%2===1&&!bar.m.some(n=>n[0]<=pos&&n[0]+n[2]>pos))osc('sine',mtof(ch[(pos>>1)%3]+24),t,.18,.018,AU.mus,{a:.003});
-  if(pos===0||pos===8||(pos===11&&bar.part==='b2'))osc('sine',120,t,.18,.17,AU.mus,{f2:50,ft:.09,a:.002});
-  if(pos===4||pos===12){noise(t,.09,.045,AU.mus,{f:1500,q:1.2});noise(t+.012,.06,.025,AU.mus,{f:1800,q:1.2})}
-  if(pos===6||pos===14){const f=900+((s*37)%5)*120;osc('sine',f,t,.06,.035,AU.mus,{f2:f*1.8,ft:.04,a:.002})}
-  noise(t,.02,pos%2?.006:.011,AU.mus,{type:'highpass',f:7500});
-  if(bar.end&&pos===12)ch.concat(ch.map(m=>m+12)).forEach((m,i)=>osc('sine',mtof(m+12),t+i*.04,.12,.03,AU.mus,{glide:mtof(m+5),a:.003}));
+  const bar=SONG[(s>>4)%SONG.length],pos=s&15,cn=bar.c[bar.c.length>1&&pos>=8?1:0],ch=CHD[cn],root=ROOT[cn],part=bar.part;
+  const full=part!=='a',big=part==='a2'||part==='b2',BL=16*SX;
+  // sticky pad, one swell per chord
+  if(pos===0||(pos===8&&bar.c.length>1)){const L=(bar.c.length>1?8:16)*SX;
+    for(const m of ch)for(const d of[-.0025,.0025])osc('triangle',mtof(m)*(1+d),t,L+.7,.011,AU.padF,{a:.35,hold:L-.1})}
+  // round bass with a tiny jelly "boing" on the attack
+  const bp={0:[root,5],6:[root+7,2],8:[root+7,5],14:[root+12,2]};
+  if(bp[pos]&&(full||pos!==14)){const [m,l]=bp[pos],f=mtof(m);osc('sine',f,t,l*SX+.12,.2,AU.bassF,{glide:f*1.06,a:.006});osc('triangle',f*2,t,l*SX*.7,.025,AU.bassF,{a:.006})}
+  // kalimba arpeggio (gentle 8ths) in the intro section, softer later
+  if(pos%2===0){const v=part==='a'?.03:.016,k=(pos>>1),m=ch[[0,1,2,3,2,1,2,3][k]];kalimba(mtof(m),t,v,AU.mus)}
+  // Rhodes comp, bossa rhythm
+  if(full&&(pos===0||pos===3||pos===6||pos===10||pos===12)){const v=pos===0||pos===10?.034:.024,L=(pos===6||pos===12?2.5:1.5)*SX*2;for(const m of ch)rhodes(mtof(m),t,L+.25,v)}
+  // melody
+  for(const n of bar.m)if(n[0]===pos){const f=mtof(n[1]);kalimba(f,t,.12,AU.mus);
+    if(big&&n[2]>=4)osc('sine',f*2,t+.004,.7,.022,AU.mus,{a:.003,send:AU.musSend});
+    if(big)osc('triangle',f,t,n[2]*SX+.08,.016,AU.padF,{a:.03,hold:n[2]*SX*.7})}
+  // brushes: soft kick, wood tock, shaker
+  if(full){
+    if(pos===0||pos===8||(pos===11&&big))osc('sine',105,t,.16,.13,AU.mus,{f2:48,ft:.1,a:.002});
+    if(pos===4||pos===12)osc('sine',820,t,.05,.035,AU.mus,{f2:560,ft:.04,a:.001});
+    if(big&&(pos===3||pos===10))osc('sine',1250,t,.035,.016,AU.mus,{f2:900,ft:.03,a:.001});
+    noise(t,.045,pos%4===2?.014:.007,AU.mus,{type:'highpass',f:6500})}
+  // a little water-drop "plip" at the end of every 4 bars
+  if(big&&pos===14&&bar.i%4===3){osc('sine',900,t,.09,.03,AU.mus,{f2:2300,ft:.06,a:.002,send:AU.musSend})}
+  if(bar.i===7&&pos===12&&big)[0,1,2,3].forEach(k=>kalimba(mtof(ch[k]+12),t+k*.05,.03,AU.mus));
 }
 function schedMusic(){
   const C=AU.C;if(!C||C.state!=='running')return;
   if(mNext<C.currentTime-.5)mNext=C.currentTime+.05;
-  while(mNext<C.currentTime+.3){if(AU.music)musicStep(mStep,mNext);mNext+=SX*((mStep&1)?.82:1.18);mStep=(mStep+1)%(SONG.length*16)}
+  while(mNext<C.currentTime+.3){if(AU.music)musicStep(mStep,mNext);mNext+=SX*(1+((mStep&1)?-.04:.04));mStep=(mStep+1)%(SONG.length*16)}
 }
 
 /* ---------- layout & scenery ---------- */
@@ -504,12 +557,12 @@ const CT=new Map();
 function addC(key,A,B,nx,ny,c){let k=CT.get(key);if(!k){k={A,B,nx,ny,c:0};CT.set(key,k)}k.nx=nx;k.ny=ny;k.c+=c}
 function solvePair(A,B,it){
   const dx=B.x-A.x,dy=B.y-A.y,rs=A.r+B.r,d2=dx*dx+dy*dy;
+  if(A.lv===B.lv&&state==='play'){const mr=rs*VR*1.01;if(d2<mr*mr){if(!A.mq&&!B.mq){A.mq=B.mq=true;mergeQ.push([A,B])}if(A.mq&&B.mq)return}}
   if(d2>=(rs+9)*(rs+9))return;
   const d=Math.sqrt(d2)||.01,nx=dx/d,ny=dy/d,pen=rs-d;
   if(it===0&&!(A.lv===B.lv))NEAR.push([A,B,-pen,nx,ny]);
   if(pen<=0)return;
   A.touch.set(B.id,time);B.touch.set(A.id,time);
-  if(A.lv===B.lv&&state==='play'){if(!A.mq&&!B.mq){A.mq=B.mq=true;mergeQ.push([A,B])}if(A.mq&&B.mq)return}
   const ia=1/A.m,ib=1/B.m,k=pen/(ia+ib);
   A.x-=nx*k*ia;A.y-=ny*k*ia;B.x+=nx*k*ib;B.y+=ny*k*ib;addC(A.id*65536+B.id,A,B,nx,ny,pen);
 }
@@ -535,9 +588,10 @@ function velContact(c,h){
 function step(h){
   const n=bodies.length;
   for(const b of bodies){b.px=b.x;b.py=b.y;b.vy+=G*h;b.vx*=1-DRAG*h;b.vy*=1-DRAG*h;
-    b.w+=(-Math.sin(b.a)*16-b.w*3)*h;
+    b.w+=(-b.a*34-b.w*3.6)*h;
     const sp=Math.hypot(b.vx,b.vy);if(sp>2200){b.vx*=2200/sp;b.vy*=2200/sp}
-    b.ovx=b.vx;b.ovy=b.vy;b.x+=b.vx*h;b.y+=b.vy*h;b.a+=b.w*h}
+    b.ovx=b.vx;b.ovy=b.vy;b.x+=b.vx*h;b.y+=b.vy*h;b.a+=b.w*h;
+    if(b.a>.6){b.a=.6;if(b.w>0)b.w*=-.3}else if(b.a<-.6){b.a=-.6;if(b.w<0)b.w*=-.3}}
   CT.clear();NEAR.length=0;
   for(let it=0;it<4;it++){
     for(let i=0;i<n;i++){const A=bodies[i];if(A.dead)continue;for(let j=i+1;j<n;j++){const B=bodies[j];if(!B.dead)solvePair(A,B,it)}}
@@ -780,7 +834,7 @@ function update(dt){
   if(held){held.x=spoon.x;held.y=DROP_Y+bob();held.vt+=dt;held.lim.fill(9);
     if(held.blink>0)held.blink-=dt;else if((held.bt-=dt)<=0){held.blink=.13;held.bt=2+Math.random()*4}}
   shapeLimits(bodies);
-  if(held){held.lim.fill(9);planeLimit(held,Math.PI/2,held.r*.9);held.contact=true;wobble(held,dt)}
+  if(held){held.lim.fill(9);setProf(held);planeLimit(held,Math.PI/2,held.r*.9);held.contact=true;wobble(held,dt)}
   for(const b of bodies)wobble(b,dt);
   zT-=dt;if(zT<=0){zT=1.4;const s=bodies.filter(b=>b.rest>7);if(s.length){const b=s[Math.random()*s.length|0];parts.push({k:'z',x:b.x+b.r*.5,y:b.y-b.r*.7,vx:0,vy:-22,life:1.6,max:1.6,s:'z',col:'#9a8ad8',size:12+b.lv})}}
   if(comboT>0)comboT-=dt;

@@ -102,14 +102,22 @@ const BOX={l:20,r:420,t:176,b:784};
 const DROP_Y=128,DANGER_Y=BOX.t+26;
 const NP=32,TH=[],CS=[],SN=[];for(let i=0;i<NP;i++){TH[i]=i*TAU/NP;CS[i]=Math.cos(TH[i]);SN[i]=Math.sin(TH[i])}
 const VR=1.13;
-/* 喜之郎-style cup jelly: a short, slightly tapered tub (wide top, narrower base) with soft corners.
-   PROF(θ) is the outline radius at body-frame angle θ, normalised to the same area as a unit circle. */
-const CUP={wt:1.0,wb:.76,ht:.8,hb:.9,n:3.4},PROFN=720,PROFT=new Float32Array(PROFN);
-(()=>{const pts=[],M=4000;for(let k=0;k<M;k++){const t=k/M*TAU,c=Math.cos(t),s=Math.sin(t),e=2/CUP.n;
-    const cx=Math.sign(c)*Math.pow(Math.abs(c),e),cy=Math.sign(s)*Math.pow(Math.abs(s),e);
-    const y=cy*(cy<0?CUP.ht:CUP.hb),dome=cy<0?-.07*(1-cx*cx):0,w=CUP.wt+(CUP.wb-CUP.wt)*(y+CUP.ht)/(CUP.ht+CUP.hb);pts.push([cx*w,y+dome])}
-  let A=0;for(let k=0;k<M;k++){const p=pts[k],q=pts[(k+1)%M];A+=p[0]*q[1]-q[0]*p[1]}A=Math.abs(A)/2;const sc=Math.sqrt(Math.PI/A);
-  const best=new Float32Array(PROFN);for(const [x,y] of pts){const a=(Math.atan2(y,x)+TAU)%TAU,i=Math.round(a/TAU*PROFN)%PROFN,r=Math.hypot(x,y)*sc;if(r>best[i])best[i]=r}
+/* Cup jelly = a soft heptagonal frustum (7-sided, wide top, narrower base), seen from a little above.
+   The outline the springs rest on is that frustum's silhouette; PROF(θ) is its radius at body-frame angle θ,
+   normalised to the same area as a unit circle. One side face looks straight at you. */
+const CUP={n:7,rt:1.0,rb:.74,yt:-.7,yb:.82,k:.27},PROFN=720,PROFT=new Float32Array(PROFN);
+CUP.yaw=Math.PI/2-Math.PI/CUP.n;
+const cupV=(R,i,y)=>{const t=CUP.yaw+i*TAU/CUP.n;return[R*Math.cos(t),y+R*Math.sin(t)*CUP.k]};
+(()=>{let P=[];for(let i=0;i<CUP.n;i++)P.push(cupV(CUP.rt,i,CUP.yt),cupV(CUP.rb,i,CUP.yb));
+  P.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],up=[];
+  for(const p of P){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}
+  for(const p of P.slice().reverse()){while(up.length>1&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p)}
+  let H=lo.slice(0,-1).concat(up.slice(0,-1));
+  for(let it=0;it<2;it++){const N=[];for(let i=0;i<H.length;i++){const p=H[i],q=H[(i+1)%H.length],c=.16;N.push([p[0]+(q[0]-p[0])*c,p[1]+(q[1]-p[1])*c],[p[0]+(q[0]-p[0])*(1-c),p[1]+(q[1]-p[1])*(1-c)])}H=N}
+  let A=0;for(let i=0;i<H.length;i++){const p=H[i],q=H[(i+1)%H.length];A+=p[0]*q[1]-q[0]*p[1]}A=Math.abs(A)/2;const sc=Math.sqrt(Math.PI/A);
+  const best=new Float32Array(PROFN);
+  for(let i=0;i<H.length;i++){const p=H[i],q=H[(i+1)%H.length];for(let k=0;k<200;k++){const t=k/200,x=p[0]+(q[0]-p[0])*t,y=p[1]+(q[1]-p[1])*t,
+    a=(Math.atan2(y,x)+TAU)%TAU,j=Math.round(a/TAU*PROFN)%PROFN,r=Math.hypot(x,y)*sc;if(r>best[j])best[j]=r}}
   for(let i=0;i<PROFN;i++){if(!best[i]){let j=1;while(!best[(i+j)%PROFN]&&!best[(i-j+PROFN)%PROFN])j++;best[i]=best[(i+j)%PROFN]||best[(i-j+PROFN)%PROFN]}PROFT[i]=best[i]}
   CUP.sc=sc})();
 const PROF=a=>{const u=(((a%TAU)+TAU)%TAU)/TAU*PROFN,i=Math.floor(u),f=u-i;return PROFT[i%PROFN]*(1-f)+PROFT[(i+1)%PROFN]*f};
@@ -291,7 +299,7 @@ function blobPath(g,Pt,k,cx,cy){
 }
 let CONTS=[];
 function buildConts(){const k=S*dpr;CONTS=JL.map((f,i)=>{const rv=f.r*VR,size=rv*2.4,c=document.createElement('canvas');
-  c.width=c.height=Math.max(8,Math.ceil(size*k));const g=c.getContext('2d');g.scale(k,k);g.translate(size/2,size/2);CONT[i](g,rv);ribs(g,f,rv);return{c,size}})}
+  c.width=c.height=Math.max(8,Math.ceil(size*k));const g=c.getContext('2d');g.scale(k,k);g.translate(size/2,size/2);CONT[i](g,rv);facets(g,f,rv);return{c,size}})}
 function drawJelly(g,b,ex,lx,ly,cont){
   const J=JL[b.lv],vs=b.vt<1.4?1-.42*Math.exp(-b.vt*6)*Math.cos(b.vt*17):1,rv=b.r*VR*vs,x=b.x,y=b.y;
   shapePts(b,x,y,rv);const Pt=b.P;
@@ -307,14 +315,8 @@ function drawJelly(g,b,ex,lx,ly,cont){
   g.fillStyle=rg(g,x,y,rv*.62,x,y,rv*1.1,[[0,rgba(J.rim,0)],[1,rgba(J.rim,.38)]]);g.fillRect(x-rv*1.5,y-rv*1.5,rv*3,rv*3);
   g.fillStyle=rg(g,x+rv*.32,y+rv*.45,0,x+rv*.32,y+rv*.45,rv*.55,[[0,'rgba(255,255,255,.5)'],[1,'rgba(255,255,255,0)']]);g.fillRect(x-rv*1.5,y-rv*1.5,rv*3,rv*3);
   blobPath(g,Pt,1);g.lineWidth=rv*.16;g.strokeStyle='rgba(255,255,255,.2)';g.stroke();
-  cupDetails(g,b,J,lite,x,y,rv,sx,sy,Pt);
   g.restore();
   blobPath(g,Pt,1);g.lineWidth=Math.max(1.2,rv*.045);g.strokeStyle=rgba(J.rim,.9);g.lineJoin='round';g.stroke();
-  // glossy highlight that follows the squished outline
-  g.lineCap='round';
-  const hp=[IX(196),IX(208),IX(220),IX(232)].map(i=>[x+(Pt[i][0]-x)*.8,y+(Pt[i][1]-y)*.8]);
-  g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=Math.max(1.4,rv*.1);g.beginPath();g.moveTo(hp[0][0],hp[0][1]);
-  g.quadraticCurveTo(hp[1][0],hp[1][1],(hp[1][0]+hp[2][0])/2,(hp[1][1]+hp[2][1])/2);g.quadraticCurveTo(hp[2][0],hp[2][1],hp[3][0],hp[3][1]);g.stroke();
   const dp=[x+(Pt[IX(178)][0]-x)*.7,y+(Pt[IX(178)][1]-y)*.7];g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.arc(dp[0],dp[1],Math.max(.9,rv*.045),0,TAU);g.fill();
   const sp2=[x+(Pt[IX(320)][0]-x)*.6,y+(Pt[IX(320)][1]-y)*.6];g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.arc(sp2[0],sp2[1],Math.max(.7,rv*.03),0,TAU);g.fill();
   if(b.lv===TOP){g.save();g.translate(Pt[IX(270)][0]-rv*.05,Pt[IX(270)][1]+rv*.02);g.rotate(-.12);const w=rv*.42,hh=rv*.28,c=P();
@@ -324,30 +326,37 @@ function drawJelly(g,b,ex,lx,ly,cont){
   // face squishes with the jelly
   g.save();g.translate(x,y+cyo*.6);g.rotate(b.a*.6);g.scale(Math.min(1.25,sx)*vs/VR*VR,Math.min(1.25,sy)*vs);face(g,b.lv,ex,lx,ly);g.restore();
 }
-function cupDetails(g,b,J,lite,x,y,rv,sx,sy,Pt){
-  // the flat top of the cup jelly, seen from a little above
-  const iT=IX(270),tl=Pt[IX(236)],tr=Pt[IX(304)],tp=Pt[iT],hw=Math.hypot(tr[0]-tl[0],tr[1]-tl[1])*.5*.92,ry=rv*.15*sy;
-  const cxT=(tl[0]+tr[0])/2*.5+tp[0]*.5,cyT=tp[1]+ry*1.05;
-  g.save();g.translate(cxT,cyT);g.rotate(b.a);
-  g.fillStyle=rgba(lite,.42);g.beginPath();g.ellipse(0,0,hw,ry,0,0,TAU);g.fill();
-  g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=Math.max(1,rv*.03);g.beginPath();g.ellipse(0,0,hw,ry,0,.15,Math.PI-.15);g.stroke();
-  g.strokeStyle=rgba(J.rim,.28);g.lineWidth=Math.max(.8,rv*.02);g.beginPath();g.ellipse(0,ry*.1,hw*.98,ry,0,.05,Math.PI-.05);g.stroke();
-  g.restore();
-}
-/* fluted sides pressed by the cup: soft vertical ribs, baked into each jelly's contents sprite */
-function ribs(g,J,rv){
-  const s=CUP.sc*1.035,yt=-CUP.ht*s+.3,yb=CUP.hb*s-.1,wt=CUP.wt*s,wb=CUP.wb*s;g.lineCap='round';
-  const y0=yt*rv,y1=yb*rv,ym=(y0+y1)/2,lit=new Path2D(),shd=new Path2D(),o=rv*.055;
-  for(const u of[-.8,-.52,-.25,.25,.52,.8]){const x0=u*wt*.96*rv,x1=u*wb*.9*rv,xm=(x0+x1)/2*1.04;
-    lit.moveTo(x0,y0);lit.quadraticCurveTo(xm,ym,x1,y1);shd.moveTo(x0+o,y0);shd.quadraticCurveTo(xm+o,ym,x1+o*.9,y1)}
-  g.strokeStyle='rgba(255,255,255,.22)';g.lineWidth=Math.max(1,rv*.06);g.stroke(lit);
-  g.strokeStyle=rgba(J.rim,.15);g.lineWidth=Math.max(.6,rv*.022);g.stroke(shd);
+/* the faceted frustum surface — side faces lit from the upper left, crisp vertical edges, a heptagon lid —
+   baked into each jelly's contents sprite (it turns and squashes with the jelly) */
+function facets(g,J,rv){
+  const s=CUP.sc*1.035*rv,n=CUP.n,V=(R,i,y)=>{const v=cupV(R,i,y);return[v[0]*s,v[1]*s]},lite=mix(J.c,WHITE,.6);
+  const T=[],B=[];for(let i=0;i<=n;i++){T.push(V(CUP.rt,i,CUP.yt));B.push(V(CUP.rb,i,CUP.yb))}
+  const face=[];let bestB=-9,bestI=0;
+  for(let i=0;i<n;i++){const ph=CUP.yaw+(i+.5)*TAU/n,vis=Math.sin(ph);if(vis<=.05)continue;
+    const lb=-.8*Math.cos(ph)+.08*vis;face.push([i,lb]);if(lb>bestB){bestB=lb;bestI=i}
+    g.beginPath();g.moveTo(...T[i]);g.lineTo(...T[i+1]);g.lineTo(...B[i+1]);g.lineTo(...B[i]);g.closePath();
+    g.fillStyle=lb>0?`rgba(255,255,255,${(lb*.6).toFixed(3)})`:rgba(J.rim,Math.min(.6,-lb*.75));g.fill()}
+  // vertical edges between two visible faces
+  g.lineCap='round';
+  for(let k=1;k<face.length;k++){const i=face[k][0];if(face[k-1][0]!==i-1)continue;
+    g.strokeStyle='rgba(255,255,255,.6)';g.lineWidth=Math.max(1,rv*.04);g.beginPath();g.moveTo(...T[i]);g.lineTo(...B[i]);g.stroke();
+    g.strokeStyle=rgba(J.rim,.24);g.lineWidth=Math.max(.6,rv*.02);const o=rv*.035;g.beginPath();g.moveTo(T[i][0]+o,T[i][1]);g.lineTo(B[i][0]+o*.8,B[i][1]);g.stroke()}
+  // glossy streak down the brightest face
+  {const i=bestI,L=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t],a0=L(T[i],T[i+1],.28),a1=L(T[i],T[i+1],.5),b0=L(B[i],B[i+1],.3),b1=L(B[i],B[i+1],.44);
+    const c0=L(a0,b0,.12),c1=L(a1,b1,.12),d0=L(a0,b0,.62),d1=L(a1,b1,.62);
+    g.fillStyle=lg(g,c0[0],c0[1],d0[0],d0[1],[[0,'rgba(255,255,255,.62)'],[1,'rgba(255,255,255,0)']]);
+    g.beginPath();g.moveTo(...c0);g.lineTo(...c1);g.lineTo(...d1);g.lineTo(...d0);g.closePath();g.fill()}
+  // heptagon lid
+  g.beginPath();for(let i=0;i<n;i++)g.lineTo(...T[i]);g.closePath();g.fillStyle=rgba(lite,.42);g.fill();
+  for(let i=0;i<n;i++){const front=Math.sin(CUP.yaw+(i+.5)*TAU/n)>0;
+    g.strokeStyle=front?'rgba(255,255,255,.8)':rgba(J.rim,.22);g.lineWidth=Math.max(front?1:.6,rv*(front?.03:.018));
+    g.beginPath();g.moveTo(...T[i]);g.lineTo(...T[i+1]);g.stroke()}
 }
 function staticBody(lv){const b=mkBody(lv,0,0);b.vt=9;setProf(b);return b}
 function jellyCanvas(lv,px,withFace){
   const f=JL[lv],rv=f.r*VR,size=rv*2.5,k=px/size,c=document.createElement('canvas');c.width=c.height=Math.max(8,Math.ceil(px));
   const g=c.getContext('2d');g.scale(k,k);const b=staticBody(lv);b.x=b.y=size/2;
-  const kc=Math.max(k,.5),ct=(()=>{const cc=document.createElement('canvas'),sz=rv*2.4;cc.width=cc.height=Math.ceil(sz*kc);const gg=cc.getContext('2d');gg.scale(kc,kc);gg.translate(sz/2,sz/2);CONT[lv](gg,rv);ribs(gg,f,rv);return{c:cc,size:sz}})();
+  const kc=Math.max(k,.5),ct=(()=>{const cc=document.createElement('canvas'),sz=rv*2.4;cc.width=cc.height=Math.ceil(sz*kc);const gg=cc.getContext('2d');gg.scale(kc,kc);gg.translate(sz/2,sz/2);CONT[lv](gg,rv);facets(gg,f,rv);return{c:cc,size:sz}})();
   if(withFace)drawJelly(g,b,'n',0,0,ct);else{drawJelly(g,b,'none',0,0,ct)}
   return c;
 }

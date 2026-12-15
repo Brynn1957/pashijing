@@ -49,8 +49,20 @@ h1 span:nth-child(2){animation-delay:.15s}h1 span:nth-child(3){animation-delay:.
 .stats b{font-family:Fredoka,sans-serif;font-weight:700}
 .st{font-size:14px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.85)}
 .card.f .st{color:#e0558f}.card.j .st{color:#8a52da}
-.go{position:absolute;right:14px;bottom:14px;width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.08)}
-.card.f .go{background:linear-gradient(#ff9cc2,#ff6f9e)}.card.j .go{background:linear-gradient(#c9a8ff,#9b6af0)}
+.row2{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.row2 .stats{flex:1}
+.go{flex:none;position:relative;display:inline-flex;align-items:center;gap:8px;padding:7px 18px 7px 7px;margin-bottom:5px;border-radius:999px;
+  font-size:19px;letter-spacing:1px;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.12);overflow:hidden;animation:breathe 2.6s ease-in-out infinite}
+.go::before{content:'';position:absolute;left:16%;right:10%;top:3px;height:40%;border-radius:999px;background:linear-gradient(rgba(255,255,255,.7),rgba(255,255,255,0));pointer-events:none}
+.go i{position:relative;width:32px;height:32px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:inset 0 -3px 0 rgba(0,0,0,.06)}
+.go svg{width:15px;height:15px;margin-left:3px;display:block}
+.go b{position:relative;font-weight:400}
+.card.f .go{background:linear-gradient(#ffb0cf,#ff6f9e);box-shadow:0 5px 0 #e0457e,0 9px 18px rgba(255,80,140,.3)}
+.card.j .go{background:linear-gradient(#d6bcff,#9b6af0);box-shadow:0 5px 0 #7646d2,0 9px 18px rgba(140,90,230,.3)}
+.card.f .go svg{fill:#ff6f9e}.card.j .go svg{fill:#9b6af0}
+.card:active .go{animation:none;transform:translateY(4px) scale(1.03,.95)}
+.card.f:active .go{box-shadow:0 1px 0 #e0457e}.card.j:active .go{box-shadow:0 1px 0 #7646d2}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045,.97)}}
 .note{margin:20px 6px 4px;padding:12px 16px;border-radius:20px;background:rgba(255,255,255,.6);border:2px dashed #ffc0d8;font-size:15px;line-height:1.6;text-align:center;color:#9a5c84}
 .note .h{display:inline-block;color:#ff6f9e;cursor:pointer;padding:0 2px}
 .foot{margin-top:10px;font-size:12px;color:#b590ab;text-align:center}
@@ -71,15 +83,13 @@ h1 span:nth-child(2){animation-delay:.15s}h1 span:nth-child(3){animation-delay:.
       <img class="art" alt="会眨眼的哈密瓜、桃子、苹果、草莓和蓝莓" src="art/fruit.webp">
       <p class="name">萌果合合乐 <span class="tag">FRUIT</span></p>
       <p class="desc">小云朵掉果果，两个一样的碰一碰，<br>从蓝莓一路合到大榴莲～</p>
-      <div class="stats" id="sf"></div>
-      <span class="go" aria-hidden="true">▶</span>
+      <div class="row2"><div class="stats" id="sf"></div><span class="go" aria-hidden="true"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8c0 .9 1 1.4 1.7.9l8-5.4c.6-.4.6-1.4 0-1.8l-8-5.4C5 1.2 4 1.7 4 2.6z"/></svg></i><b>开始玩</b></span></div>
     </a>
     <a class="card j" href="jelly/index.html#hub" id="cj">
       <img class="art" alt="杯子形状的奶盖果冻、草莓果冻、椰果果冻和蓝莓果冻，软软地抖着" src="art/jelly.webp">
       <p class="name">果冻合合乐 <span class="tag">JELLY</span></p>
       <p class="desc">Q弹duangduang、黏糊糊会抖的果冻，<br>果肉、椰果、酸奶、奶盖……合到彩虹果冻！</p>
-      <div class="stats" id="sj"></div>
-      <span class="go" aria-hidden="true">▶</span>
+      <div class="row2"><div class="stats" id="sj"></div><span class="go" aria-hidden="true"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8c0 .9 1 1.4 1.7.9l8-5.4c.6-.4.6-1.4 0-1.8l-8-5.4C5 1.2 4 1.7 4 2.6z"/></svg></i><b>开吃！</b></span></div>
     </a>
   </div>
   <p class="note" id="note"></p>
@@ -113,7 +123,7 @@ const burst=(x,y,n,ch)=>{for(let i=0;i<n;i++){const s=document.createElement('sp
   const a=-Math.PI/2+(Math.random()-.5)*2.4,d=60+Math.random()*70;s.style.left=(x-8)+'px';s.style.top=(y-10)+'px';
   s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d+'px');s.style.setProperty('--r',(Math.random()*80-40)+'deg');
   document.body.appendChild(s);setTimeout(()=>s.remove(),1000)}};
-$('note').addEventListener('click',e=>{if(e.target.id==='h')burst(e.clientX,e.clientY,8,['♡','♥','✿'])});
+$('note').addEventListener('click',e=>{if(e.target.id==='h')burst(e.clientX,e.clientY,8,['♡','\u2665\ufe0e','✿'])});
 for(const c of document.querySelectorAll('.card'))c.addEventListener('click',e=>{
   e.preventDefault();c.classList.remove('poke');void c.offsetWidth;c.classList.add('poke');
   burst(e.clientX||innerWidth/2,e.clientY||innerHeight/2,6,c.id==='cj'?['♡','✦','◌']:['♡','✿','✦']);

@@ -50,10 +50,14 @@ h2{margin:0 0 6px;font-size:34px;font-weight:400;color:#ff6fae;line-height:1.1}
   background:rgba(255,255,255,.92);border-radius:999px;padding:8px 20px 8px 10px;display:flex;align-items:center;gap:8px;
   box-shadow:0 8px 24px rgba(170,100,220,.3);border:2px solid #e6d6ff;transition:all .45s cubic-bezier(.25,1.9,.5,1);font-size:18px;color:#c2489a;white-space:nowrap}
 #toast.on{opacity:1;transform:translate(-50%,0) scale(1)}
-.nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.nav{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
 .nav[hidden]{display:none}
-.pill{font-size:15px;text-decoration:none;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.8);border:2px solid var(--pillb);color:var(--pillc);min-height:40px;display:inline-flex;align-items:center}
-.pill:active{transform:scale(.95)}
+.pill{position:relative;font:inherit;font-size:16px;text-decoration:none;padding:9px 18px 8px;border-radius:999px;color:#8a52da;min-height:42px;display:inline-flex;align-items:center;gap:5px;
+  background:linear-gradient(#fff,#efe4ff);border:2px solid #fff;box-shadow:0 5px 0 #c6a8f2,0 8px 14px rgba(140,90,220,.22);transition:transform .06s,box-shadow .06s;-webkit-user-select:none;user-select:none}
+.pill::before{content:'';position:absolute;left:14%;right:14%;top:3px;height:38%;border-radius:999px;background:linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,0));pointer-events:none}
+.pill:active{transform:translateY(4px) scale(1.03,.95);box-shadow:0 1px 0 #c6a8f2,0 3px 6px rgba(140,90,220,.22)}
+.pill svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;position:relative}
+.pill span{position:relative}
 .pill:focus-visible{outline:3px solid #8fd8ff;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.card{animation:none}#toast{transition:none}}
 </style>
@@ -67,7 +71,7 @@ h2{margin:0 0 6px;font-size:34px;font-weight:400;color:#ff6fae;line-height:1.1}
     <div class="evo" id="evo"></div>
     <button class="btn" id="startBtn">开吃！</button>
     <p class="tip">电脑：鼠标移动 + 点击，或 ← → 加空格</p>
-    <div class="nav" hidden><a class="pill" href="../index.html#hub">← 回入口</a><a class="pill" href="../fruit/index.html#hub">换成水果版 →</a></div>
+    <div class="nav" hidden><a class="pill" href="../index.html#hub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5M4.5 6.5V13h7V6.5"/></svg><span>回入口</span></a><a class="pill" href="../fruit/index.html#hub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5.5h9.5L10 3M13 10.5H3.5L6 13"/></svg><span>换成水果版</span></a></div>
   </div>
 </div>
 <div id="pause" class="ov hide">
@@ -75,7 +79,7 @@ h2{margin:0 0 6px;font-size:34px;font-weight:400;color:#ff6fae;line-height:1.1}
     <h2>休息一下</h2>
     <p class="sub">果冻们在杯子里轻轻晃呀晃</p>
     <div class="row"><button class="btn" id="resumeBtn">继续</button><button class="btn alt" id="restartBtn">重新开始</button></div>
-    <div class="nav" hidden><a class="pill" href="../index.html#hub">← 回入口</a><a class="pill" href="../fruit/index.html#hub">换成水果版 →</a></div>
+    <div class="nav" hidden><a class="pill" href="../index.html#hub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5M4.5 6.5V13h7V6.5"/></svg><span>回入口</span></a><a class="pill" href="../fruit/index.html#hub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5.5h9.5L10 3M13 10.5H3.5L6 13"/></svg><span>换成水果版</span></a></div>
   </div>
 </div>
 <div id="over" class="ov hide">
@@ -88,7 +92,7 @@ h2{margin:0 0 6px;font-size:34px;font-weight:400;color:#ff6fae;line-height:1.1}
     <div class="safe">零添加 · 零热量 · 放心吃</div>
     <div class="evo" id="overEvo"></div>
     <button class="btn" id="againBtn">再来一杯</button>
-    <div class="nav" hidden><a class="pill" href="../index.html#hub">← 回入口</a><a class="pill" href="../fruit/index.html#hub">去合水果 →</a></div>
+    <div class="nav" hidden><a class="pill" href="../index.html#hub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5M4.5 6.5V13h7V6.5"/></svg><span>回入口</span></a><a class="pill" href="../fruit/index.html#hub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5.5h9.5L10 3M13 10.5H3.5L6 13"/></svg><span>去合水果</span></a></div>
   </div>
 </div>
 <div id="toast"><canvas id="toastIc" width="72" height="72" style="width:36px;height:36px"></canvas><span id="toastTx"></span></div>
@@ -723,21 +727,66 @@ function drawCup(g,front){
     g.fillStyle='#fff';g.fillRect(x-12,y,w+24,4);
   }
 }
+/* an elegant porcelain soup spoon: deep bowl, swan-neck handle that rises and curls back at the tip */
+const bz=(a,b,c,d,t)=>{const u=1-t;return[u*u*u*a[0]+3*u*u*t*b[0]+3*u*t*t*c[0]+t*t*t*d[0],u*u*u*a[1]+3*u*u*t*b[1]+3*u*t*t*c[1]+t*t*t*d[1]]};
+function spoonFrame(){const f=JL[cur],rv=f.r*VR*Math.max(.3,curPop),by=DROP_Y+f.r*.86+bob(),D=56+rv*.4;return{x:spoon.x,by,rv,D,H:Math.min((by-70)/1.06,D*.95)}}
+const SP_LINE='#dc86b2';
+/* the spoon only changes with the jelly's size, so it is drawn once into a sprite and reused */
+let SPC=null;
+function spoonSprite(){const f=JL[cur],k=S*dpr,by0=DROP_Y+f.r*.86;
+  if(SPC&&SPC.lv===cur&&SPC.k===k)return SPC;
+  const rv=f.r*VR,D=56+rv*.4,H=Math.min((by0-70)/1.06,D*.95),x0=-rv*1.25,x1=rv+D*1.4+8,y0=-H*1.15-8,y1=rv*.56+16;
+  const mk=fn=>{const c=document.createElement('canvas');c.width=Math.ceil((x1-x0)*k);c.height=Math.ceil((y1-y0)*k);const g=c.getContext('2d');g.scale(k,k);g.translate(-x0,-y0);fn(g,rv,H,D);return c};
+  SPC={lv:cur,k,x0,y0,w:x1-x0,h:y1-y0,back:mk(spoonBack),front:mk(spoonFrontArt)};return SPC}
 function drawSpoon(g){
-  const x=spoon.x,f=JL[cur],rv=f.r*VR*Math.max(.3,curPop),by=DROP_Y+f.r*.86+bob();
+  const {x,by,rv,H,D}=spoonFrame();
   g.save();g.translate(x,by);g.rotate(spoon.tilt);
-  g.lineCap='round';g.strokeStyle='#e88cbf';g.lineWidth=11;g.beginPath();g.moveTo(rv*.9,-rv*.05);g.quadraticCurveTo(rv*.9+26,-rv*.3-10,rv*.9+34,-by+86);g.stroke();
-  g.strokeStyle='#ffc4e0';g.lineWidth=7;g.stroke();g.strokeStyle='rgba(255,255,255,.8)';g.lineWidth=2;g.beginPath();g.moveTo(rv*.9+4,-rv*.15);g.quadraticCurveTo(rv*.9+26,-rv*.3-12,rv*.9+31,-by+92);g.stroke();
-  g.fillStyle='#ff8fc4';heart(g,rv*.9+34,-by+86,9);
-  g.fillStyle=lg(g,0,-rv*.3,0,rv*.4,[[0,'#ffe9f4'],[1,'#f5b4d6']]);g.beginPath();g.ellipse(0,0,rv*1.05,rv*.3,0,0,TAU);g.fill();g.strokeStyle='#e88cbf';g.lineWidth=2;g.stroke();
+  if(curPop>=1){const c=spoonSprite();g.drawImage(c.back,c.x0,c.y0,c.w,c.h)}else spoonBack(g,rv,H,D);
   g.restore();
 }
+function spoonBack(g,rv,H,D){
+  const a0=rv*1.0;
+  // swan neck: centre line from the back rim, out, up, and curling over at the top
+  // long slender neck reaching up and away, then bowing over into a small hooked head
+  const P0=[a0-2,-rv*.06],P1=[a0+D*.93,-H*.86],C2=[a0+D*1.2,-H*1.06],P2=[a0+D*1.27,-H*.84];
+  const pts=[];for(let i=0;i<=26;i++)pts.push(bz(P0,[a0+D*.38,-rv*.06+3],[a0+D*.72,-H*.3],P1,i/26));
+  for(let i=1;i<=14;i++)pts.push(bz(P1,[a0+D*1.03,-H*1.04],C2,P2,i/14));
+  const n=pts.length,L=[],R=[];
+  for(let i=0;i<n;i++){const p=pts[Math.max(0,i-1)],q=pts[Math.min(n-1,i+1)],tx=q[0]-p[0],ty=q[1]-p[1],l=Math.hypot(tx,ty)||1,nx=-ty/l,ny=tx/l,t=i/(n-1);
+    const w=(11-6.2*Math.min(1,t*1.3))/2;L.push([pts[i][0]+nx*w,pts[i][1]+ny*w]);R.push([pts[i][0]-nx*w,pts[i][1]-ny*w])}
+  const neck=new Path2D();neck.moveTo(...L[0]);for(const p of L)neck.lineTo(...p);for(let i=n-1;i>=0;i--)neck.lineTo(...R[i]);neck.closePath();
+  g.fillStyle=lg(g,a0,0,a0+D*1.25,-H,[[0,'#fff8fc'],[.55,'#ffe4f1'],[1,'#f4bcd8']]);g.fill(neck);
+  g.strokeStyle=SP_LINE;g.lineWidth=1.6;g.lineJoin='round';g.stroke(neck);
+  // the little head at the tip, bowing forward like a swan's
+  const d=[P2[0]-C2[0],P2[1]-C2[1]],dl=Math.hypot(...d)||1,ang=Math.atan2(d[1],d[0]);
+  g.save();g.translate(P2[0]+d[0]/dl*2.5,P2[1]+d[1]/dl*2.5);g.rotate(ang);
+  g.fillStyle=lg(g,0,-5,0,5,[[0,'#fffafd'],[1,'#f6c4de']]);g.beginPath();g.ellipse(0,0,6,4.2,0,0,TAU);g.fill();g.stroke();
+  g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.ellipse(-1.5,-1.8,2.6,1.2,0,0,TAU);g.fill();g.restore();
+  // glaze highlight running up the neck
+  g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=1.6;g.lineCap='round';g.beginPath();
+  for(let i=3;i<n-6;i++){const p=L[i],c=pts[i],q=[c[0]+(p[0]-c[0])*.45,c[1]+(p[1]-c[1])*.45];i===3?g.moveTo(...q):g.lineTo(...q)}g.stroke();
+  // inside of the bowl (behind the jelly)
+  g.fillStyle=lg(g,0,-rv*.3,0,rv*.2,[[0,'#f3bcd8'],[1,'#fff2f8']]);g.beginPath();g.ellipse(0,-rv*.04,rv*1.06,rv*.27,0,0,TAU);g.fill();
+  g.strokeStyle=SP_LINE;g.lineWidth=1.8;g.stroke();
+}
 function drawSpoonFront(g){
-  const x=spoon.x,f=JL[cur],rv=f.r*VR*Math.max(.3,curPop),by=DROP_Y+f.r*.86+bob();
+  const {x,by,rv}=spoonFrame();
   g.save();g.translate(x,by);g.rotate(spoon.tilt);
-  g.fillStyle=lg(g,0,0,0,rv*.42,[[0,'#ffd6ea'],[1,'#f09cc8']]);g.beginPath();g.ellipse(0,0,rv*1.05,rv*.34,0,0,Math.PI);g.fill();
-  g.strokeStyle='#e88cbf';g.lineWidth=2;g.stroke();g.strokeStyle='rgba(255,255,255,.8)';g.lineWidth=2;g.beginPath();g.ellipse(0,0,rv*.85,rv*.2,0,.4,1.4);g.stroke();
+  if(curPop>=1){const c=spoonSprite();g.drawImage(c.front,c.x0,c.y0,c.w,c.h)}else spoonFrontArt(g,rv);
   g.restore();
+}
+function spoonFrontArt(g,rv){
+  const bowl=new Path2D();bowl.moveTo(-rv*1.06,-rv*.04);bowl.ellipse(0,-rv*.04,rv*1.06,rv*.27,0,Math.PI,0,true);
+  const dp=rv*.56+3;bowl.bezierCurveTo(rv*1.04,dp*.6,rv*.5,dp*1.02,-rv*.08,dp);
+  bowl.bezierCurveTo(-rv*.7,dp*.98,-rv*1.1,dp*.45,-rv*1.13,-rv*.06);bowl.closePath();
+  g.fillStyle=lg(g,0,-rv*.05,0,dp,[[0,'#fffafd'],[.6,'#ffe2ef'],[1,'#f2b2d1']]);g.fill(bowl);
+  g.strokeStyle=SP_LINE;g.lineWidth=1.8;g.lineJoin='round';g.stroke(bowl);
+  // a painted blossom on the glaze + a soft sheen
+  const fx=-rv*.32,fy=dp*.5,fr=Math.max(1.6,rv*.055);g.fillStyle='#ff9cc8';
+  for(let k=0;k<5;k++){const t=k*TAU/5-Math.PI/2;g.beginPath();g.arc(fx+Math.cos(t)*fr*1.15,fy+Math.sin(t)*fr*.8,fr,0,TAU);g.fill()}
+  g.fillStyle='#ffd86b';g.beginPath();g.arc(fx,fy,fr*.6,0,TAU);g.fill();
+  g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=Math.max(1.4,rv*.035);g.lineCap='round';g.beginPath();g.ellipse(0,-rv*.04,rv*.9,rv*.2,0,.55,1.35);g.stroke();
+  g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=Math.max(1.2,rv*.03);g.beginPath();g.moveTo(rv*.35,dp*.8);g.quadraticCurveTo(rv*.72,dp*.62,rv*.86,dp*.25);g.stroke();
 }
 const BTN=[{id:'music',x:206,y:40},{id:'sfx',x:246,y:40},{id:'pause',x:286,y:40}];
 let dtG=0;

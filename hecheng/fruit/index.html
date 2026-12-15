@@ -48,10 +48,14 @@ h2{margin:0 0 6px;font-size:34px;font-weight:400;color:#ff6f9e;line-height:1.1}
   background:rgba(255,255,255,.92);border-radius:999px;padding:8px 20px 8px 10px;display:flex;align-items:center;gap:8px;
   box-shadow:0 8px 24px rgba(220,90,150,.3);border:2px solid #ffd0e2;transition:all .35s cubic-bezier(.3,1.6,.5,1);font-size:18px;color:#d44f86;white-space:nowrap}
 #toast.on{opacity:1;transform:translate(-50%,0) scale(1)}
-.nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.nav{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
 .nav[hidden]{display:none}
-.pill{font-size:15px;text-decoration:none;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.8);border:2px solid var(--pillb);color:var(--pillc);min-height:40px;display:inline-flex;align-items:center}
-.pill:active{transform:scale(.95)}
+.pill{position:relative;font:inherit;font-size:16px;text-decoration:none;padding:9px 18px 8px;border-radius:999px;color:#e0558f;min-height:42px;display:inline-flex;align-items:center;gap:5px;
+  background:linear-gradient(#fff,#ffe3ef);border:2px solid #fff;box-shadow:0 5px 0 #f2a9c8,0 8px 14px rgba(230,90,150,.22);transition:transform .06s,box-shadow .06s;-webkit-user-select:none;user-select:none}
+.pill::before{content:'';position:absolute;left:14%;right:14%;top:3px;height:38%;border-radius:999px;background:linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,0));pointer-events:none}
+.pill:active{transform:translateY(4px) scale(1.03,.95);box-shadow:0 1px 0 #f2a9c8,0 3px 6px rgba(230,90,150,.22)}
+.pill svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;position:relative}
+.pill span{position:relative}
 .pill:focus-visible{outline:3px solid #8fd8ff;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.card{animation:none}#toast{transition:none}}
 </style>
@@ -61,11 +65,11 @@ h2{margin:0 0 6px;font-size:34px;font-weight:400;color:#ff6f9e;line-height:1.1}
 <div id="title" class="ov">
   <div class="card">
     <h1>萌果合合乐</h1>
-    <p class="sub">拖着小云朵选位置，松手放下果果。<br>两个一样的碰一碰，就会变成更大的哦～<br>戳一戳罐子里的果果，会弹一下</p>
+    <p class="sub">左右拖动选位置，松手放下果果。<br>两个一样的碰一碰，就会变成更大的哦～<br>戳一戳罐子里的果果，会弹一下</p>
     <div class="evo" id="evo"></div>
     <button class="btn" id="startBtn">开始玩</button>
     <p class="tip">电脑：鼠标移动 + 点击，或 ← → 加空格</p>
-    <div class="nav" hidden><a class="pill" href="../index.html#hub">← 回入口</a><a class="pill" href="../jelly/index.html#hub">换成果冻版 →</a></div>
+    <div class="nav" hidden><a class="pill" href="../index.html#hub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5M4.5 6.5V13h7V6.5"/></svg><span>回入口</span></a><a class="pill" href="../jelly/index.html#hub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5.5h9.5L10 3M13 10.5H3.5L6 13"/></svg><span>换成果冻版</span></a></div>
   </div>
 </div>
 <div id="pause" class="ov hide">
@@ -73,7 +77,7 @@ h2{margin:0 0 6px;font-size:34px;font-weight:400;color:#ff6f9e;line-height:1.1}
     <h2>休息一下</h2>
     <p class="sub">果果们在罐子里打盹呢</p>
     <div class="row"><button class="btn" id="resumeBtn">继续</button><button class="btn alt" id="restartBtn">重新开始</button></div>
-    <div class="nav" hidden><a class="pill" href="../index.html#hub">← 回入口</a><a class="pill" href="../jelly/index.html#hub">换成果冻版 →</a></div>
+    <div class="nav" hidden><a class="pill" href="../index.html#hub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5M4.5 6.5V13h7V6.5"/></svg><span>回入口</span></a><a class="pill" href="../jelly/index.html#hub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5.5h9.5L10 3M13 10.5H3.5L6 13"/></svg><span>换成果冻版</span></a></div>
   </div>
 </div>
 <div id="over" class="ov hide">
@@ -84,7 +88,7 @@ h2{margin:0 0 6px;font-size:34px;font-weight:400;color:#ff6f9e;line-height:1.1}
     <div class="small" id="finalBest">最高分 0</div>
     <div class="evo" id="overEvo"></div>
     <button class="btn" id="againBtn">再来一局</button>
-    <div class="nav" hidden><a class="pill" href="../index.html#hub">← 回入口</a><a class="pill" href="../jelly/index.html#hub">去吃果冻 →</a></div>
+    <div class="nav" hidden><a class="pill" href="../index.html#hub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5M4.5 6.5V13h7V6.5"/></svg><span>回入口</span></a><a class="pill" href="../jelly/index.html#hub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5.5h9.5L10 3M13 10.5H3.5L6 13"/></svg><span>去吃果冻</span></a></div>
   </div>
 </div>
 <div id="toast"><canvas id="toastIc" width="72" height="72" style="position:static;width:36px;height:36px"></canvas><span id="toastTx"></span></div>
@@ -715,26 +719,16 @@ function drawJar(g,front){
   }
 }
 function drawCloud(g){
-  const x=cloud.x,y=CLOUD_Y,b=cloud.bounce,sx=1+b*.12,sy=1-b*.12;
-  if(hasCur&&state==='play'){
-    const f=FR[cur],sp=SPR[cur],fy=DROP_Y+bob(),top=fy-f.r*curPop;
-    g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=2;g.beginPath();g.moveTo(x,y+14);g.quadraticCurveTo(x+cloud.sw*20,(y+top)/2,x,top+2);g.stroke();
-    let land=BOX.b;for(const o of bodies){const dx=Math.abs(o.x-x),rs=o.r+f.r;if(dx<rs){const ly=o.y-Math.sqrt(rs*rs-dx*dx);if(ly<land)land=ly}}
-    if(land>fy+f.r){g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=2.5;g.setLineDash([3,9]);g.lineDashOffset=-time*30;g.lineCap='round';
-      g.beginPath();g.moveTo(x,fy+f.r+6);g.lineTo(x,land+f.r);g.stroke();g.setLineDash([]);
-      g.fillStyle='rgba(255,255,255,.35)';g.beginPath();g.ellipse(x,land+f.r-2,f.r*.6,4,0,0,TAU);g.fill()}
-    g.save();g.translate(x,fy);g.rotate(cloud.sw);const s=curPop<1?1-Math.exp(-curPop*6)*Math.cos(curPop*14)*.9:1;g.scale(s,s);
-    g.drawImage(sp.c,-sp.size/2,-sp.size/2,sp.size,sp.size);face(g,cur,cloud.blink>0?'blink':'n',0,.7);g.restore();
-  }
-  g.save();g.translate(x,y);g.scale(sx,sy);
-  puff(g,2,5,1,'rgba(220,170,230,.45)');puff(g,0,0,1,'#fff');
-  g.fillStyle='rgba(255,140,180,.45)';g.beginPath();g.ellipse(-14,6,5,3,0,0,TAU);g.ellipse(14,6,5,3,0,0,TAU);g.fill();
-  g.strokeStyle=INK;g.fillStyle=INK;g.lineWidth=2;g.lineCap='round';
-  if(cloud.happy>0){for(const s of[-1,1]){g.beginPath();g.moveTo(s*8-3.5,2);g.quadraticCurveTo(s*8,-4,s*8+3.5,2);g.stroke()}}
-  else if(cloud.blink>0){for(const s of[-1,1]){g.beginPath();g.moveTo(s*8-3,0);g.quadraticCurveTo(s*8,3,s*8+3,0);g.stroke()}}
-  else{for(const s of[-1,1]){g.beginPath();g.ellipse(s*8,0,2.4,3,0,0,TAU);g.fill()}g.fillStyle='#fff';for(const s of[-1,1]){g.beginPath();g.arc(s*8-.8,-1,.9,0,TAU);g.fill()}}
-  g.beginPath();g.arc(0,4,2.6,.15*Math.PI,.85*Math.PI);g.stroke();
-  g.restore();
+  if(!(hasCur&&state==='play'))return;
+  const x=cloud.x,f=FR[cur],sp=SPR[cur],fy=DROP_Y+bob();
+  let land=BOX.b;for(const o of bodies){const dx=Math.abs(o.x-x),rs=o.r+f.r;if(dx<rs){const ly=o.y-Math.sqrt(rs*rs-dx*dx);if(ly<land)land=ly}}
+  if(land>fy+f.r){g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=2.5;g.setLineDash([3,9]);g.lineDashOffset=-time*30;g.lineCap='round';
+    g.beginPath();g.moveTo(x,fy+f.r+6);g.lineTo(x,land+f.r);g.stroke();g.setLineDash([]);
+    g.fillStyle='rgba(255,255,255,.35)';g.beginPath();g.ellipse(x,land+f.r-2,f.r*.6,4,0,0,TAU);g.fill()}
+  // a soft glow so the waiting fruit floats instead of hanging from anything
+  g.fillStyle=rg(g,x,fy,f.r*.6,x,fy,f.r*1.6,[[0,'rgba(255,255,255,.55)'],[1,'rgba(255,255,255,0)']]);g.beginPath();g.arc(x,fy,f.r*1.6,0,TAU);g.fill();
+  g.save();g.translate(x,fy);g.rotate(cloud.sw);const s=curPop<1?1-Math.exp(-curPop*6)*Math.cos(curPop*14)*.9:1;g.scale(s,s);
+  g.drawImage(sp.c,-sp.size/2,-sp.size/2,sp.size,sp.size);face(g,cur,cloud.blink>0?'blink':'n',0,.7);g.restore();
 }
 const BTN=[{id:'music',x:206,y:40},{id:'sfx',x:246,y:40},{id:'pause',x:286,y:40}];
 function drawHUD(g){

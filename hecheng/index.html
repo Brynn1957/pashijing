@@ -127,8 +127,9 @@ $('note').addEventListener('click',e=>{if(e.target.id==='h')burst(e.clientX,e.cl
 for(const c of document.querySelectorAll('.card'))c.addEventListener('click',e=>{
   e.preventDefault();c.classList.remove('poke');void c.offsetWidth;c.classList.add('poke');
   burst(e.clientX||innerWidth/2,e.clientY||innerHeight/2,6,c.id==='cj'?['♡','✦','◌']:['♡','✿','✦']);
-  try{sessionStorage.setItem('hh-hub','1')}catch(_){}
-  setTimeout(()=>{location.href=c.getAttribute('href')},260)});
+  setTimeout(()=>{location.replace(c.getAttribute('href'))},70)});
+document.addEventListener('touchstart',()=>{},{passive:true});/* lets iOS show :active press states */
+
 const sky=$('sky');for(let i=0;i<14;i++){const b=document.createElement('i');const s=8+Math.random()*26;
   b.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${12+Math.random()*14}s;animation-delay:${-Math.random()*20}s`;sky.appendChild(b)}
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()});

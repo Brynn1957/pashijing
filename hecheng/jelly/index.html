@@ -20,8 +20,8 @@ body{background:#ffd6ee;overflow:hidden;font:16px/1.5 "ZCOOL KuaiLe","Fredoka","
 #cv{position:fixed;inset:0;width:100vw;height:100vh;touch-action:none;display:block}
 .evo canvas{display:block}
 .ov{position:fixed;inset:0;display:grid;place-items:center;padding:20px;z-index:5;background:rgba(240,210,255,.35);
-  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .35s}
-.ov.hide{opacity:0;pointer-events:none}
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .2s,visibility 0s}
+.ov.hide{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
 .card{width:min(380px,100%);background:rgba(255,251,254,.9);border-radius:36px;padding:26px 22px 24px;text-align:center;
   box-shadow:0 16px 0 -6px #c9b3ff,0 24px 50px rgba(150,90,200,.28);border:3px solid #fff;animation:pop .6s cubic-bezier(.25,1.8,.5,1)}
 @keyframes pop{0%{transform:scale(.6,.5);opacity:0}55%{transform:scale(1.06,.94)}75%{transform:scale(.97,1.03)}100%{transform:none;opacity:1}}
@@ -904,12 +904,12 @@ $('startBtn').onclick=()=>{initAudio();SFX.click();start()};
 $('againBtn').onclick=()=>{initAudio();SFX.click();start()};
 $('resumeBtn').onclick=()=>{SFX.click();paused=false;hide('pause')};
 $('restartBtn').onclick=()=>{SFX.click();start()};
-window.hhBack=()=>{if(state==='play'&&!paused){btn('pause');return true}return false};
+window.hhBack=()=>{if(state==='play'&&!paused){btn('pause');return true}if(inHub){location.replace('../index.html#hub');return true}return false};
 const inHub=location.hash==='#hub'||/\/(fruit|jelly)\/(index\.html)?$/.test(location.pathname);
 if(inHub)document.querySelectorAll('.nav').forEach(n=>n.hidden=false);
-document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();SFX.click();const h=a.getAttribute('href');
-  let fromHub=false;try{fromHub=sessionStorage.getItem('hh-hub')==='1'}catch(_){}
-  setTimeout(()=>{if(h.startsWith('../index')&&fromHub&&history.length>1)history.back();else location.replace(h)},120)}));
+document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();SFX.click();location.replace(a.getAttribute('href'))}));
+document.addEventListener('touchstart',()=>{},{passive:true});/* lets iOS show :active press states */
+
 function adapt(idle,w){if(idle)return;workE+=(w-workE)*.03;
   if(++workN>240&&workE>9&&MAXDPR>1.4){MAXDPR=MAXDPR>1.8?1.6:1.35;workN=0;workE=0;resize()}}
 requestAnimationFrame(frame);

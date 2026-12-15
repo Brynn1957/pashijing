@@ -179,7 +179,7 @@ function strawSlice(g,x,y,s,a){g.save();g.translate(x,y);g.rotate(a);
   g.restore()}
 function kiwi(g,x,y,s){g.fillStyle='#86c94a';g.beginPath();g.arc(x,y,s,0,TAU);g.fill();g.fillStyle='#d6f19c';g.beginPath();g.arc(x,y,s*.82,0,TAU);g.fill();
   g.fillStyle='#f4fbe2';g.beginPath();g.arc(x,y,s*.3,0,TAU);g.fill();g.fillStyle='#2b2b1a';for(let k=0;k<12;k++){const t=k/12*TAU;g.beginPath();g.ellipse(x+Math.cos(t)*s*.5,y+Math.sin(t)*s*.5,s*.06,s*.03,t,0,TAU);g.fill()}}
-function blueberry(g,x,y,s){ball(g,x,y,s,'#7b82e8','#2c3088');g.fillStyle='#1f2266';g.beginPath();for(let k=0;k<5;k++){const t=-Math.PI/2+k*TAU/5;g.lineTo(x+Math.cos(t)*s*.35,y-s*.55+Math.sin(t)*s*.2)}g.fill()}
+function blueberry(g,x,y,s){ball(g,x,y,s,'#7b82e8','#2c3088');g.fillStyle='#1f2266';g.beginPath();for(let k=0;k<14;k++){const t=-Math.PI/2+k*TAU/14,q=k%2?.17:.38;g.lineTo(x+Math.cos(t)*s*q,y-s*.55+Math.sin(t)*s*q*.55)}g.fill()}
 function scatter(seed,n,cb,y0,y1){const R=rng(seed);let k=0,t=0;while(k<n&&t<400){t++;const x=(R()*2-1)*.8,y=y0+R()*(y1-y0);if(x*x+y*y>.62)continue;cb(x,y,R);k++}}
 const CONT=[
  (g,r)=>{blueberry(g,0,r*.46,r*.3);bubbles(g,r,3,1)},

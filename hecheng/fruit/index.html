@@ -185,7 +185,7 @@ const DRAW=[
    for(let i=0;i<14;i++){g.beginPath();g.ellipse((R()-.5)*1.6*r,(R()-.5)*1.6*r,r*.18,r*.1,R()*3,0,TAU);g.fill()}
    g.restore();finish(g,p,r,f.o);
    g.save();g.translate(0,-r*.66);g.scale(1,.6);const s=P();
-   for(let i=0;i<10;i++){const a=-Math.PI/2+i*TAU/10,q=i%2?r*.13:r*.32;i?s.lineTo(Math.cos(a)*q,Math.sin(a)*q):s.moveTo(Math.cos(a)*q,Math.sin(a)*q)}
+   for(let i=0;i<14;i++){const a=-Math.PI/2+i*TAU/14,q=i%2?r*.15:r*.33;i?s.lineTo(Math.cos(a)*q,Math.sin(a)*q):s.moveTo(Math.cos(a)*q,Math.sin(a)*q)}
    s.closePath();g.fillStyle='#2b2f6e';g.fill(s);g.lineWidth=1;g.strokeStyle='#1d1f52';g.stroke(s);
    g.fillStyle='#5a60b8';g.beginPath();g.arc(0,0,r*.09,0,TAU);g.fill();g.restore();},
  // 1 strawberry

@@ -398,7 +398,7 @@ function setupBus(C){
   AU.master.connect(comp);comp.connect(C.destination);
   AU.mus=C.createGain();AU.mus.gain.value=AU.music?.6:0;AU.mus.connect(AU.master);
   AU.fx=C.createGain();AU.fx.gain.value=.9;AU.fx.connect(AU.master);
-  const len=C.sampleRate*2.6,ir=C.createBuffer(2,len,C.sampleRate);
+  const len=C.sampleRate*1.8,ir=C.createBuffer(2,len,C.sampleRate);
   for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}
   AU.verb=C.createConvolver();AU.verb.buffer=ir;const vg=C.createGain();vg.gain.value=.38;AU.verb.connect(vg);vg.connect(AU.master);
   AU.musSend=C.createGain();AU.musSend.gain.value=.55;AU.mus.connect(AU.musSend);AU.musSend.connect(AU.verb);
@@ -514,10 +514,10 @@ function chirp(t){const n=2+(Math.random()*3|0),pan=Math.random()*1.6-.8,b=2800+
   for(let k=0;k<n;k++){const tt=t+k*.11;osc('sine',b,tt,.07,.025,AU.mus,{f2:b*1.45,ft:.035,a:.004,pan})}}
 
 /* ---------- layout ---------- */
-let vw,vh,dpr,S,OX,OY;
+let vw,vh,dpr,S,OX,OY,MAXDPR=2;
 const bg=document.createElement('canvas'),bgx=bg.getContext('2d');
 function resize(){
-  vw=innerWidth;vh=innerHeight;dpr=Math.min(2.5,window.devicePixelRatio||1);
+  vw=innerWidth;vh=innerHeight;dpr=Math.min(MAXDPR,window.devicePixelRatio||1);
   cv.width=Math.round(vw*dpr);cv.height=Math.round(vh*dpr);
   S=Math.min(vw/W,vh/H);OX=(vw-W*S)/2;OY=Math.max(0,(vh-H*S)/2);
   bg.width=cv.width;bg.height=cv.height;drawBg();buildSprites();
@@ -816,12 +816,17 @@ function drop(){
 
 /* ---------- loop ---------- */
 let last=performance.now(),acc=0,dtG=0;const H_STEP=1/480;
+let lastR=-1e9,workE=0,workN=0;
+/* power saving: at most ~60 fps; ~16 fps while a menu card covers the (blurred) game;
+   if the phone keeps struggling, quietly drop the canvas resolution a notch. */
 function frame(now){
+  requestAnimationFrame(frame);
+  const idle=paused||(state!=='play'&&state!=='ending');
+  if(now-lastR<(idle?62:15.5))return;lastR=now;const t0=performance.now();
   let dt=Math.min(.05,(now-last)/1000);last=now;dtG=dt;time+=dt;
   const run=(state==='play'&&!paused)||state==='ending';
   if(run)update(dt);
-  render(dt);
-  requestAnimationFrame(frame);
+  render(dt);adapt(idle,performance.now()-t0);
 }
 function update(dt){
   if(state==='play'){
@@ -897,6 +902,8 @@ if(inHub)document.querySelectorAll('.nav').forEach(n=>n.hidden=false);
 document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();SFX.click();const h=a.getAttribute('href');
   let fromHub=false;try{fromHub=sessionStorage.getItem('hh-hub')==='1'}catch(_){}
   setTimeout(()=>{if(h.startsWith('../index')&&fromHub&&history.length>1)history.back();else location.replace(h)},120)}));
+function adapt(idle,w){if(idle)return;workE+=(w-workE)*.03;
+  if(++workN>240&&workE>9&&MAXDPR>1.4){MAXDPR=MAXDPR>1.8?1.6:1.35;workN=0;workE=0;resize()}}
 requestAnimationFrame(frame);
 }
 </script>

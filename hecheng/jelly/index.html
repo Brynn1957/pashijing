@@ -394,7 +394,7 @@ function setupBus(C){
   AU.fxSend=C.createGain();AU.fxSend.gain.value=.5;AU.fxSend.connect(AU.verb);
   const nb=C.createBuffer(1,C.sampleRate,C.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;AU.nb=nb;
   AU.padF=C.createBiquadFilter();AU.padF.type='lowpass';AU.padF.frequency.value=950;AU.padF.Q.value=.3;AU.padF.connect(AU.mus);
-  AU.keyF=C.createBiquadFilter();AU.keyF.type='lowpass';AU.keyF.frequency.value=2600;AU.keyF.connect(AU.mus);
+  AU.keyF=C.createBiquadFilter();AU.keyF.type='lowpass';AU.keyF.frequency.value=1800;AU.keyF.connect(AU.mus);
   AU.bassF=C.createBiquadFilter();AU.bassF.type='lowpass';AU.bassF.frequency.value=900;AU.bassF.connect(AU.mus);
 }
 function osc(type,f,t,dur,vol,out,o={}){
@@ -443,7 +443,7 @@ const SFX={
 };
 
 /* background music: "果冻下午茶" — a soft bossa-pop in F on the royal-road progression.
-   Kalimba melody, warm Rhodes, a sticky pad, round bass and brushed percussion. */
+   Kalimba melody, soft felt-piano chords, a sticky pad, round bass and a gentle kick. */
 const SX=60/96/4;let mStep=0,mNext=0;
 const CHD={Bbmaj7:[58,62,65,69],C7:[58,60,64,67],Am7:[57,60,64,67],Dm7:[57,60,62,65],Gm7:[58,62,65,67],Fmaj7:[53,57,60,64],C7sus:[58,60,65,67]};
 const ROOT={Bbmaj7:46,C7:48,Am7:45,Dm7:50,Gm7:43,Fmaj7:41,C7sus:48};
@@ -470,10 +470,8 @@ const B_M=[
 const SONG=[];
 for(const [chs,mel,part] of[[A_CH,A_M,'a'],[B_CH,B_M,'b'],[A_CH,A_M,'a2'],[B_CH,B_M,'b2']])chs.forEach((c,i)=>SONG.push({c,m:mel[i],part,i}));
 function kalimba(f,t,v,out){osc('sine',f,t,1.1,v,out,{a:.004,send:AU.musSend});osc('sine',f*2,t,.22,v*.12,out,{a:.002});osc('sine',f*5.4,t,.05,v*.07,out,{a:.001})}
-function rhodes(f,t,dur,v){const C=AU.C,c=C.createOscillator(),m=C.createOscillator(),mg=C.createGain(),g=C.createGain();
-  c.frequency.value=f;m.frequency.value=f;mg.gain.setValueAtTime(f*1.1,t);mg.gain.exponentialRampToValueAtTime(f*.06,t+.3);m.connect(mg);mg.connect(c.frequency);
-  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(v*.35,t+.25);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-  c.connect(g);g.connect(AU.keyF);m.start(t);c.start(t);m.stop(t+dur+.05);c.stop(t+dur+.05)}
+/* soft felt-piano chords: plain sines with a gentle attack, no FM, so nothing buzzes */
+function rhodes(f,t,dur,v){osc('sine',f,t,dur,v,AU.keyF,{a:.014,send:AU.musSend});osc('sine',f*2,t,dur*.35,v*.14,AU.keyF,{a:.012})}
 function musicStep(s,t){
   const bar=SONG[(s>>4)%SONG.length],pos=s&15,cn=bar.c[bar.c.length>1&&pos>=8?1:0],ch=CHD[cn],root=ROOT[cn],part=bar.part;
   const full=part!=='a',big=part==='a2'||part==='b2',BL=16*SX;
@@ -485,18 +483,16 @@ function musicStep(s,t){
   if(bp[pos]&&(full||pos!==14)){const [m,l]=bp[pos],f=mtof(m);osc('sine',f,t,l*SX+.12,.2,AU.bassF,{glide:f*1.06,a:.006});osc('triangle',f*2,t,l*SX*.7,.025,AU.bassF,{a:.006})}
   // kalimba arpeggio (gentle 8ths) in the intro section, softer later
   if(pos%2===0){const v=part==='a'?.03:.016,k=(pos>>1),m=ch[[0,1,2,3,2,1,2,3][k]];kalimba(mtof(m),t,v,AU.mus)}
-  // Rhodes comp, bossa rhythm
-  if(full&&(pos===0||pos===3||pos===6||pos===10||pos===12)){const v=pos===0||pos===10?.034:.024,L=(pos===6||pos===12?2.5:1.5)*SX*2;for(const m of ch)rhodes(mtof(m),t,L+.25,v)}
+  // soft piano chords: two gentle rolled chords per bar, long and quiet (no rhythmic stabs)
+  if(full&&(pos===0||pos===10)){const v=pos===0?.026:.018,L=(pos===0?10:6)*SX;ch.forEach((m,k)=>rhodes(mtof(m),t+k*.022,L+.3,v))}
   // melody
   for(const n of bar.m)if(n[0]===pos){const f=mtof(n[1]);kalimba(f,t,.12,AU.mus);
     if(big&&n[2]>=4)osc('sine',f*2,t+.004,.7,.022,AU.mus,{a:.003,send:AU.musSend});
     if(big)osc('triangle',f,t,n[2]*SX+.08,.016,AU.padF,{a:.03,hold:n[2]*SX*.7})}
-  // brushes: soft kick, wood tock, shaker
+  // just a soft round kick and a muted wooden knock: no hiss, no ticking 16ths
   if(full){
-    if(pos===0||pos===8||(pos===11&&big))osc('sine',105,t,.16,.13,AU.mus,{f2:48,ft:.1,a:.002});
-    if(pos===4||pos===12)osc('sine',820,t,.05,.035,AU.mus,{f2:560,ft:.04,a:.001});
-    if(big&&(pos===3||pos===10))osc('sine',1250,t,.035,.016,AU.mus,{f2:900,ft:.03,a:.001});
-    noise(t,.045,pos%4===2?.014:.007,AU.mus,{type:'highpass',f:6500})}
+    if(pos===0||pos===8||(pos===11&&big))osc('sine',105,t,.16,.12,AU.mus,{f2:48,ft:.1,a:.003});
+    if(pos===4||pos===12)osc('sine',520,t,.07,.018,AU.mus,{f2:380,ft:.06,a:.004})}
   // a little water-drop "plip" at the end of every 4 bars
   if(big&&pos===14&&bar.i%4===3){osc('sine',900,t,.09,.03,AU.mus,{f2:2300,ft:.06,a:.002,send:AU.musSend})}
   if(bar.i===7&&pos===12&&big)[0,1,2,3].forEach(k=>kalimba(mtof(ch[k]+12),t+k*.05,.03,AU.mus));
